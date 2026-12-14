@@ -2,20 +2,20 @@
 
 <p align="center"><img src="assets/capa-gds-defence.png" alt="Mapa visual da base GDS Defence, com fundamentos, engenharia, avaliação, defesa, governança e ambientes especializados conectados" width="100%"></p>
 
-Este repositório reúne minhas anotações de cibersegurança no Obsidian. Ele também disponibiliza o vault GDS Defence, uma base em português para estudar, consultar e praticar segurança da informação. O acervo combina notas didáticas, cursos, capítulos de livros, trabalhos acadêmicos, mapas mentais, exercícios e projetos. Na pasta [GDS-Defence](GDS-Defence/), `HOME.md` conduz a 28 áreas temáticas, trilhas de estudo e consultas filtráveis no Obsidian.
+Este repositório reúne minhas anotações de cibersegurança no Obsidian. Ele também disponibiliza o vault GDS Defence, uma base em português para estudar, consultar e praticar segurança da informação. O acervo combina notas didáticas, cursos, capítulos de livros, trabalhos acadêmicos, mapas mentais, exercícios e projetos. Na raiz do repositório, [HOME.md](HOME.md) conduz a 28 áreas temáticas, trilhas de estudo e consultas filtráveis no Obsidian.
 
-> **Acervo publicado.** As notas e os anexos do vault GDS Defence estão em [GDS-Defence](GDS-Defence/). Os materiais anteriores de cybersec-notes permanecem nas pastas originais. Os anexos incluem exportações e trabalhos de origem, portanto confira os direitos e a procedência antes de redistribuir arquivos individuais.
+> **Acervo publicado.** As notas, as áreas e os anexos do vault GDS Defence estão na raiz do repositório. Os materiais anteriores de cybersec-notes permanecem nas pastas originais. Os anexos incluem exportações e trabalhos de origem, portanto confira os direitos e a procedência antes de redistribuir arquivos individuais.
 
 ## Acervos neste repositório
 
-- [GDS Defence](GDS-Defence/): vault do Obsidian, com notas, mapas, Bases, trabalhos e anexos.
+- [HOME](HOME.md) e [áreas temáticas](00%20-%20In%C3%ADcio%20e%20mapas/Mapa%20geral.md): vault do Obsidian, com notas, mapas, Bases, trabalhos e anexos.
 - Materiais da faculdade e projetos: veja as pastas de disciplinas e [Projetos](Projetos/) na raiz.
 
 ## Como explorar a base GDS Defence
 
-1. Abra [HOME.md](GDS-Defence/HOME.md) no Obsidian para escolher um percurso.
-2. Use [Mapa geral](GDS-Defence/00%20-%20In%C3%ADcio%20e%20mapas/Mapa%20geral.md) para navegar pelas 28 áreas.
-3. Consulte [Navegação por áreas](GDS-Defence/00%20-%20In%C3%ADcio%20e%20mapas/Navega%C3%A7%C3%A3o%20por%20%C3%A1reas.canvas) para ver as áreas em um mapa visual com seis blocos.
+1. Abra [HOME.md](HOME.md) no Obsidian para escolher um percurso.
+2. Use [Mapa geral](00%20-%20In%C3%ADcio%20e%20mapas/Mapa%20geral.md) para navegar pelas 28 áreas.
+3. Consulte [Navegação por áreas](00%20-%20In%C3%ADcio%20e%20mapas/Navega%C3%A7%C3%A3o%20por%20%C3%A1reas.canvas) para ver as áreas em um mapa visual com seis blocos.
 4. Explore `Biblioteca.md`, `Cursos.md` ou `Faculdade.md` conforme o tipo de material.
 5. Use `Acervo de estudo.base` para filtrar livros, cursos, trabalhos, PDFs, mapas, glossário e lacunas.
 
@@ -26,7 +26,7 @@ Este repositório reúne minhas anotações de cibersegurança no Obsidian. Ele 
 | `00 - Início e mapas` | HOME, mapa geral, Canvas de áreas, Biblioteca, Cursos, Faculdade, glossário e Bases de consulta. |
 | `01` a `28` | Áreas temáticas. Cada área tem um mapa didático e uma Base local. Obras ficam em `Livros/<obra>`, formações em `Cursos/<curso>/<módulo>` e atividades em `Trabalhos acadêmicos/<disciplina>`. |
 | `90 - Manutenção` | Convenções, agentes, revisão técnica, inventários, mapas, tags e utilitários de curadoria. |
-| `99 - Anexos` | Fontes, exportações e documentos originais, publicados neste snapshot do acervo. |
+| `99 - Anexos` | Fontes, exportações e documentos originais, publicados na pasta da raiz. |
 
 As áreas cobrem fundamentos, redes, sistemas, programação, arquitetura, identidade, criptografia, aplicações, nuvem, DevSecOps, dados e privacidade, vulnerabilidades, Red Team, Blue Team, detecção, Purple Team, inteligência de ameaças, resposta a incidentes, forense, malware, governança, continuidade, fatores humanos, hardware, OT/ICS, segurança de IA e segurança física. O mapa geral mostra a sequência e as conexões entre elas.
 
