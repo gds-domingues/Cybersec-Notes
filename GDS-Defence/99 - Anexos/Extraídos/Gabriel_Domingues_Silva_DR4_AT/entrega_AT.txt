@@ -1,0 +1,23 @@
+Gabriel Domingues Silva | AT de Forense Computacional
+
+Parte 1 — Identificação e preservação das fontes em repositorios_parte2.txt e no relatório. Etapas e ferramentas em reteste_etapas_forense.txt e reteste_ambiente_kali.txt. Aquisição ext4 de 50 MiB validada byte a byte em reteste_aquisicao.txt. Exame em reteste_filesystem.txt. Indicadores .vlock e nota COMO_RECUPERAR.txt em reteste_ioc.txt e reteste_autopsy.txt. Processos em reteste_volatility.txt.
+
+No TP3, pslist e netscan associaram o PID 4236 ao processo svc_update.exe e ao destino 198.51.100.23:4444. O caso AT-NTFS-01 não inclui esse dump. Nenhum identificador compartilhado liga o processo ao PDF do objeto 79.
+
+Parte_2 — Caso, ingestão, correlação e cronologia nos quatro autopsy4_*.txt e em relatorio_autopsy4.pdf. O PDF do disco coincide com o corpo HTTP local.
+
+Na imagem NTFS da Atividade 1, o discente recuperou deleted.mp3 (28.970 bytes) e deleted.ogg (26.282 bytes). Comparou trechos contíguos da imagem com os tamanhos e hashes dos objetos apagados 84 e 86 do Autopsy. Ambos coincidiram. Esse exame é independente da identificação de nomes na imagem ext4.
+
+Atividade_2 — Red delimitou a sondagem aos dois convidados. Blue preservou a captura e verificou o conteúdo. Purple propôs repetir a coleta com TLS e verificar a confidencialidade. Apenas 8080 respondeu entre as cinco portas examinadas no servidor.
+
+Consulta Shodan simulada. O inventário local contém 10.77.0.10 e 10.77.0.20. A seleção por porta 8080 mantém apenas o segundo. Ao exigir endereço global para representar um candidato à indexação pública, a seleção fica vazia. Resultado do modelo local: zero candidatos. O índice externo não foi consultado.
+
+Atividade_3 — O código local do Xplico corresponde à revisão 155e9d0. Não há versão instalada comprovada. O clone dpkt declara 1.9.8. Como alternativa prevista no enunciado, o discente releu as duas capturas públicas com TShark 4.6.10 e exportou os diálogos HTTP, FTP e SIP e 1.384 registros RTP. A flag da atividade reproduz a frase obrigatória do enunciado. A reconstrução utilizou dpkt e TShark.
+
+O discente criou com Scapy um exercício SMTP offline de 59 quadros, com horários e endereços de documentação. A mensagem de origem@example.org para destino@example.net contém o PDF do objeto 79. Em uma conexão ordenada sem retransmissões, o TShark exportou tcp.payload com o filtro tcp.dstport == 25. Após delimitar DATA e remover o terminador, o módulo email do Python decodificou o anexo MIME em Base64. Os 18.505 bytes coincidiram com o PDF original. O exercício representa uma possível saída de documento por e-mail. A correspondência foi introduzida no cenário e não comprova envio externo.
+
+Atividade_4 — Na captura pública, 192.168.56.1 pediu password.txt a 192.168.56.111 no quadro 4121 e recebeu a resposta no 4123. No FTP, 192.168.56.103 solicitou malware.exe a 192.168.56.1 como anonymous. O servidor declarou a transferência concluída. São dois diálogos com clientes diferentes. Não há evidência de reutilização da senha ou execução. No exercício SMTP, a sequência DATA, conteúdo MIME e resposta 250 ilustra como investigar uma possível saída de dados.
+
+O registro do Kali lista três ferramentas, mas faltam saídas de versão e isolamento e prova de execução do NetworkMiner no Kali. As capturas públicas substituem a captura docente. A cronologia NTFS de 2020 e as transferências locais de 2026 não demonstram um incidente histórico único.
+
+Evidencias reúne extrações e quadros. Os fluxogramas do relatório ilustram métodos. SHA256.txt identifica os arquivos da pasta final.

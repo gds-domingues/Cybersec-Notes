@@ -1,0 +1,207 @@
+filters:
+  and:
+  - file.ext == "md"
+  - '!file.inFolder("99 - Anexos")'
+  - tipo != "agente"
+properties:
+  file.name:
+    displayName: Nota
+  papel_estudo:
+    displayName: Função
+  obra:
+    displayName: Livro
+  curso:
+    displayName: Curso
+  modulo:
+    displayName: Módulo
+  capitulo:
+    displayName: Capítulo
+  disciplina:
+    displayName: Disciplina
+  etapa:
+    displayName: Etapa
+  competencias:
+    displayName: Competências
+  entrega_esperada:
+    displayName: Entrega
+  id_pratica:
+    displayName: Prática
+  paginas:
+    displayName: Páginas
+  arquivo_origem:
+    displayName: Arquivo original
+  capitulos_ausentes:
+    displayName: Capítulos ausentes
+  areas_de_origem:
+    displayName: Áreas de origem
+  responsavel:
+    displayName: Responsável
+  pendencias:
+    displayName: Pendências
+  cobertura_conteudo:
+    displayName: Cobertura
+  tipo_mapa:
+    displayName: Tipo de mapa
+  origem_mapa:
+    displayName: Autoria
+  representa:
+    displayName: Representa
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  area_principal:
+    displayName: Área principal
+  cursos_associados:
+    displayName: Também em
+  ordem_etapa:
+    displayName: Ordem da etapa
+  letra:
+    displayName: Letra
+  ordem_leitura:
+    displayName: Ordem de leitura
+  modulos_associados:
+    displayName: Outros módulos
+views:
+- type: table
+  name: Índices
+  filters: visao_grafo == "entrada"
+  groupBy:
+    property: papel_estudo
+    direction: ASC
+  order:
+  - file.name
+  - papel_estudo
+  - file.folder
+  sort:
+  - property: file.folder
+    direction: ASC
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Livros
+  filters: '!obra.isEmpty()'
+  groupBy:
+    property: obra
+    direction: ASC
+  order:
+  - file.name
+  - capitulo
+  - papel_estudo
+  - cobertura_conteudo
+  sort:
+  - property: ordem_leitura
+    direction: ASC
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Cursos
+  filters: '!curso.isEmpty()'
+  groupBy:
+    property: curso
+    direction: ASC
+  order:
+  - file.name
+  - modulo
+  - curso
+  - cobertura_conteudo
+  sort:
+  - property: modulo
+    direction: ASC
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Faculdade
+  filters: tipo == "trabalho-academico"
+  groupBy:
+    property: disciplina
+    direction: ASC
+  order:
+  - file.name
+  - etapa
+  - competencias
+  - entrega_esperada
+  - id_pratica
+  sort:
+  - property: ordem_etapa
+    direction: ASC
+  - property: file.name
+    direction: ASC
+- type: table
+  name: PDFs
+  filters: tipo == "pdf-convertido"
+  groupBy:
+    property: disciplina
+    direction: ASC
+  order:
+  - file.name
+  - etapa
+  - paginas
+  - arquivo_origem
+  sort:
+  - property: ordem_etapa
+    direction: ASC
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Mapas
+  filters: tipo == "mapa-mental"
+  groupBy:
+    property: tipo_mapa
+    direction: ASC
+  order:
+  - file.name
+  - tipo_mapa
+  - representa
+  - origem_mapa
+- type: table
+  name: Lacunas
+  filters: '!capitulos_ausentes.isEmpty()'
+  order:
+  - file.name
+  - capitulos_ausentes
+  - pendencias
+  - responsavel
+- type: table
+  name: Glossário
+  filters: papel_estudo == "glossario"
+  order:
+  - file.name
+  - letra
+  - cobertura_conteudo
+  sort:
+  - property: file.name
+    direction: ASC
+- type: table
+  name: Compartilhados
+  filters:
+    or:
+    - '!cursos_associados.isEmpty()'
+    - '!modulos_associados.isEmpty()'
+  groupBy:
+    property: papel_estudo
+    direction: ASC
+  order:
+  - file.name
+  - cursos_associados
+  - modulos_associados
+  - curso
+  - obra
+  - modulo
+- type: table
+  name: Trabalhos por área
+  filters: papel_estudo == "trabalho"
+  groupBy:
+    property: area_principal
+    direction: ASC
+  order:
+  - file.name
+  - disciplina
+  - etapa
+  - areas_relacionadas
+  - competencias
+  sort:
+  - property: disciplina
+    direction: ASC
+  - property: ordem_etapa
+    direction: ASC
+  - property: file.name
+    direction: ASC

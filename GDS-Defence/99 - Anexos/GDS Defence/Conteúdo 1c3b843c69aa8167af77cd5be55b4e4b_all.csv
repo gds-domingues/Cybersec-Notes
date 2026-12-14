@@ -1,0 +1,12 @@
+﻿Name,Descrição,Tags
+The Art of Hacking,"Este repositório é mantido principalmente por Omar Santos (@santosomar) e inclui milhares de recursos relacionados a hacking ético, recompensas por bugs (bug bounties), resposta a incidentes e forense digital (DFIR), segurança em inteligência artificial, pesquisa de vulnerabilidades, desenvolvimento de exploits, engenharia reversa e muito mais. (Contém contribuições minhas)",Database
+"Biblioteca ","Diversos livros traduzidos, adaptados e resumidos relacionados a área da segurança da informação",Livros
+CTFs,CTFs feitos nas plataformas Hack the Box e TryHackMe,CTF
+Cursos,Diversos cursos relacionados a área da segurança da informação,Teórico
+Cibersecurity Certifications,"Uma database com todas as certificações divididas por nível de dificuldade, empresa, área de foco, tempo de expiração e sigla.",Database
+Glossário,Glossário com termos comuns da segurança da informação e suas descrições,Teórico
+Conteúdos Diversos,"Listas com sites gratuitos para treino de vulnerabilidades, canais no Youtube, Indicações de livros, plataformas de ensino e ferramentas gratuitas de segurança da informação ",Database
+Roadmaps,"Roadmaps para as áreas mais comuns em segurança da informação: Security Analyst, Security Engineer, Incident Responder, Digital Forensics Examiner, Malware Analyst, Penetration Tester, Red Teamer, DevSecOps",Teórico
+Notícias,Noticias diárias sobre segurança da informação,Database
+Projetos,Ferramentas e projetos auxiliares para segurança da informação,Ferramentas
+Artigos,Análise de Artigos Científicos de Segurança da Informação,Teórico

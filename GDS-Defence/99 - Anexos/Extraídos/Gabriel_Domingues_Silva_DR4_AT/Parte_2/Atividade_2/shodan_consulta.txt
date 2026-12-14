@@ -1,0 +1,6 @@
+Consulta Shodan em modo local, conforme a alternativa do enunciado
+Escopo de referência: net:10.77.0.0/24 port:8080
+O discente tomou os dois IPs do inventário como candidatos e verificou a propriedade is_global com ipaddress do Python. Os dois retornaram False. A faixa 10.0.0.0/8 é privada. Nenhum candidato público passou pelo filtro. O laboratório não possui rota padrão, ponte externa nem redirecionamento de portas.
+Não houve requisição à API ou resposta do índice Shodan. A exposição pública não foi medida. O resultado local não equivale a zero ocorrências no índice.
+
+Consulta Shodan simulada. O inventário local contém 10.77.0.10 e 10.77.0.20. A seleção por porta 8080 mantém apenas o segundo. Ao exigir endereço global para representar um candidato à indexação pública, a seleção fica vazia. Resultado do modelo local: zero candidatos. O índice externo não foi consultado.

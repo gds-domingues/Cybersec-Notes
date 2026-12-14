@@ -1,0 +1,458 @@
+Bluetooth filtros
+=================
+
+Reutilização das fontes de evidências
+
+As capturas selecionadas na Atividade 3 serão mantidas como fontes principais para análise offline.
+
+  ID        Arquivo                     Origem
+  --------- --------------------------- ------------------------------
+  BT-EV01   btsnoop_hci_samsung_1.log   Meshers/pyshark-analyser
+  BT-EV02   btsnoop_hci_samsung_2.log   Meshers/pyshark-analyser
+  BT-EV03   btsnoop_hci_smartron.log    Meshers/pyshark-analyser
+  BT-EV04   ble_referencia.pcap         homewsn/bsniffhub
+  BT-EV05   captura_bluetooth.pcap      Cópia de trabalho de BT-EV01
+  BT-EV08   Capturas complementares     Wireshark Sample Captures
+
+  : Fontes de evidências reutilizadas na Atividade 4.
+
+Os repositórios de referência correspondem a:
+
+-   https://github.com/Meshers/pyshark-analyser
+
+-   https://github.com/homewsn/bsniffhub
+
+-   https://wiki.wireshark.org/Bluetooth
+
+A documentação das especificações será complementada mediante consulta ao Bluetooth SIG:
+
+https://www.bluetooth.com/specifications/
+
+A presença efetiva de cada perfil deverá ser confirmada mediante processamento das capturas.
+
+Diferença entre filtros de captura e exibição
+
+Os filtros de captura são empregados durante a aquisição, determinando quais informações serão registradas.
+
+Os filtros de exibição são utilizados durante a análise, selecionando quadros que correspondam a determinadas condições.
+
+  Característica      Filtro de captura                    Filtro de exibição
+  ------------------- ------------------------------------ -------------------------------------
+  Momento             Aquisição                            Análise
+  Finalidade          Restringir informações coletadas     Selecionar informações apresentadas
+  Preservação         Pode excluir evidências              Não modifica o arquivo original
+  Sintaxe             Dependente da interface de captura   Campos e protocolos do Wireshark
+  Aplicação forense   Exige planejamento prévio            Permite investigação iterativa
+
+  : Comparação entre filtros de captura e exibição.
+
+A metodologia prioriza a preservação das capturas originais e a aplicação posterior de filtros de exibição.
+
+Validação dos protocolos disponíveis
+
+Antes da execução dos filtros, deverão ser identificados os dissectors disponibilizados.
+
+    tshark -G protocols \
+      | grep -Ei \
+      'bluetooth|avdtp|a2dp|hands.free|obex'
+
+A consulta dos campos poderá ocorrer mediante:
+
+    tshark -G fields \
+      > campos_tshark.txt
+
+A identificação da versão deverá ser registrada.
+
+    tshark --version
+
+A disponibilidade de determinados campos pode variar entre versões do Wireshark.
+
+Filtros gerais de comunicação Bluetooth
+
+  Filtro      Finalidade
+  ----------- --------------------------------------
+  bluetooth   Informações gerais Bluetooth
+  bthci_cmd   Comandos HCI
+  bthci_evt   Eventos HCI
+  bthci_acl   Dados ACL
+  btl2cap     Comunicações L2CAP
+  btrfcomm    Comunicações RFCOMM
+  btsdp       Descoberta de serviços
+  btatt       Operações ATT
+  btsmp       Procedimentos de segurança BLE
+  btle        Comunicações da camada de enlace BLE
+
+  : Filtros gerais para investigação Bluetooth.
+
+Filtros especializados para A2DP
+
+A investigação do perfil A2DP deverá considerar tanto os mecanismos de sinalização quanto os dados multimídia.
+
+O filtro inicial corresponde a:
+
+    bta2dp || btavdtp
+
+A identificação de informações relacionadas ao codec SBC poderá utilizar:
+
+    sbc
+
+Para identificação de todos os quadros correspondentes:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "bta2dp || btavdtp || sbc" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e frame.len \
+      -e frame.protocols \
+      -e _ws.col.Info \
+      > diagnostico_a2dp.csv
+
+A investigação deverá procurar operações relacionadas a:
+
+-   Discover;
+
+-   Get Capabilities;
+
+-   Set Configuration;
+
+-   Open;
+
+-   Start;
+
+-   Suspend;
+
+-   Close;
+
+-   Abort.
+
+A ocorrência de uma solicitação Start deverá ser correlacionada com sua resposta e com a eventual presença de dados multimídia.
+
+Diagnóstico de falhas A2DP
+
+  Sintoma                           Evidência procurada                   Possível causa
+  --------------------------------- ------------------------------------- -----------------------------------------
+  Áudio não iniciado                Ausência de Start aceito              Falha de configuração
+  Áudio interrompido                Suspend ou Abort                      Alteração de estado ou falha de sessão
+  Codec indisponível                Rejeição de Set Configuration         Incompatibilidade de capacidades
+  Dispositivo conectado sem áudio   Ausência de transporte multimídia     Perfil incorreto ou roteamento de áudio
+  Interrupções frequentes           Desconexões e erros correlacionados   Instabilidade do enlace
+
+  : Indicadores de diagnóstico do perfil A2DP.
+
+A investigação de problemas relacionados à qualidade do áudio poderá exigir informações complementares do sistema de áudio e da camada física.
+
+Filtros especializados para HFP
+
+A investigação do perfil Hands-Free deverá considerar a sinalização transportada por RFCOMM e os canais síncronos associados ao áudio.
+
+    bthfp || btrfcomm || bthci_sco
+
+A presença de RFCOMM ou SCO não constitui confirmação isolada da utilização do perfil HFP.
+
+A análise deverá identificar comandos e estados compatíveis com o perfil.
+
+    btrfcomm && frame contains "AT+BRSF"
+
+    btrfcomm && frame contains "AT+CIND"
+
+    btrfcomm && frame contains "AT+CMER"
+
+A investigação de mensagens de erro poderá utilizar:
+
+    btrfcomm && frame contains "ERROR"
+
+A correspondência textual deverá ser confirmada mediante inspeção do conteúdo e da sessão.
+
+A palavra ERROR pode estar presente em outros protocolos de aplicação transportados por RFCOMM.
+
+Diagnóstico de falhas HFP
+
+  Sintoma                     Evidência procurada         Possível causa
+  --------------------------- --------------------------- --------------------------------------
+  Microfone indisponível      Perfil e canal de áudio     Roteamento incorreto
+  Falha na negociação         Respostas ERROR             Comandos incompatíveis
+  Áudio de chamada ausente    Ausência de SCO ou eSCO     Falha no transporte de voz
+  Chamadas interrompidas      Desconexões e eventos HCI   Instabilidade da conexão
+  Codec de voz indisponível   Negociação de capacidades   Incompatibilidade entre dispositivos
+
+  : Indicadores de diagnóstico do perfil HFP.
+
+Filtros especializados para OBEX
+
+A identificação de comunicações OBEX deverá iniciar mediante:
+
+    obex
+
+A descoberta dos serviços relacionados poderá ser investigada mediante:
+
+    btsdp || obex
+
+A extração dos quadros correspondentes poderá ocorrer mediante:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "obex" \
+      -V \
+      > diagnostico_obex.txt
+
+A investigação deverá considerar as seguintes operações:
+
+-   CONNECT;
+
+-   PUT;
+
+-   GET;
+
+-   SETPATH;
+
+-   ABORT;
+
+-   DISCONNECT;
+
+-   Continue;
+
+-   Success.
+
+A resposta final deverá ser correlacionada à solicitação correspondente.
+
+Uma resposta Success relacionada ao estabelecimento da sessão não comprova necessariamente a conclusão de uma transferência posterior.
+
+Códigos de resposta OBEX
+
+   Código  Resposta                     Interpretação
+  -------- ---------------------------- -----------------------------------
+    0x90   Continue                     Operação deve prosseguir
+    0xA0   Success                      Operação correspondente concluída
+    0xC0   Bad Request                  Solicitação inválida
+    0xC1   Unauthorized                 Autorização insuficiente
+    0xC3   Forbidden                    Operação proibida
+    0xC4   Not Found                    Objeto ou recurso indisponível
+    0xCD   Requested Entity Too Large   Objeto superior ao limite aceito
+    0xD0   Internal Server Error        Falha interna do serviço
+    0xD3   Service Unavailable          Serviço indisponível
+
+  : Respostas OBEX relevantes para diagnóstico.
+
+Diagnóstico de falhas OBEX
+
+  Sintoma                    Evidência procurada          Possível causa
+  -------------------------- ---------------------------- ---------------------------------
+  Transferência recusada     Forbidden ou Unauthorized    Política de autorização
+  Objeto indisponível        Not Found                    Recurso inexistente
+  Transferência incompleta   Ausência de conclusão        Interrupção da sessão
+  Arquivo muito grande       Requested Entity Too Large   Limitação do serviço
+  Serviço indisponível       Service Unavailable          Falha ou desativação do serviço
+
+  : Indicadores de diagnóstico de transferências OBEX.
+
+Automatização da aplicação dos filtros
+
+Foi especificado um script destinado à aplicação automatizada dos filtros sobre as capturas selecionadas.
+
+aplicar_filtros.py
+
+    import csv
+    import subprocess
+
+    from pathlib import Path
+
+
+    INPUT = Path("/trabalho")
+    OUTPUT = Path("/analise/atividade4")
+
+    OUTPUT.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+
+    FILTERS = {
+
+        "hci_commands":
+            "bthci_cmd",
+
+        "hci_events":
+            "bthci_evt",
+
+        "l2cap":
+            "btl2cap",
+
+        "rfcomm":
+            "btrfcomm",
+
+        "sdp":
+            "btsdp",
+
+        "a2dp":
+            "bta2dp || btavdtp",
+
+        "hfp":
+            "bthfp",
+
+        "hfp_candidates":
+            "btrfcomm || bthci_sco",
+
+        "obex":
+            "obex",
+
+        "att":
+            "btatt",
+
+        "smp":
+            "btsmp",
+
+        "authentication_failure":
+            "bthci_evt.code == 0x06 && "
+            "bthci_evt.status == 0x05",
+
+        "connection_timeout":
+            "bthci_evt.code == 0x05 && "
+            "bthci_evt.reason == 0x08",
+
+        "smp_failure":
+            "btsmp.opcode == 0x05"
+    }
+
+
+    def execute(command):
+
+        return subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=False
+        )
+
+
+    captures = sorted(
+
+        list(INPUT.glob("*.pcap")) +
+
+        list(INPUT.glob("*.pcapng"))
+
+    )
+
+
+    summary = []
+
+
+    for capture in captures:
+
+        directory = OUTPUT / capture.stem
+
+        directory.mkdir(exist_ok=True)
+
+        for name, display_filter in FILTERS.items():
+
+            result = execute([
+
+                "tshark",
+
+                "-r", str(capture),
+
+                "-Y", display_filter,
+
+                "-T", "fields",
+
+                "-e", "frame.number",
+
+                "-e", "frame.time_epoch",
+
+                "-e", "frame.protocols",
+
+                "-e", "_ws.col.Info"
+
+            ])
+
+            if result.returncode != 0:
+
+                status = "ERROR"
+
+                count = ""
+
+                error_file = directory / (
+                    name + ".error.txt"
+                )
+
+                error_file.write_text(
+                    result.stderr,
+                    encoding="utf-8"
+                )
+
+            else:
+
+                status = "OK"
+
+                count = len(
+                    result.stdout.splitlines()
+                )
+
+                output_file = directory / (
+                    name + ".tsv"
+                )
+
+                output_file.write_text(
+                    result.stdout,
+                    encoding="utf-8"
+                )
+
+            summary.append({
+
+                "capture": capture.name,
+
+                "filter": name,
+
+                "expression": display_filter,
+
+                "frames": count,
+
+                "status": status
+
+            })
+
+
+    with (OUTPUT / "resumo_filtros.csv").open(
+
+        "w",
+
+        encoding="utf-8",
+
+        newline=""
+
+    ) as stream:
+
+        writer = csv.DictWriter(
+
+            stream,
+
+            fieldnames=[
+
+                "capture",
+
+                "filter",
+
+                "expression",
+
+                "frames",
+
+                "status"
+
+            ]
+
+        )
+
+        writer.writeheader()
+
+        writer.writerows(summary)
+
+
+    print("Processamento finalizado.")
+
+O script diferencia filtros executados corretamente sem correspondências daqueles que apresentaram erros.
+
+Essa distinção evita interpretar um filtro incompatível como ausência de determinado protocolo.

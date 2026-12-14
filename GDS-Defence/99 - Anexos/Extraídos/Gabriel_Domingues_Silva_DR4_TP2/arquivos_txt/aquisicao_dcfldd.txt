@@ -1,0 +1,171 @@
+TP2 — CASO DFIR-001
+Arquivo: aquisicao_dcfldd.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+aquisicao_dcfldd.txt
+
+1. Fundamentação do dcfldd
+
+O dcfldd é uma implementação aprimorada do dd, desenvolvida para incorporar funcionalidades úteis à aquisição forense.
+
+Entre seus recursos, destacam-se:
+
+-   Aquisição bit a bit;
+
+-   Cálculo de hashes durante a leitura;
+
+-   Registro de hashes;
+
+-   Geração de logs;
+
+-   Monitoramento de progresso;
+
+-   Suporte a múltiplas saídas;
+
+-   Verificação posterior de integridade.
+
+A principal vantagem em relação ao dd tradicional consiste na possibilidade de calcular hashes durante o processamento dos dados adquiridos.
+
+Essa funcionalidade contribui para a documentação do procedimento.
+
+2. Instalação
+
+No Kali Linux, a instalação pode ser realizada utilizando:
+
+    sudo apt update
+
+    sudo apt install -y dcfldd
+
+A versão instalada pode ser consultada por:
+
+    dcfldd --version
+
+Também é possível consultar o pacote:
+
+    dpkg-query -W dcfldd
+
+3. Identificação da fonte
+
+A imagem NTFS permanece como fonte principal de comparação.
+
+    fs.ntfs
+
+A utilização da mesma fonte permite comparar os resultados das ferramentas dd e dcfldd.
+
+O hash original deve ser consultado antes do procedimento.
+
+4. Aquisição com hash automático
+
+A aquisição pode ser realizada por:
+
+    dcfldd \
+      if=fs.ntfs \
+      of=../casos/DFIR-001/aquisicoes/dcfldd/ntfs_dcfldd.raw \
+      bs=4M \
+      hash=sha256 \
+      hashlog=../casos/DFIR-001/hashes/dcfldd_ntfs.sha256.log \
+      status=on
+
+O parâmetro hash=sha256 solicita o cálculo do hash durante a leitura da fonte.
+
+O parâmetro hashlog define o arquivo que receberá o registro do hash.
+
+A saída produzida corresponde a uma imagem RAW.
+
+5. Parâmetros utilizados
+
+  Parâmetro     Finalidade
+  ------------- ------------------------------------
+  if            Define a fonte da aquisição.
+  of            Define o destino da imagem.
+  bs=4M         Define o tamanho dos blocos.
+  hash=sha256   Calcula SHA-256 durante a leitura.
+  hashlog       Registra o resultado do hash.
+  status=on     Habilita mensagens de progresso.
+
+  : Parâmetros utilizados no dcfldd
+
+6. Aquisição com múltiplos hashes
+
+O dcfldd também permite calcular diferentes algoritmos durante uma mesma operação.
+
+O procedimento pode utilizar MD5 e SHA-256.
+
+    dcfldd \
+      if=fs.ntfs \
+      of=../casos/DFIR-001/aquisicoes/dcfldd/ntfs_dcfldd.raw \
+      bs=4M \
+      hash=md5,sha256 \
+      md5log=../casos/DFIR-001/hashes/dcfldd_ntfs.md5.log \
+      sha256log=../casos/DFIR-001/hashes/dcfldd_ntfs.sha256.log \
+      status=on
+
+O uso de SHA-256 deve ser priorizado como mecanismo principal de verificação.
+
+O MD5 pode ser mantido como identificador complementar, especialmente para compatibilidade com ferramentas legadas.
+
+O MD5 não deve ser utilizado isoladamente para comprovação de integridade em cenários adversariais.
+
+7. Registro de erros
+
+A ferramenta permite registrar mensagens de erro em arquivo.
+
+    dcfldd \
+      if=fs.ntfs \
+      of=../casos/DFIR-001/aquisicoes/dcfldd/ntfs_dcfldd.raw \
+      bs=4M \
+      hash=sha256 \
+      hashlog=../casos/DFIR-001/hashes/dcfldd_ntfs.sha256.log \
+      errlog=../casos/DFIR-001/logs/dcfldd_ntfs_erros.log
+
+O registro de erros permite identificar problemas ocorridos durante a leitura ou gravação.
+
+Em aquisições de dispositivos físicos, erros de leitura devem ser documentados de maneira específica.
+
+8. Verificação independente
+
+O hash calculado durante a aquisição deve ser comparado com um novo cálculo sobre a imagem adquirida.
+
+    sha256sum \
+    ../casos/DFIR-001/aquisicoes/dcfldd/ntfs_dcfldd.raw
+
+O procedimento permite verificar a integridade do arquivo de saída.
+
+O hash registrado durante a leitura não substitui a validação independente do destino.
+
+9. Comparação entre dd e dcfldd
+
+  Critério                 dd                                  dcfldd
+  ------------------------ ----------------------------------- ----------------------------------
+  Aquisição RAW            Suportada.                          Suportada.
+  Hash durante a leitura   Requer ferramenta adicional.        Recurso integrado.
+  Logs                     Saída operacional redirecionável.   Recursos específicos de logging.
+  Múltiplos destinos       Requer mecanismos adicionais.       Suporte integrado.
+  Verificação posterior    Necessária.                         Necessária.
+  Interface                Linha de comando.                   Linha de comando.
+
+  : Comparação entre dd e dcfldd
+
+Ambas as ferramentas podem produzir cópias equivalentes quando configuradas corretamente.
+
+A diferença principal está nos recursos de documentação e verificação disponíveis durante a aquisição.
+
+10. Aquisição das imagens FAT32 e ext4
+
+A metodologia pode ser estendida às demais fontes.
+
+    dcfldd \
+      if=fs.vfat \
+      of=../casos/DFIR-001/aquisicoes/dcfldd/fat32_dcfldd.raw \
+      bs=4M \
+      hash=sha256 \
+      hashlog=../casos/DFIR-001/hashes/fat32_dcfldd.log
+
+    dcfldd \
+      if=fs.ext4 \
+      of=../casos/DFIR-001/aquisicoes/dcfldd/ext4_dcfldd.raw \
+      bs=4M \
+      hash=sha256 \
+      hashlog=../casos/DFIR-001/hashes/ext4_dcfldd.log
+
+Cada aquisição deve receber identificador individual e registro de integridade.

@@ -1,0 +1,180 @@
+TP2 — CASO DFIR-001
+Arquivo: hashes_validacao.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+hashes_validacao.txt
+
+1. Conceito de integridade
+
+A integridade de uma evidência digital está relacionada à preservação de seu conteúdo durante as operações de aquisição, armazenamento, transferência e análise.
+
+As funções de hash criptográfico permitem produzir identificadores derivados do conteúdo dos arquivos.
+
+Uma alteração nos bytes da evidência tende a produzir um valor de hash diferente.
+
+Na investigação forense, os hashes são utilizados para verificar a correspondência entre fontes e cópias adquiridas.
+
+2. Algoritmo MD5
+
+O MD5 produz um resumo de 128 bits.
+
+Sua representação hexadecimal possui 32 caracteres.
+
+Embora ainda seja encontrado em ferramentas forenses, o MD5 apresenta vulnerabilidades conhecidas a colisões.
+
+Consequentemente, não deve ser utilizado isoladamente como mecanismo de integridade em contextos adversariais.
+
+3. Algoritmo SHA-256
+
+O SHA-256 produz um resumo de 256 bits.
+
+Sua representação hexadecimal possui 64 caracteres.
+
+O algoritmo é amplamente utilizado para verificação de integridade e identificação de evidências digitais.
+
+Na presente atividade, o SHA-256 é adotado como mecanismo principal de comparação.
+
+4. Cálculo dos hashes originais
+
+Os hashes das imagens de referência podem ser calculados por:
+
+    sha256sum fs.ntfs
+    sha256sum fs.vfat
+    sha256sum fs.ext4
+
+O cálculo de MD5 pode ser realizado por:
+
+    md5sum fs.ntfs
+    md5sum fs.vfat
+    md5sum fs.ext4
+
+Os resultados devem ser registrados em arquivos específicos.
+
+5. Cálculo dos hashes adquiridos
+
+Após a aquisição com dd, os hashes podem ser calculados por:
+
+    sha256sum ntfs_dd.raw
+
+    md5sum ntfs_dd.raw
+
+Para a imagem produzida pelo dcfldd:
+
+    sha256sum ntfs_dcfldd.raw
+
+    md5sum ntfs_dcfldd.raw
+
+Para a imagem RAW produzida pelo FTK Imager:
+
+    sha256sum ntfs_ftk.raw
+
+    md5sum ntfs_ftk.raw
+
+6. Critério de comparação
+
+A integridade das cópias deve ser avaliada comparando os hashes das fontes com os hashes dos destinos.
+
+Para SHA-256:
+
+H₂₅₆(O) = H₂₅₆(C)
+
+Para MD5:
+
+H_(MD5)(O) = H_(MD5)(C)
+
+Em que:
+
+-   O: imagem original;
+
+-   C: imagem adquirida;
+
+-   H: função de hash.
+
+A correspondência entre os valores indica que não foram detectadas alterações no conteúdo.
+
+7. Matriz de validação
+
+  Fonte     Ferramenta   SHA-256               MD5
+  --------- ------------ --------------------- ---------------------
+  fs.ntfs   dd           Comparar com origem   Comparar com origem
+  fs.ntfs   dcfldd       Comparar com origem   Comparar com origem
+  fs.ntfs   FTK Imager   Comparar com origem   Comparar com origem
+  fs.vfat   dd           Comparar com origem   Comparar com origem
+  fs.vfat   dcfldd       Comparar com origem   Comparar com origem
+  fs.ext4   dd           Comparar com origem   Comparar com origem
+  fs.ext4   dcfldd       Comparar com origem   Comparar com origem
+
+  : Matriz de validação das aquisições
+
+Os valores concretos devem ser extraídos das imagens utilizadas.
+
+A classificação de uma aquisição como íntegra depende da igualdade efetivamente verificada.
+
+8. Verificação binária adicional
+
+Além dos hashes, as imagens RAW podem ser comparadas utilizando o comando:
+
+    cmp fs.ntfs ntfs_dd.raw
+
+A ausência de diferenças indica igualdade byte a byte entre os arquivos.
+
+O código de saída do comando deve ser registrado.
+
+O valor zero indica que não foram encontradas diferenças.
+
+A comparação deve ser realizada sobre arquivos RAW equivalentes.
+
+9. Validação automatizada
+
+O procedimento de comparação pode ser automatizado utilizando Bash.
+
+    #!/usr/bin/env bash
+
+    set -Eeuo pipefail
+    umask 077
+
+    ORIGEM="fs.ntfs"
+
+    COPIAS=(
+      "ntfs_dd.raw"
+      "ntfs_dcfldd.raw"
+      "ntfs_ftk.raw"
+    )
+
+    HASH_ORIGEM=$(sha256sum "$ORIGEM" | awk '{print $1}')
+
+    for COPIA in "${COPIAS[@]}"; do
+
+        HASH_COPIA=$(sha256sum "$COPIA" | awk '{print $1}')
+
+        if [[ "$HASH_ORIGEM" == "$HASH_COPIA" ]]; then
+            echo "$COPIA: INTEGRA"
+        else
+            echo "$COPIA: DIVERGENCIA"
+        fi
+
+    done
+
+O procedimento compara os hashes das cópias com o hash da fonte.
+
+A identificação de divergências exige investigação antes da utilização da cópia como evidência.
+
+10. Interpretação dos resultados
+
+Uma aquisição pode ser considerada tecnicamente consistente quando:
+
+1.  A fonte foi corretamente identificada.
+
+2.  A leitura foi concluída sem erros não tratados.
+
+3.  O tamanho da cópia corresponde ao da fonte.
+
+4.  O SHA-256 da cópia corresponde ao original.
+
+5.  A operação foi documentada.
+
+6.  A cadeia de custódia foi preservada.
+
+A correspondência dos hashes não comprova a autenticidade da origem nem a ausência de adulterações anteriores à aquisição.
+
+Essas questões dependem da procedência da evidência e dos registros de custódia.

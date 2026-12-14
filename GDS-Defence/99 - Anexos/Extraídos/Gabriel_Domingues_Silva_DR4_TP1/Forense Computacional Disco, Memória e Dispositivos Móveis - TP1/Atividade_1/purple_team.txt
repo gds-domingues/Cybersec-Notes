@@ -1,0 +1,15 @@
+PURPLE TEAM — INTEGRAÇÃO OFENSIVA E DEFENSIVA
+
+Definição: prática colaborativa entre profissionais ofensivos e defensivos para melhorar, de maneira mensurável, a prevenção, a visibilidade, a detecção e a resposta a técnicas adversárias.
+
+Fluxo de trabalho:
+1. Selecionar uma técnica de ameaça relevante e estabelecer hipóteses de detecção.
+2. Definir escopo, autorizações, indicadores e critérios de sucesso.
+3. Executar um teste controlado em ambiente autorizado.
+4. Comparar as ações executadas com logs, alertas e respostas observadas.
+5. Corrigir lacunas de telemetria e aperfeiçoar regras.
+6. Repetir o teste e documentar o ganho de cobertura.
+
+Exemplo: após uma simulação autorizada de autenticações anômalas, verificar se a equipe defensiva recebeu alertas contextualizados, preservou registros e executou o procedimento de triagem.
+
+Resultados: matriz de técnicas testadas, cobertura de detecção, ajustes implementados e relatório de lições aprendidas. Purple Team é uma forma de colaboração, não necessariamente uma equipe organizacional separada.

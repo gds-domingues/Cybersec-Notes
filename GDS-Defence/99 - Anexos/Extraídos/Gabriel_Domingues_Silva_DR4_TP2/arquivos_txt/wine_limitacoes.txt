@@ -1,0 +1,138 @@
+TP2 — CASO DFIR-001
+Arquivo: wine_limitacoes.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+wine_limitacoes.txt
+
+1. Avaliação das limitações
+
+A utilização de aplicações Windows por meio do Wine apresenta limitações que devem ser consideradas em investigações forenses.
+
+A compatibilidade depende das APIs utilizadas pela aplicação, das bibliotecas disponíveis e das características do ambiente Linux.
+
+A execução de uma interface gráfica não representa, isoladamente, a validação de todas as funcionalidades de uma ferramenta forense.
+
+2. Acesso a dispositivos físicos
+
+Uma das principais limitações está relacionada ao acesso de baixo nível a dispositivos físicos.
+
+Ferramentas Windows podem utilizar drivers especializados para acessar:
+
+-   Discos físicos.
+
+-   Volumes.
+
+-   Setores.
+
+-   Dispositivos removíveis.
+
+-   Interfaces de armazenamento.
+
+O Wine não disponibiliza um kernel Windows completo.
+
+Consequentemente, funcionalidades dependentes de drivers específicos podem não operar de maneira equivalente ao ambiente nativo.
+
+3. Compatibilidade de APIs
+
+Aplicações forenses podem depender de interfaces específicas do Windows.
+
+Entre os componentes relevantes, destacam-se:
+
+-   APIs Win32.
+
+-   APIs Win64.
+
+-   Bibliotecas DLL.
+
+-   Interfaces COM.
+
+-   Componentes .NET.
+
+-   Drivers de kernel.
+
+-   Serviços do Windows.
+
+A implementação parcial ou incompatível desses componentes pode provocar falhas ou comportamentos diferentes dos observados em uma instalação nativa.
+
+4. Representação dos sistemas de arquivos
+
+O Wine permite que aplicações Windows acessem arquivos disponibilizados pelo sistema Linux.
+
+Entretanto, os sistemas de arquivos apresentam diferenças na representação de atributos e metadados.
+
+Entre os aspectos que exigem atenção, destacam-se:
+
+1.  Permissões de acesso.
+
+2.  Timestamps.
+
+3.  Links simbólicos.
+
+4.  Sensibilidade a maiúsculas e minúsculas.
+
+5.  Alternate Data Streams.
+
+6.  Atributos específicos do NTFS.
+
+7.  Identificadores de arquivos.
+
+Essas diferenças podem afetar a interpretação de determinados artefatos.
+
+Por esse motivo, a análise direta de imagens de disco é preferível à dependência exclusiva da representação do sistema de arquivos fornecida pelo ambiente de compatibilidade.
+
+5. Riscos de alteração de evidências
+
+Aplicações Windows executadas por meio do Wine podem realizar operações de escrita em arquivos acessíveis.
+
+Essas operações podem incluir:
+
+-   Modificação de arquivos.
+
+-   Criação de temporários.
+
+-   Atualização de configurações.
+
+-   Geração de caches.
+
+-   Alteração de arquivos auxiliares.
+
+A utilização de uma cópia de trabalho reduz o risco de comprometimento da evidência preservada.
+
+Entretanto, a proteção contra escrita deve ser aplicada de maneira independente da ferramenta utilizada.
+
+6. Limitações de interpretação
+
+A inspeção hexadecimal de um arquivo é uma operação relativamente direta, pois envolve a leitura e apresentação de bytes.
+
+Entretanto, funcionalidades de interpretação de sistemas de arquivos podem depender de componentes adicionais.
+
+Por exemplo, a identificação de uma assinatura NTFS não comprova que todos os metadados do volume foram interpretados corretamente.
+
+Da mesma forma, a identificação de um cabeçalho PNG não garante que a estrutura completa do arquivo esteja íntegra.
+
+7. Matriz de riscos
+
+A Tabela 1 apresenta os principais riscos relacionados à execução de ferramentas forenses pelo Wine.
+
+  Risco                     Consequência potencial                    Mitigação
+  ------------------------- ----------------------------------------- --------------------------------------------
+  Drivers incompatíveis     Indisponibilidade de operações físicas.   Utilização de ambiente nativo validado.
+  Bibliotecas ausentes      Falhas de execução.                       Verificação de dependências.
+  Escrita acidental         Alteração de evidências.                  Cópias de trabalho e restrição de escrita.
+  Metadados divergentes     Interpretação incorreta.                  Validação cruzada.
+  Acesso amplo ao Linux     Exposição de arquivos.                    Restrição de permissões e isolamento.
+  Compatibilidade parcial   Resultados inconsistentes.                Testes por funcionalidade.
+
+  : Riscos técnicos associados ao Wine
+
+8. Limitações específicas do procedimento
+
+No procedimento estabelecido, a análise utiliza uma imagem NTFS armazenada como arquivo.
+
+Essa abordagem não exige acesso direto ao dispositivo físico original.
+
+Consequentemente, a inspeção hexadecimal pode ser avaliada sem depender de funcionalidades de aquisição física.
+
+Entretanto, a leitura bem-sucedida de um arquivo de imagem não comprova que a aplicação conseguiria adquirir um dispositivo físico por meio do Wine.
+
+Essa distinção é fundamental para a interpretação dos resultados e para a definição dos limites da atividade.

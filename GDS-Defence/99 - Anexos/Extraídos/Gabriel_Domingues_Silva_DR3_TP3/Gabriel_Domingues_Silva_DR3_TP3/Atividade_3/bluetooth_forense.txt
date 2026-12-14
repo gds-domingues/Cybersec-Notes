@@ -1,0 +1,854 @@
+Bluetooth forense
+=================
+
+Metodologia de investigação forense
+
+A investigação das comunicações Bluetooth foi estruturada com foco na preservação de evidências, identificação de protocolos, correlação de eventos e avaliação contextual de possíveis anomalias.
+
+A análise deverá distinguir três categorias:
+
+1.  Fatos diretamente observáveis nos arquivos de evidência;
+
+2.  Inferências fundamentadas nas informações extraídas;
+
+3.  Hipóteses que dependem de confirmação complementar.
+
+Essa distinção reduz o risco de atribuição indevida de comportamentos maliciosos a eventos operacionais legítimos.
+
+Identificação das capacidades do TShark
+
+Antes da extração automatizada, deverá ser verificada a disponibilidade dos protocolos e campos necessários.
+
+    tshark -G protocols \
+      | grep -Ei \
+      'bluetooth|obex|rfcomm|avdtp|a2dp|hands.free'
+
+    tshark -G fields \
+      > campos_tshark.txt
+
+A identificação dos campos permite adequar os comandos à versão efetivamente instalada.
+
+Por exemplo:
+
+    tshark -G fields \
+      | grep -E 'bthci_cmd\.|bthci_evt\.'
+
+    tshark -G fields \
+      | grep -E 'btatt\.|btl2cap\.'
+
+Caso determinado campo não esteja disponível, a extração deverá ser ajustada sem substituir seu valor por informação presumida.
+
+Extração automatizada das evidências
+
+Foi definido um script destinado à geração dos principais arquivos de análise.
+
+analisar_bluetooth.sh
+
+    #!/bin/bash
+
+    set -euo pipefail
+
+    INPUT="${1:-/trabalho/captura_bluetooth.pcap}"
+
+    OUTPUT="${2:-/analise}"
+
+    mkdir -p "$OUTPUT"
+
+    test -s "$INPUT"
+
+
+    tshark -G protocols \
+      > "$OUTPUT/protocolos_suportados.txt"
+
+    tshark -G fields \
+      > "$OUTPUT/campos_suportados.txt"
+
+
+    capinfos "$INPUT" \
+      > "$OUTPUT/metadados_capturas.txt"
+
+
+    tshark \
+      -r "$INPUT" \
+      -q -z io,phs \
+      > "$OUTPUT/protocolos.txt"
+
+
+    tshark \
+      -r "$INPUT" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -E occurrence=f \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e frame.len \
+      -e frame.protocols \
+      -e _ws.col.Info \
+      > "$OUTPUT/timeline.csv"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "bthci_cmd" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -E occurrence=f \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e bthci_cmd.opcode \
+      -e _ws.col.Info \
+      > "$OUTPUT/comandos_hci.csv"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "bthci_evt" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -E occurrence=f \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e bthci_evt.code \
+      -e bthci_evt.status \
+      -e bthci_evt.reason \
+      -e _ws.col.Info \
+      > "$OUTPUT/eventos_hci.csv"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "btl2cap" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -E occurrence=f \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e btl2cap.cid \
+      -e _ws.col.Info \
+      > "$OUTPUT/l2cap.csv"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "btatt" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -E occurrence=f \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e btatt.opcode \
+      -e btatt.handle \
+      -e _ws.col.Info \
+      > "$OUTPUT/att.csv"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "bta2dp || btavdtp || sbc" \
+      -V > "$OUTPUT/a2dp.txt"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "bthfp || btrfcomm || bthci_sco" \
+      -V > "$OUTPUT/hfp.txt"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "obex" \
+      -V > "$OUTPUT/obex.txt"
+
+
+    tshark \
+      -r "$INPUT" \
+      -Y "btsmp" \
+      -V > "$OUTPUT/smp.txt"
+
+
+    sha256sum "$INPUT" \
+      > "$OUTPUT/hash_captura.txt"
+
+O resultado consiste em um conjunto de arquivos estruturados e registros detalhados destinados à investigação.
+
+Um arquivo de resultado vazio deverá ser interpretado como ausência de correspondência ao filtro utilizado, e não como demonstração de impossibilidade de utilização do protocolo pelo dispositivo investigado.
+
+Indicadores de interesse forense
+
+Os principais indicadores selecionados foram organizados em categorias.
+
+  Indicador                     Possível interpretação                Explicação alternativa
+  ----------------------------- ------------------------------------- ----------------------------------------
+  Falhas de autenticação        Tentativas de acesso não concluídas   Chaves ausentes ou pareamento inválido
+  Conexões repetidas            Comportamento automatizado            Instabilidade de conexão
+  Erros L2CAP                   Falha na negociação                   Incompatibilidade entre dispositivos
+  Escritas ATT                  Alteração de parâmetros               Operação legítima da aplicação
+  Transferências OBEX           Movimentação de objetos               Compartilhamento autorizado
+  Desativação de criptografia   Possível redução de proteção          Mudança legítima do estado de conexão
+  Consultas SDP frequentes      Reconhecimento de serviços            Descoberta normal de funcionalidades
+  Notificações excessivas       Comportamento anômalo                 Transmissão normal de sensores
+
+  : Indicadores Bluetooth e interpretações possíveis.
+
+A classificação de determinado comportamento como suspeito deverá considerar o contexto operacional, frequência, direção, serviços envolvidos e comportamento esperado.
+
+Investigação de falhas de autenticação
+
+A identificação de eventos de autenticação poderá utilizar o seguinte filtro:
+
+    bthci_evt.code == 0x06
+
+A identificação específica de falhas:
+
+    bthci_evt.code == 0x06 &&
+    bthci_evt.status == 0x05
+
+A extração automatizada poderá ocorrer mediante:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "bthci_evt.code == 0x06 &&
+          bthci_evt.status == 0x05" \
+      -V
+
+A investigação deverá considerar os eventos imediatamente anteriores e posteriores às falhas identificadas.
+
+A inexistência desse evento específico não exclui a ocorrência de falhas relacionadas ao pareamento BLE, que podem ser registradas em outros protocolos e eventos.
+
+Investigação de falhas no protocolo SMP
+
+A identificação de mensagens SMP poderá ser realizada mediante:
+
+    btsmp
+
+A mensagem Pairing Failed possui opcode 0x05.
+
+O filtro correspondente pode ser aplicado quando o campo estiver disponível na versão utilizada:
+
+    btsmp.opcode == 0x05
+
+A ocorrência deverá ser interpretada em conjunto com o motivo de falha apresentado na mensagem.
+
+Investigação de encerramentos de conexão
+
+Os eventos responsáveis pela indicação de desconexão possuem código HCI 0x05.
+
+    bthci_evt.code == 0x05
+
+Os encerramentos associados a timeout poderão ser investigados mediante:
+
+    bthci_evt.code == 0x05 &&
+    bthci_evt.reason == 0x08
+
+Os eventos deverão ser correlacionados com os respectivos handles e eventos de estabelecimento de conexão.
+
+Investigação das operações ATT
+
+A análise das operações de escrita apresenta relevância para a investigação de alterações de estado em dispositivos Bluetooth Low Energy.
+
+    btatt.opcode == 0x12 ||
+    btatt.opcode == 0x52
+
+A identificação de respostas de erro poderá ocorrer mediante:
+
+    btatt.opcode == 0x01
+
+Para cada evento de interesse, deverão ser identificados:
+
+-   Número do quadro;
+
+-   Timestamp;
+
+-   Handle do atributo;
+
+-   Opcode;
+
+-   Direção da comunicação;
+
+-   Valor associado, quando disponível;
+
+-   Resultado da operação.
+
+Uma operação de escrita não deverá ser automaticamente classificada como alteração não autorizada.
+
+A autorização depende de informações externas relacionadas ao contexto de utilização do dispositivo.
+
+Processamento automatizado dos eventos
+
+Foi desenvolvido um procedimento de referência para contabilização dos eventos HCI e operações ATT.
+
+O processamento utiliza os arquivos CSV produzidos anteriormente.
+
+analisar_eventos.py
+
+    import csv
+    import json
+
+    from collections import Counter
+    from pathlib import Path
+
+
+    BASE = Path("/analise")
+
+
+    def read_csv(name):
+
+        path = BASE / name
+
+        if not path.exists():
+
+            return []
+
+        with path.open(
+            encoding="utf-8",
+            newline=""
+        ) as stream:
+
+            return list(csv.DictReader(stream))
+
+
+    def parse_number(value):
+
+        if value is None:
+
+            return None
+
+        value = value.strip()
+
+        if not value:
+
+            return None
+
+        try:
+
+            return int(value, 0)
+
+        except ValueError:
+
+            try:
+
+                return int(value, 10)
+
+            except ValueError:
+
+                return None
+
+
+    timeline = read_csv("timeline.csv")
+
+    commands = read_csv("comandos_hci.csv")
+
+    events = read_csv("eventos_hci.csv")
+
+    att = read_csv("att.csv")
+
+
+    protocol_count = Counter()
+
+    command_count = Counter()
+
+    event_count = Counter()
+
+    att_count = Counter()
+
+    failures = []
+
+    disconnects = []
+
+    writes = []
+
+
+    for row in timeline:
+
+        protocols = row.get(
+            "frame.protocols", ""
+        ).split(":")
+
+        for protocol in set(protocols):
+
+            if protocol:
+
+                protocol_count[protocol] += 1
+
+
+    for row in commands:
+
+        opcode = parse_number(
+            row.get("bthci_cmd.opcode")
+        )
+
+        if opcode is not None:
+
+            command_count[
+                f"0x{opcode:04x}"
+            ] += 1
+
+
+    for row in events:
+
+        code = parse_number(
+            row.get("bthci_evt.code")
+        )
+
+        status = parse_number(
+            row.get("bthci_evt.status")
+        )
+
+        reason = parse_number(
+            row.get("bthci_evt.reason")
+        )
+
+        if code is not None:
+
+            event_count[
+                f"0x{code:02x}"
+            ] += 1
+
+        if code == 0x06 and status == 0x05:
+
+            failures.append({
+                "frame": row.get("frame.number"),
+
+                "timestamp": row.get(
+                    "frame.time_epoch"
+                ),
+
+                "classification":
+                    "authentication_failure"
+            })
+
+        if code == 0x05:
+
+            disconnects.append({
+                "frame": row.get("frame.number"),
+
+                "timestamp": row.get(
+                    "frame.time_epoch"
+                ),
+
+                "reason": reason
+            })
+
+
+    for row in att:
+
+        opcode = parse_number(
+            row.get("btatt.opcode")
+        )
+
+        if opcode is not None:
+
+            att_count[
+                f"0x{opcode:02x}"
+            ] += 1
+
+        if opcode in (0x12, 0x52):
+
+            writes.append({
+                "frame": row.get("frame.number"),
+
+                "timestamp": row.get(
+                    "frame.time_epoch"
+                ),
+
+                "handle": row.get(
+                    "btatt.handle"
+                ),
+
+                "opcode": f"0x{opcode:02x}"
+            })
+
+
+    report = {
+
+        "total_frames": len(timeline),
+
+        "protocol_counts": dict(
+            protocol_count.most_common()
+        ),
+
+        "hci_commands": dict(command_count),
+
+        "hci_events": dict(event_count),
+
+        "att_operations": dict(att_count),
+
+        "authentication_failures": failures,
+
+        "disconnections": disconnects,
+
+        "att_write_operations": writes,
+
+        "interpretation":
+            "Contextual analysis required"
+    }
+
+
+    output = BASE / "relatorio_automatizado.json"
+
+    output.write_text(
+        json.dumps(
+            report,
+            indent=2,
+            ensure_ascii=False
+        ),
+        encoding="utf-8"
+    )
+
+    print(
+        json.dumps(
+            report,
+            indent=2,
+            ensure_ascii=False
+        )
+    )
+
+O script organiza os resultados em formato JSON, permitindo sua utilização em etapas posteriores de correlação.
+
+A classificação empregada indica eventos de interesse, não uma determinação automática de comprometimento.
+
+Cenário experimental de anomalia
+
+Para validação conceitual da metodologia, foi definido um cenário experimental contendo tentativas consecutivas de autenticação não concluídas.
+
+O cenário representa dois dispositivos fictícios.
+
+  Dispositivo    Identificador ilustrativo   Papel
+  -------------- --------------------------- ---------------------------------
+  BT-HOST-01     02:00:00:00:30:01           Controlador investigado
+  BT-REMOTE-01   02:00:00:00:30:02           Dispositivo remoto experimental
+
+  : Identificadores sintéticos do cenário experimental.
+
+Foram definidos os seguintes eventos:
+
+  Tempo relativo   Evento                    Descrição                         Código
+  ---------------- ------------------------- -------------------------------- --------
+  0 s              Connection Complete       Conexão estabelecida               0x00
+  1 s              Authentication Complete   Autenticação não concluída         0x05
+  2 s              Disconnection Complete    Encerramento da conexão             –
+  5 s              Connection Complete       Nova conexão estabelecida          0x00
+  6 s              Authentication Complete   Nova falha de autenticação         0x05
+  7 s              Disconnection Complete    Encerramento da conexão             –
+  10 s             Connection Complete       Terceira conexão estabelecida      0x00
+  11 s             Authentication Complete   Terceira falha de autenticação     0x05
+  12 s             Disconnection Complete    Encerramento da conexão             –
+
+  : Linha temporal sintética de falhas de autenticação.
+
+A sequência apresenta três falhas de autenticação em um intervalo de dez segundos.
+
+O comportamento constitui um evento de interesse forense, mas não demonstra isoladamente a existência de uma tentativa maliciosa.
+
+O cenário foi definido especificamente para validação do mecanismo de classificação e não deverá ser atribuído às capturas públicas sem confirmação direta nos respectivos pacotes.
+
+Representação temporal da anomalia
+
+Primeira conexão
+Autenticação → Falha
+Desconexão
+↓
+Segunda conexão
+Autenticação → Falha
+Desconexão
+↓
+Terceira conexão
+Autenticação → Falha
+Desconexão
+
+------------------------------------------------------------------------
+
+Evento de interesse forense
+
+Falhas consecutivas de autenticação.
+
+A avaliação deverá considerar se os eventos pertencem efetivamente ao mesmo dispositivo, utilizando endereços, identificadores de conexão e timestamps.
+
+Avaliação quantitativa das falhas
+
+A proporção de falhas de autenticação poderá ser calculada mediante:
+
+P_falhas = (N_falhas) / (N_operacoes) × 100
+
+Considerando exclusivamente o cenário sintético:
+
+P_falhas = (3) / (3)× 100 = 100%
+
+A concentração temporal dos eventos pode ser representada por:
+
+R_falhas = (N_falhas) / (Δ t)
+
+Considerando o intervalo experimental de dez segundos:
+
+R_falhas = (3) / (10) = 0,3 eventos/s
+
+Esses indicadores representam exclusivamente o cenário de referência estabelecido.
+
+Os resultados das capturas públicas deverão ser calculados separadamente.
+
+Hipóteses relacionadas à anomalia
+
+A ocorrência de falhas consecutivas de autenticação pode apresentar diferentes explicações.
+
+  Hipótese                       Evidências complementares necessárias
+  ------------------------------ ----------------------------------------------------------------------
+  Pareamento desatualizado       Registros de dispositivos conhecidos e alterações de configuração
+  Chaves inconsistentes          Eventos de autenticação e informações administrativas do dispositivo
+  Incompatibilidade              Versões, capacidades e requisitos de segurança negociados
+  Reconexão automatizada         Periodicidade e comportamento normal da aplicação
+  Tentativa de acesso indevido   Contexto de autorização, identidade e histórico de comunicações
+
+  : Hipóteses para falhas consecutivas de autenticação.
+
+A classificação definitiva dependerá da disponibilidade de evidências complementares.
+
+Investigação dos endereços Bluetooth
+
+Os endereços Bluetooth constituem importantes elementos de correlação.
+
+Entretanto, especialmente em ambientes BLE, mecanismos de privacidade permitem a utilização de endereços aleatórios e identificadores temporários.
+
+Entre as categorias relevantes encontram-se:
+
+-   Public Device Address;
+
+-   Random Static Address;
+
+-   Resolvable Private Address;
+
+-   Non-Resolvable Private Address.
+
+A alteração de um endereço observado não comprova necessariamente a substituição do dispositivo físico.
+
+Da mesma maneira, um endereço isolado não constitui identificação conclusiva do proprietário do equipamento.
+
+A correlação deverá considerar:
+
+-   Tipo de endereço;
+
+-   Serviços anunciados;
+
+-   Timestamps;
+
+-   Características da comunicação;
+
+-   Identificadores de conexão;
+
+-   Informações administrativas disponíveis.
+
+Distinção entre captura HCI e captura aérea
+
+A perspectiva disponível em um arquivo de evidência depende diretamente do ponto de aquisição.
+
+  Característica             Captura HCI                                            Captura aérea
+  -------------------------- ------------------------------------------------------ ----------------------------------------
+  Ponto de aquisição         Interface host/controlador                             Comunicação por radiofrequência
+  Comandos HCI               Disponíveis quando registrados                         Normalmente indisponíveis
+  Eventos administrativos    Disponíveis quando registrados                         Visibilidade limitada
+  Advertising BLE            Conforme relatórios do controlador                     Disponível conforme canais monitorados
+  RSSI                       Conforme evento e controlador                          Conforme equipamento de captura
+  Dados de aplicação         Podem estar disponíveis após processamento do enlace   Dependentes da criptografia e captura
+  Retransmissões de enlace   Não necessariamente observáveis                        Possivelmente observáveis
+  Interferência física       Visibilidade limitada                                  Dependente do equipamento
+
+  : Comparação entre captura HCI e captura aérea.
+
+A existência de dados legíveis em uma captura HCI não significa necessariamente que a transmissão por radiofrequência tenha ocorrido sem criptografia.
+
+O controlador pode processar a criptografia do enlace antes de disponibilizar os dados ao host.
+
+Essa distinção é fundamental para evitar conclusões incorretas relacionadas à confidencialidade das comunicações.
+
+Análise consolidada dos perfis presentes
+
+A presença dos perfis deverá ser verificada individualmente em cada arquivo.
+
+O seguinte procedimento permite contabilizar os quadros correspondentes aos filtros selecionados:
+
+    for FILTER in \
+      bthci_cmd \
+      bthci_evt \
+      bthci_acl \
+      btl2cap \
+      btrfcomm \
+      btsdp \
+      btatt \
+      btsmp \
+      btavdtp \
+      bta2dp \
+      bthfp \
+      obex
+    do
+
+        COUNT=$(tshark \
+          -r captura_bluetooth.pcap \
+          -Y "$FILTER" \
+          -T fields \
+          -e frame.number \
+          | wc -l)
+
+        printf '%s,%s\n' "$FILTER" "$COUNT"
+
+    done
+
+A contabilização deverá ser realizada separadamente para cada captura, permitindo identificar quais evidências apresentam os protocolos necessários a cada etapa.
+
+  Protocolo   Samsung 1     Samsung 2     Smartron      BLE
+  ----------- ------------- ------------- ------------- ------------------
+  HCI         A extrair     A extrair     A extrair     Conforme formato
+  L2CAP       A extrair     A extrair     A extrair     A extrair
+  RFCOMM      A verificar   A verificar   A verificar   Não esperado
+  SDP         A verificar   A verificar   A verificar   Não esperado
+  ATT         A verificar   A verificar   A verificar   A verificar
+  A2DP        A verificar   A verificar   A verificar   Não esperado
+  HFP         A verificar   A verificar   A verificar   Não esperado
+  OBEX        A verificar   A verificar   A verificar   Não esperado
+  SMP         A verificar   A verificar   A verificar   A verificar
+
+  : Matriz de verificação dos protocolos nas evidências.
+
+A identificação de uma captura como Bluetooth não garante a presença de todos os perfis estudados.
+
+Caso os arquivos selecionados não apresentem determinado perfil, deverá ser selecionada uma captura complementar especificamente destinada à sua investigação.
+
+Reconstrução cronológica das comunicações
+
+A reconstrução temporal deverá considerar os eventos associados ao ciclo de vida de uma conexão.
+
+Descoberta do dispositivo
+↓
+Identificação de capacidades
+↓
+Estabelecimento de conexão
+↓
+Autenticação e segurança, quando aplicáveis
+↓
+Descoberta de serviços
+↓
+Estabelecimento de canais lógicos
+↓
+Transferência de informações
+↓
+Identificação de erros ou anomalias
+↓
+Encerramento da comunicação
+↓
+Reconstrução forense
+
+A sequência apresenta uma representação conceitual.
+
+Nem todas as conexões apresentarão todas as etapas na mesma ordem, especialmente quando existirem informações de pareamento previamente armazenadas.
+
+Preservação da cadeia de custódia
+
+A preservação das evidências deverá considerar os seguintes elementos:
+
+1.  Identificação do arquivo original;
+
+2.  Identificação da fonte pública;
+
+3.  Revisão do repositório;
+
+4.  Data e horário de aquisição;
+
+5.  Hash SHA-256;
+
+6.  Identificação da ferramenta utilizada;
+
+7.  Registro das operações de conversão;
+
+8.  Identificação da cópia de trabalho;
+
+9.  Registro dos resultados extraídos;
+
+10. Verificação posterior da integridade.
+
+A função SHA-256 permite produzir um resumo criptográfico de 256 bits.
+
+H = SHA256(E)
+
+Na qual E representa o arquivo de evidência investigado.
+
+A verificação de integridade consiste na comparação do resumo registrado com aquele calculado posteriormente.
+
+H_(aquisicao) = H_(verificacao)
+
+A igualdade permite verificar a consistência binária do arquivo, mas não comprova isoladamente a autenticidade de sua origem.
+
+A autenticidade depende também dos registros de procedência e das condições de aquisição.
+
+Geração do manifesto final
+
+Após o processamento dos artefatos, deverá ser produzido um manifesto consolidado.
+
+    cd Atividade_3/Evidencias
+
+    find Originais Trabalho Analise \
+      -type f \
+      -print0 \
+      | sort -z \
+      | xargs -0 sha256sum \
+      > SHA256SUMS_FINAL
+
+A verificação deverá ocorrer mediante:
+
+    sha256sum -c SHA256SUMS_FINAL
+
+O manifesto dos arquivos originais deverá permanecer preservado separadamente, permitindo distinguir a integridade das evidências adquiridas daquela dos artefatos posteriormente produzidos.
+
+Proteção das informações presentes nas capturas
+
+Capturas Bluetooth podem apresentar informações potencialmente sensíveis.
+
+Entre elas encontram-se:
+
+-   Endereços dos dispositivos;
+
+-   Nomes de dispositivos;
+
+-   Identificadores de serviços;
+
+-   Informações de sensores;
+
+-   Dados de aplicações;
+
+-   Metadados de arquivos;
+
+-   Informações relacionadas à telefonia;
+
+-   Material de segurança.
+
+A utilização de fontes públicas não elimina a necessidade de tratamento adequado dessas informações.
+
+A apresentação dos resultados deverá priorizar os elementos necessários à contextualização técnica, evitando a divulgação desnecessária de dados pessoais.
+
+Eventuais procedimentos de anonimização deverão ser realizados exclusivamente sobre cópias derivadas.
+
+Medidas de mitigação e proteção
+
+Os mecanismos estudados permitem identificar medidas destinadas à redução dos riscos associados a comunicações Bluetooth.
+
+  Risco                       Medida de mitigação
+  --------------------------- -----------------------------------------------------------------------
+  Descoberta desnecessária    Restringir a visibilidade quando não houver necessidade operacional
+  Pareamento não autorizado   Exigir autorização e configuração apropriada de autenticação
+  Serviços desnecessários     Desabilitar perfis não utilizados
+  Vulnerabilidades da pilha   Atualizar sistema operacional, firmware e componentes Bluetooth
+  Exposição de atributos      Aplicar permissões adequadas a características GATT
+  Transferências indevidas    Restringir serviços OBEX conforme a necessidade operacional
+  Chaves inconsistentes       Revisar o gerenciamento de dispositivos previamente associados
+  Ausência de monitoramento   Preservar registros administrativos e eventos de segurança relevantes
+
+  : Medidas de proteção das comunicações Bluetooth.
+
+A aplicação dessas medidas deverá considerar as características dos dispositivos, requisitos operacionais e políticas de segurança existentes.

@@ -1,0 +1,199 @@
+TP2 — CASO DFIR-001
+Arquivo: dfir_lgpd.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+dfir_lgpd.txt
+
+1. Relação entre DFIR e LGPD
+
+A Lei Geral de Proteção de Dados Pessoais, Lei nº 13.709/2018, estabelece regras para o tratamento de dados pessoais no Brasil.
+
+A ocorrência de incidentes de segurança que envolvam dados pessoais pode gerar obrigações específicas para os agentes de tratamento.
+
+A investigação DFIR contribui para identificar a natureza do incidente, avaliar seus impactos e produzir informações necessárias à tomada de decisão.
+
+2. Princípio da segurança
+
+O artigo 6º, inciso VII, da LGPD estabelece o princípio da segurança.
+
+Esse princípio está relacionado à utilização de medidas técnicas e administrativas aptas a proteger os dados pessoais contra acessos não autorizados e situações acidentais ou ilícitas.
+
+No contexto DFIR, sua aplicação envolve:
+
+-   Proteção das evidências;
+
+-   Controle de acesso;
+
+-   Registro das operações;
+
+-   Preservação de integridade;
+
+-   Restrição de divulgação;
+
+-   Tratamento proporcional dos dados.
+
+3. Princípio da prevenção
+
+O artigo 6º, inciso VIII, estabelece o princípio da prevenção.
+
+Esse princípio está relacionado à adoção de medidas para prevenir a ocorrência de danos em virtude do tratamento de dados pessoais.
+
+A implementação de processos DFIR contribui para a prevenção ao permitir:
+
+-   Identificação de falhas;
+
+-   Análise de causas;
+
+-   Correção de vulnerabilidades;
+
+-   Aprimoramento de controles;
+
+-   Desenvolvimento de procedimentos;
+
+-   Redução da recorrência.
+
+4. Princípio da responsabilização
+
+O artigo 6º, inciso X, estabelece o princípio da responsabilização e prestação de contas.
+
+A documentação das atividades DFIR contribui para demonstrar a adoção de medidas de segurança e a existência de procedimentos de investigação.
+
+Entre os registros relevantes, destacam-se:
+
+-   Plano de resposta;
+
+-   Inventário de evidências;
+
+-   Cadeia de custódia;
+
+-   Logs de investigação;
+
+-   Relatórios técnicos;
+
+-   Registro das medidas corretivas.
+
+5. Artigo 46 da LGPD
+
+O artigo 46 estabelece que os agentes de tratamento devem adotar medidas de segurança, técnicas e administrativas, aptas a proteger os dados pessoais.
+
+Essas medidas devem considerar os riscos associados ao tratamento e as características dos dados envolvidos.
+
+No contexto da investigação, a proteção deve abranger também os arquivos e registros produzidos pela equipe DFIR.
+
+6. Artigo 48 da LGPD
+
+O artigo 48 estabelece obrigações relacionadas à comunicação de incidentes de segurança que possam acarretar risco ou dano relevante aos titulares.
+
+A avaliação deve considerar a natureza dos dados pessoais, a extensão do incidente e seus possíveis impactos.
+
+A comunicação não decorre automaticamente de qualquer evento de segurança.
+
+É necessário avaliar os critérios legais e regulatórios aplicáveis.
+
+7. Resolução CD/ANPD nº 15/2024
+
+A Resolução CD/ANPD nº 15/2024 estabelece o Regulamento de Comunicação de Incidente de Segurança.
+
+Como regra geral, a comunicação à ANPD e aos titulares deve ocorrer em até três dias úteis, quando presentes os requisitos de comunicação previstos na regulamentação.
+
+O prazo é contado do conhecimento do incidente pelo controlador, observadas as disposições regulatórias aplicáveis.
+
+A investigação DFIR deve produzir informações suficientes para subsidiar a avaliação do controlador.
+
+8. Informações relevantes à comunicação
+
+Entre as informações que podem ser necessárias à avaliação e comunicação de incidentes, destacam-se:
+
+-   Natureza do incidente;
+
+-   Categorias de dados afetados;
+
+-   Quantidade estimada de titulares;
+
+-   Medidas de segurança existentes;
+
+-   Riscos e impactos;
+
+-   Medidas de contenção;
+
+-   Medidas de mitigação;
+
+-   Informações de contato;
+
+-   Cronologia do incidente.
+
+A equipe DFIR deve fornecer informações técnicas verificáveis, sem substituir a responsabilidade do controlador pela avaliação jurídica e regulatória.
+
+9. Aplicação ao caso DFIR-001
+
+No cenário investigado, a exclusão de arquivos pode afetar a disponibilidade e a integridade das informações.
+
+Entretanto, a existência de arquivos excluídos não comprova, isoladamente, a ocorrência de incidente com dados pessoais.
+
+Para determinar a aplicabilidade das obrigações de comunicação, devem ser avaliados:
+
+1.  Existência de dados pessoais.
+
+2.  Natureza dos dados afetados.
+
+3.  Possibilidade de acesso não autorizado.
+
+4.  Possibilidade de divulgação indevida.
+
+5.  Impacto aos titulares.
+
+6.  Medidas de proteção existentes.
+
+7.  Risco ou dano relevante.
+
+A análise técnica deve distinguir entre exclusão, perda de disponibilidade, acesso não autorizado e divulgação de dados.
+
+Esses eventos podem apresentar consequências jurídicas e operacionais distintas.
+
+10. Matriz DFIR e LGPD
+
+  Etapa DFIR      Aplicação                                 Relação com LGPD
+  --------------- ----------------------------------------- ------------------------------------------
+  Preparação      Definição de controles e procedimentos.   Segurança e prevenção.
+  Identificação   Avaliação de eventos e dados afetados.    Identificação de riscos aos titulares.
+  Contenção       Redução do impacto.                       Proteção dos dados pessoais.
+  Erradicação     Correção das causas.                      Adoção de medidas de segurança.
+  Recuperação     Restabelecimento dos serviços.            Disponibilidade e integridade.
+  Documentação    Registro das ações e evidências.          Responsabilização e prestação de contas.
+  Comunicação     Avaliação de requisitos regulatórios.     Artigo 48 e regulamentação da ANPD.
+
+  : Correlação entre DFIR e requisitos da LGPD
+
+11. Minimização de dados
+
+A investigação deve observar o princípio da necessidade, previsto no artigo 6º, inciso III, da LGPD.
+
+A coleta de dados pessoais deve ser limitada ao necessário para as finalidades legítimas da investigação.
+
+A equipe DFIR deve evitar a exposição desnecessária de informações pessoais em relatórios, capturas de tela e arquivos de trabalho.
+
+Quando possível, os dados devem ser pseudonimizados ou apresentados de forma agregada, sem comprometer a utilidade da evidência.
+
+12. Retenção das evidências
+
+A retenção de evidências deve observar as finalidades da investigação, as obrigações legais e os prazos aplicáveis.
+
+A manutenção de dados pessoais por prazo indefinido não deve ser presumida como necessária.
+
+Os procedimentos de retenção devem considerar:
+
+-   Finalidade da coleta;
+
+-   Base legal aplicável;
+
+-   Necessidade de preservação;
+
+-   Obrigações regulatórias;
+
+-   Controle de acesso;
+
+-   Eliminação segura;
+
+-   Registro das operações.
+
+A cadeia de custódia deve ser preservada durante o período de manutenção das evidências.

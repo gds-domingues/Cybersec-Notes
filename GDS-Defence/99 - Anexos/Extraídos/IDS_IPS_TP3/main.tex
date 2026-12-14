@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Planejamento e Operação de NIDS/IPS \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP3} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Desafio}
+O exercício teve como objetivo aprofundar a análise do tráfego capturado pelo Snort. Para isso, foram reconstruídas conexões completas, avaliadas requisições HTTP e detectadas possíveis atividades maliciosas, como ataques via DCE/RPC ou comunicações com IPs de má reputação.
+
+\section*{Conexão com o Exercício Anterior}
+Com base na configuração previamente realizada no Snort por meio do arquivo \texttt{.lua}, na qual foram capturados pacotes e gerados alertas simples, este relatório descreve a análise detalhada dos fluxos e protocolos monitorados.
+
+\section*{Objetivos de Aprendizagem}
+O exercício permitiu que o estudante:
+\begin{itemize}
+    \item Compreendesse como o Snort reconstrói conexões, observando o fluxo completo dos dados.
+    \item Realizasse a análise de tráfego HTTP e identificasse padrões suspeitos.
+    \item Detectasse possíveis ataques em protocolos como DCE/RPC.
+    \item Classificasse IPs como confiáveis ou suspeitos com base em listas de reputação.
+\end{itemize}
+
+\section{Parte 1 – Reconstrução de Conexões}
+No laboratório, foi verificado se a opção de reconstrução de fluxo estava habilitada no Snort.  
+Em seguida, foi gerado tráfego de teste, tanto por meio do acesso a sites legítimos quanto por simulações de ataques controlados.  
+Nos registros do Snort, observou-se a reconstrução das sessões TCP, incluindo o início, o meio e o fim das conversas.
+
+\section{Parte 2 – Análise de Tráfego HTTP}
+O Snort foi configurado para capturar tráfego HTTP.  
+Durante os testes, ao acessar sites específicos, foram gerados registros referentes a requisições e respostas HTTP.  
+Na análise, foi possível identificar indícios de comportamentos suspeitos, como:
+\begin{itemize}
+    \item URLs com comprimento excessivo.
+    \item Comandos incomuns nos parâmetros das requisições.
+    \item Códigos de resposta anormais (ex.: 500 e 403).
+\end{itemize}
+
+\section{Parte 3 – Detectando DCE/RPC}
+Foi confirmado que o módulo DCE/RPC estava habilitado no Snort.  
+Após simulação de tráfego contendo esse protocolo, observou-se como o Snort tratou as requisições.  
+Nos registros, verificou-se a geração de alertas relacionados a atividades suspeitas de DCE/RPC.
+
+\section{Parte 4 – Classificação por Reputação de IP}
+O Snort foi configurado para utilizar listas de reputação, com apoio de uma lista estática local.  
+Na etapa seguinte, inseriu-se um IP malicioso conhecido no tráfego de teste.  
+O Snort classificou corretamente esse IP como suspeito, demonstrando a eficácia da integração com listas de reputação.
+
+\section*{Conclusão}
+O exercício demonstrou que a análise de fluxos no Snort vai além da simples captura de pacotes.  
+Foi possível observar a reconstrução de sessões TCP, a identificação de anomalias em tráfego HTTP, a detecção de tráfego DCE/RPC e a utilização de listas de reputação para a classificação de IPs.  
+Esses procedimentos mostraram-se fundamentais para a identificação de atividades anômalas em ambientes corporativos, reforçando a importância da análise aprofundada na segurança de redes.
+
+\end{document}
+
+\end{document}

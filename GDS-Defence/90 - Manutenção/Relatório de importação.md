@@ -1,0 +1,2057 @@
+---
+tipo: documentação
+tags:
+- area/manutencao
+- tipo/documentacao
+cobertura_conteudo: completa
+responsavel: gds_area_90
+revisao_tecnica: pendente
+estado_pendencia: em_revisao
+pendencias:
+- Atualizar as métricas do relatório e reconciliar páginas, notas, anexos pendentes e arquivos já integrados com o estado atual do vault.
+---
+# Relatório de importação
+
+1898 páginas lidas. 1142 notas integrais e 756 parciais. 1268 referências de anexo aguardam cópia. 0 ocorrências pendentes na descoberta ou gravação. As fichas parciais preservam a referência de origem. Bases com vistas filtradas podem conter outros itens. As contagens excluem os índices editoriais.
+
+## Pendências
+
+
+
+## Anexos pendentes
+
+- [Página](https://app.notion.com/p/1c3b843c69aa80daa0bdd378e47eece7) — top_bar.png
+- [Página](https://app.notion.com/p/1c3b843c69aa80daa0bdd378e47eece7) — task_bar.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b782d7d3231361a95b) — project.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81b782d7d3231361a95b) — test_project.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81c5ad68d1cb101b214f) — Controls_and_compliance_checklist_solved.pdf
+- [Página](https://app.notion.com/p/1c3b843c69aa81c5ad68d1cb101b214f) — Control_Categorys.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa81c5ad68d1cb101b214f) — Botium-Toys-Scope-goals-and-risk-assessment-report.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa81c5ad68d1cb101b214f) — Controls-and-compliance-checklist.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8bc56f2cd75ed337f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8bc56f2cd75ed337f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8bc56f2cd75ed337f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8bc56f2cd75ed337f) — Untitled.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 01_capa_php2shell.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 02_duas_vulnerabilidades.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 03_vida_da_requisicao.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 04_memoria_e_referencias.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 05_retorno_vs_longjmp.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 06_janela_inicializacao.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 07_falha_indireta.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 08_multipart_amplificacao.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 09_limites_multidimensionais.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 10_oom_ate_impacto.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 11_sapi_modphp_fpm.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 12_soft_oom_hard_oom.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 13_worker_vs_requisicao.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 14_use_after_free.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 15_produtor_consumidor.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 16_duas_requisicoes_mesmo_worker.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 17_reset_tardio.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 18_limpeza_repopulada.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 19_sessao_e_diagnosticos.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 20_cves_relacao.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 21_codigo_construir_publicar.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 22_mitigacao_camadas.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 23_o_que_nao_resolve.png
+- [Página](https://app.notion.com/p/359b843c69aa80a6a25fff01736ef2de) — 24_verificacao_final.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bda70dd6e17f34c96a) — Google-Cybersecurity-Certificate-glossary.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb3e2fd6dd17ccd89) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b184cb340ba267e9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81239effddeefda34df2) — 02ccfb39-b83f-45fa-97b7-8d427a1f3ad5.jpg
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4a40fda5956e5cccf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811fa29cd5f9a739d373) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811fa29cd5f9a739d373) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811fa29cd5f9a739d373) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811fa29cd5f9a739d373) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811fa29cd5f9a739d373) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812d8952ca05180195a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812d8952ca05180195a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f1a0e6cef83e068ad5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f1a0e6cef83e068ad5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f1a0e6cef83e068ad5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f1a0e6cef83e068ad5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f1a0e6cef83e068ad5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8195899fd40afe9c91ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818382b0f038f3072a07) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818087e2e32bd1d3ba9c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818087e2e32bd1d3ba9c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818087e2e32bd1d3ba9c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fc943dc4e0ebc117f7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fc943dc4e0ebc117f7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8176a675e4e8b6fcde5d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81dc8f81f80b07c00ebb) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca7a1cd0ce0e8ca9d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca7a1cd0ce0e8ca9d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca7a1cd0ce0e8ca9d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca7a1cd0ce0e8ca9d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8155b85edea8d5038c0e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8197849ff5789460d20e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8197849ff5789460d20e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817ba5c1c104e3402eea) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff988ef9b676f0e1eb) — login-logs_1595366583422.txt
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff988ef9b676f0e1eb) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c2b9fbdd3796a208af) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b0a013df8a728b3bd2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b0a013df8a728b3bd2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b0a013df8a728b3bd2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814e8cf7edf9ea50490c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d9b292d525339906cb) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81349c92c94643bc1fe5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f89a1fd5753534dbd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — introtocryptography%281%29.zip
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e5a371dbd448bf7fc3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814f9d2cedf8a8af3d40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814f9d2cedf8a8af3d40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814f9d2cedf8a8af3d40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814f9d2cedf8a8af3d40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8017ccd9e1689f8b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c0b859d42f00172ed9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a199c3d2c7efbf5a4d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a199c3d2c7efbf5a4d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a199c3d2c7efbf5a4d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a199c3d2c7efbf5a4d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d88095ea480f4c4125) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818f855eec0c3d2ee588) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f8917d5b30c5a2cde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8178a05ddfdaeb11c268) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8144b44dfab9747ec656) — Control_Categorys.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa8145a6e2c0ec72e09bbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8145a6e2c0ec72e09bbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8145a6e2c0ec72e09bbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8145a6e2c0ec72e09bbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8145a6e2c0ec72e09bbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81238156e9f258bd57c6) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3b37efc5d290dca8c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3b37efc5d290dca8c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c9ac95f3f0dfc3d92c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cbafe4e99d2ee99211) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cbafe4e99d2ee99211) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cbafe4e99d2ee99211) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816380eed692b77e1f7f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81328839fab23ca1e257) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81328839fab23ca1e257) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81328839fab23ca1e257) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81328839fab23ca1e257) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8148842df36c7768f9ff) — Incident_report_analysis_exemplar.pdf
+- [Página](https://app.notion.com/p/1c3b843c69aa81db8523c93fd7503800) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81db8523c93fd7503800) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81db8523c93fd7503800) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81db8523c93fd7503800) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815db6f2e6c08fd2f04f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810f863cc5ee56f63299) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1a5caefb5b2e4d9cd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810db674ec0bb7b59a03) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810db674ec0bb7b59a03) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810db674ec0bb7b59a03) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810db674ec0bb7b59a03) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819ab307c307f87cc3d2) — c3BfRpn4Tjajvi1CSwIwsQ_d37e89552c6a41b58442364bb43970f1_Incident-handler-s-journal-entry-exemplar.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa81528a12ca8b2028a410) — rejz-a3GQnW-6F7QNQ2OSQ_11bc4deeb29b4d16bc1702a0514a1ff1_Diagram-exemplar.pptx
+- [Página](https://app.notion.com/p/1c3b843c69aa81b182cfed1bcc48945b) — 7-xsgu6_Ri2HFxYAaGu_iQ_7eb2e8762e00465cacf14547666540f1_Investigation-findings.pptx
+- [Página](https://app.notion.com/p/1c3b843c69aa8135a017c84f97b292fb) — t9FhQ3UCRpeVOOV1kakoLA_a57bf6637e9d4b14bc7e5415f91807f1_Completed-alert-ticket.docx
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819b83b0df33d42e04eb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811f93c3f4a923afaf6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — introtocryptography%281%29.zip
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0b4b3d653c19f4ab8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8103b23dd4af5f93c8a7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8103b23dd4af5f93c8a7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8103b23dd4af5f93c8a7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8103b23dd4af5f93c8a7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de857bec3ef9976f1f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da921f3327970bb7a) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da921f3327970bb7a) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da921f3327970bb7a) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da921f3327970bb7a) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1b11dc0be5bae2de2) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1b11dc0be5bae2de2) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8152a2ecff12042428c5) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8152a2ecff12042428c5) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8142a274d21c729cd790) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8142a274d21c729cd790) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa811d930ef1c1bf67dc72) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa811d930ef1c1bf67dc72) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81878f34d8f75eb9019c) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81878f34d8f75eb9019c) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81349125da44f6c27e45) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81349125da44f6c27e45) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa815ea8ade9395beeb8eb) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa815ea8ade9395beeb8eb) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8146bce2cfbc342ac8d1) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8146bce2cfbc342ac8d1) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8133b641ee87f6024655) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8133b641ee87f6024655) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8147b248feb1e37a56ff) — exploit.py
+- [Página](https://app.notion.com/p/1c3b843c69aa8147b248feb1e37a56ff) — fuzzer.py
+- [Página](https://app.notion.com/p/1c3b843c69aa81f5a2c6ecd289eea3da) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f5a2c6ecd289eea3da) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f5a2c6ecd289eea3da) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f5a2c6ecd289eea3da) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f5a2c6ecd289eea3da) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d7b7c4f14430f40db4) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d7b7c4f14430f40db4) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da6b1d397531ed9e6) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da6b1d397531ed9e6) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da6b1d397531ed9e6) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da6b1d397531ed9e6) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814da6b1d397531ed9e6) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198a134c58a0eef7de7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8136b14ad35fe60a6b59) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b79056f5bdf208002f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b79056f5bdf208002f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b79056f5bdf208002f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81669dd5f187abe78305) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81669dd5f187abe78305) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812ea1d9fc5ede9e0340) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f8888edfc998bd76d8) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81209fd8cf5c9266d9af) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81209fd8cf5c9266d9af) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81209fd8cf5c9266d9af) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81209fd8cf5c9266d9af) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819780c0f8a1271d446f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812cb3fbe415b01d2efd) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812cb3fbe415b01d2efd) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813b8599e59419e14798) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8185a53ad17f80283fbc) — login-logs_1595366583422.txt
+- [Página](https://app.notion.com/p/1c3b843c69aa8185a53ad17f80283fbc) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818b85d9cc8216d82517) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8a6b7de4b557d43de) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8a6b7de4b557d43de) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8a6b7de4b557d43de) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814daf63eb0478b2c7a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811e91d4e4e5234ce184) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d78231d49ab83aa737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818ca94bc1ee3d06967d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — introtocryptography%281%29.zip
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fb1a9de34e40c463a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81939b4dcad5c55fda0e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81939b4dcad5c55fda0e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81939b4dcad5c55fda0e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81939b4dcad5c55fda0e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c590c1fe26d01aa67e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1ae15efa115e40964) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819d9c46fe5cbe74acef) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815ab67ae48b35cb5b3c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ea9bbbf8aee3b50541) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d1a61fc0ee45dd4d73) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815590fde07f1ef4b3f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8121b7ccffd0978f470c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8121b7ccffd0978f470c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81839c7fcfccff803a1d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81839c7fcfccff803a1d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81839c7fcfccff803a1d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81839c7fcfccff803a1d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81839c7fcfccff803a1d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aab312fa71e27d58a0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8142a705feea12e0279b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0ba29d59696e43222) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a0ba29d59696e43222) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c29f01c676c10255ff) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c29f01c676c10255ff) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8180931cec9670c4a7ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8180931cec9670c4a7ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8180931cec9670c4a7ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817c9e8cc38c80a70b5e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817c9e8cc38c80a70b5e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8172aa13d56a3b5550fa) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d3af84dc7efecf7112) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81dca5daf0a1ef96a9ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81dca5daf0a1ef96a9ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81dca5daf0a1ef96a9ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81dca5daf0a1ef96a9ea) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e796e2d65240150ffb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ceb8d5c3d5259bdebf) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8106a7a2dda09e5e770f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f6b2d0caa29a29efae) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81968a90e28240d5040f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81968a90e28240d5040f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81968a90e28240d5040f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81968a90e28240d5040f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81968a90e28240d5040f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a59b95d8e0df3b8e81) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a59b95d8e0df3b8e81) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a59b95d8e0df3b8e81) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a59b95d8e0df3b8e81) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81de8eb9f452f134a4d4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e8d83e558145adfc0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e8ab0df3f49cf4227e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8133bf13cbe1e5d450f9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a90fdcfaa86c5884d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812aa809da220069b415) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ba987fec5828c5e082) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819c8d3adcffdc84dd3a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819c8d3adcffdc84dd3a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811b8f44fbdd40f9caf1) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811b8f44fbdd40f9caf1) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811b8f44fbdd40f9caf1) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8165be51ec7b1415e140) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8165be51ec7b1415e140) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8165be51ec7b1415e140) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8185bc7ed633de6c89e3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8130973ed90f9432664b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8130973ed90f9432664b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fe99efe5d9358b0269) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fe99efe5d9358b0269) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a6a860f4694b51ac24) — Screenshot_2024-07-08_15-16-57.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814d996dd8e4407e511b) — Screenshot_2024-07-08_15-21-29.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814d996dd8e4407e511b) — Screenshot_2024-07-08_15-22-41.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814d996dd8e4407e511b) — Screenshot_2024-07-08_15-23-18.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814d996dd8e4407e511b) — Screenshot_2024-07-08_15-24-18.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813a933dc0d5a0d86b77) — Screenshot_2024-07-08_18-13-11.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813a933dc0d5a0d86b77) — Screenshot_2024-07-08_18-13-41.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad91d5ee2248f553af) — Screenshot_2024-07-08_18-18-47.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad91d5ee2248f553af) — Screenshot_2024-07-08_18-20-34.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad91d5ee2248f553af) — Screenshot_2024-07-08_18-21-05.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad91d5ee2248f553af) — Screenshot_2024-07-08_18-22-24.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812a99bdc65d788390cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8156be3cc337ebacb04a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8156be3cc337ebacb04a) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8192b26fd9a637aeb8bb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8192b26fd9a637aeb8bb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8192b26fd9a637aeb8bb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8192b26fd9a637aeb8bb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8192b26fd9a637aeb8bb) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fd9cb6defcf5d769cd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fd9cb6defcf5d769cd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fd9cb6defcf5d769cd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fd9cb6defcf5d769cd) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ca8c47d8f4335ff4dc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ca8c47d8f4335ff4dc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ca8c47d8f4335ff4dc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813db76bc602f6faecf0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bdb405c17379bfbb02) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bdb405c17379bfbb02) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bdb405c17379bfbb02) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81df86f5fd01ebc0d9d7) — Screenshot_2024-07-08_23-20-24.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8193bdabfc0040555a06) — Screenshot_2024-07-08_23-22-47.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818a8ba6f2882de87a09) — Screenshot_2024-07-08_23-29-48.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8104835cfa9bc9d5dacd) — Screenshot_2024-07-09_16-51-23.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_16-54-18.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_16-54-52.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_16-56-16.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_16-57-48.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_16-59-37.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_17-02-04.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_17-03-13.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_17-03-52.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_17-04-28.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8175afb1ddce288d4683) — Screenshot_2024-07-09_17-05-11.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-08-59.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-10-08.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-11-11.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-11-54.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-12-51.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a3903ef9c22af9e92e) — Screenshot_2024-07-09_17-13-45.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-29-45.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-31-15.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-32-03.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-32-35.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-33-30.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-34-57.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81cd8f81f5a43160ed45) — Screenshot_2024-07-09_17-37-10.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-41-05.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-42-36.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-43-22.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-44-42.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-45-20.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8120a680fc866b837f0f) — Screenshot_2024-07-09_17-46-46.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-49-37.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-50-54.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-52-06.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-52-58.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-53-43.png
+- [Página](https://app.notion.com/p/1c3b843c69aa815c9ee0cac2f0a99a5c) — Screenshot_2024-07-09_17-54-26.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea594de655a0ad3c1) — Screenshot_2024-07-09_17-57-42.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea594de655a0ad3c1) — Screenshot_2024-07-09_18-00-14.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea594de655a0ad3c1) — Screenshot_2024-07-09_18-00-58.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea594de655a0ad3c1) — Screenshot_2024-07-09_18-02-00.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fa351c52cf5747905) — Screenshot_2024-07-09_18-06-10.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fa351c52cf5747905) — Screenshot_2024-07-09_18-08-03.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817fa351c52cf5747905) — Screenshot_2024-07-09_18-08-26.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e49746f826570ab861) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81648b5fc14e6f45f8a8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81648b5fc14e6f45f8a8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8123aa57e206e19ca86c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81fa8d6ef16beca644f0) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8114ad5de4ca96ceadde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8114ad5de4ca96ceadde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8114ad5de4ca96ceadde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8114ad5de4ca96ceadde) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ec924ceb8ec682f1c7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ec924ceb8ec682f1c7) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c49198da48032d9126) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c49198da48032d9126) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d39ab5d0ef49401799) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d39ab5d0ef49401799) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d39ab5d0ef49401799) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d39ab5d0ef49401799) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d39ab5d0ef49401799) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817b9cfce756324efc6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bd9791ecce3cfd08be) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bd9791ecce3cfd08be) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810b9911d44763ab5033) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810b9911d44763ab5033) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810b9911d44763ab5033) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b184fdf70a754edd29) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca1a6c16348a5dd40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eca1a6c16348a5dd40) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ff8534d98ce3ea9fa5) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a5a900daa3fca805f8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a5a900daa3fca805f8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a5a900daa3fca805f8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a5a900daa3fca805f8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a5a900daa3fca805f8) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8186981af73ab077c486) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81858ab7d77ab11e9a15) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1ad9dfa9a46079c39) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1ad9dfa9a46079c39) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1ad9dfa9a46079c39) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1ad9dfa9a46079c39) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a1ad9dfa9a46079c39) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bb8deccc7e36263908) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bb8deccc7e36263908) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bb8deccc7e36263908) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bb8deccc7e36263908) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bb8deccc7e36263908) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8152991cc3107f9b5d5c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810bb967c5ba2293c0cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814cb16cef4ffe7e6b17) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814cb16cef4ffe7e6b17) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814cb16cef4ffe7e6b17) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814cb16cef4ffe7e6b17) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8188bf11e84d486f7524) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8188bf11e84d486f7524) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8188bf11e84d486f7524) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eab97fdb694eef42f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eab97fdb694eef42f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eab97fdb694eef42f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81eab97fdb694eef42f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8170a503f824b8c3a4f3) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813cba8dc940c1053a11) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134b7bec0be0e54bfbe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8148ae73ebeedfda5246) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8148ae73ebeedfda5246) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8148ae73ebeedfda5246) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8119815df1761c4a200f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8119815df1761c4a200f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8119815df1761c4a200f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8119815df1761c4a200f) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e2aaeed598f060197b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8107bb6df1020c66c116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8107bb6df1020c66c116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8aaf6ef3fe2b3da04) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8aaf6ef3fe2b3da04) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8aaf6ef3fe2b3da04) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81c8aaf6ef3fe2b3da04) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8191a910e8aabc4f70cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8191a910e8aabc4f70cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8191a910e8aabc4f70cc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81918193d66e9a8f0c54) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81918193d66e9a8f0c54) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81309ceac2cce6e5e294) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81309ceac2cce6e5e294) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810e9027edda02bcb4ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8156ba8bffe665e1365d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8156ba8bffe665e1365d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8156ba8bffe665e1365d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81628a2deb7c48e5a7fe) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8132a6caf83e9335b116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8132a6caf83e9335b116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8132a6caf83e9335b116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8132a6caf83e9335b116) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bfbca3c328abdea759) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bfbca3c328abdea759) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bfbca3c328abdea759) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bfbca3c328abdea759) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134af03c93dd013c4af) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134af03c93dd013c4af) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134af03c93dd013c4af) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134af03c93dd013c4af) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8134af03c93dd013c4af) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811888bdc73d6c796a7e) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819e9802c4ca9260c2b9) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bd93aac3d5daee78b6) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bd93aac3d5daee78b6) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bd93aac3d5daee78b6) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8178b30df705c6a115ef) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8178b30df705c6a115ef) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8147a10de69d2b90d737) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81849dc7f4dedacd249c) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81acb06ec4eee8839b0b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8141a2e4daa7dc6462a2) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8141a2e4daa7dc6462a2) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8141a2e4daa7dc6462a2) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81598359d160a30d1b6b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819cbb22f372e9dd2216) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81be9dc2c30b86c3c2f4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818dace1d7a61b69e9dc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818dace1d7a61b69e9dc) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81adae5cdb99265a4210) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81469b9fc2e7f80c570b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81469b9fc2e7f80c570b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81469b9fc2e7f80c570b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81469b9fc2e7f80c570b) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81379b1bd90ea65a9216) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81379b1bd90ea65a9216) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81379b1bd90ea65a9216) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa813d85dac075688f6460) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81abbae3ea98076aeaa4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81abbae3ea98076aeaa4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81abbae3ea98076aeaa4) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816a8ad2f2ee4844eb9d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816a8ad2f2ee4844eb9d) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817a933bc92cb42c6a47) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817a933bc92cb42c6a47) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ccad7ed2178c66e5c7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819ea89ccad5e319c669) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819ea89ccad5e319c669) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819ea89ccad5e319c669) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8193868ed6a00b2dbc34) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8193868ed6a00b2dbc34) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816e86dac6a2150d183b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816e86dac6a2150d183b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816e86dac6a2150d183b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816e86dac6a2150d183b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816e86dac6a2150d183b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817d9f16c029739ed287) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa817d9f16c029739ed287) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81409f71d80008d575f2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81409f71d80008d575f2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81409f71d80008d575f2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81409f71d80008d575f2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81409f71d80008d575f2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa812184c3f244cfab711e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f29f8ceed3619dc126) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811990ebd13bf06b9fc2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811990ebd13bf06b9fc2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811990ebd13bf06b9fc2) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f3bf6cfdd5650006ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f3bf6cfdd5650006ac) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81999bdbc3b4e52d2f9e) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81418eb2cefd04d3b70c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810c8568fa86610207cf) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810c8568fa86610207cf) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810c8568fa86610207cf) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa810c8568fa86610207cf) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8157bd29e84d52e8609c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e1bd8cdb72d0aa1fe7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e1bd8cdb72d0aa1fe7) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ad8f83c4248279de2c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81e59428f842918a4d24) — login-logs_1595366583422.txt
+- [Página](https://app.notion.com/p/1c3b843c69aa81e59428f842918a4d24) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81f4bdd6c5bcf3523131) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b4bda7cbf6ad2c7f85) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa818b971bea031016d992) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8168b36ce1ce00354b1b) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198b7b6e40b7ef5e040) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8198b7b6e40b7ef5e040) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8130baf1cb8e56ff2ab8) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8122b045ea0f5efa679d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8154b0b5caf654c2f595) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8157aa55f6a09eb952fa) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b190ace523d992a6d4) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8149a67ec7bad87679eb) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ab83c7f5688145f647) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ab83c7f5688145f647) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816d8d44f5910038ec30) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816d8d44f5910038ec30) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816d8d44f5910038ec30) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816d8d44f5910038ec30) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81898621cf8b6b7f01a5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81898621cf8b6b7f01a5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81898621cf8b6b7f01a5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81898621cf8b6b7f01a5) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81898621cf8b6b7f01a5) — image.png
+- [Página](https://app.notion.com/p/1ceb843c69aa800a9d5cfba2692601a9) — image.png
+- [Página](https://app.notion.com/p/1ceb843c69aa800a9d5cfba2692601a9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81a09454fee2939876d8) — Course_1_glossary.pdf
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81aea9cde7022c85e6ac) — Untitled.png
+- [Página](https://app.notion.com/p/1c3b843c69aa819eb65ad32904b41aa1) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8104ad6cc58bec63529c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8110b615cbaf5fa3a468) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814eafacfc8252c81a8c) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81039ce4e91aec0be6f4) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81d6a347d1b2f7c79201) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa814a99e1ebcaa15a2aca) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa816987ccf106d208392f) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81ba86ced50ea5caa67d) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa811cb427c5a5cf4ec188) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81bc91e1ee96b6b7f76a) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa8187a795f36fdaa7bdea) — c616c315-3587-4594-a30c-7d316677fccd.jpg
+- [Página](https://app.notion.com/p/1c3b843c69aa811aa4acd611af43d0f9) — image.png
+- [Página](https://app.notion.com/p/1c3b843c69aa81b0a445f8bf2c152af7) — image.png
+
+## Classificação temática
+
+0 notas com destino provisório em Revisão de classificação.
+
+## Notas parciais
+
+- [[00 - Início e mapas/GDS Defence|GDS Defence]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Referências/The Art of Hacking|The Art of Hacking]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Roadmaps|Roadmaps]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Referências/CTFs|CTFs]] — ficha de referência com seleção defensiva.
+- [[07 - Criptografia e confiança digital/Criptografia aplicada/Cryptography - Encrypt Decrypt Text Project|Cryptography - Encrypt Decrypt Text Project]] — anexo pendente.
+- [[22 - Governança, riscos e conformidade/Auditoria e conformidade/Conduct a security audit|Conduct a security audit]] — anexo pendente.
+- [[03 - Sistemas e endpoints/Linux/File permissions in Linux|File permissions in Linux]] — anexo pendente.
+- [[02 - Redes e telecomunicações/Projetos/Network Scanner|Network Scanner]] — ficha de referência com seleção defensiva.
+- Análise da Backdoor XZ (CVE-2024-3094) — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Projetos/Password Cracker|Password Cracker]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura par|Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura par]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Conectando IA e segurança de software  Uma avaliação comparativa de vulnerabilidades em paradigmas de imp|Conectando IA e segurança de software  Uma avaliação comparativa de vulnerabilidades em paradigmas de imp]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem|Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem]] — ficha de referência com seleção defensiva.
+- Multi-Agent Pentesting Tool — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/CodeEnhancer  Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino|CodeEnhancer  Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs)  O Bom, o Mau e o Feio|Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs)  O Bom, o Mau e o Feio]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Linux/Copy Fail  732 bytes para Root em todas as principais distribuições Linux|Copy Fail  732 bytes para Root em todas as principais distribuições Linux]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Linux/Dirty Frag  Vulnerabilidade de Page Cache no Kernel Linux|Dirty Frag  Vulnerabilidade de Page Cache no Kernel Linux]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Artigos/Defendendo Contra Injeção de Prompt com DataFilter|Defendendo Contra Injeção de Prompt com DataFilter]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/LLM para Segurança de SoC  Uma Mudança de Paradigma|LLM para Segurança de SoC  Uma Mudança de Paradigma]] — ficha de referência com seleção defensiva.
+- [[13 - Inteligência de vulnerabilidades/Artigos/PHP2Shell por dentro  quando o tratamento de erro do PHP abre caminho para execução remota de código|PHP2Shell por dentro  quando o tratamento de erro do PHP abre caminho para execução remota de código]] — anexo pendente.
+- [[27 - Segurança de IA e aprendizado de máquina/Artigos/Defesa Contra Injeção de Prompt Usando Poucos Tokens Defensivos|Defesa Contra Injeção de Prompt Usando Poucos Tokens Defensivos]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Artigos/Defesa Contra Ataques Indiretos de Injeção de Prompt Usando Spotlighting|Defesa Contra Ataques Indiretos de Injeção de Prompt Usando Spotlighting]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Fortalecendo a Segurança de Senhas com Honeywords e LLMs|Fortalecendo a Segurança de Senhas com Honeywords e LLMs]] — ficha de referência com seleção defensiva.
+- Harvard CS50P — bloco parcial ou não convertido.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/00 - Curso - Google Cybersecurity Certificate|Google Cybersecurity Certificate]] — anexo pendente.
+- Frameworks de Defesa Cibernética — ficha de referência com seleção defensiva.
+- [[07 - Criptografia e confiança digital/Cursos/Aulas avulsas/Cryptography - Applying Brute Force Tools|Cryptography - Applying Brute Force Tools]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Aulas avulsas/Burp Suite The Basics|Burp Suite  The Basics]] — anexo pendente.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/00 - Curso - OSINT Introdutório|OSINT Introdutório]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/00 - Curso - Uma Semana de CyberSec|Uma Semana de CyberSec]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Projetos/Response Validation|Response Validation]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/OWASP Top 10|OWASP Top 10]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures|Cryptographic Failures]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Material de Suporte II)|Cryptographic Failures (Material de Suporte II)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Desafio)|Cryptographic Failures (Desafio)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Injection|Injection]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Command Injection|Command Injection]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Insecure Design|Insecure Design]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Misconfiguration|Security Misconfiguration]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components|Vulnerable and Outdated Components]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Exploit|Vulnerable and Outdated Components - Exploit]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Lab|Vulnerable and Outdated Components - Lab]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Software and Data Integrity Failures|Software and Data Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Software Integrity Failures|Software Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Data Integrity Failures|Data Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Logging and Monitoring Failures|Security Logging and Monitoring Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Junior Security Analyst Intro|Junior Security Analyst Intro]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Pyramid of Pain|Pyramid of Pain]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Cyber Kill Chain|Cyber Kill Chain]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Unified Kill Chain|Unified Kill Chain]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Diamond Model|Diamond Model]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/MITRE|MITRE]] — anexo pendente.
+- [[11 - Segurança de dados e privacidade/Livros/Lei Geral de Proteção de Dados (LGPD) for Dummies/02 - Do Tratamento de Dados Pessoais|Do Tratamento de Dados Pessoais]] — ficha de referência com seleção defensiva.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Engineer Intro|Security Engineer Intro]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Introduction to Cryptography|Introduction to Cryptography]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Identity and Access Management|Identity and Access Management]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Governance & Regulation|Governance & Regulation]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Threat Modelling|Threat Modelling]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Risk Management|Risk Management]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Vulnerability Management|Vulnerability Management]] — anexo pendente.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Introdução ao OSINT|Introdução ao OSINT]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Registro e Configuração Inicial no ZoomEye|Registro e Configuração Inicial no ZoomEye]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Realizando Pesquisas Básicas|Realizando Pesquisas Básicas]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Pesquisas Avançadas e Uso de Filtros|Pesquisas Avançadas e Uso de Filtros]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Análise de Vulnerabilidades|Análise de Vulnerabilidades]] — ficha de referência com seleção defensiva.
+- Fundamentos de Windows — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Fundamentos de Cibersegurança|Fundamentos de Cibersegurança]] — ficha de referência com seleção defensiva.
+- Básico de Pentest Web — ficha de referência com seleção defensiva.
+- Básico de SOC — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Aulas avulsas/Burp Suite The Basics|Burp Suite  The Basics]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Geral/Wireshark The Basics|Wireshark  The Basics]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/O que é OWASP top 10|O que é OWASP top 10]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Controle de Acesso Quebrado|Perguntas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas|Perguntas sobre Falhas Criptográficas]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas e Bancos de Dados|Perguntas sobre Falhas Criptográficas e Bancos de Dados]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo I/Glossary I-I|Glossary I-I]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo I/Common Cybersecurity Terminology|Common Cybersecurity Terminology]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo I/Transferable and technical cybersecurity skills|Transferable and technical cybersecurity skills]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo II/Glossary I-II|Glossary I-II]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo II/Common attacks and their effectiveness|Common attacks and their effectiveness]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo II/Determine the type of attack|Determine the type of attack]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo II/Understand attackers|Understand attackers]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo III/Glossary I-III|Glossary I-III]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/01 - Fundamentos/Módulo III/Ethical concepts that guide cybersecurity decisions|Ethical concepts that guide cybersecurity decisions]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo I/Course 2 overview|Course 2 overview]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo I/Security domains for analysts|Security domains cybersecurity analysts need to know]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo I/Manage common threats, risks, and vulnerabilities|Manage common threats, risks, and vulnerabilities]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo II/The relationship between frameworks and controls|The relationship between frameworks and controls]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo II/More about OWASP security principles|More about OWASP security principles]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo II/More about security audits|More about security audits]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo III/The future of SIEM tools|The future of SIEM tools]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo III/More about cybersecurity tools|More about cybersecurity tools]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo IV/More about playbooks|More about playbooks]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/Network components, devices, and diagrams|Network components, devices, and diagrams]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/Cloud computing and software-defined networks|Cloud computing and software-defined networks]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/Learn more about the TCP IP model|Learn more about the TCP IP model]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/The OSI model|The OSI model]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/Components of network layer communication|Components of network layer communication]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo II/Introduction to wireless communication protocols|Introduction to wireless communication protocols]] — anexo pendente.
+- Glossary III-III — ficha de referência com seleção defensiva.
+- How intrusions compromise your system — ficha de referência com seleção defensiva.
+- Network Interception and Backdoor Attacks  Impacts and Mitigation — ficha de referência com seleção defensiva.
+- Real-life DDoS attack — ficha de referência com seleção defensiva.
+- Glossary III-IV — ficha de referência com seleção defensiva.
+- Brute force attacks and OS hardening — ficha de referência com seleção defensiva.
+- Network security applications — anexo pendente.
+- Secure the cloud — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo IV/Cryptography and cloud security|Cryptography and cloud security]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo IV/NIST CSF incident response - Exemplar|Portfolio Activity Exemplar  Use the NIST Cybersecurity Framework to respond to a security incident]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo I/Course 4 overview|Course 4 overview]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo I/Requests to the operating system|Requests to the operating system]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo I/Virtualization technology|Virtualization technology]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo I/The command line in use|The command line in use]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo II/Glossary IV-II|Glossary IV-II]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo II/More Linux distributions|More Linux distributions]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo II/Package managers for installing applications|Package managers for installing applications]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo III/Navigate Linux and read file content|Navigate Linux and read file content]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo IV/The WHERE clause and basic operators|The WHERE clause and basic operators]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo IV/Operators for filtering dates and numbers|Operators for filtering dates and numbers]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo IV/Compare types of joins|Compare types of joins]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo IV/Continuous learning in SQL|Continuous learning in SQL]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo I/Course 5 overview|Course 5 overview]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo I/Understand risks, threats, and vulnerabilities|Understand risks, threats, and vulnerabilities]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo I/Security guidelines in action|Security guidelines in action]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo I/Module I - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/The evolution of hash functions|The evolution of hash functions]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/Module II - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/The OWASP Top 10|The OWASP Top 10]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Open source intelligence|Open source intelligence]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Approaches to vulnerability scanning|Approaches to vulnerability scanning]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/The importance of updates|The importance of updates]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Penetration testing|Penetration testing]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Approach cybersecurity with an attacker mindset|Approach cybersecurity with an attacker mindset]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Types of threat actors|Types of threat actors]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Fortify against brute force cyber attacks|Fortify against brute force cyber attacks]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Module III - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Social engineering tactics|Social engineering tactics]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/An introduction to malware|An introduction to malware]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Prevent injection attacks|Prevent injection attacks]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Traits of an effective threat model|Traits of an effective threat model]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Module IV - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo I/Course 6 overview|Course 6 overview]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo I/Incident handler’s journal - Exemplar|Portfolio Activity Exemplar  Document an incident with an incident handler's journal]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo II/Maintain awareness with network monitoring|Maintain awareness with network monitoring]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo II/Learn more about packet captures|Learn more about packet captures]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo II/Network protocol analyzers - Exemplar|Activity Exemplar  Research network protocol analyzers]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo II/Module II - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo III/Suspicious file hash - Exemplar|Activity Exemplar  Investigate a suspicious file hash]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo III/Phishing response playbook - Exemplar|Activity Exemplar  Use a playbook to respond to a phishing incident]] — anexo pendente.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo IV/Detection tools and techniques|Detection tools and techniques]] — ficha de referência com seleção defensiva.
+- [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Module IV - Glossary|Glossary]] — ficha de referência com seleção defensiva.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Engineer Intro|Security Engineer Intro]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Introduction to Cryptography|Introduction to Cryptography]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Identity and Access Management|Identity and Access Management]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/06 - Questões de revisão|CompTIA Security+ - Capítulo 6]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/07 - Questões de revisão|CompTIA Security+ - Capítulo 7]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/08 - Questões de revisão|CompTIA Security+ - Capítulo 8]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/09 - Questões de revisão|CompTIA Security+ - Capítulo 9]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/11 - Questões de revisão|CompTIA Security+ - Capítulo 11]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/14 - Questões de revisão|CompTIA Security+ - Capítulo 14]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/17 - Questões de revisão|CompTIA Security+ - Capítulo 17]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/21 - Questões de revisão|CompTIA Security+ - Capítulo 21]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/21 - Questões de revisão|CompTIA Security+ - Capítulo 23]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/24 - Questões de revisão|CompTIA Security+ - Capítulo 24]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/Questionários/26 - Questões de revisão|CompTIA Security+ - Capítulo 26]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 1|Advent of Cyber 2024 - 1]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 2|Advent of Cyber 2024 - 2]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 3|Advent of Cyber 2024 - 3]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 4|Advent of Cyber 2024 - 4]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 5|Advent of Cyber 2024 - 5]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Advent of Cyber 2024/Advent of Cyber 2024 - 6|Advent of Cyber 2024 - 6]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Cursos/Python Introdutório/Loops|Loops]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Cursos/Python Introdutório/Imports|Imports]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Passive Reconnaissance|Passive Reconnaissance]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Active Reconnaissance|Active Reconnaissance]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Nmap Live Host Discovery|Nmap Live Host Discovery]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Nmap Basic Port Scans|Nmap Basic Port Scans]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Nmap Advanced Port Scans|Nmap Advanced Port Scans]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Nmap Post Port Scans|Nmap Post Port Scans]] — ficha de referência com seleção defensiva.
+- [[18 - Inteligência de ameaças e OSINT/Cursos/Reconn/Protocols and Servers|Protocols and Servers]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Red Team/Red Team Fundamentals|Red Team Fundamentals]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 1|Overflow 1]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 2|Overflow 2]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 3|Overflow 3]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 4|Overflow 4]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 5|Overflow 5]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 6|Overflow 6]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 7|Overflow 7]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 8|Overflow 8]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 9|Overflow 9]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/Overflow 10|Overflow 10]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Process - Nova base de dados|Penetration Testing Process]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Analyst|Security Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Engineer|Security Engineer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Malware Analyst|Malware Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Penetration Tester|Penetration Tester]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Red Teamer|Red Teamer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/DevSecOps and Cloud Security|DevSecOps and Cloud Security]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/00 - Introdução|Introdução]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/01 - Fundamentos do Linux|Linux Basics for Hackers - Capítulo 1]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/02 - Manipulação de Texto|Linux Basics for Hackers - Capítulo 2]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/03 - Analisando e Gerenciando Redes|Linux Basics for Hackers - Capítulo 3]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/04 - Adicionando e Removendo Software|Linux Basics for Hackers - Capítulo 4]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/11 - Sistema de Logs|Linux Basics for Hackers - Capítulo 11]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/12 - Usando e Abusando de Serviços|Linux Basics for Hackers - Capítulo 12]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/13 - Tornando-se Seguro e Anônimo|Linux Basics for Hackers - Capítulo 13]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/14 - Compreendendo e Inspecionando Redes Wireless|Linux Basics for Hackers - Capítulo 14]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/15 - Gerenciando o Kernel do Linux e Módulos de Kernel Carregáveis|Linux Basics for Hackers - Capítulo 15]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/17 - Fundamentos de Scripting em Python para Hackers|Linux Basics for Hackers - Capítulo 17]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/18 - Conclusão|Conclusão]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Cursos/Python Introdutório/Loops|Loops]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Cursos/Python Introdutório/Imports|Imports]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/OWASP Top 10|OWASP Top 10]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/OWASP Top 10/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures|Cryptographic Failures]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Material de Suporte II)|Cryptographic Failures (Material de Suporte II)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Desafio)|Cryptographic Failures (Desafio)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Injection|Injection]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Command Injection|Command Injection]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Insecure Design|Insecure Design]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Misconfiguration|Security Misconfiguration]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components|Vulnerable and Outdated Components]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Exploit|Vulnerable and Outdated Components - Exploit]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Lab|Vulnerable and Outdated Components - Lab]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Software and Data Integrity Failures|Software and Data Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Software Integrity Failures|Software Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Data Integrity Failures|Data Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Logging and Monitoring Failures|Security Logging and Monitoring Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Junior Security Analyst Intro|Junior Security Analyst Intro]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Pyramid of Pain|Pyramid of Pain]] — anexo pendente.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Cyber Kill Chain|Cyber Kill Chain]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Unified Kill Chain|Unified Kill Chain]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Diamond Model|Diamond Model]] — ficha de referência com seleção defensiva.
+- [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/MITRE|MITRE]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Engineer Intro|Security Engineer Intro]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]] — anexo pendente.
+- [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Introduction to Cryptography|Introduction to Cryptography]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Introduction to Security Engineering/Identity and Access Management|Identity and Access Management]] — anexo pendente.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/00 - Introdução|Introdução]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/01 - Fundamentos do Linux|Linux Basics for Hackers - Capítulo 1]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/02 - Manipulação de Texto|Linux Basics for Hackers - Capítulo 2]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/03 - Analisando e Gerenciando Redes|Linux Basics for Hackers - Capítulo 3]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/04 - Adicionando e Removendo Software|Linux Basics for Hackers - Capítulo 4]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/11 - Sistema de Logs|Linux Basics for Hackers - Capítulo 11]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/12 - Usando e Abusando de Serviços|Linux Basics for Hackers - Capítulo 12]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/13 - Tornando-se Seguro e Anônimo|Linux Basics for Hackers - Capítulo 13]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/14 - Compreendendo e Inspecionando Redes Wireless|Linux Basics for Hackers - Capítulo 14]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/15 - Gerenciando o Kernel do Linux e Módulos de Kernel Carregáveis|Linux Basics for Hackers - Capítulo 15]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/17 - Fundamentos de Scripting em Python para Hackers|Linux Basics for Hackers - Capítulo 17]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/18 - Conclusão|Conclusão]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/01 - Exercícios e respostas do capítulo 1|Linux Basics for Hackers - Capítulo 1]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/04 - Exercícios e respostas do capítulo 4|Linux Basics for Hackers - Capítulo 4]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/11 - Exercícios e respostas do capítulo 11|Linux Basics for Hackers - Capítulo 11]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/12 - Exercícios e respostas do capítulo 12|Linux Basics for Hackers - Capítulo 12]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/13 - Exercícios e respostas do capítulo 13|Linux Basics for Hackers - Capítulo 13]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/01 - Configurando o Seu Ambiente Python|Capítulo 1 - Configurando o Seu Ambiente Python]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/02 - Comunicando-se com a Rede|Capítulo 2 - Comunicando-se com a Rede]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/03 - Interagindo com a Rede|Capítulo 3 - Interagindo com a Rede]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/04 - Usando Scapy para Enviar Pacotes|Capítulo 4  - Usando Scapy para Enviar Pacotes]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/05 - Scrapping Websites com Python|Capítulo 5 - Scrapping Websites com Python]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/06 - Extensões para o Burp Suite|Capítulo 6 - Extensões para o Burp Suite]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/07 - Criando um Trojan Controlado pelo GitHub|Capítulo 7 - Criando um Trojan Controlado pelo GitHub]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/08 - Criando um Backdoor para Windows|Capítulo 8 - Criando um Backdoor para Windows]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/09 - Espionagem de Rede com Scapy|Capítulo 9 - Espionagem de Rede com Scapy]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/10 - Elevação de Privilégios no Windows|Capítulo 10 - Elevação de Privilégios no Windows]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/11 - Automatizando a Análise de Memória com o Volatility|Capítulo 11 - Automatizando a Análise de Memória com o Volatility]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/Black Hat Python/12 - Técnicas Avançadas de Persistência|Capítulo 12 - Técnicas Avançadas de Persistência]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/00 - A promessa de um Segundo Cérebro|A promessa de um Segundo Cérebro]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/01 - Onde tudo começou|Onde tudo começou]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/02 - O que é um Segundo Cérebro|O que é um Segundo Cérebro]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/03 - Como funciona o Segundo Cérebro|Como funciona o Segundo Cérebro]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/05 - Organizar - guarde para ter acionabilidade|Organizar  guarde para ter acionabilidade]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/06 - Destilar - encontre a essência|Destilar  encontre a essência]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/07 - Expressar - compartilhe seu trabalho|Expressar  compartilhe seu trabalho]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/08 - A arte da execução criativa|A arte da execução criativa]] — ficha de referência com seleção defensiva.
+- [[00 - Início e mapas/Livros/Second Brain/09 - Os hábitos essenciais dos organizadores digitais|Os hábitos essenciais dos organizadores digitais]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/01 - Pregame|Capítulo  Pregame]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/02 - Before the Snap|Capítulo  Before the Snap]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/03 - The Throw|Capítulo  The Throw]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/04 - The Drive|Capítulo  The Drive]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/05 - The Screen|Capítulo  The Screen]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/06 - The Onside Kick|Capítulo  The Onside Kick]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/07 - The Red Zone|Capítulo  The Red Zone]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/08 - Special Teams|Capítulo  Special Teams]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/09 - Two-Minute Drill|Capítulo  Two-Minute Drill]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/10 - The Touchdown|Capítulo  The Touchdown]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/01 - Exercícios do capítulo 1|The Hacker Playbook 3 - Capítulo 1]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/02 - Exercícios do capítulo 2|The Hacker Playbook 3 - Capítulo 2]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/03 - Exercícios do capítulo 3|The Hacker Playbook 3 - Capítulo 3]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/04 - Exercícios do capítulo 4|The Hacker Playbook 3 - Capítulo  4]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/05 - Exercícios do capítulo 5|The Hacker Playbook 3 - Capítulo  5]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/06 - Exercícios do capítulo 6|The Hacker Playbook 3 - Capítulo  6]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/07 - Exercícios do capítulo 7|The Hacker Playbook 3 - Capítulo  7]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/08 - Exercícios do capítulo 8|The Hacker Playbook 3 - Capítulo  8]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/09 - Exercícios do capítulo 9|The Hacker Playbook 3 - Capítulo  9]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/10 - Exercícios do capítulo 10|The Hacker Playbook 3 - Capítulo  10]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/00 - Introdução|Introdução]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/01 - Um Olhar no Novo Mundo da Engenharia Social Profissional|Um Olhar no Novo Mundo da Engenharia Social Profissional]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/02 - Você Vê o Que Eu Vejo|Você Vê o Que Eu Vejo]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/03 - Perfilando Pessoas Através da Comunicação|Perfilando Pessoas Através da Comunicação]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/04 - Tornando-se Quem Você Quiser Ser|Tornando-se Quem Você Quiser Ser]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/05 - Eu Sei Como Fazer Você Gostar de Mim|Eu Sei Como Fazer Você Gostar de Mim]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/06 - Sob Influência|Sob Influência]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/07 - Construindo Sua Obra|Construindo Sua Obra]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/08 - Eu Posso Ver o Que Você Não Disse|Eu Posso Ver o Que Você Não Disse]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/09 - Hackeando os Humanos|Hackeando os Humanos]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/10 - Você Tem um M.A.P.P|Você Tem um M.A.P.P]] — ficha de referência com seleção defensiva.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/11 - E Agora|E Agora]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/01 - Compare e contraste vários tipos de controles de segurança|Compare e contraste vários tipos de controles de segurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/02 - Resumo dos Conceitos Fundamentais de Segurança|Resumo dos Conceitos Fundamentais de Segurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/03 - Explique a Importância dos Processos de Gerenciamento de Mudanças e o Impacto na Segurança|Explique a Importância dos Processos de Gerenciamento de Mudanças e o Impacto na Segurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/04 - Explique a importância do uso de soluções criptográficas adequadas|Explique a importância do uso de soluções criptográficas adequadas]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/05 - Comparando e Contrastando Atores de Ameaça Comuns e Suas Motivações|Comparando e Contrastando Atores de Ameaça Comuns e Suas Motivações]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/06 - Compreendendo Vetores Comuns de Ameaças e Superfícies de Ataque|Compreendendo Vetores Comuns de Ameaças e Superfícies de Ataque]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/07 - Tipos de vulnerabilidades|Compreendendo Indicadores de Atividade Maliciosa]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/08 - Indicadores de atividade maliciosa|Compreendendo Indicadores de Atividade Maliciosa]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/09 - Compreendendo o Propósito das Técnicas de Mitigação Usadas para Proteger a Empresa|Compreendendo o Propósito das Técnicas de Mitigação Usadas para Proteger a Empresa]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/10 - Comparando e Contrastando Implicações de Segurança em Diferentes Modelos de Arquitetura|Comparando e Contrastando Implicações de Segurança em Diferentes Modelos de Arquitetura]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/11 - Compreendendo Métodos de Teste de Segurança e Avaliação de Vulnerabilidades|Compreendendo Métodos de Teste de Segurança e Avaliação de Vulnerabilidades]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/12 - Comparando e Contrastando Conceitos e Estratégias para Proteger Dados|Comparando e Contrastando Conceitos e Estratégias para Proteger Dados]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/13 - Compreendendo a Importância da Resiliência e Recuperação na Arquitetura de Segurança|Compreendendo a Importância da Resiliência e Recuperação na Arquitetura de Segurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/14 - Dado um cenário, aplique técnicas comuns de segurança aos recursos computacionais|Dado um cenário, aplique técnicas comuns de segurança aos recursos computacionais]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/15 - Compreendendo a Importância dos Processos de Resposta a Incidentes|Compreendendo a Importância dos Processos de Resposta a Incidentes]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/16 - Explicar várias atividades associadas ao gerenciamento de vulnerabilidades|Explicar várias atividades associadas ao gerenciamento de vulnerabilidades]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/17 - Explicação dos conceitos e ferramentas de alertas e monitoramento de segurança|Explicação dos conceitos e ferramentas de alertas e monitoramento de segurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/18 - Explicação das Capacidades para Fortalecer a Segurança Empresarial|Explicação das Capacidades para Fortalecer a Segurança Empresarial]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/19 - Implementação e Manutenção de Identidade e Gerenciamento de Acesso em Cenários|Implementação e Manutenção de Identidade e Gerenciamento de Acesso em Cenários]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/21 - Explicação de atividades apropriadas de resposta a incidentes|Explicação de atividades apropriadas de resposta a incidentes]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/23 - Resumo dos Elementos de Governança de Segurança Eficaz|Resumo dos Elementos de Governança de Segurança Eficaz]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/24 - Explicação dos Elementos do Processo de Gerenciamento de Riscos|Explicação dos Elementos do Processo de Gerenciamento de Riscos]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/25 - Explicação dos Processos Associados à Avaliação e Gestão de Riscos com Terceiros|Explicação dos Processos Associados à Avaliação e Gestão de Riscos com Terceiros]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/26 - Resumo dos Elementos de Conformidade de Segurança Eficaz|Resumo dos Elementos de Conformidade de Segurança Eficaz]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/27 - Explicação dos Tipos e Propósitos de Auditorias e Avaliações|Explicação dos Tipos e Propósitos de Auditorias e Avaliações]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/01 - Sua Senha Pode Ser Quebrada!|Sua Senha Pode Ser Quebrada!]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/07 - Pague ou Enfrente as Consequências!|Pague ou Enfrente as Consequências!]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/08 - Acredite em Tudo, Confie em Nada|Acredite em Tudo, Confie em Nada]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/12 - A Internet da Vigilância|A Internet da Vigilância]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/15 - O FBI Sempre Pega Seu Homem|O FBI Sempre Pega Seu Homem]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/16 - Dominando a Arte da Invisibilidade|Dominando a Arte da Invisibilidade]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/07 - Perguntas e respostas do capítulo 7|The Art of Invisibility - Capítulo 7]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/12 - Perguntas e respostas do capítulo 12|The Art of Invisibility - Capítulo 12]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/15 - Perguntas e respostas do capítulo 15|The Art of Invisibility - Capítulo 15]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/01 - Introdução ao Hacking Ético|Introdução ao Hacking Ético]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/02 - Desvendando a Mentalidade do Hacker|Desvendando a Mentalidade do Hacker]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/03 - Desenvolvendo seu Plano de Hacking Ético|Desenvolvendo seu Plano de Hacking Ético]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/04 - Metodologia de Hacking|Metodologia de Hacking]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/05 - Engenharia Social|Engenharia Social]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/06 - Segurança Física|Segurança Física]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/07 - Senhas|Senhas]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/08 - War Dialing|War Dialing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/09 - Infraestrutura de Rede|Infraestrutura de Rede]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/10 - Redes LANs sem Fio (WLANs)|Redes LANs sem Fio (WLANs)]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/11 - Windows|Windows]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/12 - Linux|Linux]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/13 - Novell NetWare|Novell NetWare]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/14 - Sistemas de Mensagem|Sistemas de Mensagem]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/15 - Aplicações Web|Aplicações Web]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/16 - Reportando seus Resultados|Reportando seus Resultados]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/17 - Corrigindo Falhas de Segurança|Corrigindo Falhas de Segurança]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/18 - Gerenciando Mudanças de Segurança|Gerenciando Mudanças de Segurança]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/19 - Dez Dicas para Conseguir o Apoio da Gerência|Dez Dicas para Conseguir o Apoio da Gerência]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/20 - Dez Erros Fatais|Dez Erros Fatais]] — ficha de referência com seleção defensiva.
+- [[11 - Segurança de dados e privacidade/Livros/Lei Geral de Proteção de Dados (LGPD) for Dummies/02 - Do Tratamento de Dados Pessoais|Do Tratamento de Dados Pessoais]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/00 - Estrutura de dados|Estrutura de dados]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/01 - Condicionais|Condicionais]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/02 - Loops|Loops]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/03 - Vetores|Vetores]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/04 - Matrizes|Matrizes]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/05 - Sub-rotinas|Sub-rotinas]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/06 - Strings|Strings]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/07 - Arquivos|Arquivos]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/08 - Ponteiros|Ponteiros]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/09 - Funções|Funções]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/01 - Exercícios do capítulo 1|C 4 Hackers - Capítulo 1]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/02 - Exercícios do capítulo 2|C 4 Hackers - Capítulo 2]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/03 - Exercícios do capítulo 3|C 4 Hackers - Capítulo 3]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/04 - Exercícios do capítulo 4|C 4 Hackers - Capítulo 4]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/05 - Exercícios do capítulo 5|C 4 Hackers - Capítulo 5]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/06 - Exercícios do capítulo 6|C 4 Hackers - Capítulo 6]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/07 - Exercícios do capítulo 7|C 4 Hackers - Capítulo 7]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/08 - Exercícios do capítulo 8|C 4 Hackers - Capítulo 8]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/09 - Exercícios do capítulo 9|C 4 Hackers - Capítulo 9]] — ficha de referência com seleção defensiva.
+- [[04 - Programação e automação/Livros/C 4 Hackers/10 - Desafios complementares|Desafios]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/02 - Identificação de Ameaças Cibernéticas|Identificação de Ameaças Cibernéticas]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/03 - Compreendendo Vulnerabilidades|Compreendendo Vulnerabilidades]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/13 - Tendências Emergentes em Ameaças Cibernéticas|Tendências Emergentes em Ameaças Cibernéticas]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/15 - Carreiras em Cibersegurança|Carreiras em Cibersegurança]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/02 - Exercícios do capítulo 2|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso! - Capítulo 2]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/03 - Exercícios do capítulo 3|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso! - Capítulo 3]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/09 - Exercícios do capítulo 9|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso! - Capítulo 9]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/13 - Exercícios do capítulo 13|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso! - Capítulo 13]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/15 - Exercícios do capítulo 15|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso! - Capítulo 15]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/01 - Big Data em Cibersegurança|Big Data em Cibersegurança]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/02 - Automação em Cibersegurança|Automação em Cibersegurança]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/03 - Análise de Dados em Cibersegurança|Análise de Dados em Cibersegurança]] — ficha de referência com seleção defensiva.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/04 - IA, Machine Learning e Estatística - Uma Taxonomia|IA, Machine Learning e Estatística - Uma Taxonomia]] — anexo pendente.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/05 - Problemas e Métodos de IA|Problemas e Métodos de IA]] — anexo pendente.
+- [[03 - Sistemas e endpoints/Livros/Black Hat Bash/00 - Introdução|Introdução]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Black Hat Bash/01 - Básico de Bash|Básico de Bash]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Black Hat Bash/02 - Controle de Fluxo e Processamento de Texto|Controle de Fluxo e Processamento de Texto]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/01 - O que é o Nmap|O que é o Nmap]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/02 - Instalando o Nmap|Instalando o Nmap]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/03 - Entendendo a Linha de Comando|Entendendo a Linha de Comando]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/04 - Tipos de Escaneamento|Tipos de Escaneamento]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/05 - Opções Avançadas de Escaneamento|Opções Avançadas de Escaneamento]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/06 - Bypass de Firewalls e IDS|Bypass de Firewalls e IDS]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/07 - Otimização de Performance|Otimização de Performance]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/08 - Scripts Nmap Scripting Engine (NSE)|Scripts Nmap Scripting Engine (NSE)]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/09 - Formatos de Saída|Formatos de Saída]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/10 - Reconhecimento e Enumeração|Reconhecimento e Enumeração]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/11 - Auditoria de Segurança|Auditoria de Segurança]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/12 - Monitoramento de Rede|Monitoramento de Rede]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/13 - Análise de Sistemas IoT|Análise de Sistemas IoT]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/14 - Uso do Nmap com Outras Ferramentas|Uso do Nmap com Outras Ferramentas]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/15 - Automação de Escaneamentos|Automação de Escaneamentos]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/16 - Nmap em Ambientes Empresariais|Nmap em Ambientes Empresariais]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/17 - Comandos Nmap de Referência|Comandos Nmap de Referência]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/18 - Recursos Adicionais|Recursos Adicionais]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/19 - FAQ do Nmap|FAQ do Nmap]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/20 - Conclusão|Conclusão]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/01 - Exercícios extras da parte 1|Nmap para Iniciantes - Parte 1]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/02 - Exercícios extras da parte 2|Nmap para Iniciantes - Parte 2]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/03 - Exercícios extras da parte 3|Nmap para Iniciantes - Parte 3]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/04 - Exercícios extras da parte 4|Nmap para Iniciantes - Parte 4]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/05 - Exercícios extras da parte 5|Nmap para Iniciantes - Parte 5]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/06 - Exercícios extras da parte 6|Nmap para Iniciantes - Parte 6]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Enumeration|Enumeration]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Introduction to NMAP|Introduction to NMAP]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Host Discovery|Host Discovery]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Host and Port Scanning|Host and Port Scanning]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Saving the Results|Saving the Results]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Service Enumeration|Service Enumeration]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Nmap Scripting Engine|Nmap Scripting Engine]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Performance|Performance]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Firewall and IDS IPS Evasion|Firewall and IDS IPS Evasion]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Introduction|Introduction]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Web Application Layout|Web Application Layout]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Front End vs. Back End|Front End vs. Back End]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/HTML|HTML]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Cascading Style Sheets (CSS)|Cascading Style Sheets (CSS)]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/JavaScript|JavaScript]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Sensitive Data Exposure|Sensitive Data Exposure]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/HTML Injection|HTML Injection]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Cross-Site Scripting (XSS)|Cross-Site Scripting (XSS)]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Cross-Site Request Forgery (CSRF)|Cross-Site Request Forgery (CSRF)]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Back End Servers|Back End Servers]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Web Servers|Web Servers]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Databases|Databases]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Development Frameworks & APIs|Development Frameworks & APIs]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Common Web Vulnerabilities|Common Web Vulnerabilities]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/Public Vulnerabilities|Public Vulnerabilities]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Intro to Web Proxies|Intro to Web Proxies]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Setting Up|Setting Up]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Proxy Setup|Proxy Setup]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Intercepting Web Request|Intercepting Web Request]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Intercepting Respones|Intercepting Respones]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Automatic Modification|Automatic Modification]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Repeating Requests|Repeating Requests]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Encoding Decoding|Encoding Decoding]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Proxying Tools|Proxying Tools]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Burp Intruder|Burp Intruder]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/ZAP Fuzzer|ZAP Fuzzer]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Burp Scanner|Burp Scanner]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/ZAP Scanner|ZAP Scanner]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Using Web Proxies/Extensions|Extensions]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Introduction|Introduction]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/WHOIS|WHOIS]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Utilising WH|Utilising WH]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/DNS|DNS]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Digging DNS|Digging DNS]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Subdomains|Subdomains]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Subdomains Bruteforcing|Subdomains Bruteforcing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/DNS Zone Transfers|DNS Zone Transfers]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Virtual Hosts|Virtual Hosts]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Certificate Transparency Logs|Certificate Transparency Logs]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Fingerprinting|Fingerprinting]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Crawling|Crawling]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Robots.txt|Robots.txt]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Well-Known URLs|Well-Known URLs]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Creepy Crawlies|Creepy Crawlies]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Search Engine Discovery|Search Engine Discovery]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Web Archives|Web Archives]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Automating Recon|Automating Recon]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Introduction|Introduction]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Web Fuzzing|Web Fuzzing]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Directory Fuzzing|Directory Fuzzing]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Page Fuzzing|Page Fuzzing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Recursive Fuzzing|Recursive Fuzzing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/DNS Records|DNS Records]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Sub-domain Fuzzing|Sub-domain Fuzzing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Vhost Fuzzing|Vhost Fuzzing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Filtering Results|Filtering Results]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Parameter Fuzzing - GET|Parameter Fuzzing - GET]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Parameter Fuzzing - POST|Parameter Fuzzing - POST]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/Value Fuzzing|Value Fuzzing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Introduction|Introduction]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Source Code|Source Code]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Code Obfuscation|Code Obfuscation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Basic Obfuscation|Basic Obfuscation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Advanced Obfuscation|Advanced Obfuscation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Deobfuscation|Deobfuscation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Code Analysis|Code Analysis]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/HTTP Requests|HTTP Requests]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Decoding|Decoding]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/Summary|Summary]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Introduction|Introduction]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Stored XSS|Stored XSS]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Reflected XSS|Reflected XSS]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/DOM XSS|DOM XSS]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/XSS Discovery|XSS Discovery]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Defacing|Defacing]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Phishing|Phishing]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Session Hijacking|Session Hijacking]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/XSS Prevention|XSS Prevention]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Introduction|Introduction]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Intro to Databases|Intro to Databases]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Types of Databases|Types of Databases]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Intro to MySQL|Intro to MySQL]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/SQL Statements|SQL Statements]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Query Results|Query Results]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/SQL Operators|SQL Operators]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Intro to SQL Injections|Intro to SQL Injections]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Subverting Query Logic|Subverting Query Logic]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Using Comments|Using Comments]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Union Clause|Union Clause]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Union Injection|Union Injection]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Database Enumeration|Database Enumeration]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Reading Files|Reading Files]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Writing Files|Writing Files]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Mitigating SQL Injection|Mitigating SQL Injection]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/SQLMap Overview|SQLMap Overview]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Getting Started with SQLMap|Getting Started with SQLMap]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/SQLMap Output Description|SQLMap Output Description]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Running SQLMap on an HTTP Request|Running SQLMap on an HTTP Request]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Handling SQLMap Errors|Handling SQLMap Errors]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Attack Tuning|Attack Tuning]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Database Enumeration|Database Enumeration]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Advanced Database Enumeration|Advanced Database Enumeration]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Bypassing Web Application Protections|Bypassing Web Application Protections]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/OS Exploitation|OS Exploitation]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Intro to Command Injections|Intro to Command Injections]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Detection|Detection]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Injecting Commands|Injecting Commands]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Other Injection Operators|Other Injection Operators]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Identifying Filters|Identifying Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Bypassing Space Filters|Bypassing Space Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Bypassing Other Blacklisted Characters|Bypassing Other Blacklisted Characters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Bypassing Blacklisted Commands|Bypassing Blacklisted Commands]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Advanced Command Obfuscation|Advanced Command Obfuscation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Evasion Tools|Evasion Tools]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Command Injections/Command Injection Prevention|Command Injection Prevention]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Intro to File Upload Attacks|Intro to File Upload Attacks]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Absent Validation|Absent Validation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Upload Exploitation|Upload Exploitation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Client-Side Validation|Client-Side Validation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Blacklist Filters|Blacklist Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Whitelist Filters|Whitelist Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Type Filters|Type Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Limited File Uploads|Limited File Uploads]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Other Upload Attacks|Other Upload Attacks]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Upload Attacks/Preventing File Upload Vulnerabilities|Preventing File Upload Vulnerabilities]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Introduction to Server-side Attacks|Introduction to Server-side Attacks]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Introduction to SSRF|Introduction to SSRF]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Identifying SSRF|Identifying SSRF]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting SSRF|Exploiting SSRF]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Blind SSRF|Blind SSRF]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Preventing SSRF|Preventing SSRF]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Template Engines|Template Engines]] — ficha de referência com seleção defensiva.
+- Introduction to SSTI — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Identifying SSTI|Identifying SSTI]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting SSTI - Jinja2|Exploiting SSTI - Jinja2]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting SSTI - Twig|Exploiting SSTI - Twig]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/SSTI Tools of the Trade & Preventing SSTI|SSTI Tools of the Trade & Preventing SSTI]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Introduction to SSI Injection|Introduction to SSI Injection]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting SSI Injection|Exploiting SSI Injection]] — anexo pendente.
+- Preventing SSI Injection — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Intro to XSLT Injection|Intro to XSLT Injection]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting XSLT Injection|Exploiting XSLT Injection]] — anexo pendente.
+- Preventing XSLT Injection — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Introduction to Brute Forcing|Introduction to Brute Forcing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Password Attacks|Password Attacks]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Default Passwords|Default Passwords]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Username Brute Force|Username Brute Force]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Hydra Modules|Hydra Modules]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Determine Login Parameters|Determine Login Parameters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Login Form Attacks|Login Form Attacks]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Personalized Wordlists|Personalized Wordlists]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Service Authentication Brute Forcing|Service Authentication Brute Forcing]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/What is Authentication|What is Authentication]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Attacks on Authentication|Attacks on Authentication]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Enumerating Users|Enumerating Users]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Brute-Forcing Passwords|Brute-Forcing Passwords]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Brute-Forcing Password Reset Tokens|Brute-Forcing Password Reset Tokens]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Brute-Forcing 2FA Codes|Brute-Forcing 2FA Codes]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Weak Brute-Force Protection|Weak Brute-Force Protection]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Default Credentials|Default Credentials]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Vulnerable Password Reset|Vulnerable Password Reset]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Authentication Bypass via Direct Access|Authentication Bypass via Direct Access]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Authentication Bypass via Parameter Modification|Authentication Bypass via Parameter Modification]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Attacking Session Tokens|Attacking Session Tokens]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Further Session Attacks|Further Session Attacks]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Introduction to Web Attacks|Introduction to Web Attacks]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Intro to HTTP Verb Tampering|Intro to HTTP Verb Tampering]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Bypassing Basic Authentication|Bypassing Basic Authentication]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Bypassing Security Filters|Bypassing Security Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Verb Tampering Prevention|Verb Tampering Prevention]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Intro to IDOR|Intro to IDOR]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Identifying IDORs|Identifying IDORs]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Mass IDOR Enumeration|Mass IDOR Enumeration]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Bypassing Encoded References|Bypassing Encoded References]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/IDOR in Insecure APIs|IDOR in Insecure APIs]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Chaining IDOR Vulnerabilities|Chaining IDOR Vulnerabilities]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/IDOR Prevention|IDOR Prevention]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Intro to XXE|Intro to XXE]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Local File Disclosure|Local File Disclosure]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Advanced File Disclosure|Advanced File Disclosure]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Blind Data Exfiltration|Blind Data Exfiltration]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/XXE Prevention|XXE Prevention]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Introduction to File Inclusion|Introduction to File Inclusion]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Local File Inclusion (LFI)|Local File Inclusion (LFI)]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Basic Bypasses|Basic Bypasses]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/PHP Filters|PHP Filters]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/PHP Wrappers|PHP Wrappers]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Remote File Inclusion (RFI)|Remote File Inclusion (RFI)]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/LFI and File Uploads|LFI and File Uploads]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Log Poisoning|Log Poisoning]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/Automated Scanning|Automated Scanning]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/File Inclusion/File Inclusion Prevention|File Inclusion Prevention]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Session Security/Introduction to Sessions|Introduction to Sessions]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Session Security/Session Hijacking|Session Hijacking]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Session Security/Session Fixation|Session Fixation]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Session Security/Obtaining Session Identifiers without User Interaction|Obtaining Session Identifiers without User Interaction]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Respostas sobre Controle de Acesso Quebrado|Respostas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- Vulnerabilities 101 — ficha de referência com seleção defensiva.
+- Exploit Vulnerabilities — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/A Área de Trabalho do Windows|A Área de Trabalho do Windows]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/O Sistema de Arquivos NTFS|O Sistema de Arquivos NTFS]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/A Pasta do Windows Estrutura e Importância|A Pasta do Windows  Estrutura e Importância]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Gerenciador de Tarefas|Gerenciador de Tarefas]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Carreiras em Cibersegurança|Carreiras em Cibersegurança]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/OWASP Top 10|OWASP Top 10]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Broken Access Control|Broken Access Control]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures|Cryptographic Failures]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Cryptographic Failures (Material de Suporte I)|Cryptographic Failures (Material de Suporte I)]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Material de Suporte II)|Cryptographic Failures (Material de Suporte II)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Cryptographic Failures (Desafio)|Cryptographic Failures (Desafio)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Injection|Injection]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Command Injection|Command Injection]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Insecure Design|Insecure Design]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Misconfiguration|Security Misconfiguration]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components|Vulnerable and Outdated Components]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Exploit|Vulnerable and Outdated Components - Exploit]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Vulnerable and Outdated Components - Lab|Vulnerable and Outdated Components - Lab]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Software and Data Integrity Failures|Software and Data Integrity Failures]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Software Integrity Failures|Software Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Data Integrity Failures|Data Integrity Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Security Logging and Monitoring Failures|Security Logging and Monitoring Failures]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/O que é OWASP top 10|O que é OWASP top 10]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Controle de Acesso Quebrado|Perguntas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas|Perguntas sobre Falhas Criptográficas]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas e Bancos de Dados|Perguntas sobre Falhas Criptográficas e Bancos de Dados]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/O que é OWASP top 10|O que é OWASP top 10]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Controle de Acesso Quebrado|Perguntas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Referências sobre Controle de Acesso Quebrado e OWASP Top 10|Referências sobre Controle de Acesso Quebrado e OWASP Top 10]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas|Perguntas sobre Falhas Criptográficas]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre Falhas Criptográficas e Bancos de Dados|Perguntas sobre Falhas Criptográficas e Bancos de Dados]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Introduction to the Penetration Tester Path|Introduction to the Penetration Tester Path]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Academy Modules Layout|Academy Modules Layout]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Academy Exercises & Questions|Academy Exercises & Questions]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Overview|Penetration Testing Overview]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Law and Regulations|Law and Regulations]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Process|Penetration Testing Process]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Pre-Engagement|Pre-Engagement]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Information Gathering|Information Gathering]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Vulnerability Assessment|Vulnerability Assessment]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Exploitaition|Exploitaition]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Post-Exploitaition|Post-Exploitaition]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Lateral Movement|Lateral Movement]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Proof-of-Concept|Proof-of-Concept]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Post-Engagement|Post-Engagement]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Pratice|Pratice]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Infosec Overview|Infosec Overview]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Getting Started with a Pentest Distro|Getting Started with a Pentest Distro]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Staying Organized|Staying Organized]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Connecting Using VPN|Connecting Using VPN]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Common Terms|Common Terms]] — ficha de referência com seleção defensiva.
+- [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Basic Tools|Basic Tools]] — anexo pendente.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Respostas sobre Controle de Acesso Quebrado|Respostas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/Web Application Pentesting/Enumeration & Brute Force|Enumeration & Brute Force]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Analyst|Security Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Engineer|Security Engineer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Malware Analyst|Malware Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Penetration Tester|Penetration Tester]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Red Teamer|Red Teamer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/DevSecOps and Cloud Security|DevSecOps and Cloud Security]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Respostas sobre Controle de Acesso Quebrado|Respostas sobre Controle de Acesso Quebrado]] — ficha de referência com seleção defensiva.
+- Cybersecurity Foundations I — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Cursos/OverTheWire/Bandit|Bandit]] — ficha de referência com seleção defensiva.
+- [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/00 - Curso - Buffer Overflow|Buffer Overflow]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Geral/Wireshark The Basics|Wireshark  The Basics]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/00 - Curso - 30 Dias de CyberSec|30 Dias de CyberSec]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - B|Glossário - B]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - C|Glossário - C]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - D|Glossário - D]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - G|Glossário - G]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - H|Glossário - H]] — ficha de referência com seleção defensiva.
+- Glossário - K — ficha de referência com seleção defensiva.
+- Glossário - L — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - M|Glossário - M]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - N|Glossário - N]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - O|Glossário - O]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - R|Glossário - R]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - S|Glossário - S]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Glossário/Glossário - V|Glossário - V]] — ficha de referência com seleção defensiva.
+- Glossário - X — ficha de referência com seleção defensiva.
+- Glossário - Z — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Analyst|Security Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Security Engineer|Security Engineer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Malware Analyst|Malware Analyst]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Penetration Tester|Penetration Tester]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Red Teamer|Red Teamer]] — ficha de referência com seleção defensiva.
+- [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/DevSecOps and Cloud Security|DevSecOps and Cloud Security]] — ficha de referência com seleção defensiva.
+- [[03 - Sistemas e endpoints/Livros/Linux Basics for Hackers/00 - Índice - Linux Basics for Hackers|Linux Basics for Hackers]] — anexo pendente.
+- [[04 - Programação e automação/Livros/Black Hat Python/00 - Índice - Black Hat Python|Black Hat Python]] — anexo pendente.
+- [[00 - Início e mapas/Livros/Second Brain/00 - Índice - Second Brain|Second Brain]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Livros/The Hacker Playbook 3/00 - Índice - The Hacker Playbook 3|The Hacker Playbook 3]] — anexo pendente.
+- [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/00 - Índice - Social Engineering - The Science of Human Hacking|Social Engineering - The Science of Human Hacking]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/00 - Índice - CompTIA Security+ SY0-701 Cert Guide|CompTIA Security+ SY0-701 Cert Guide]] — anexo pendente.
+- [[11 - Segurança de dados e privacidade/Livros/The Art of Invisibility/00 - Índice - The Art of Invisibility|The Art of Invisibility]] — anexo pendente.
+- Hacking for Dummies — anexo pendente.
+- [[11 - Segurança de dados e privacidade/Livros/Lei Geral de Proteção de Dados (LGPD) for Dummies/00 - Índice - Lei Geral de Proteção de Dados (LGPD) for Dummies|Lei Geral de Proteção de Dados (LGPD) for Dummies]] — anexo pendente.
+- [[04 - Programação e automação/Livros/C 4 Hackers/00 - Índice - C 4 Hackers|C 4 Hackers]] — anexo pendente.
+- [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/00 - Índice - Cibersegurança Para Leigos|Cibersegurança Para Leigos  Os Primeiros Passos Para o Sucesso!]] — anexo pendente.
+- [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/00 - Índice - Inteligência Artificial para Cibersegurança|Inteligência Artificial para Cibersegurança]] — anexo pendente.
+- [[03 - Sistemas e endpoints/Livros/Black Hat Bash/00 - Índice - Black Hat Bash|Black Hat Bash]] — anexo pendente.
+- [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/00 - Índice - Nmap para Iniciantes|Nmap para Iniciantes]] — anexo pendente.
+
+## Verificação
+
+Consulte Auditoria de navegação. O MCP de arquivos foi registrado como `gds-obsidian` e a nota Comece aqui foi criada e relida por esse servidor. Notas de origem usam o idioma do autor. Índices, roteiros e notas editoriais estão em português.

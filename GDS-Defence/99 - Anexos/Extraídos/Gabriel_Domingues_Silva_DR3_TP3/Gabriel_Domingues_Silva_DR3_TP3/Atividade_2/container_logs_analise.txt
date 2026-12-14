@@ -1,0 +1,559 @@
+Container logs analise
+======================
+
+Fundamentos da análise de logs
+
+Os registros produzidos por containers constituem artefatos fundamentais para a investigação de aplicações distribuídas.
+
+Esses registros podem representar eventos relacionados ao funcionamento das aplicações, erros operacionais, requisições recebidas, alterações administrativas e comportamentos potencialmente suspeitos.
+
+Em ambientes Docker, destacam-se três fontes principais:
+
+1.  Saída padrão da aplicação, denominada stdout;
+
+2.  Saída de erro padrão, denominada stderr;
+
+3.  Registros administrativos produzidos pelo Docker Engine e pelo runtime.
+
+  Fonte            Conteúdo                                    Relevância forense
+  ---------------- ------------------------------------------- ----------------------------------------------
+  stdout           Eventos operacionais da aplicação           Reconstrução de atividades legítimas
+  stderr           Erros e alertas produzidos pela aplicação   Identificação de falhas e eventos relevantes
+  Docker Events    Eventos administrativos                     Criação, execução e alterações de containers
+  Docker Inspect   Configuração e estado do container          Identificação de recursos e privilégios
+  Runtime Logs     Eventos internos da plataforma              Diagnóstico de falhas operacionais
+
+  : Principais fontes de registros em containers.
+
+Identificação do mecanismo de logging
+
+A identificação do driver de logging deverá ser realizada mediante:
+
+    docker info --format '{{.LoggingDriver}}'
+
+    docker inspect forensic-server \
+      --format '{{json .HostConfig.LogConfig}}'
+
+    docker inspect forensic-server \
+      --format '{{.LogPath}}'
+
+O ambiente experimental utiliza explicitamente o driver json-file.
+
+Esse driver armazena registros associados à saída padrão e à saída de erro em uma estrutura JSON.
+
+Aquisição de stdout e stderr
+
+Os registros deverão ser exportados separadamente.
+
+    docker logs \
+      --timestamps \
+      forensic-server \
+      > ../Evidencias/container_stdout.log \
+      2> ../Evidencias/container_stderr.log
+
+A separação pressupõe que o container não tenha sido configurado com um terminal TTY que combine os fluxos.
+
+A preservação complementar dos registros originais do driver de logging permite manter informações relacionadas à origem de cada evento.
+
+    LOG_PATH=$(docker inspect \
+      --format '{{.LogPath}}' \
+      forensic-server)
+
+    sudo cp "$LOG_PATH" \
+      ../Evidencias/container_runtime_raw.jsonl
+
+O acesso direto ao caminho de armazenamento pressupõe um host Linux com acesso ao sistema de arquivos do Docker Engine.
+
+Em ambientes Docker Desktop, esse caminho pode estar localizado na máquina virtual responsável pela execução do runtime.
+
+A aquisição de um arquivo de log ativo deverá considerar a possibilidade de alterações concorrentes e rotação durante o procedimento.
+
+Representação de um registro legítimo
+
+    {
+      "timestamp": "2026-12-01T15:00:10Z",
+      "source_ip": "10.20.0.10",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "request_id": "REQ-001",
+      "severity": "INFO"
+    }
+
+O registro representa uma consulta legítima destinada à verificação de disponibilidade do serviço.
+
+Representação de um evento suspeito
+
+    {
+      "timestamp": "2026-12-01T15:00:14Z",
+      "source_ip": "10.20.0.10",
+      "method": "GET",
+      "path": "/admin",
+      "status": 403,
+      "request_id": "REQ-005",
+      "severity": "WARNING"
+    }
+
+O evento representa uma tentativa de acesso a um recurso administrativo protegido.
+
+A resposta HTTP 403 indica que o servidor recusou a operação solicitada.
+
+Entretanto, a identificação de uma tentativa de acesso negado não permite concluir isoladamente que houve exploração de vulnerabilidades ou comprometimento da aplicação.
+
+Identificação de padrões temporais
+
+A repetição de consultas a recursos protegidos pode representar um comportamento de interesse para a investigação.
+
+Foi definido o seguinte conjunto de eventos sintéticos.
+
+  Hora UTC   Identificador   Recurso            HTTP
+  ---------- --------------- ----------------- ------
+  15:00:10   REQ-001         /health            200
+  15:00:11   REQ-002         /api/status        200
+  15:00:12   REQ-003         /api/data          200
+  15:00:13   REQ-004         /api/data          200
+  15:00:14   REQ-005         /admin             403
+  15:00:15   REQ-006         /admin             403
+  15:00:16   REQ-007         /api/restricted    403
+  15:00:17   REQ-008         /unknown           404
+  15:00:18   REQ-009         /api/status        200
+  15:00:19   REQ-010         /health            200
+
+  : Linha temporal sintética dos eventos de aplicação.
+
+A sequência permite identificar três tentativas consecutivas de acesso a recursos protegidos, seguidas de uma consulta a um recurso inexistente.
+
+Esse comportamento é compatível com uma hipótese de reconhecimento de recursos de aplicação.
+
+No contexto experimental, entretanto, os eventos foram intencionalmente definidos para validar os mecanismos de investigação.
+
+Processamento automatizado dos registros
+
+Para facilitar a análise, foi especificado um script Python destinado ao processamento dos registros estruturados.
+
+analisar_logs.py
+
+    import json
+
+    from collections import Counter, defaultdict
+    from datetime import datetime
+    from pathlib import Path
+
+
+    BASE = Path("../Evidencias")
+
+    FILES = [
+        BASE / "container_stdout.log",
+        BASE / "container_stderr.log"
+    ]
+
+    events = []
+    invalid = 0
+
+
+    for file in FILES:
+
+        with file.open(
+            encoding="utf-8"
+        ) as stream:
+
+            for line in stream:
+
+                start = line.find("{")
+
+                if start < 0:
+                    invalid += 1
+                    continue
+
+                try:
+
+                    event = json.loads(
+                        line[start:]
+                    )
+
+                    event["log_source"] = file.name
+
+                    events.append(event)
+
+                except json.JSONDecodeError:
+
+                    invalid += 1
+
+
+    events.sort(
+        key=lambda e: e["timestamp"]
+    )
+
+
+    status_count = Counter(
+        event["status"]
+        for event in events
+    )
+
+
+    source_count = Counter(
+        event["source_ip"]
+        for event in events
+    )
+
+
+    denied = defaultdict(list)
+
+
+    for event in events:
+
+        if event["status"] == 403:
+
+            denied[event["source_ip"]].append(
+                event
+            )
+
+
+    alerts = []
+
+
+    for source, attempts in denied.items():
+
+        for index, current in enumerate(attempts):
+
+            now = datetime.fromisoformat(
+                current["timestamp"].replace(
+                    "Z", "+00:00"
+                )
+            )
+
+            window = []
+
+            for previous in attempts[:index + 1]:
+
+                before = datetime.fromisoformat(
+                    previous["timestamp"].replace(
+                        "Z", "+00:00"
+                    )
+                )
+
+                elapsed = (
+                    now - before
+                ).total_seconds()
+
+                if 0 <= elapsed <= 10:
+
+                    window.append(previous)
+
+            if len(window) >= 3:
+
+                alerts.append({
+                    "source_ip": source,
+
+                    "classification":
+                        "repeated_denied_access",
+
+                    "window_seconds": 10,
+
+                    "attempts": len(window),
+
+                    "request_ids": [
+                        item["request_id"]
+                        for item in window
+                    ]
+                })
+
+
+    report = {
+        "total_events": len(events),
+
+        "invalid_lines": invalid,
+
+        "http_status": dict(status_count),
+
+        "source_addresses": dict(source_count),
+
+        "alerts": alerts
+    }
+
+
+    print(
+        json.dumps(
+            report,
+            indent=2,
+            ensure_ascii=False
+        )
+    )
+
+O script realiza as seguintes operações:
+
+1.  Leitura dos registros stdout e stderr;
+
+2.  Identificação das estruturas JSON;
+
+3.  Preservação da identificação da fonte;
+
+4.  Ordenação cronológica dos eventos;
+
+5.  Contabilização dos códigos HTTP;
+
+6.  Agrupamento por endereço IP;
+
+7.  Identificação de respostas HTTP 403;
+
+8.  Avaliação de janelas temporais;
+
+9.  Geração de alertas estruturados.
+
+O critério experimental considera três ou mais respostas HTTP 403 provenientes do mesmo endereço IP dentro de uma janela de dez segundos.
+
+Esse limiar foi definido exclusivamente para a validação do laboratório, devendo ser ajustado conforme o comportamento normal de ambientes reais.
+
+Resultado sintético da análise automatizada
+
+    {
+      "total_events": 10,
+
+      "invalid_lines": 0,
+
+      "http_status": {
+        "200": 6,
+        "403": 3,
+        "404": 1
+      },
+
+      "source_addresses": {
+        "10.20.0.10": 10
+      },
+
+      "alerts": [
+        {
+          "source_ip": "10.20.0.10",
+
+          "classification":
+            "repeated_denied_access",
+
+          "window_seconds": 10,
+
+          "attempts": 3,
+
+          "request_ids": [
+            "REQ-005",
+            "REQ-006",
+            "REQ-007"
+          ]
+        }
+      ]
+    }
+
+O resultado representa a saída esperada do processamento dos dez eventos experimentais, considerando que os arquivos de entrada contenham exclusivamente os registros correspondentes à janela de aquisição.
+
+Correlação entre logs e evidências PCAP
+
+A correlação entre registros de aplicação e evidências de rede permite verificar a consistência das informações observadas em diferentes fontes.
+
+Os principais elementos de correlação são:
+
+-   Endereço IP de origem;
+
+-   Endereço IP de destino;
+
+-   Porta de origem;
+
+-   Porta de destino;
+
+-   Timestamp;
+
+-   Método HTTP;
+
+-   Recurso solicitado;
+
+-   Código de resposta;
+
+-   Identificador da requisição.
+
+Arquivo PCAP
+IP, porta, timestamp e conteúdo HTTP
+↓
+Identificação do fluxo TCP
+↓
+Extração da requisição HTTP
+↓
+Identificação do X-Request-ID
+↓
+Correlação com stdout e stderr
+↓
+Validação do recurso e código de resposta
+↓
+Reconstrução cronológica
+
+A presença do cabeçalho X-Request-ID permite reduzir ambiguidades relacionadas à associação de eventos temporalmente próximos.
+
+Para visualizar os cabeçalhos HTTP:
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.request" \
+      -V
+
+A inspeção do conteúdo deverá permitir a identificação dos cabeçalhos experimentais associados às requisições.
+
+Matriz de correlação
+
+  Evento    Recurso            HTTP  Fonte complementar
+  --------- ----------------- ------ --------------------
+  REQ-001   /health            200   stdout
+  REQ-002   /api/status        200   stdout
+  REQ-003   /api/data          200   stdout
+  REQ-004   /api/data          200   stdout
+  REQ-005   /admin             403   stderr
+  REQ-006   /admin             403   stderr
+  REQ-007   /api/restricted    403   stderr
+  REQ-008   /unknown           404   stdout
+  REQ-009   /api/status        200   stdout
+  REQ-010   /health            200   stdout
+
+  : Matriz experimental de correlação entre PCAP e logs.
+
+A taxa de correlação poderá ser calculada mediante:
+
+T_correlacao = (N_correlacionados) / (N_esperados) × 100
+
+Considerando o cenário de referência:
+
+T_correlacao = (10) / (10)× 100 = 100%
+
+O valor representa a meta de correlação estabelecida para o laboratório, devendo ser confirmado após a aquisição efetiva das evidências.
+
+Aquisição de eventos administrativos Docker
+
+Os eventos administrativos podem ser coletados mediante o comando docker events.
+
+    docker events \
+      --since "2026-12-01T14:55:00Z" \
+      --until "2026-12-01T15:10:00Z" \
+      --format '{{json .}}' \
+      > ../Evidencias/docker_events.jsonl
+
+O intervalo deverá ser substituído pela janela temporal efetivamente utilizada na execução.
+
+Entre os eventos relevantes encontram-se:
+
+  Evento        Significado
+  ------------- -------------------------------------
+  create        Criação de container
+  start         Inicialização do container
+  stop          Interrupção do container
+  die           Encerramento do processo principal
+  exec_create   Criação de uma execução adicional
+  exec_start    Inicialização de execução adicional
+  exec_die      Encerramento de execução adicional
+  connect       Associação a uma rede
+  disconnect    Remoção de associação de rede
+  destroy       Exclusão do container
+
+  : Eventos administrativos relevantes do Docker.
+
+A coleta deverá ocorrer preferencialmente durante o experimento, uma vez que o histórico de eventos disponibilizado pelo Docker Engine possui limitações.
+
+Aquisição de metadados e alterações
+
+Os metadados deverão ser preservados mediante:
+
+    docker inspect forensic-server \
+      > ../Evidencias/docker_inspect.json
+
+    docker inspect forensic-client \
+      > ../Evidencias/docker_client_inspect.json
+
+    docker network inspect cloud-native \
+      > ../Evidencias/docker_network.json
+
+    docker diff forensic-server \
+      > ../Evidencias/docker_filesystem_diff.txt
+
+    docker image inspect forensic-cloud-native:tp3 \
+      > ../Evidencias/docker_image_metadata.json
+
+A análise deverá considerar a possibilidade de existência de informações sensíveis nos metadados, incluindo variáveis de ambiente e configurações de aplicações.
+
+Análise de logs Kubernetes
+
+No Kubernetes, os registros de containers podem ser consultados mediante o comando kubectl logs.
+
+    kubectl logs \
+      -n forensic-lab \
+      forensic-server \
+      --timestamps \
+      > ../Evidencias/kubernetes_logs.txt
+
+Caso o container tenha sido reiniciado, os registros da execução anterior poderão estar disponíveis mediante:
+
+    kubectl logs \
+      -n forensic-lab \
+      forensic-server \
+      --previous \
+      --timestamps
+
+A disponibilidade desses registros depende da existência de uma execução anterior e das políticas de retenção do runtime.
+
+O comando convencional kubectl logs não deve ser interpretado como garantia de separação entre stdout e stderr.
+
+Quando necessária, essa distinção deverá considerar os registros originais do runtime e suas permissões de acesso.
+
+Formato de logs do Container Runtime Interface
+
+Os registros de containers em ambientes Kubernetes podem ser armazenados conforme o formato CRI.
+
+Uma representação conceitual encontra-se a seguir:
+
+    2026-12-01T15:00:10Z stdout F {"status":200}
+    2026-12-01T15:00:14Z stderr F {"status":403}
+
+Os componentes representam:
+
+-   Timestamp do evento;
+
+-   Identificação do fluxo stdout ou stderr;
+
+-   Indicador de registro completo ou parcial;
+
+-   Conteúdo produzido pela aplicação.
+
+Em ambientes Linux, os registros podem estar associados a diretórios como:
+
+    /var/log/pods/
+
+    /var/log/containers/
+
+A identificação dos caminhos efetivos deverá considerar a configuração do Kubelet e do runtime.
+
+Classificação dos eventos investigados
+
+  Evento                     Classificação            Interpretação
+  -------------------------- ------------------------ ---------------------------------------------
+  Consulta /health           Informativo              Verificação de disponibilidade
+  Consulta /api/status       Informativo              Consulta operacional
+  Consulta /api/data         Informativo              Acesso a dados experimentais
+  Consulta /admin            Atenção                  Tentativa de acesso administrativo negada
+  Consulta /api/restricted   Atenção                  Tentativa de acesso a recurso protegido
+  Consulta /unknown          Informativo ou atenção   Possível erro ou reconhecimento de recursos
+  Três respostas 403         Alerta experimental      Padrão de acessos negados consecutivos
+
+  : Classificação dos eventos observados no cenário.
+
+Hipóteses investigativas
+
+A sequência de eventos permite estabelecer diferentes hipóteses:
+
+1.  Tentativas legítimas realizadas por um usuário sem privilégios administrativos;
+
+2.  Erro de configuração de uma aplicação cliente;
+
+3.  Execução de testes automatizados;
+
+4.  Reconhecimento de recursos de aplicação;
+
+5.  Tentativas de acesso a funcionalidades restritas.
+
+A diferenciação entre essas hipóteses exige evidências complementares, incluindo contexto administrativo, identidade do usuário, histórico de atividades e características da aplicação.
+
+No cenário experimental, os eventos correspondem à execução controlada do gerador de tráfego.
+
+Não foram estabelecidas evidências de exploração bem-sucedida, alteração indevida de arquivos ou exfiltração de informações.

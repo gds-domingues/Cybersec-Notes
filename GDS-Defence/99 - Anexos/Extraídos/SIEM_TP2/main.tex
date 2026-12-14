@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+% Recursos úteis realmente usados no texto
+\usepackage{hyperref}   % links
+\usepackage{graphicx}   % imagens
+\usepackage{longtable}  % tabelas longas
+\usepackage{booktabs}   % \toprule etc
+\usepackage{listings}   % código
+\usepackage{tikz}       % diagramas
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Gestão de Vulnerabilidades com HIDS e SIEM \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Maciel}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Resumo}
+Este relatório mostra a configuração de envio de alertas do Wazuh para o Shuffle e a lógica básica de classificação automática (Alto, Médio, Baixo).
+
+\section{Configuração}
+No Wazuh (\texttt{ossec.conf}), adicionou-se integração via webhook:
+
+\begin{lstlisting}[language=XML]
+<integration>
+  <name>shuffle-webhook</name>
+  <hook_url>https://shuffle.example.com/webhook/id</hook_url>
+  <level>3</level>
+  <template>json</template>
+  <command>curl -X POST -H "Content-Type: application/json" -d '@-' https://shuffle.example.com/webhook/id</command>
+</integration>
+\end{lstlisting}
+
+\section{Workflow no Shuffle}
+\begin{itemize}
+  \item \textbf{Webhook} — recebe JSON do Wazuh.
+  \item \textbf{Extract Fields} — pega \texttt{rule.id}, \texttt{agent}, \texttt{severity}.
+  \item \textbf{Decision Node} — aplica regras de classificação.
+  \item \textbf{Store/Dashboard} — salva e exibe os alertas.
+\end{itemize}
+
+\section{Classificação}
+\begin{itemize}
+  \item Alto: \texttt{severity >= 8} ou regra crítica.
+  \item Médio: \texttt{5--7}.
+  \item Baixo: \texttt{<= 4}.
+\end{itemize}
+
+\section{Exemplos}
+\begin{longtable}{@{}lllll@{}}
+\toprule
+\textbf{rule.id} & \textbf{descrição} & \textbf{agente} & \textbf{severity} & \textbf{classificação} \\
+\midrule
+100100 & Login inválido múltiplo & host-finance-01 & 6 & Médio \\
+55100 & Alteração sshd\_config & webserver-2 & 7 & Médio/Alto \\
+70050 & Script suspeito /tmp/run.sh & db-node-01 & 9 & Alto \\
+\bottomrule
+\end{longtable}
+
+\section{Diagrama}
+\begin{center}
+\begin{tikzpicture}[node distance=1cm and 2.2cm, >=Stealth]
+  \tikzstyle{block} = [rectangle, draw, rounded corners, align=center, minimum width=3.5cm]
+  \node[block] (webhook) {Webhook};
+  \node[block, below=of webhook] (extract) {Extract Fields};
+  \node[block, below=of extract] (decision) {Decision Node};
+  \node[block, below=of decision] (store) {Store/Dashboard};
+  \draw[->] (webhook) -- (extract);
+  \draw[->] (extract) -- (decision);
+  \draw[->] (decision) -- (store);
+\end{tikzpicture}
+\end{center}
+
+\section*{Conclusão}
+O fluxo permite automatizar a triagem inicial de alertas Wazuh, reduzindo esforço manual e priorizando eventos críticos (esse é apenas um breve resumo do que foi feito pois não deu tempo de fazer o vídeo).
+
+\end{document}
+
+

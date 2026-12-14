@@ -1,0 +1,428 @@
+Bluetooth pilha protocolos
+==========================
+
+Fundamentos da tecnologia Bluetooth
+
+O Bluetooth constitui uma tecnologia de comunicação sem fio destinada ao estabelecimento de conexões de curto alcance entre dispositivos eletrônicos.
+
+Sua operação ocorre na faixa de frequência ISM de 2,4 GHz, compartilhada com outras tecnologias de comunicação sem fio.
+
+A especificação contempla diferentes modalidades de comunicação, destacando-se:
+
+1.  Bluetooth Basic Rate (BR);
+
+2.  Bluetooth Enhanced Data Rate (EDR);
+
+3.  Bluetooth Low Energy (BLE).
+
+Bluetooth BR e EDR são frequentemente agrupados sob a denominação Bluetooth Classic.
+
+O Bluetooth Low Energy foi desenvolvido com foco na redução do consumo energético, permitindo sua utilização em dispositivos alimentados por baterias, sensores e equipamentos de pequeno porte.
+
+  Característica             Bluetooth Classic                              Bluetooth Low Energy
+  -------------------------- ---------------------------------------------- -------------------------------------------------
+  Faixa de frequência        2,4 GHz                                        2,4 GHz
+  Quantidade de canais       79                                             40
+  Espaçamento entre canais   1 MHz                                          2 MHz
+  Consumo energético         Geralmente superior                            Projetado para menor consumo
+  Descoberta                 Inquiry e Page                                 Advertising e Scanning
+  Aplicações comuns          Áudio, telefonia e transferência de arquivos   Sensores, dispositivos IoT e wearables
+  Protocolos relevantes      L2CAP, RFCOMM, SDP e AVDTP                     L2CAP, ATT, GATT e SMP
+  Evidências forenses        Conexões, serviços, áudio e arquivos           Advertising, atributos, sensores e notificações
+
+  : Comparação entre Bluetooth Classic e BLE.
+
+A distinção entre essas modalidades apresenta relevância forense, pois influencia os mecanismos de aquisição, os protocolos observados e a interpretação dos artefatos produzidos.
+
+Organização da pilha de protocolos
+
+A arquitetura Bluetooth pode ser dividida em dois grandes componentes:
+
+-   Host: responsável pela implementação dos protocolos superiores, gerenciamento de serviços e comunicação com aplicações;
+
+-   Controller: responsável pela execução das operações de enlace e comunicação por radiofrequência.
+
+A comunicação entre esses componentes ocorre mediante a Host Controller Interface (HCI).
+
+Aplicações e serviços
+A2DP – HFP – OPP – Serviços GATT
+↓
+Protocolos de nível superior
+AVDTP – RFCOMM – SDP – OBEX – ATT
+↓
+L2CAP
+Multiplexação e canais lógicos
+↓
+
+------------------------------------------------------------------------
+
+Host Controller Interface – HCI
+Comandos, eventos e transporte de dados
+
+------------------------------------------------------------------------
+
+↓
+Controlador Bluetooth
+BR/EDR Baseband – LE Link Layer
+↓
+Camada física
+Comunicação por radiofrequência em 2,4 GHz
+
+A representação apresenta uma organização simplificada da arquitetura.
+
+Nem todos os tipos de tráfego atravessam necessariamente o protocolo L2CAP. Comunicações síncronas SCO e eSCO, por exemplo, podem utilizar caminhos distintos para transporte de áudio.
+
+Host Controller Interface – HCI
+
+A Host Controller Interface constitui a interface padronizada responsável pela comunicação entre o host e o controlador Bluetooth.
+
+Por intermédio dessa interface, o sistema operacional pode solicitar operações administrativas e receber informações sobre o estado do controlador.
+
+Entre as principais operações encontram-se:
+
+-   Inicialização do controlador;
+
+-   Identificação das capacidades suportadas;
+
+-   Configuração de parâmetros;
+
+-   Descoberta de dispositivos;
+
+-   Estabelecimento de conexões;
+
+-   Autenticação;
+
+-   Configuração de criptografia;
+
+-   Transporte de dados;
+
+-   Encerramento de conexões.
+
+O tráfego HCI apresenta diferentes categorias.
+
+   Tipo H4  Categoria          Descrição
+  --------- ------------------ --------------------------------------------
+    0x01    HCI Command        Comandos enviados pelo host ao controlador
+    0x02    ACL Data           Transporte de dados assíncronos
+    0x03    Synchronous Data   Transporte síncrono de informações
+    0x04    HCI Event          Eventos enviados pelo controlador ao host
+    0x05    ISO Data           Transporte de dados isócronos
+
+  : Tipos de pacotes no transporte HCI H4.
+
+Sob a perspectiva forense, os eventos HCI permitem reconstruir alterações de estado, tentativas de conexão, eventos de autenticação e operações administrativas.
+
+A captura realizada nessa interface não corresponde necessariamente à captura integral das transmissões por radiofrequência.
+
+Estrutura dos comandos HCI
+
+Os comandos HCI possuem um identificador denominado opcode.
+
+Esse identificador é composto por dois campos:
+
+-   Opcode Group Field (OGF);
+
+-   Opcode Command Field (OCF).
+
+A relação entre esses campos pode ser representada por:
+
+Opcode = (OGF ≪ 10) | OCF
+
+Na representação binária, o OGF ocupa seis bits, enquanto o OCF ocupa dez bits.
+
+   Opcode  Comando                          Finalidade
+  -------- -------------------------------- --------------------------------------------------
+   0x0C03  Reset                            Reinicialização do controlador
+   0x1001  Read Local Version Information   Identificação da versão do controlador
+   0x1009  Read BD ADDR                     Consulta ao endereço público local
+   0x0401  Inquiry                          Descoberta Bluetooth Classic
+   0x0405  Create Connection                Solicitação de conexão Classic
+   0x0406  Disconnect                       Encerramento de conexão
+   0x200B  LE Set Scan Parameters           Configuração da descoberta BLE legada
+   0x200C  LE Set Scan Enable               Ativação ou desativação da descoberta BLE legada
+
+  : Exemplos de comandos HCI relevantes para investigação.
+
+A identificação desses comandos permite associar determinados eventos à intenção operacional do host.
+
+Entretanto, a emissão de um comando não garante que a operação tenha sido concluída com sucesso.
+
+Para essa confirmação, torna-se necessária a investigação dos eventos correspondentes.
+
+Logical Link Control and Adaptation Protocol
+
+O Logical Link Control and Adaptation Protocol (L2CAP) constitui uma camada responsável pelo transporte e multiplexação de protocolos superiores.
+
+Entre suas principais funcionalidades encontram-se:
+
+-   Multiplexação de protocolos;
+
+-   Identificação de canais lógicos;
+
+-   Estabelecimento de canais;
+
+-   Segmentação e remontagem, quando aplicável;
+
+-   Negociação de parâmetros;
+
+-   Controle de fluxo em modos específicos;
+
+-   Adaptação dos dados às características do enlace.
+
+A estrutura básica de um pacote L2CAP pode ser representada da seguinte maneira:
+
+   Length    Channel ID         Payload
+  --------- ------------ ----------------------
+   2 bytes    2 bytes     Comprimento variável
+
+O Channel Identifier (CID) permite identificar o canal lógico associado ao pacote.
+
+         CID         Finalidade
+  ------------------ --------------------------------------------------------------
+        0x0001       Canal de sinalização BR/EDR
+        0x0002       Canal de comunicação connectionless
+        0x0004       Attribute Protocol em LE
+        0x0005       Canal de sinalização LE
+        0x0006       Security Manager Protocol em LE
+   0x0040 em diante  Faixa utilizada para canais dinâmicos, conforme o transporte
+
+  : Identificadores de canais L2CAP.
+
+A investigação dos identificadores de canal permite distinguir comunicações administrativas, operações de descoberta e transferências associadas aos protocolos superiores.
+
+Radio Frequency Communication – RFCOMM
+
+O RFCOMM constitui um protocolo destinado à emulação de comunicações seriais sobre Bluetooth.
+
+Seu funcionamento baseia-se na disponibilização de canais lógicos capazes de transportar fluxos de dados semelhantes àqueles empregados em interfaces seriais tradicionais.
+
+Entre suas aplicações encontram-se:
+
+-   Serial Port Profile (SPP);
+
+-   Comunicação com dispositivos embarcados;
+
+-   Sinalização de telefonia;
+
+-   Comandos AT;
+
+-   Perfis de transferência de objetos;
+
+-   Equipamentos industriais.
+
+A investigação do RFCOMM pode permitir a identificação de comandos, mensagens de aplicação e informações transferidas entre dispositivos.
+
+Entre os tipos de quadro relevantes encontram-se:
+
+  Quadro   Finalidade
+  -------- ---------------------------------------------------
+  SABM     Solicitação de estabelecimento do modo balanceado
+  UA       Confirmação não numerada
+  DISC     Solicitação de desconexão
+  DM       Indicação de modo desconectado
+  UIH      Transporte de informações
+
+  : Tipos de quadro RFCOMM.
+
+Sob a perspectiva forense, os quadros de estabelecimento e desconexão auxiliam na delimitação temporal das sessões.
+
+Os quadros responsáveis pelo transporte de informações podem apresentar conteúdo específico da aplicação, quando disponível na captura.
+
+Service Discovery Protocol – SDP
+
+O Service Discovery Protocol (SDP) permite identificar os serviços disponibilizados por dispositivos Bluetooth Classic.
+
+A descoberta ocorre mediante consultas a registros de serviços, responsáveis por armazenar informações como:
+
+-   Identificadores UUID;
+
+-   Classes de serviço;
+
+-   Protocolos utilizados;
+
+-   Canais RFCOMM;
+
+-   Descritores de perfil;
+
+-   Nome do serviço;
+
+-   Versão do perfil.
+
+Um dispositivo pode consultar os serviços disponibilizados por outro dispositivo antes de estabelecer uma comunicação de nível superior.
+
+   UUID de 16 bits  Serviço ou classe de perfil
+  ----------------- -----------------------------
+       0x1101       Serial Port
+       0x1105       OBEX Object Push
+       0x1106       OBEX File Transfer
+       0x110A       Audio Source
+       0x110B       Audio Sink
+       0x110D       Advanced Audio Distribution
+       0x111E       Handsfree
+       0x111F       Handsfree Audio Gateway
+
+  : Identificadores de serviços Bluetooth relevantes.
+
+A identificação de determinado UUID em uma resposta SDP indica a existência de informações relacionadas ao serviço anunciado.
+
+Essa observação não comprova, isoladamente, a utilização efetiva do serviço.
+
+Attribute Protocol – ATT
+
+O Attribute Protocol constitui um protocolo responsável pelo acesso a atributos mantidos por um servidor Bluetooth.
+
+Cada atributo possui elementos como:
+
+-   Identificador numérico denominado handle;
+
+-   Identificador de tipo UUID;
+
+-   Valor associado;
+
+-   Permissões de acesso.
+
+O ATT permite a realização de operações de leitura, escrita, descoberta, notificação e indicação.
+
+   Opcode  Operação                      Finalidade
+  -------- ----------------------------- -----------------------------------
+    0x01   Error Response                Comunicação de falha
+    0x02   Exchange MTU Request          Solicitação de negociação da MTU
+    0x03   Exchange MTU Response         Resposta à negociação
+    0x08   Read By Type Request          Consulta de atributos por tipo
+    0x09   Read By Type Response         Resposta à consulta por tipo
+    0x0A   Read Request                  Leitura de atributo
+    0x0B   Read Response                 Resposta contendo valor lido
+    0x10   Read By Group Type Request    Descoberta de grupos de atributos
+    0x11   Read By Group Type Response   Resposta à descoberta
+    0x12   Write Request                 Solicitação de escrita
+    0x13   Write Response                Confirmação de escrita
+    0x1B   Handle Value Notification     Notificação sem confirmação ATT
+    0x1D   Handle Value Indication       Indicação que exige confirmação
+    0x1E   Handle Value Confirmation     Confirmação de indicação
+    0x52   Write Command                 Escrita sem resposta ATT
+
+  : Operações do protocolo ATT.
+
+Essas operações constituem importantes elementos para investigação de dispositivos BLE.
+
+A observação de uma operação de escrita pode representar uma alteração de configuração, envio de comando ou transferência de dados.
+
+Sua interpretação depende do significado do atributo e do protocolo da aplicação.
+
+Generic Attribute Profile – GATT
+
+O Generic Attribute Profile define um modelo hierárquico de organização dos atributos acessados mediante ATT.
+
+A estrutura é composta por:
+
+1.  Serviços;
+
+2.  Características;
+
+3.  Descritores;
+
+4.  Valores.
+
+Servidor GATT
+↓
+Serviço
+UUID do serviço
+↓
+Característica
+UUID, propriedades e handle
+↓
+Valor da característica
+↓
+Descritores e permissões
+
+A organização hierárquica permite estruturar informações disponibilizadas por sensores, dispositivos móveis e equipamentos embarcados.
+
+Entre os serviços padronizados encontram-se:
+
+    UUID   Serviço                 Informação associada
+  -------- ----------------------- -------------------------------------------
+   0x1800  Generic Access          Características de acesso e identificação
+   0x1801  Generic Attribute       Gerenciamento da estrutura GATT
+   0x180A  Device Information      Informações do dispositivo
+   0x180D  Heart Rate              Informações de frequência cardíaca
+   0x180F  Battery Service         Estado de carga da bateria
+   0x181A  Environmental Sensing   Informações ambientais
+
+  : Exemplos de serviços GATT padronizados.
+
+A identificação desses serviços pode revelar características funcionais do dispositivo.
+
+Entretanto, a associação de um serviço à identidade de determinada pessoa exige evidências externas complementares.
+
+Security Manager Protocol – SMP
+
+O Security Manager Protocol é utilizado no contexto Bluetooth Low Energy para operações relacionadas ao estabelecimento de segurança.
+
+Entre suas funcionalidades encontram-se:
+
+-   Negociação de requisitos de segurança;
+
+-   Pareamento;
+
+-   Seleção de métodos de associação;
+
+-   Estabelecimento de chaves;
+
+-   Distribuição de material criptográfico;
+
+-   Gerenciamento de identidade.
+
+A análise de mensagens SMP pode permitir identificar parâmetros negociados durante determinado procedimento de pareamento.
+
+Os métodos de associação incluem:
+
+-   Just Works;
+
+-   Passkey Entry;
+
+-   Numeric Comparison, quando aplicável;
+
+-   Out-of-Band.
+
+A utilização do método Just Works não constitui isoladamente evidência de comprometimento, mas representa uma associação sem proteção autenticada contra ataques de intermediário.
+
+A avaliação depende dos requisitos de segurança da aplicação e das capacidades dos dispositivos.
+
+Papéis desempenhados pelos dispositivos
+
+Os dispositivos Bluetooth podem desempenhar diferentes papéis durante a comunicação.
+
+  Papel           Responsabilidade
+  --------------- ----------------------------------------------------------------------
+  Broadcaster     Transmissão de advertising sem exigir conexão
+  Observer        Recepção de advertising
+  Central         Estabelecimento e gerenciamento de conexão LE
+  Peripheral      Disponibilização de conectividade LE
+  GATT Client     Solicitação de operações sobre atributos
+  GATT Server     Disponibilização dos atributos
+  A2DP Source     Origem do fluxo de áudio
+  A2DP Sink       Destino do fluxo de áudio
+  Hands-Free      Dispositivo responsável pela interface de telefonia
+  Audio Gateway   Dispositivo responsável pela intermediação dos serviços de telefonia
+
+  : Papéis desempenhados pelos dispositivos Bluetooth.
+
+Os papéis Central e Peripheral não devem ser considerados equivalentes aos papéis GATT Client e GATT Server.
+
+Essas classificações pertencem a diferentes aspectos da arquitetura.
+
+Relevância forense da pilha de protocolos
+
+  Camada   Evidência disponível        Aplicação forense
+  -------- --------------------------- -------------------------------------------
+  HCI      Comandos e eventos          Reconstrução das operações do controlador
+  L2CAP    Canais e sinalização        Identificação de sessões lógicas
+  RFCOMM   Comunicações seriais        Investigação de comandos e aplicações
+  SDP      Registros de serviços       Identificação de funcionalidades
+  ATT      Operações sobre atributos   Investigação de leitura e escrita
+  GATT     Estrutura de serviços       Contextualização funcional dos dados
+  SMP      Negociação de segurança     Avaliação de pareamento e autenticação
+  OBEX     Objetos e metadados         Investigação de transferências
+  AVDTP    Configuração de áudio       Identificação de sessões multimídia
+
+  : Relevância forense dos protocolos Bluetooth.

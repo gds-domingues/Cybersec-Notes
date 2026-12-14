@@ -1,0 +1,9 @@
+MODALIDADES DE EXECUÇÃO DO KALI LINUX
+
+1. Bare Metal: instalação direta no hardware. Vantagens: acesso a periféricos e desempenho sem sobrecarga de hipervisor. Limitações: menor facilidade de restauração e risco de alteração de discos conectados. Indicado para estação forense dedicada.
+
+2. Máquina Virtual: Kali como convidado em VirtualBox, VMware, QEMU/KVM ou Hyper-V. Vantagens: isolamento lógico configurável, snapshots, repetibilidade e redes internas. Limitações: dependência do hospedeiro, limitações no acesso USB e riscos com compartilhamentos. Modalidade selecionada para o laboratório.
+
+3. Live Boot: inicialização por mídia USB sem instalação permanente obrigatória. Vantagens: portabilidade e operações de campo. Limitações: compatibilidade de hardware, persistência opcional, risco de automount e perda de dados voláteis no reinício.
+
+CRITÉRIOS: desempenho, acesso ao hardware, isolamento, possibilidade de reprodução, proteção contra escrita e documentação. Nenhuma modalidade garante isoladamente integridade forense.

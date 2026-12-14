@@ -1,0 +1,396 @@
+Bluetooth transferencia
+=======================
+
+Fundamentos da transferência de informações
+
+Os mecanismos de transferência Bluetooth dependem dos protocolos e perfis associados à aplicação.
+
+Enquanto determinadas aplicações utilizam atributos GATT para transferência de pequenas quantidades de informação, outras utilizam canais dedicados ao transporte de áudio, comandos ou objetos.
+
+Foram selecionados três perfis ou famílias de protocolos de particular interesse:
+
+1.  Advanced Audio Distribution Profile;
+
+2.  Hands-Free Profile;
+
+3.  Perfis de transferência baseados em OBEX.
+
+A investigação contempla a identificação dos mecanismos de descoberta, estabelecimento de sessão e transferência de informações.
+
+Advanced Audio Distribution Profile – A2DP
+
+O Advanced Audio Distribution Profile constitui um perfil destinado à distribuição de áudio de maior qualidade entre dispositivos Bluetooth.
+
+Sua arquitetura estabelece dois papéis principais:
+
+-   A2DP Source;
+
+-   A2DP Sink.
+
+O Source corresponde ao dispositivo responsável pela origem do fluxo de áudio.
+
+O Sink corresponde ao dispositivo responsável pela recepção do fluxo.
+
+O transporte e a sinalização utilizam o Audio/Video Distribution Transport Protocol (AVDTP).
+
+Dispositivo de origem
+Aplicação multimídia
+↓
+Codificação de áudio
+↓
+A2DP Source
+↓
+AVDTP / L2CAP
+↓
+Enlace Bluetooth BR/EDR
+↓
+A2DP Sink
+Decodificação e reprodução
+
+A sinalização AVDTP pode permitir a identificação das etapas relacionadas à negociação e ao controle do fluxo.
+
+    ID   Operação AVDTP      Finalidade
+  ------ ------------------- -----------------------------
+   0x01  Discover            Identificação dos endpoints
+   0x02  Get Capabilities    Consulta às capacidades
+   0x03  Set Configuration   Definição dos parâmetros
+   0x04  Get Configuration   Consulta à configuração
+   0x05  Reconfigure         Alteração da configuração
+   0x06  Open                Abertura do transporte
+   0x07  Start               Inicialização do fluxo
+   0x08  Close               Encerramento do transporte
+   0x09  Suspend             Suspensão do fluxo
+   0x0A  Abort               Interrupção da sessão
+
+  : Operações de sinalização AVDTP.
+
+Filtros de investigação A2DP
+
+A identificação inicial das comunicações associadas ao perfil poderá utilizar:
+
+    bta2dp || btavdtp
+
+A identificação complementar do codec SBC poderá ocorrer mediante:
+
+    sbc
+
+A análise automatizada deverá utilizar:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "bta2dp || btavdtp || sbc" \
+      -V \
+      > a2dp.txt
+
+A investigação deverá considerar:
+
+-   Existência de negociação de codec;
+
+-   Parâmetros de configuração;
+
+-   Identificadores dos endpoints;
+
+-   Eventos de abertura;
+
+-   Eventos de inicialização;
+
+-   Suspensão;
+
+-   Encerramento;
+
+-   Erros de sinalização.
+
+A presença de sinalização AVDTP não comprova necessariamente que um fluxo completo de áudio tenha sido registrado.
+
+Representação de uma sessão A2DP
+
+Para contextualização da metodologia, foi definido um cenário sintético de negociação AVDTP.
+
+   Ordem  Evento              Interpretação
+  ------- ------------------- -------------------------------------
+     1    Discover            Identificação de endpoints
+     2    Get Capabilities    Consulta aos codecs suportados
+     3    Set Configuration   Definição da configuração utilizada
+     4    Open                Abertura do transporte
+     5    Start               Solicitação de início do fluxo
+     6    Media Data          Transferência de dados multimídia
+     7    Suspend             Suspensão temporária
+     8    Close               Encerramento da sessão
+
+  : Sequência conceitual de uma sessão A2DP.
+
+A tabela representa uma sequência de referência, não a enumeração de quadros efetivamente observados nos arquivos públicos.
+
+Hands-Free Profile – HFP
+
+O Hands-Free Profile permite a integração entre dispositivos de telefonia e equipamentos responsáveis por funcionalidades de áudio e controle de chamadas.
+
+Sua arquitetura utiliza dois papéis principais:
+
+-   Hands-Free (HF);
+
+-   Audio Gateway (AG).
+
+A sinalização do perfil utiliza comandos AT transportados mediante RFCOMM.
+
+O transporte de áudio pode utilizar conexões síncronas SCO ou eSCO.
+
+Audio Gateway
+Dispositivo responsável pela telefonia
+↕
+Canal RFCOMM
+Comandos AT e sinalização
+↕
+Hands-Free
+Dispositivo de controle e áudio
+
+------------------------------------------------------------------------
+
+Canal SCO/eSCO para transporte de voz
+
+A identificação de comandos AT pode permitir reconstruir operações de negociação de funcionalidades e estados relacionados a serviços de telefonia.
+
+  Comando ou evento   Finalidade
+  ------------------- ------------------------------------------
+  AT+BRSF             Negociação de funcionalidades suportadas
+  AT+CIND             Consulta aos indicadores do dispositivo
+  AT+CMER             Configuração de notificações de eventos
+  AT+BAC              Comunicação dos codecs disponíveis
+  AT+BCS              Confirmação de seleção de codec
+  AT+CHUP             Solicitação de encerramento de chamada
+  RING                Notificação de chamada recebida
+  OK                  Confirmação de comando
+  ERROR               Indicação de falha
+
+  : Comandos e eventos associados ao perfil HFP.
+
+A interpretação deverá considerar a direção da comunicação, o papel desempenhado pelos dispositivos e o estado da sessão.
+
+Filtros de investigação HFP
+
+A identificação poderá ser realizada mediante:
+
+    bthfp || btrfcomm || bthci_sco
+
+Esse filtro inclui protocolos que também podem estar associados a outras aplicações.
+
+Portanto, a presença de RFCOMM ou SCO não é suficiente para comprovar isoladamente a utilização do perfil HFP.
+
+A extração detalhada poderá ocorrer mediante:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "bthfp || btrfcomm || bthci_sco" \
+      -V \
+      > hfp.txt
+
+A pesquisa complementar de comandos poderá utilizar:
+
+    btrfcomm && frame contains "AT+BRSF"
+
+    btrfcomm && frame contains "AT+CIND"
+
+    btrfcomm && frame contains "AT+CMER"
+
+A ausência de correspondência pode resultar da inexistência da operação, segmentação, captura incompleta ou limitações do ponto de aquisição.
+
+Representação de uma negociação HFP
+
+A sequência conceitual pode ser representada por:
+
+    HF -> AG: AT+BRSF=20
+
+    AG -> HF: +BRSF: 33
+
+    AG -> HF: OK
+
+    HF -> AG: AT+CIND=?
+
+    AG -> HF: +CIND: [...]
+
+    AG -> HF: OK
+
+    HF -> AG: AT+CIND?
+
+    AG -> HF: +CIND: [...]
+
+    AG -> HF: OK
+
+    HF -> AG: AT+CMER=3,0,0,1
+
+    AG -> HF: OK
+
+Os valores e mensagens apresentados representam um exemplo sintético da sinalização HFP.
+
+Sua finalidade consiste em demonstrar a interpretação dos comandos durante a investigação.
+
+Object Exchange Protocol – OBEX
+
+O Object Exchange Protocol constitui um protocolo destinado à transferência de objetos entre dispositivos.
+
+No contexto Bluetooth, pode integrar diferentes perfis de comunicação.
+
+Entre os principais encontram-se:
+
+-   Object Push Profile (OPP);
+
+-   File Transfer Profile (FTP);
+
+-   Phone Book Access Profile (PBAP);
+
+-   Message Access Profile (MAP).
+
+O protocolo pode transportar metadados relacionados a nomes de arquivos, tipos de conteúdo, comprimentos e dados binários.
+
+A investigação forense apresenta particular interesse na diferenciação entre uma solicitação de transferência e a efetiva conclusão da operação.
+
+   Código  Operação     Finalidade
+  -------- ------------ ----------------------------------
+    0x80   CONNECT      Estabelecimento da sessão
+    0x81   DISCONNECT   Encerramento da sessão
+    0x02   PUT          Envio parcial de objeto
+    0x82   PUT Final    Etapa final do envio
+    0x03   GET          Solicitação de objeto
+    0x83   GET Final    Solicitação com indicação final
+    0x85   SETPATH      Alteração do contexto de caminho
+    0xFF   ABORT        Interrupção da operação
+    0x90   Continue     Solicitação de continuidade
+    0xA0   Success      Indicação de sucesso
+
+  : Operações e respostas OBEX.
+
+Cabeçalhos OBEX de interesse forense
+
+    ID   Cabeçalho       Finalidade
+  ------ --------------- ------------------------------------
+   0x01  Name            Nome associado ao objeto
+   0x42  Type            Tipo do objeto
+   0xC3  Length          Comprimento informado
+   0x44  Time            Informação temporal em formato ISO
+   0x48  Body            Conteúdo parcial do objeto
+   0x49  End of Body     Indicação do conteúdo final
+   0xCB  Connection ID   Identificação da sessão
+
+  : Cabeçalhos OBEX relevantes para análise forense.
+
+A presença do cabeçalho Name pode auxiliar na identificação de um objeto.
+
+Entretanto, nomes de arquivos não constituem identificadores únicos e podem ser alterados ou reutilizados.
+
+A integridade de um objeto eventualmente reconstruído deverá ser verificada mediante funções hash criptográficas.
+
+Filtros de investigação OBEX
+
+A identificação inicial deverá utilizar:
+
+    obex
+
+A extração detalhada poderá ocorrer mediante:
+
+    tshark \
+      -r captura_bluetooth.pcap \
+      -Y "obex" \
+      -V \
+      > obex.txt
+
+Para identificação complementar de serviços relacionados:
+
+    btsdp || obex
+
+A presença do SDP será utilizada como elemento contextual relacionado à descoberta dos serviços.
+
+A efetiva transferência deverá ser confirmada mediante mensagens OBEX correspondentes.
+
+Metodologia de investigação de objetos
+
+Descoberta de serviço OBEX
+↓
+Identificação do canal de transporte
+↓
+Estabelecimento da sessão
+↓
+Identificação dos cabeçalhos do objeto
+↓
+Identificação da sequência PUT ou GET
+↓
+Verificação de Body e End of Body
+↓
+Verificação da resposta final
+↓
+Avaliação da integridade e completude
+↓
+Documentação da transferência
+
+A recuperação de objetos somente poderá ser considerada completa quando a evidência disponibilizar os segmentos necessários à reconstrução.
+
+Um conjunto incompleto de mensagens não deverá ser apresentado como um arquivo integralmente recuperado.
+
+Investigação complementar de operações GATT
+
+Além dos perfis Bluetooth Classic, a investigação contemplará comunicações BLE associadas a operações ATT e serviços GATT.
+
+A identificação das operações de leitura poderá ocorrer mediante:
+
+    btatt.opcode == 0x0a ||
+    btatt.opcode == 0x0b
+
+A identificação das operações de escrita:
+
+    btatt.opcode == 0x12 ||
+    btatt.opcode == 0x13 ||
+    btatt.opcode == 0x52
+
+A investigação de notificações e indicações:
+
+    btatt.opcode == 0x1b ||
+    btatt.opcode == 0x1d ||
+    btatt.opcode == 0x1e
+
+A extração dos atributos poderá ocorrer mediante:
+
+    tshark \
+      -r ble_referencia.pcap \
+      -Y "btatt" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -E quote=d \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e btatt.opcode \
+      -e btatt.handle \
+      -e btatt.value \
+      > att.csv
+
+A interpretação dos valores dependerá dos UUIDs, características e formatos definidos pelo serviço.
+
+Interpretação de um atributo GATT
+
+Como exemplo conceitual, considere-se uma característica Battery Level, identificada pelo UUID 0x2A19.
+
+Um valor hexadecimal correspondente a:
+
+    4B
+
+Pode ser convertido para representação decimal mediante:
+
+(4B)₁₆ = 4 × 16 + 11 = 75
+
+Quando associado efetivamente à característica Battery Level, esse valor representa 75% de carga.
+
+Entretanto, a mesma sequência hexadecimal em uma característica proprietária poderá possuir significado completamente distinto.
+
+Consequentemente, a interpretação do payload depende da contextualização semântica do atributo.
+
+Comparação dos mecanismos de transferência
+
+  Critério              A2DP                    HFP                      OBEX                       GATT
+  --------------------- ----------------------- ------------------------ -------------------------- -------------------------
+  Finalidade            Distribuição de áudio   Telefonia e controle     Transferência de objetos   Acesso a atributos
+  Protocolo principal   AVDTP                   RFCOMM                   OBEX                       ATT
+  Tipo de informação    Áudio codificado        Comandos e voz           Arquivos e objetos         Valores e notificações
+  Metadados             Codec e configuração    Estados e capacidades    Nome, tipo e tamanho       UUID e handle
+  Evento de interesse   Start e Suspend         Comandos e erros         PUT e GET                  Read e Write
+  Evidência potencial   Sessões multimídia      Operações de telefonia   Transferências de dados    Alterações de atributos
+
+  : Comparação dos mecanismos de comunicação investigados.

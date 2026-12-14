@@ -1,0 +1,61 @@
+Quatro tarefas concluídas, 21 módulos por fonte. O Tika reportou erros nos PDFs 71 e 73. O Cyber Triage Malware Scanner ficou desativado para manter a análise local. A conclusão da tarefa não garante cobertura de todos os arquivos.
+
+Tarefa 1 fonte 1 COMPLETED
+Recent Activity
+Hash Lookup
+File Type Identification
+Extension Mismatch Detector
+Embedded File Extractor
+Picture Analyzer
+Email Parser
+Encryption Detection
+Interesting Files Identifier
+Central Repository
+PhotoRec Carver
+Virtual Machine Extractor
+Data Source Integrity
+Android Analyzer (aLEAPP)
+DJI Drone Analyzer
+YARA Analyzer
+iOS Analyzer (iLEAPP)
+GPX Parser
+Android Analyzer
+
+Tarefa 2 fonte 173 COMPLETED
+Recent Activity
+Hash Lookup
+File Type Identification
+Extension Mismatch Detector
+Embedded File Extractor
+Picture Analyzer
+Email Parser
+Encryption Detection
+Interesting Files Identifier
+Central Repository
+PhotoRec Carver
+Virtual Machine Extractor
+Data Source Integrity
+Android Analyzer (aLEAPP)
+DJI Drone Analyzer
+YARA Analyzer
+iOS Analyzer (iLEAPP)
+GPX Parser
+Android Analyzer
+
+Tarefa 3 fonte 1 COMPLETED
+Keyword Search
+Plaso
+
+Tarefa 4 fonte 173 COMPLETED
+Keyword Search
+Plaso
+
+Na imagem NTFS da Atividade 1, o discente recuperou deleted.mp3 (28.970 bytes) e deleted.ogg (26.282 bytes). Comparou trechos contíguos da imagem com os tamanhos e hashes dos objetos apagados 84 e 86 do Autopsy. Ambos coincidiram. Esse exame é independente da identificação de nomes na imagem ext4.
+Caso AT-NTFS-01 | fs_ntfs.img | SHA-256 9c5b6fa95b6abe76e6df6898b6d929ecd92bc301fb650baeac48947a8249a8a9
+Entradas não alocadas de tsk_files (dir_flags=2). Busca de intervalos contíguos alinhados a 512 bytes com tamanho e SHA-256 iguais aos do banco. Primeiro intervalo correspondente, sem atribuição exclusiva dos setores.
+84 deleted.mp3 offset 28909568 bytes, tamanho 28970, SHA-256 d069980970a2a054b5428b46c5acbbdbae6de8c951c83156d067c63029b19e9f
+86 deleted.ogg offset 45678592 bytes, tamanho 26282, SHA-256 b461ebbcc60946b0944689f2cc17b48ea34f922d4c46ae9b29d694c00b0ff6ba
+
+
+
+O banco registra o tipo application/pdf e SHA-256 comum nos objetos 79 e 175. Os eventos 149 a 152 descrevem o objeto 79. Não se atribui a recuperação independente ao PhotoRec.

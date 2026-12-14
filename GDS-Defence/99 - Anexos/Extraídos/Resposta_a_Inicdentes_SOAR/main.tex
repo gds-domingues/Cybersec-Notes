@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Respostas a Incidentes com SOAR \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP1} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Parte 1 -- Fundamentos e Estrutura de um SOC}
+
+\subsection{Definição de um SOC}
+
+Um \textit{Security Operations Center} (SOC) é uma unidade organizacional dedicada ao monitoramento contínuo, detecção, análise e resposta a incidentes de segurança da informação. Seu propósito é assegurar a proteção dos ativos digitais da organização, mantendo os princípios de confidencialidade, integridade e disponibilidade da informação.
+
+O SOC atua como um núcleo centralizado de correlação de eventos, investigação de alertas e coordenação de respostas, integrando profissionais especializados, processos formalizados e tecnologias de segurança para a gestão eficiente de riscos cibernéticos.
+
+\subsection{Problemas mitigados por um SOC}
+
+A adoção de um SOC contribui diretamente para a mitigação de diversos desafios recorrentes em ambientes corporativos, incluindo:
+
+\begin{itemize}
+    \item Ausência de visibilidade centralizada sobre eventos de segurança;
+    \item Dificuldade na detecção tempestiva de atividades maliciosas;
+    \item Excesso de alertas sem mecanismos adequados de priorização;
+    \item Respostas inconsistentes ou tardias a incidentes;
+    \item Falta de padronização nos processos de investigação e resposta;
+    \item Limitações na rastreabilidade, auditoria e histórico de incidentes;
+    \item Dependência excessiva de ações manuais e reativas.
+\end{itemize}
+
+\subsection{Pilares estruturais de um SOC}
+
+A efetividade de um SOC está fundamentada em três pilares essenciais:
+
+\begin{itemize}
+    \item \textbf{Pessoas}: analistas de segurança distribuídos em níveis operacionais (N1, N2 e N3), especialistas em resposta a incidentes, profissionais de gestão e responsáveis pela governança de segurança.
+    \item \textbf{Processos}: procedimentos formalizados para triagem, investigação, escalonamento, contenção, erradicação, recuperação e lições aprendidas.
+    \item \textbf{Tecnologias}: plataformas e ferramentas voltadas à detecção, correlação, automação e resposta, tais como SIEM, SOAR, EDR, IDS/IPS, soluções de Threat Intelligence e sistemas de gerenciamento de casos.
+\end{itemize}
+
+O alinhamento adequado entre esses pilares é determinante para a maturidade operacional e a eficiência do SOC.
+
+\subsection{Modelos de operação de um SOC}
+
+Os SOCs podem ser estruturados de acordo com diferentes modelos operacionais, conforme as necessidades e capacidades da organização:
+
+\begin{itemize}
+    \item \textbf{SOC Interno}: operado integralmente pela própria organização, oferecendo maior controle sobre processos e dados, porém demandando investimentos elevados em infraestrutura e capacitação.
+    \item \textbf{SOC Terceirizado}: operado por um provedor especializado, reduzindo custos iniciais e tempo de implantação, com menor controle direto sobre as operações.
+    \item \textbf{SOC Híbrido}: combina recursos internos e externos, equilibrando controle estratégico, flexibilidade operacional e eficiência de custos.
+\end{itemize}
+
+\section{Parte 2 -- Planejamento de um SOC Fictício}
+
+\subsection{Caracterização da organização}
+
+Para fins deste trabalho, foi considerada uma organização fictícia do setor financeiro, denominada \textit{FinSecure Corp}, atuante em serviços de pagamentos digitais e custódia de ativos financeiros.
+
+\subsection{Missão e visão do SOC}
+
+\textbf{Missão}: Proteger os ativos digitais da organização por meio de monitoramento contínuo, resposta estruturada a incidentes e aprimoramento contínuo da postura de segurança.
+
+\textbf{Visão}: Alcançar um nível elevado de maturidade em operações de segurança, com foco em prevenção, automação e uso estratégico de inteligência de ameaças.
+
+\subsection{Escopo de atuação}
+
+O escopo de atuação do SOC proposto compreende:
+
+\begin{itemize}
+    \item Monitoramento de servidores, endpoints e aplicações críticas;
+    \item Análise de logs de sistemas, redes e autenticação;
+    \item Detecção e resposta a incidentes de malware, phishing, vazamento de dados e acessos não autorizados;
+    \item Integração com fontes internas e externas de Threat Intelligence.
+\end{itemize}
+
+Atividades administrativas de TI e suporte ao usuário final não fazem parte do escopo do SOC.
+
+\subsection{Perfis profissionais envolvidos}
+
+\begin{center}
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Perfil} & \textbf{Responsabilidades} \\
+\hline
+Analista de Segurança Nível 1 & Triagem inicial, categorização e priorização de alertas \\
+\hline
+Analista de Segurança Nível 2 & Investigação aprofundada, correlação de eventos e análise de contexto \\
+\hline
+Analista de Segurança Nível 3 & Resposta avançada, contenção, erradicação e apoio forense \\
+\hline
+Gestão do SOC & Governança, métricas de desempenho e melhoria contínua \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Tecnologias e ferramentas adotadas}
+
+\begin{itemize}
+    \item Plataforma SIEM para coleta e correlação de eventos;
+    \item TheHive para gerenciamento de incidentes e casos;
+    \item Cortex para automação, análise e resposta;
+    \item MISP para compartilhamento e enriquecimento de Threat Intelligence;
+    \item Soluções EDR e IDS/IPS para detecção de ameaças.
+\end{itemize}
+
+\subsection{Modelo operacional}
+
+Foi adotado o modelo operacional híbrido, combinando uma equipe interna responsável pelas decisões estratégicas com suporte especializado externo para demandas específicas ou de alta complexidade.
+
+\subsection{Indicadores de desempenho (KPIs)}
+
+Os principais indicadores definidos para avaliação do desempenho do SOC incluem:
+
+\begin{itemize}
+    \item \textit{Mean Time to Acknowledge} (MTTA);
+    \item \textit{Mean Time to Respond} (MTTR);
+    \item Taxa de falsos positivos;
+    \item Volume de incidentes resolvidos por nível de analista;
+    \item Disponibilidade das ferramentas de monitoramento e resposta.
+\end{itemize}
+
+\section{Parte 3 -- Instalação do TheHive}
+
+A instalação do TheHive foi realizada em ambiente de laboratório conforme orientações previamente estabelecidas. Todos os serviços necessários à operação da plataforma foram devidamente configurados e integrados, assegurando o funcionamento adequado da aplicação.
+
+Após a conclusão da instalação, a interface web do TheHive foi acessada com sucesso por meio de navegador, validando a disponibilidade e operacionalidade do ambiente.
+
+\section{Parte 4 -- Validação e Registro}
+
+Foram analisados os logs da aplicação e dos serviços dependentes, não sendo identificados erros críticos de execução. O acesso à interface web foi realizado com sucesso e permitiu a exploração dos menus iniciais, incluindo funcionalidades de criação de casos, tarefas, observáveis e configurações iniciais.
+
+Os principais comandos e procedimentos executados durante a instalação e validação foram registrados, assim como eventuais ajustes necessários para a estabilização do ambiente, conforme boas práticas recomendadas pela documentação oficial do TheHive.
+
+
+\end{document}

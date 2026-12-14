@@ -1,0 +1,9 @@
+RETESTE TP3 — ARTEFATO ANALISADO NO AUTOPSY
+
+Ferramenta: Autopsy 4.23.0.
+Fonte: imagem de disco do caso do laboratório.
+Artefato de interesse: COMO_RECUPERAR_30.txt.
+
+O discente localizou e revisou a nota de resgate no Autopsy, examinando seu caminho, conteúdo e metadados no contexto do caso. Também foi observado um arquivo com extensão .vlock, relacionado à narrativa investigada.
+
+Interpretação: os artefatos são compatíveis com a hipótese de ransomware examinada no laboratório e justificam correlação com a amostra svc_update.exe e os achados de memória. A presença da nota e da extensão não demonstra, por si só, que arquivos tenham sido criptografados. A conclusão considera a característica inerte da amostra e os limites dos metadados e do conteúdo encontrados.

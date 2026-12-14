@@ -1,60 +1,61 @@
-# Notas da Faculdade de Segurança da Informação
+# Cybersec Notes · estudos de cibersegurança e mapa GDS Defence
 
-Iniciei a documentação das minhas matérias da faculdade de segurança da informação. Todas as matérias serão publicadas, e, inicialmente, temos apenas as disciplinas de **Arquitetura de Computadores e Sistemas Operacionais** e **Fundamentos de Redes de Computadores 1 e 2** e **Fundamentos de Segurança da Informação**. 
+<p align="center"><img src="assets/capa-gds-defence.png" alt="Mapa visual da base GDS Defence, com fundamentos, engenharia, avaliação, defesa, governança e ambientes especializados conectados" width="100%"></p>
 
-## Conteúdo do Repositório
+Este repositório reúne minhas anotações de cibersegurança no Obsidian. Ele também disponibiliza o vault GDS Defence, uma base em português para estudar, consultar e praticar segurança da informação. O acervo combina notas didáticas, cursos, capítulos de livros, trabalhos acadêmicos, mapas mentais, exercícios e projetos. Na pasta [GDS-Defence](GDS-Defence/), `HOME.md` conduz a 28 áreas temáticas, trilhas de estudo e consultas filtráveis no Obsidian.
 
-O conteúdo que estará presente neste GitHub será das seguintes matérias:
+> **Acervo publicado.** As notas e os anexos do vault GDS Defence estão em [GDS-Defence](GDS-Defence/). Os materiais anteriores de cybersec-notes permanecem nas pastas originais. Os anexos incluem exportações e trabalhos de origem, portanto confira os direitos e a procedência antes de redistribuir arquivos individuais.
 
-- Arquitetura de Computadores e SO
-- Redes de Computadores
-- Fundamentos de Cibersegurança
-- Security Operations – Blue Team
-- Segurança de Redes
-- Segurança de Aplicações
-- Incident Response
-- Digital Forensics
-- Threat Intelligence e Vulnerability Management
-- Criptografia e Segurança de Dados
-- Segurança da Informação Baseada na ISO 27000
-- Governança, Riscos e Conformidade (GRC)
-- Data Security and Privacy
-- Lei Geral de Proteção de Dados (LGPD)
-- Penetration Testing
-- Ethical Hacking
-- Red Team Operations
-- Técnicas Avançadas de Ethical Hacking
+## Acervos neste repositório
 
-## Informações Adicionais
+- [GDS Defence](GDS-Defence/): vault do Obsidian, com notas, mapas, Bases, trabalhos e anexos.
+- Materiais da faculdade e projetos: veja as pastas de disciplinas e [Projetos](Projetos/) na raiz.
 
-O material contém:
-- O conteúdo didático de todas as aulas aplicadas durante os cursos.
-- Trabalhos.
-- Conteúdos teóricos.
-- Provas resolvidas.
+## Como explorar a base GDS Defence
 
-Fiquem à vontade para clonar as pastas para estudos.
+1. Abra [HOME.md](GDS-Defence/HOME.md) no Obsidian para escolher um percurso.
+2. Use [Mapa geral](GDS-Defence/00%20-%20In%C3%ADcio%20e%20mapas/Mapa%20geral.md) para navegar pelas 28 áreas.
+3. Consulte [Navegação por áreas](GDS-Defence/00%20-%20In%C3%ADcio%20e%20mapas/Navega%C3%A7%C3%A3o%20por%20%C3%A1reas.canvas) para ver as áreas em um mapa visual com seis blocos.
+4. Explore `Biblioteca.md`, `Cursos.md` ou `Faculdade.md` conforme o tipo de material.
+5. Use `Acervo de estudo.base` para filtrar livros, cursos, trabalhos, PDFs, mapas, glossário e lacunas.
 
-## Contribuições  Contribuições são muito bem-vindas! 🚀  Se você deseja contribuir para enriquecer o conteúdo deste repositório, siga estas etapas:
+## Estrutura do vault GDS Defence
 
-1. Faça um fork deste repositório.
+| Camada | Conteúdo |
+| --- | --- |
+| `00 - Início e mapas` | HOME, mapa geral, Canvas de áreas, Biblioteca, Cursos, Faculdade, glossário e Bases de consulta. |
+| `01` a `28` | Áreas temáticas. Cada área tem um mapa didático e uma Base local. Obras ficam em `Livros/<obra>`, formações em `Cursos/<curso>/<módulo>` e atividades em `Trabalhos acadêmicos/<disciplina>`. |
+| `90 - Manutenção` | Convenções, agentes, revisão técnica, inventários, mapas, tags e utilitários de curadoria. |
+| `99 - Anexos` | Fontes, exportações e documentos originais, publicados neste snapshot do acervo. |
 
-2. Crie uma nova branch para a sua feature ou correção: 
+As áreas cobrem fundamentos, redes, sistemas, programação, arquitetura, identidade, criptografia, aplicações, nuvem, DevSecOps, dados e privacidade, vulnerabilidades, Red Team, Blue Team, detecção, Purple Team, inteligência de ameaças, resposta a incidentes, forense, malware, governança, continuidade, fatores humanos, hardware, OT/ICS, segurança de IA e segurança física. O mapa geral mostra a sequência e as conexões entre elas.
 
-    `git checkout -b "minha-feature"`
+## Percursos de estudo
 
-4. Faça os commits das suas alterações:
-    
-    `git commit -m "Descrição clara do que foi alterado"`
-    
-5. Envie suas alterações para o repositório remoto:
-    
-    `git push origin minha-feature`
-    
-6. Abra um Pull Request explicando as suas mudanças.
+**Livros.** A Biblioteca reúne 14 obras. Cada livro tem um índice, capítulos numerados e exercícios vinculados. Numerações ausentes são registradas como lacunas, sem inventar conteúdo para preenchê-las.
 
-Todos os commits serão revisados antes de serem aceitos. Vamos colaborar juntos para construir algo incrível! 😄
+**Cursos.** O catálogo organiza 19 percursos por módulo. Quando dois cursos usam a mesma nota, seus índices apontam para ela e a nota mostra o retorno às formações correspondentes.
 
-### Observações
-1. **Recomendação:** Usem o [Obsidian](https://obsidian.md/) para abrir a pasta base. Você terá uma organização muito melhor do material.
-2. **Aviso:** Ainda não terminei o curso. Este é um projeto de mais de **1.5 anos**.
+**Faculdade.** Os 70 trabalhos estão distribuídos por 21 disciplinas e etapa. Cada trabalho liga o enunciado, o mapa mental e os PDFs convertidos disponíveis. A Base permite buscar por competência, entrega e área.
+
+**Prática guiada.** A trilha de investigação de alertas liga conceitos, registros fictícios de login, modelo de resposta, variante com confirmação da titular e gabarito separado. O painel de estudo oferece diário e tarefas de revisão.
+
+## Mapas, gráfico e tags
+
+O Atlas contém 159 mapas mentais, incluindo 73 mapas manuais. O Canvas das 28 áreas apresenta seis blocos temáticos. No gráfico do Obsidian, os favoritos oferecem recortes para início, panorama, áreas, livros, cursos, faculdade e projetos.
+
+As notas usam uma área principal, um tipo documental e tags de assunto, tecnologia, origem e papel no estudo quando esses campos são úteis. Relações entre áreas ficam em propriedades e links. `Mapa de tags.md` mostra o vocabulário e a frequência das tags, enquanto `Acervo de estudo.base` fornece as consultas.
+
+## Projetos e atualização
+
+As fichas de projetos registram a origem no GitHub, a revisão consultada e a relação com práticas de estudo. A rotina local de sincronização compara os commits públicos e atualiza apenas as regiões gerenciadas nas notas, preservando edições locais. O fluxo vai do GitHub para o Obsidian.
+
+Para acrescentar material, confira a procedência e a existência de uma nota equivalente. Escolha a área principal, ligue a nota ao índice apropriado, complete as propriedades e revise os links. Os scripts em `90 - Manutenção` oferecem prévia antes de atualizar tags e mapas gerados.
+
+## Estado do acervo
+
+Os números descrevem o snapshot do vault publicado em 14 de dezembro de 2026. As notas importadas podem exigir revisão técnica. Algumas obras têm capítulos ausentes, e alguns documentos acadêmicos têm divergências de capa registradas nos índices. O trabalho de curadoria conserva o histórico e as fontes para permitir correções futuras.
+
+## Créditos e uso
+
+Curadoria e organização da base GDS Defence por Gabriel Domingues. Notas que resumem fontes externas, textos acadêmicos, capítulos de livros e materiais importados mantêm suas respectivas origens e direitos. Antes de reutilizar ou publicar qualquer item, confira a autoria e a licença aplicável. Exemplos técnicos devem ser usados apenas em ambientes autorizados.

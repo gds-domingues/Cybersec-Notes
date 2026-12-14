@@ -1,0 +1,47 @@
+REGISTRO DE INSTALAÇÃO — KALI LINUX 2026.3
+
+Distribuição: Kali Linux GNU/Linux
+Versão de referência: 2026.3
+Data de referência: 26/10/2026
+Arquitetura: AMD64 (x86_64)
+Kernel de referência do lançamento: 7.1.5+kali-amd64
+Ambiente gráfico: Xfce
+Hipervisor: Oracle VirtualBox 7.2.22
+Modalidade: máquina virtual
+CPU: 4 vCPUs
+RAM: 8192 MB
+Disco: 80 GB VDI (SATA/AHCI), sistema de arquivos EXT4
+Hostname: kali-forense
+Usuário de trabalho: analista
+Fuso horário: America/Sao_Paulo (UTC-03:00)
+Rede: NAT para atualizações; rede interna isolada para análise
+Repositório: kali-rolling
+Estado: configuração de referência; não constitui registro de teste executado.
+
+Imagem oficial de referência: kali-linux-2026.3-virtualbox-amd64.7z
+Página: https://www.kali.org/get-kali/
+Arquivos de lançamento: https://cdimage.kali.org/kali-2026.3/
+
+PROCEDIMENTO
+1. Obter a imagem oficial e o arquivo SHA256SUMS de fonte confiável.
+2. Verificar a integridade: sha256sum kali-linux-2026.3-virtualbox-amd64.7z; comparar com o hash oficial e verificar assinatura quando disponível.
+3. Extrair o arquivo 7z e abrir a máquina no VirtualBox.
+4. Ajustar CPU, RAM e rede. Para disco de 80 GB, expandir disco/partição/sistema de arquivos somente se necessário e após backup.
+5. Inicializar, alterar credenciais iniciais e configurar hostname e fuso.
+6. Atualizar índices e pacotes com APT.
+7. Validar sistema, recursos e armazenamento.
+8. Criar snapshot de instalação limpa: Kali-2026.3-Instalacao-Limpa.
+
+COMANDOS DE VALIDAÇÃO
+cat /etc/os-release
+uname -r
+hostnamectl
+timedatectl
+free -h
+lscpu
+lsblk -f
+df -h
+ip addr show
+date -u +"%Y-%m-%dT%H:%M:%SZ"
+
+O kernel pode variar após atualizações. O valor exato do hash deve ser obtido do manifesto oficial, nunca presumido.

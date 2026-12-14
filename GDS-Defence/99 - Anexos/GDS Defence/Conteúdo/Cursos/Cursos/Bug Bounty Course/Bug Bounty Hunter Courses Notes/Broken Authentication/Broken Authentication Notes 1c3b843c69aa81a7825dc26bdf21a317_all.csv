@@ -1,0 +1,14 @@
+﻿Nome,Página,Tags
+Authentication Bypass via Parameter Modification,11,Authentication Bypasses
+Brute-Forcing 2FA Codes,6,Brute-Force Attacks
+Weak Brute-Force Protection,7,Brute-Force Attacks
+Authentication Bypass via Direct Access,10,Authentication Bypasses
+Default Credentials,8,Password Attacks
+Attacks on Authentication,2,Introduction
+Vulnerable Password Reset,9,Password Attacks
+Brute-Forcing Password Reset Tokens,5,Brute-Force Attacks
+Enumerating Users,3,Brute-Force Attacks
+Brute-Forcing Passwords,4,Brute-Force Attacks
+Attacking Session Tokens,12,Session Attacks
+What is Authentication,1,Introduction
+Further Session Attacks,13,Session Attacks

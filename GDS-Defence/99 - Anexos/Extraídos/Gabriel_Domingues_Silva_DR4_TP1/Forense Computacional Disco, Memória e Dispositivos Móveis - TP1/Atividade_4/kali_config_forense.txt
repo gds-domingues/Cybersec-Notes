@@ -1,0 +1,21 @@
+CONFIGURAÇÕES DE SEGURANÇA PARA ESTAÇÃO FORENSE
+
+1. Swap: consultar swapon --show; desativar a sessão com sudo swapoff -a. Para persistência, fazer backup de /etc/fstab e comentar somente entradas de tipo swap; inspecionar unidades systemd, zram e mecanismos adicionais. Confirmar após reinício. Desativar swap não apaga dados já persistidos.
+
+2. Automount: desabilitar montagem automática de mídias e volumes nas preferências do Thunar/Xfce e inspecionar serviços e políticas relevantes. A configuração deve ser testada antes de conectar qualquer dispositivo original.
+
+3. Identificação de dispositivos: lsblk -o NAME,MODEL,SERIAL,SIZE,FSTYPE,MOUNTPOINTS,RO. Confirmar origem, modelo, número de série e partição. Nunca escolher /dev/sdX por suposição.
+
+4. Montagem: para EXT4, após identificação e proteção da origem, sudo mount -t ext4 -o ro,noload /dev/sdX1 /mnt/evidencia. Verificar: findmnt /mnt/evidencia. Desmontar: sudo umount /mnt/evidencia. Opções variam conforme sistema de arquivos; montagem lógica ro não substitui bloqueador físico de escrita.
+
+5. Usuário: id analista; se ausente, sudo useradd -m -s /bin/bash analista. Definir senha por sudo passwd analista; não conceder sudo automaticamente.
+
+6. Permissões: diretórios com modo 700 e propriedade analista:analista. Usar umask 077 em rotinas de criação.
+
+7. Preservação: trabalhar em cópias verificadas; gerar SHA-256 antes/depois, manter registros de aquisição, versões de ferramentas, horários em UTC e histórico de transferências.
+
+8. Separação: preservar dispositivo original em local controlado; utilizar cópias de análise e diretórios de resultados distintos.
+
+9. Auditoria: registrar comandos, logs, responsáveis e alterações do ambiente. Restringir acesso a logs e arquivos sensíveis.
+
+As configurações devem ser verificadas no equipamento específico antes de processar evidências reais.

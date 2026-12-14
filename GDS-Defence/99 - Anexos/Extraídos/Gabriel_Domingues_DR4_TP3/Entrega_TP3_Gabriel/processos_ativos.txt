@@ -1,0 +1,32 @@
+ATIVIDADE 2 — PROCESSOS LISTADOS NA IMAGEM DE MEMÓRIA
+
+Imagem: /home/perito/evidencias/ws-log04-memoria.raw
+Ferramenta: Volatility 3 Framework 2.28.2
+
+COMANDO REGISTRADO
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.pslist | tee /home/perito/relatorios/processos_ativos.txt
+
+TRECHO DA LISTAGEM TRANSCRITA
+PID 4 | PPID 0 | System
+PID 92 | PPID 4 | Registry
+PID 320 | PPID 4 | smss.exe
+PID 412 | PPID 404 | csrss.exe
+PID 496 | PPID 404 | wininit.exe
+PID 560 | PPID 480 | winlogon.exe
+PID 632 | PPID 496 | services.exe
+PID 652 | PPID 632 | lsass.exe
+
+PROCESSO DE INTERESSE
+Filtro registrado: grep -i -C 3 'svc_update' /home/perito/relatorios/processos_ativos.txt
+Resultado: PID 4236; PPID 3712; svc_update.exe; EPROCESS 0xcb073ecdd080; criação aproximada em 2026-10-25 09:11:35 UTC.
+
+VERIFICAÇÕES COMPLEMENTARES
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.cmdline | grep -i svc_update
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.psscan > /home/perito/relatorios/psscan.txt
+grep -i svc_update /home/perito/relatorios/psscan.txt
+
+Trecho de linha de comando registrado:
+svc_update.exe "C:\Users\l.moreira\AppData\Roaming\svc_update\svc_update.exe" -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\Users\l.moreira\AppData\Roaming\svc_update\beacon.ps1"
+
+INTERPRETAÇÃO E LIMITES
+Os resultados associam o processo à referência beacon.ps1. Isso justifica correlação com estruturas de rede e com malfind, mas não demonstra, isoladamente, conteúdo ou finalidade do script. O trecho acima é parcial e não representa a lista integral de processos da imagem.

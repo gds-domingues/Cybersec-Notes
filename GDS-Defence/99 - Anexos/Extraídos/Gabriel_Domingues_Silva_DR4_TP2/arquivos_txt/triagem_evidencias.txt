@@ -1,0 +1,170 @@
+TP2 — CASO DFIR-001
+Arquivo: triagem_evidencias.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+triagem_evidencias.txt
+
+1. Conceito de triagem forense
+
+A triagem forense consiste na identificação e priorização das fontes de evidência que devem ser coletadas durante uma investigação.
+
+O processo considera a volatilidade dos dados, a relevância para o incidente, o risco de perda e o impacto operacional da aquisição.
+
+A priorização adequada reduz o risco de perda de informações que podem desaparecer durante as primeiras etapas da resposta.
+
+2. Ordem de volatilidade
+
+Determinadas informações podem ser perdidas quando um sistema é desligado ou um processo é encerrado.
+
+A ordem de volatilidade deve orientar a estratégia de coleta, considerando as condições do ambiente.
+
+Uma sequência de referência compreende:
+
+1.  Registros de CPU e informações transitórias.
+
+2.  Memória RAM.
+
+3.  Processos ativos.
+
+4.  Conexões de rede.
+
+5.  Sessões autenticadas.
+
+6.  Arquivos temporários.
+
+7.  Logs do sistema.
+
+8.  Dados armazenados em discos.
+
+9.  Backups e arquivos de longa retenção.
+
+Essa sequência não representa uma regra absoluta.
+
+Em determinados incidentes, a preservação imediata de logs remotos ou evidências em nuvem pode ser mais urgente do que a aquisição de outros dados.
+
+3. Priorização das evidências
+
+A Tabela 1 apresenta uma matriz de priorização.
+
+  Evidência           Prioridade   Justificativa
+  ------------------- ------------ ------------------------------------------------------
+  Memória RAM         Alta         Pode conter informações voláteis e processos ativos.
+  Conexões de rede    Alta         Podem desaparecer após o encerramento.
+  Processos ativos    Alta         Auxiliam na identificação de atividades em execução.
+  Logs de segurança   Alta         Podem sofrer rotação ou sobrescrita.
+  Imagens de disco    Alta         Permitem análise estrutural e recuperação de dados.
+  Backups             Média        Auxiliam na comparação e recuperação.
+  Documentação        Média        Fornece contexto sobre o ambiente.
+
+  : Priorização de evidências em incidentes
+
+4. Triagem do caso DFIR-001
+
+No cenário investigado, o objetivo principal consiste em identificar arquivos removidos e avaliar a possibilidade de recuperação.
+
+As imagens disponíveis correspondem aos sistemas FAT32, NTFS e ext4.
+
+A triagem considera as seguintes fontes:
+
+-   Estrutura de partições;
+
+-   Metadados dos arquivos;
+
+-   Entradas de diretório;
+
+-   Registros excluídos;
+
+-   Áreas não alocadas;
+
+-   Conteúdo recuperável;
+
+-   Hashes criptográficos.
+
+As imagens de disco não contêm necessariamente evidências de memória RAM, conexões de rede ou autenticações.
+
+Essas informações somente poderão ser analisadas caso sejam disponibilizadas fontes adicionais.
+
+5. Identificação das imagens
+
+O procedimento inicial consiste em identificar os arquivos de evidência.
+
+    file fs.vfat
+    file fs.ntfs
+    file fs.ext4
+
+Os tamanhos podem ser consultados por:
+
+    stat -c '%n %s bytes' \
+        fs.vfat fs.ntfs fs.ext4
+
+Os hashes são calculados por:
+
+    sha256sum \
+        fs.vfat fs.ntfs fs.ext4
+
+6. Triagem de partições
+
+A identificação das partições é realizada por:
+
+    mmls fs.vfat
+
+    mmls fs.ntfs
+
+    mmls fs.ext4
+
+O procedimento permite determinar o início das partições e os parâmetros necessários à análise posterior.
+
+7. Triagem de arquivos excluídos
+
+A listagem de arquivos excluídos pode ser realizada por:
+
+    fls -r -d -p -o 2048 fs.vfat
+
+    fls -r -d -p -o 2048 fs.ntfs
+
+    fls -r -d -p -o 2048 fs.ext4
+
+Os resultados devem ser armazenados em arquivos separados para cada imagem.
+
+    fls -r -d -p -o 2048 fs.vfat \
+      > fat_excluidos.txt
+
+    fls -r -d -p -o 2048 fs.ntfs \
+      > ntfs_excluidos.txt
+
+    fls -r -d -p -o 2048 fs.ext4 \
+      > ext4_excluidos.txt
+
+8. Critérios de relevância
+
+A priorização dos arquivos identificados deve considerar:
+
+1.  Relação com o incidente.
+
+2.  Tipo de arquivo.
+
+3.  Localização original.
+
+4.  Timestamps.
+
+5.  Estado de alocação.
+
+6.  Possibilidade de recuperação.
+
+7.  Potencial presença de dados pessoais.
+
+8.  Relação com outros artefatos.
+
+A classificação de relevância não deve ser baseada exclusivamente na extensão do arquivo.
+
+A análise deve considerar o conteúdo e o contexto da evidência.
+
+9. Preservação dos resultados
+
+Os resultados da triagem devem ser armazenados em diretório específico.
+
+    ~/tp2-forense/casos/DFIR-001/analises/
+
+Cada arquivo deve ser identificado pelo sistema de arquivos e pelo procedimento executado.
+
+A documentação deve permitir relacionar os resultados às respectivas imagens de origem.

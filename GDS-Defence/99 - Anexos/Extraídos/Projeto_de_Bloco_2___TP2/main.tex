@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco 2 \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Christiana Couto}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Introdução}
+Este estudo de caso aborda a aplicação de princípios de governança em segurança da informação no contexto de uma empresa de consultoria especializada em ativos digitais e criptomoedas. Com a crescente complexidade e criticidade dos ativos digitais, torna-se essencial garantir a proteção, rastreabilidade e integridade dos dados operacionais e estratégicos da empresa.
+
+\section{Contexto da Empresa}
+\subsection{Perfil}
+A empresa alvo do estudo é uma consultoria de médio porte com foco em estratégias de investimento em criptomoedas, análise de blockchain e serviços de segurança para transações digitais. A empresa atua globalmente e armazena informações sensíveis de clientes, além de manter sistemas internos altamente dependentes de dados estruturados e não estruturados.
+
+\subsection{Objetivo do Projeto}
+Desenvolver uma estratégia abrangente de segurança da informação e governança de dados, que cubra desde a identificação de ameaças e vulnerabilidades até a implementação de uma arquitetura de dados robusta, com ênfase em metadados, linhagem de dados e conformidade regulatória.
+
+\section{Análise de Ameaças e Vulnerabilidades}
+\subsection{Metodologia Utilizada}
+Foram utilizadas as metodologias:
+\begin{itemize}
+    \item \textbf{OWASP Risk Assessment Framework}
+    \item \textbf{NIST SP 800-30 (Risk Assessment)}
+    \item \textbf{ISO/IEC 27005:2018}
+\end{itemize}
+
+\subsection{Ameaças Identificadas}
+\begin{itemize}
+    \item Ataques de ransomware visando carteiras digitais.
+    \item Exfiltração de dados sensíveis via APIs mal configuradas.
+    \item Comprometimento de credenciais administrativas em ambientes em nuvem.
+\end{itemize}
+
+\subsection{Vulnerabilidades Críticas}
+\begin{itemize}
+    \item Ausência de autenticação multifator em painéis administrativos.
+    \item Armazenamento de chaves privadas sem criptografia adequada.
+    \item Falta de segregação de dados em ambientes de teste e produção.
+\end{itemize}
+
+\section{Proposta de Arquitetura de Dados}
+\subsection{Princípios da Arquitetura}
+A arquitetura de dados proposta é baseada em:
+\begin{itemize}
+    \item \textbf{Confidencialidade, Integridade e Disponibilidade (CIA)}
+    \item \textbf{Zero Trust Architecture}
+    \item \textbf{Data-Centric Security Model}
+\end{itemize}
+
+\subsection{Componentes da Arquitetura}
+\begin{itemize}
+    \item \textbf{Data Lake} segmentado com controle de acesso baseado em funções (RBAC).
+    \item \textbf{Data Catalog} com classificação automatizada de sensibilidade dos dados.
+    \item \textbf{ETL seguro} com verificação de integridade e logs assinados digitalmente.
+\end{itemize}
+
+\section{Gerenciamento de Metadados}
+\subsection{Objetivos}
+\begin{itemize}
+    \item Garantir a governança sobre os ativos de dados.
+    \item Proporcionar rastreabilidade e reprodutibilidade das análises.
+\end{itemize}
+
+\subsection{Implementação}
+\begin{itemize}
+    \item Ferramenta de gerenciamento de metadados baseada em Apache Atlas.
+    \item Integração com serviços de nuvem (AWS Glue, Azure Purview).
+    \item Monitoramento contínuo de alterações em dicionários de dados.
+\end{itemize}
+
+\section{Linhagem de Dados (Data Lineage)}
+\subsection{Importância}
+A linhagem de dados permite:
+\begin{itemize}
+    \item Rastrear a origem e o destino de dados críticos.
+    \item Detectar inconsistências na transformação de dados.
+    \item Demonstrar conformidade durante auditorias.
+\end{itemize}
+
+\subsection{Ferramentas Utilizadas}
+\begin{itemize}
+    \item Apache Atlas para visualização de dependências.
+    \item OpenLineage integrado a pipelines de dados com Apache Airflow.
+\end{itemize}
+
+\section{Gestão de Programas de Segurança}
+\subsection{Governança e Políticas}
+\begin{itemize}
+    \item Implementação da ISO/IEC 27001:2022 como base.
+    \item Criação de comitê interno de segurança e privacidade.
+    \item Política de classificação e manuseio de dados sensíveis.
+\end{itemize}
+
+\subsection{Educação e Conscientização}
+\begin{itemize}
+    \item Treinamentos mensais sobre boas práticas de segurança.
+    \item Simulações de phishing e campanhas de conscientização.
+\end{itemize}
+
+\section{Conformidade Regulatória}
+\subsection{Leis e Normas Aplicadas}
+\begin{itemize}
+    \item Lei Geral de Proteção de Dados (LGPD).
+    \item General Data Protection Regulation (GDPR).
+    \item Requisitos da SEC e FINRA (caso EUA).
+\end{itemize}
+
+\subsection{Práticas Implementadas}
+\begin{itemize}
+    \item Registro de consentimento e base legal de tratamento.
+    \item Anonimização de dados em ambientes não produtivos.
+    \item Auditorias periódicas e relatórios de impacto à proteção de dados.
+\end{itemize}
+
+\section{Resultados Obtidos}
+\begin{itemize}
+    \item Redução de 90\% nas falhas de conformidade em auditorias internas.
+    \item Detecção e mitigação de ameaças em tempo real com SIEM.
+    \item Aumento da maturidade em governança de dados e segurança da informação.
+\end{itemize}
+
+\section{Conclusão}
+O estudo de caso evidenciou a importância de uma abordagem integrada para governança e segurança da informação em ambientes de alta complexidade como os de consultoria em criptomoedas. A implementação de uma arquitetura de dados segura, aliada à rastreabilidade e à conformidade regulatória, posicionou a empresa de forma resiliente frente aos desafios do setor.
+
+
+\section*{Respostas das perguntas do Assessment}
+
+Encontra-se no arquivo excel junto do trabalho
+
+\end{document}

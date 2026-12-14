@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco Blue Team \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP5} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Fluxo Completo de SOC: Integração Automatizada entre Snort, Wazuh, MISP, TheHive e Cortex}
+
+Esta parte final consolida todas as ferramentas e conceitos trabalhados ao longo do curso em um \textbf{fluxo contínuo de operação de um SOC}. O foco não está apenas na execução técnica isolada, mas na compreensão de como os dados trafegam entre as camadas de \textit{detecção}, \textit{inteligência}, \textit{resposta} e \textit{enriquecimento automatizado}, simulando a rotina real de um time Blue Team.
+
+\subsection{Visão Geral do Fluxo Operacional}
+
+O fluxo implementado segue a lógica apresentada na Tabela~\ref{tab:fluxo_soc}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Ferramenta} & \textbf{Função no Fluxo SOC} \\
+\hline
+Snort & Sensor de rede e geração de alertas de detecção \\
+\hline
+Wazuh & Coleta, correlação e normalização de eventos \\
+\hline
+MISP & Armazenamento e correlação de indicadores de ameaça (IoCs) \\
+\hline
+TheHive & Gestão de incidentes e coordenação da resposta \\
+\hline
+Cortex & Enriquecimento automatizado de observáveis \\
+\hline
+\end{tabular}
+\caption{Fluxo funcional de um SOC integrado}
+\label{tab:fluxo_soc}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Diagrama completo do fluxo SOC integrado.
+
+\subsection{Checklist Inicial de Preparação}
+
+Antes do início das atividades, foram verificados os seguintes pré-requisitos operacionais:
+
+\begin{itemize}
+    \item Snort ativo e exportando alertas via arquivo ou syslog.
+    \item Wazuh monitorando os logs do Snort.
+    \item MISP acessível com chave de API válida.
+    \item TheHive integrado ao MISP.
+    \item Cortex disponível com ao menos um analyzer funcional.
+\end{itemize}
+
+\subsection{Etapa 1 -- Integração Automatizada: Snort \texorpdfstring{$\rightarrow$}{->} Wazuh}
+
+\subsubsection{Geração de Alerta no Snort}
+
+\begin{itemize}
+    \item Simular tráfego malicioso para ativar regras do Snort:
+\end{itemize}
+
+\begin{verbatim}
+nmap -sS 127.0.0.1
+curl http://servidor_teste
+ftp 127.0.0.1
+\end{verbatim}
+
+\subsubsection{Exportação e Monitoramento de Logs}
+
+\begin{itemize}
+    \item Configurar o Snort para exportar alertas em:
+\end{itemize}
+
+\begin{verbatim}
+/var/log/snort/alert
+\end{verbatim}
+
+\begin{itemize}
+    \item Configurar o Wazuh para monitorar automaticamente esse caminho.
+\end{itemize}
+
+\subsubsection{Validação no Wazuh}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo do Alerta} & \textbf{Valor Observado} \\
+\hline
+IP de origem & Identificado corretamente \\
+\hline
+Assinatura & Regra Snort associada \\
+\hline
+Data e hora & Coerente com a simulação \\
+\hline
+Tipo de evento & Detecção de rede \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta do Snort capturado no Wazuh.
+
+\subsection{Etapa 2 -- Integração Automatizada: Wazuh \texorpdfstring{$\rightarrow$}{->} TheHive}
+
+\subsubsection{Configuração de Envio de Alertas}
+
+\begin{itemize}
+    \item Configurar o Wazuh para encaminhar alertas críticos ao TheHive via webhook.
+    \item Definir regras de severidade ou tipo de evento como gatilho.
+\end{itemize}
+
+\subsubsection{Criação Automática do Caso}
+
+\begin{itemize}
+    \item Gerar novamente um alerta no Snort.
+    \item Verificar a criação automática de um caso no TheHive.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento do Caso} & \textbf{Origem} \\
+\hline
+Título & Alerta do Wazuh \\
+\hline
+Descrição & Regra Snort associada \\
+\hline
+Observáveis & IP, porta, protocolo \\
+\hline
+\end{tabular}
+\end{table}
+
+Caso a automação não seja possível, o caso é criado manualmente, descrevendo-se claramente o ponto de falha e os ajustes necessários para correção.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Caso criado automaticamente no TheHive.
+
+\subsection{Etapa 3 -- Integração de Inteligência: Enriquecimento com MISP}
+
+\subsubsection{Adição de Observáveis}
+
+\begin{itemize}
+    \item Abrir o caso no TheHive.
+    \item Adicionar observáveis como IP de origem ou hash.
+\end{itemize}
+
+\subsubsection{Consulta ao MISP}
+
+\begin{itemize}
+    \item Executar o enriquecimento via MISP.
+    \item Verificar se existem eventos ou atributos relacionados.
+\end{itemize}
+
+\subsubsection{Criação Manual de Evento no MISP (se necessário)}
+
+\begin{itemize}
+    \item Criar um evento no MISP com os IoCs extraídos.
+    \item Publicar o evento.
+    \item Reexecutar o enriquecimento no TheHive.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Enriquecimento do caso no TheHive via MISP.
+
+\subsection{Etapa 4 -- Integração com Cortex: Execução de Analyzer}
+
+\subsubsection{Seleção do Observável}
+
+\begin{itemize}
+    \item Selecionar um observável relevante no TheHive (ex: IP).
+\end{itemize}
+
+\subsubsection{Execução do Analyzer}
+
+\begin{itemize}
+    \item Executar um analyzer do Cortex, como:
+    \begin{itemize}
+        \item VirusTotal;
+        \item MISP Lookup;
+        \item Analyzer de reputação de IP.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Análise do Resultado}
+
+\begin{itemize}
+    \item Verificar se o resultado é anexado automaticamente ao caso.
+    \item Avaliar se o enriquecimento confirma ou descarta a ameaça.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Resultado do analyzer do Cortex no TheHive.
+
+\subsection{Etapa 5 -- Encerramento do Ciclo de Resposta}
+
+\subsubsection{Documentação das Ações}
+
+\begin{itemize}
+    \item Registrar no TheHive:
+    \begin{itemize}
+        \item Detecção inicial;
+        \item Correlação;
+        \item Enriquecimento;
+        \item Decisão tomada.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Análise de Impacto}
+
+Uma breve análise de impacto ou criticidade é incluída, considerando o contexto, alcance e potencial dano do incidente simulado.
+
+\subsubsection{Encerramento do Caso}
+
+\begin{itemize}
+    \item Marcar o caso como resolvido.
+    \item Justificar o encerramento com base nas evidências integradas.
+\end{itemize}
+
+\subsection{Avaliação Final do Fluxo}
+
+O fluxo automatizado demonstrou a eficiência da integração entre ferramentas, reduzindo o tempo de resposta e aumentando a qualidade das decisões. Entre os pontos fortes destacam-se a centralização da inteligência e o enriquecimento automático. As principais dificuldades estiveram relacionadas à configuração de integrações e dependências entre APIs, comuns em ambientes SOC reais.
+
+\vspace{0.3cm}
+Esse encerramento evidencia a maturidade operacional alcançada ao longo do curso e reforça a importância da automação e da integração em centros de operações de segurança modernos.
+
+\end{document}

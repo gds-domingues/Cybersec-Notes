@@ -1,0 +1,17 @@
+﻿Nome,Página,Tags
+Web Application Layout,2,Introduction
+Web Servers,12,Back End Components
+" Front End vs. Back End",3,Introduction
+" HTML Injection",8,Front End Vulnerabillities
+Introduction,1,Introduction
+Development Frameworks & APIs,14,Back End Components
+" JavaScript",6,Front End Components
+" Sensitive Data Exposure",7,Front End Vulnerabillities
+Databases,13,Back End Components
+Cross-Site Scripting (XSS),9,Front End Vulnerabillities
+HTML,4,Front End Components
+" Common Web Vulnerabilities",15,Back End Vulnerabilities
+" Cross-Site Request Forgery (CSRF)",10,Front End Vulnerabillities
+Cascading Style Sheets (CSS),5,Front End Components
+" Back End Servers",11,Back End Components
+" Public Vulnerabilities",16,Back End Vulnerabilities

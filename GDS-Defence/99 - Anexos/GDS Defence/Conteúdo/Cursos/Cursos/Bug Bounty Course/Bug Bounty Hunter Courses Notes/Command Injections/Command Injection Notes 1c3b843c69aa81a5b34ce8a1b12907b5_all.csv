@@ -1,0 +1,12 @@
+﻿Nome,Página,Tags
+Detection,2,Exploitation
+Bypassing Blacklisted Commands,8,Filter Evasion
+Injecting Commands,3,Exploitation
+Intro to Command Injections,1,Introduction
+Command Injection Prevention,11,Prevention
+Other Injection Operators,4,Exploitation
+Advanced Command Obfuscation,9,Filter Evasion
+Bypassing Space Filters,6,Filter Evasion
+Evasion Tools,10,Filter Evasion
+Identifying Filters,5,Filter Evasion
+Bypassing Other Blacklisted Characters,7,Filter Evasion

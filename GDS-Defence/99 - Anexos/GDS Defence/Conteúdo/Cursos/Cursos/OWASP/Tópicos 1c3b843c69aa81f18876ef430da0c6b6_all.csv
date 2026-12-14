@@ -1,0 +1,22 @@
+﻿Name,Assunto,Aula,Status,Tipo
+Cryptographic Failures (Material de Suporte I),Cryptographic Failures,4,Done,Teórico
+Server-Side Request Forgery (SSRF),Server-Side Request Forgery (SSRF),20,Done,Teórico
+Vulnerable and Outdated Components - Lab,Vulnerable and Outdated Components,13,Done,Prático
+Security Misconfiguration,Security Misconfiguration,10,Done,Teórico
+Cryptographic Failures (Material de Suporte II),Cryptographic Failures,5,Done,Teórico
+Vulnerable and Outdated Components,Vulnerable and Outdated Components,11,Done,Teórico
+Command Injection,Injection,8,Done,Prático
+Identification and Authentication Failures,Identification and Authentication Failures,14,Done,Teórico
+Data Integrity Failures,Software and Data Integrity Failures,18,Done,Teórico
+Vulnerable and Outdated Components - Exploit,Vulnerable and Outdated Components,12,Done,Teórico
+Software Integrity Failures,Software and Data Integrity Failures,17,Done,Teórico
+Security Logging and Monitoring Failures,Security Logging & Monitoring Failures,19,Done,Teórico
+Software and Data Integrity Failures,Software and Data Integrity Failures,16,Done,Teórico
+Identification and Authentication Failures (Prática),Identification and Authentication Failures,15,Done,Prático
+Broken Access Control,Broken Access Control,1,Done,Teórico
+Cryptographic Failures,Cryptographic Failures,3,Done,Teórico
+Insecure Design,Insecure Design,9,Done,Teórico
+Cryptographic Failures (Desafio),Cryptographic Failures,6,Done,Prático
+Broken Access Control (IDOR Challenge),Broken Access Control,2,Done,Prático
+OWASP Top 10,Framework,0,Done,Teórico
+Injection,Injection,7,Done,Teórico

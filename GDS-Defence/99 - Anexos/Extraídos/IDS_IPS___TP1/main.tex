@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Planejamento e Operação de NIDS/IPS \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP1} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Parte I}
+
+\subsection{O que é um IDS e um IPS}
+\begin{itemize}
+    \item \textbf{IDS (Intrusion Detection System):} Ferramenta voltada para a \textbf{detecção de ameaças}, monitorando tráfego de rede e sistemas em busca de padrões suspeitos. O IDS gera alertas, mas não atua diretamente na prevenção.
+    \item \textbf{IPS (Intrusion Prevention System):} Evolução do IDS, capaz de não apenas identificar atividades maliciosas, mas também \textbf{bloquear ou mitigar} essas tentativas em tempo real, prevenindo a exploração de vulnerabilidades.
+\end{itemize}
+
+\subsection{Tipos mais comuns}
+\begin{itemize}
+    \item \textbf{NIDS (Network-based IDS):} Monitora todo o tráfego de rede em busca de comportamentos suspeitos.
+    \item \textbf{HIDS (Host-based IDS):} Focado em hosts específicos, analisando arquivos de log, integridade de sistema e processos.
+    \item \textbf{NIPS (Network-based IPS):} Atua de forma inline na rede, bloqueando tráfego malicioso.
+    \item \textbf{HIPS (Host-based IPS):} Instalado em endpoints, impede a execução de exploits e códigos maliciosos localmente.
+\end{itemize}
+
+\subsection{Tecnologias e Estratégias Utilizadas}
+\begin{itemize}
+    \item \textbf{Assinaturas (Signature-based):} Identificação de ataques conhecidos com base em padrões previamente catalogados.
+    \item \textbf{Detecção baseada em Anomalias:} Uso de inteligência artificial ou estatísticas para identificar desvios do comportamento normal da rede ou sistema.
+    \item \textbf{Heurísticas e Machine Learning:} Aplicação de modelos para prever ataques inéditos.
+    \item \textbf{Integração com SIEM:} Consolidação de logs e alertas para correlação avançada.
+\end{itemize}
+
+\subsection{Métricas para Avaliação de IDS/IPS}
+\begin{tabular}{|m{5cm}|m{9cm}|}
+\hline
+\textbf{Métrica} & \textbf{Descrição} \\ \hline
+Taxa de Falsos Positivos (False Positives Rate) & Mede quantos alertas são gerados incorretamente, indicando tráfego legítimo como malicioso. Quanto menor, melhor a eficácia. \\ \hline
+Taxa de Detecção (Detection Rate) & Avalia a capacidade do IDS/IPS em identificar ameaças reais, demonstrando a eficiência do sistema. Quanto maior, mais confiável é a solução. \\ \hline
+\end{tabular}
+
+\subsection{Conclusão}
+IDS e IPS são componentes indispensáveis de uma arquitetura de defesa cibernética. Enquanto o IDS é essencial para visibilidade e monitoramento, o IPS complementa com ações preventivas. A adoção de técnicas modernas como \textit{machine learning} e integração com SIEM aumenta a eficiência desses sistemas, reduzindo riscos e fortalecendo a postura de segurança.
+
+\section{Parte II}
+
+\subsection{Quando surgiu}
+O Snort foi lançado em \textbf{1998} por \textit{Martin Roesch} como um projeto de código aberto. Ele rapidamente se tornou uma das ferramentas mais populares de \textbf{IDS (Intrusion Detection System)} devido à sua leveza, flexibilidade e grande comunidade de usuários.
+
+\subsection{Evolução das versões}
+\begin{itemize}
+    \item \textbf{Versão 1.x (1998–2001):} 
+    \begin{itemize}
+        \item IDS simples baseado em regras.
+        \item Monitoramento em tempo real de tráfego de rede.
+        \item Capacidade básica de detecção de ataques conhecidos.
+    \end{itemize}
+    \item \textbf{Versão 2.x (2002–2014):} 
+    \begin{itemize}
+        \item Introdução de um \textbf{motor de análise mais eficiente}.
+        \item Suporte a \textbf{multi-threading}, permitindo maior escalabilidade.
+        \item Regras mais sofisticadas e flexíveis.
+        \item Melhor integração com bancos de dados e ferramentas de análise.
+    \end{itemize}
+    \item \textbf{Versão 3.x (2014–presente):} 
+    \begin{itemize}
+        \item Reescrita em \textbf{C++}, com arquitetura modular.
+        \item Melhor suporte a ambientes de alta performance.
+        \item Integração nativa com \textbf{IPS}, permitindo bloqueio ativo de tráfego.
+        \item Possibilidade de personalização e extensibilidade através de módulos.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Principais recursos das versões}
+\begin{tabular}{|m{3cm}|m{5cm}|m{6cm}|}
+\hline
+\textbf{Versão} & \textbf{Características Principais} & \textbf{Impacto} \\ \hline
+1.x & Detecção básica baseada em regras. & Tornou o Snort acessível e amplamente utilizado na comunidade. \\ \hline
+2.x & Motor de análise otimizado, suporte a multi-threading e regras avançadas. & Permitiu uso em redes maiores e aumentou a eficácia na detecção de ameaças. \\ \hline
+3.x & Arquitetura modular em C++, integração com IPS e personalização via módulos. & Adaptou o Snort a ambientes corporativos modernos e de alta demanda. \\ \hline
+\end{tabular}
+
+\subsection{Importância das mudanças}
+A evolução do Snort foi essencial para acompanhar a \textbf{complexidade crescente das ameaças cibernéticas}.  
+\begin{itemize}
+    \item A \textbf{versão 1.x} provou a viabilidade de um IDS de código aberto.
+    \item A \textbf{versão 2.x} trouxe escalabilidade e desempenho para uso em ambientes maiores e críticos.
+    \item A \textbf{versão 3.x} adaptou o Snort ao cenário atual, integrando funcionalidades de IPS e arquitetura modular, o que facilita atualizações e personalizações.
+\end{itemize}
+
+Essas mudanças foram importantes porque garantiram que o Snort permanecesse competitivo frente às soluções comerciais, mantendo sua relevância como um dos IDS/IPS mais utilizados no mundo.
+
+\section{Parte III}
+
+https://drive.google.com/file/d/1OygC3uo9vJLK5nOehHNe6LGSGJXV52eb/view?usp=drive_link
+
+
+
+\end{document}

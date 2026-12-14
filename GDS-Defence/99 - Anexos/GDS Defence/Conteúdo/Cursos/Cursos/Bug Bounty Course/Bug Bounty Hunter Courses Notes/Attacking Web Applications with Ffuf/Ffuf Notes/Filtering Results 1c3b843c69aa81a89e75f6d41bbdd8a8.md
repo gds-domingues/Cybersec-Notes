@@ -1,0 +1,77 @@
+# Filtering Results
+
+Tags: Domain Fuzzing
+Página: 9
+
+Até agora, não estávamos aplicando nenhum filtro ao nosso ffuf, e os resultados são automaticamente filtrados por padrão pelo seu código HTTP, que filtra o código 404 NOT FOUND e mantém o restante. No entanto, como vimos em nossa execução anterior do ffuf, podemos obter muitas respostas com código 200. Portanto, neste caso, precisaremos filtrar os resultados com base em outro fator, que aprenderemos nesta seção.
+
+**Filtragem**
+
+Ffuf oferece a opção de corresponder ou filtrar um código HTTP específico, tamanho da resposta ou quantidade de palavras. Podemos ver isso com `ffuf -h`:
+
+```
+  Filtrando Resultados
+Gabriel D@htb[/htb]$ ffuf -h
+...CORTADO...
+OPÇÕES DE MATCHER:
+  -mc              Correspondência de códigos de status HTTP, ou "all" para tudo. (padrão: 200,204,301,302,307,401,403)
+  -ml              Correspondência de quantidade de linhas na resposta
+  -mr              Correspondência de expressão regular
+  -ms              Correspondência de tamanho de resposta HTTP
+  -mw              Correspondência de quantidade de palavras na resposta
+
+OPÇÕES DE FILTRO:
+  -fc              Filtra códigos de status HTTP da resposta. Lista separada por vírgulas de códigos e intervalos
+  -fl              Filtra por quantidade de linhas na resposta. Lista separada por vírgulas de contagens de linhas e intervalos
+  -fr              Filtra por expressão regular
+  -fs              Filtra por tamanho de resposta HTTP. Lista separada por vírgulas de tamanhos e intervalos
+  -fw              Filtra por quantidade de palavras na resposta. Lista separada por vírgulas de contagens de palavras e intervalos
+...CORTADO...
+```
+
+Neste caso, não podemos usar a correspondência, pois não sabemos qual seria o tamanho da resposta dos outros VHosts. Sabemos o tamanho da resposta dos resultados incorretos, que, como visto no teste acima, é 900, e podemos filtrá-lo com `-fs 900`. Agora, vamos repetir o mesmo comando anterior, adicionando essa flag acima, e ver o que obtemos:
+
+```
+  Filtrando Resultados
+Gabriel D@htb[/htb]$ ffuf -w /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ -u http://academy.htb:PORT/ -H 'Host: FUZZ.academy.htb' -fs 900
+```
+
+```
+       /'___\  /'___\           /'___\
+       /\ \__/ /\ \__/  __  __  /\ \__/
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/
+         \ \_\   \ \_\  \ \____/  \ \_\
+          \/_/    \/_/   \/___/    \/_/
+
+       v1.1.0-git
+________________________________________________
+
+ :: Método           : GET
+ :: URL              : http://academy.htb:PORT/
+ :: Wordlist         : FUZZ: /opt/useful/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
+ :: Header           : Host: FUZZ.academy.htb
+ :: Seguir redirecionamentos : false
+ :: Calibração       : false
+ :: Tempo limite     : 10
+ :: Threads          : 40
+ :: Matcher          : Status de resposta: 200,204,301,302,307,401,403
+ :: Filtro           : Tamanho da resposta: 900
+________________________________________________
+
+<...CORTADO...>
+admin                   [Status: 200, Tamanho: 0, Palavras: 1, Linhas: 1]
+:: Progresso: [4997/4997] :: Trabalho [1/1] :: 1249 req/seg :: Duração: [0:00:04] :: Erros: 0 ::
+```
+
+Podemos verificar isso visitando a página e verificando se conseguimos nos conectar
+
+https://admin.academy.htb:PORT/
+
+Nota 1: Não se esqueça de adicionar "admin.academy.htb" ao "/etc/hosts".
+
+Nota 2: Se seu exercício foi reiniciado, verifique se ainda tem a porta correta ao visitar o website.
+
+Vemos que podemos acessar a página, mas recebemos uma página vazia, ao contrário do que obtivemos com academy.htb, confirmando assim que este é de fato um VHost diferente. Podemos até visitar https://admin.academy.htb:PORT/blog/index.php e veremos que receberemos um 404 PÁGINA NÃO ENCONTRADA, confirmando que estamos agora em um VHost diferente.
+
+Tente executar uma varredura recursiva em admin.academy.htb e veja quais páginas você consegue ident

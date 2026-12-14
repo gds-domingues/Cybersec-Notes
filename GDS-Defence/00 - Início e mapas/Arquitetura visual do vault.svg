@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1480" viewBox="0 0 1920 1480" role="img" aria-labelledby="title desc"><title id="title">Arquitetura visual do vault GDS Defence</title><desc id="desc">Mapa das 29 áreas da base de conhecimento de Segurança da Informação, seus percursos e camadas transversais.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#111b2d"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="12" flood-color="#020617" flood-opacity=".38"/></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#60758f"/></marker>
+</defs>
+<rect width="1920" height="1480" fill="url(#bg)"/>
+<circle cx="1700" cy="70" r="210" fill="#1d4ed8" opacity=".08"/><circle cx="120" cy="1360" r="230" fill="#7c3aed" opacity=".08"/>
+
+<text x="70" y="65" fill="#8aa3bd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">GDS DEFENCE  /  ARQUITETURA DO CONHECIMENTO</text>
+<text x="70" y="116" fill="#f2f7ff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="750" >Segurança da Informação</text>
+<text x="72" y="151" fill="#adc0d6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" >Um vault navegável por áreas, assuntos, mapas, Bases e trilhas de estudo.</text>
+<rect x="70" y="174" width="1780" height="91" rx="19" fill="#111e31" stroke="#30445d" stroke-width="1"/>
+<text x="94" y="206" fill="#8da7c2" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">NAVEGAÇÃO</text>
+<rect x="245" y="185" width="275" height="66" rx="13" fill="#192b42" stroke="#344c68" stroke-width="1"/>
+<text x="261" y="210" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" >HOME</text>
+<text x="261" y="234" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >ponto de entrada</text>
+<line x1="524" y1="218" x2="556" y2="218" stroke="#536b86" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="565" y="185" width="275" height="66" rx="13" fill="#192b42" stroke="#344c68" stroke-width="1"/>
+<text x="581" y="210" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" >Mapa geral</text>
+<text x="581" y="234" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >escolher a área</text>
+<line x1="844" y1="218" x2="876" y2="218" stroke="#536b86" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="895" y="185" width="275" height="66" rx="13" fill="#192b42" stroke="#344c68" stroke-width="1"/>
+<text x="911" y="210" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" >Mapa da área</text>
+<text x="911" y="234" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >seguir percurso</text>
+<line x1="1174" y1="218" x2="1206" y2="218" stroke="#536b86" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="1225" y="185" width="275" height="66" rx="13" fill="#192b42" stroke="#344c68" stroke-width="1"/>
+<text x="1241" y="210" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" >Mapa da pasta</text>
+<text x="1241" y="234" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >explorar assuntos</text>
+<line x1="1504" y1="218" x2="1536" y2="218" stroke="#536b86" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="1545" y="185" width="275" height="66" rx="13" fill="#192b42" stroke="#344c68" stroke-width="1"/>
+<text x="1561" y="210" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" >Nota + Base + tags</text>
+<text x="1561" y="234" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >estudar e revisar</text>
+<rect x="70" y="282" width="1780" height="61" rx="15" fill="#0e1929" stroke="#23364d" stroke-width="1"/>
+<text x="94" y="319" fill="#8da7c2" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">CICLO DO CONHECIMENTO</text>
+<text x="355" y="320" fill="#c9d8e8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="500" >fontes e trabalhos  →  classificar por área  →  estudar e praticar  →  revisar nas Bases  →  conectar por tags e mapas</text>
+<text x="70" y="379" fill="#8da7c2" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">29 ÁREAS ORGANIZADAS EM 6 MACROTRILHAS</text>
+<rect x="70" y="402" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="70" y="402" width="560" height="7" rx="4" fill="#38bdf8" stroke="#38bdf8" stroke-width="0"/>
+<text x="92" y="439" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >01–07  ·  FUNDAMENTOS E PLATAFORMAS</text>
+<text x="92" y="463" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Vocabulário comum, infraestrutura e controles básicos</text>
+<line x1="92" y1="477" x2="608" y2="477" stroke="#26394f" stroke-width="1"  />
+<circle cx="100" cy="498" r="4" fill="#38bdf8"/>
+<text x="114" y="503" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >01  Fundamentos de segurança</text>
+<circle cx="100" cy="520" r="4" fill="#38bdf8"/>
+<text x="114" y="525" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >02  Redes e telecomunicações</text>
+<circle cx="100" cy="542" r="4" fill="#38bdf8"/>
+<text x="114" y="547" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >03  Sistemas e endpoints</text>
+<circle cx="100" cy="564" r="4" fill="#38bdf8"/>
+<text x="114" y="569" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >04  Programação e automação</text>
+<circle cx="100" cy="586" r="4" fill="#38bdf8"/>
+<text x="114" y="591" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >05  Arquitetura e engenharia</text>
+<circle cx="100" cy="608" r="4" fill="#38bdf8"/>
+<text x="114" y="613" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >06  Identidade e acesso</text>
+<circle cx="100" cy="630" r="4" fill="#38bdf8"/>
+<text x="114" y="635" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >07  Criptografia e confiança digital</text>
+<rect x="680" y="402" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="680" y="402" width="560" height="7" rx="4" fill="#a78bfa" stroke="#a78bfa" stroke-width="0"/>
+<text x="702" y="439" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >08–13  ·  PRODUTOS E EXPOSIÇÃO</text>
+<text x="702" y="463" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Construir, operar e reduzir risco ao longo do ciclo de vida</text>
+<line x1="702" y1="477" x2="1218" y2="477" stroke="#26394f" stroke-width="1"  />
+<circle cx="710" cy="498" r="4" fill="#a78bfa"/>
+<text x="724" y="503" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >08  Segurança de aplicações e produtos</text>
+<circle cx="710" cy="520" r="4" fill="#a78bfa"/>
+<text x="724" y="525" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >09  Nuvem e plataformas</text>
+<circle cx="710" cy="542" r="4" fill="#a78bfa"/>
+<text x="724" y="547" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >10  DevSecOps e cadeia de software</text>
+<circle cx="710" cy="564" r="4" fill="#a78bfa"/>
+<text x="724" y="569" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >11  Segurança de dados e privacidade</text>
+<circle cx="710" cy="586" r="4" fill="#a78bfa"/>
+<text x="724" y="591" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >12  Gestão de vulnerabilidades</text>
+<circle cx="710" cy="608" r="4" fill="#a78bfa"/>
+<text x="724" y="613" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >13  Inteligência de vulnerabilidades</text>
+<rect x="1290" y="402" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="1290" y="402" width="560" height="7" rx="4" fill="#fb923c" stroke="#fb923c" stroke-width="0"/>
+<text x="1312" y="439" fill="#fb923c" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >14 + 17  ·  AVALIAÇÃO E VALIDAÇÃO</text>
+<text x="1312" y="463" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Testar controles com escopo, evidência e autorização</text>
+<line x1="1312" y1="477" x2="1828" y2="477" stroke="#26394f" stroke-width="1"  />
+<circle cx="1320" cy="498" r="4" fill="#fb923c"/>
+<text x="1334" y="503" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >14  Red Team e avaliação de segurança</text>
+<circle cx="1320" cy="520" r="4" fill="#fb923c"/>
+<text x="1334" y="525" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >17  Purple Team e validação de controles</text>
+<circle cx="1320" cy="542" r="4" fill="#fb923c"/>
+<text x="1334" y="547" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >Exercícios e trabalhos acadêmicos</text>
+<circle cx="1320" cy="564" r="4" fill="#fb923c"/>
+<text x="1334" y="569" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >Achados → evidências → recomendações</text>
+<rect x="70" y="690" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="70" y="690" width="560" height="7" rx="4" fill="#22d3ee" stroke="#22d3ee" stroke-width="0"/>
+<text x="92" y="727" fill="#22d3ee" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >15–16, 18–21  ·  OPERAÇÕES E RESPOSTA</text>
+<text x="92" y="751" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Detectar, investigar, conter, aprender e preservar evidências</text>
+<line x1="92" y1="765" x2="608" y2="765" stroke="#26394f" stroke-width="1"  />
+<circle cx="100" cy="786" r="4" fill="#22d3ee"/>
+<text x="114" y="791" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >15  Blue Team e operações de segurança</text>
+<circle cx="100" cy="808" r="4" fill="#22d3ee"/>
+<text x="114" y="813" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >16  Detecção e threat hunting</text>
+<circle cx="100" cy="830" r="4" fill="#22d3ee"/>
+<text x="114" y="835" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >18  Inteligência de ameaças e OSINT</text>
+<circle cx="100" cy="852" r="4" fill="#22d3ee"/>
+<text x="114" y="857" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >19  Resposta a incidentes</text>
+<circle cx="100" cy="874" r="4" fill="#22d3ee"/>
+<text x="114" y="879" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >20  Forense digital</text>
+<circle cx="100" cy="896" r="4" fill="#22d3ee"/>
+<text x="114" y="901" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >21  Malware e engenharia reversa</text>
+<rect x="680" y="690" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="680" y="690" width="560" height="7" rx="4" fill="#fbbf24" stroke="#fbbf24" stroke-width="0"/>
+<text x="702" y="727" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >22–24  ·  GOVERNANÇA E RESILIÊNCIA</text>
+<text x="702" y="751" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Decisões, riscos, pessoas e continuidade dos serviços</text>
+<line x1="702" y1="765" x2="1218" y2="765" stroke="#26394f" stroke-width="1"  />
+<circle cx="710" cy="786" r="4" fill="#fbbf24"/>
+<text x="724" y="791" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >22  Governança, riscos e conformidade</text>
+<circle cx="710" cy="808" r="4" fill="#fbbf24"/>
+<text x="724" y="813" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >23  Continuidade e resiliência</text>
+<circle cx="710" cy="830" r="4" fill="#fbbf24"/>
+<text x="724" y="835" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >24  Fatores humanos, fraude e abuso</text>
+<rect x="1290" y="690" width="560" height="260" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<rect x="1290" y="690" width="560" height="7" rx="4" fill="#4ade80" stroke="#4ade80" stroke-width="0"/>
+<text x="1312" y="727" fill="#4ade80" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="750" >25–28  ·  SISTEMAS ESPECIALIZADOS</text>
+<text x="1312" y="751" fill="#9fb4c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" >Tecnologias críticas, ambientes e dependências físicas</text>
+<line x1="1312" y1="765" x2="1828" y2="765" stroke="#26394f" stroke-width="1"  />
+<circle cx="1320" cy="786" r="4" fill="#4ade80"/>
+<text x="1334" y="791" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >25  Hardware, firmware e embarcados</text>
+<circle cx="1320" cy="808" r="4" fill="#4ade80"/>
+<text x="1334" y="813" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >26  OT, ICS e sistemas ciberfísicos</text>
+<circle cx="1320" cy="830" r="4" fill="#4ade80"/>
+<text x="1334" y="835" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >27  Segurança de IA e aprendizado de máquina</text>
+<circle cx="1320" cy="852" r="4" fill="#4ade80"/>
+<text x="1334" y="857" fill="#e1eaf4" font-family="Segoe UI, Arial, sans-serif" font-size="14.7" font-weight="500" >28  Segurança física e ambiental</text>
+<line x1="632" y1="532" x2="668" y2="532" stroke="#60758f" stroke-width="2"  marker-end="url(#arrow)"/>
+<line x1="1242" y1="532" x2="1278" y2="532" stroke="#60758f" stroke-width="2"  marker-end="url(#arrow)"/>
+<line x1="632" y1="820" x2="668" y2="820" stroke="#60758f" stroke-width="2"  marker-end="url(#arrow)"/>
+<line x1="1242" y1="820" x2="1278" y2="820" stroke="#60758f" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="70" y="970" width="1780" height="75" rx="15" fill="#151d2d" stroke="#3a4560" stroke-width="1"/>
+<text x="94" y="1000" fill="#b9a8ff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="750" letter-spacing="1.3">CONEXÕES TRANSVERSAIS</text>
+<text x="94" y="1027" fill="#e4e9f5" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" >14 Red Team ↔ 17 Purple Team ↔ 15–16 Blue Team e Detecção ↔ 19 Resposta ↔ 20 Forense</text>
+<text x="1010" y="1027" fill="#b5c4d6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" >Governança 22–24 orienta o ciclo inteiro; identidade, dados e risco cruzam as áreas.</text>
+<text x="70" y="1090" fill="#8da7c2" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">CAMADAS QUE CONECTAM E MANTÊM O ACERVO</text>
+<rect x="70" y="1112" width="560" height="255" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<text x="92" y="1147" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="750" letter-spacing="1.3">00 · NAVEGAÇÃO</text>
+<text x="92" y="1182" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" >Descobrir e percorrer</text>
+<circle cx="99" cy="1214" r="3.7" fill="#38bdf8"/>
+<text x="113" y="1220" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >HOME e Mapa geral: entrada para as áreas</text>
+<circle cx="99" cy="1245" r="3.7" fill="#38bdf8"/>
+<text x="113" y="1251" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Atlas: 156 mapas (142 de pasta, 14 de trabalhos)</text>
+<circle cx="99" cy="1276" r="3.7" fill="#38bdf8"/>
+<text x="113" y="1282" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Mapa de tags, ferramenta de tags e trilhas</text>
+<circle cx="99" cy="1307" r="3.7" fill="#38bdf8"/>
+<text x="113" y="1313" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Bases gerais e locais para consultar o acervo</text>
+<rect x="680" y="1112" width="560" height="255" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<text x="702" y="1147" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="750" letter-spacing="1.3">90 · CURADORIA</text>
+<text x="702" y="1182" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" >Revisar e manter</text>
+<circle cx="709" cy="1214" r="3.7" fill="#a78bfa"/>
+<text x="723" y="1220" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >158 Bases e catálogos por área, pasta e trilha</text>
+<circle cx="709" cy="1245" r="3.7" fill="#a78bfa"/>
+<text x="723" y="1251" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Agentes: orquestrador, áreas e especialista de tags</text>
+<circle cx="709" cy="1276" r="3.7" fill="#a78bfa"/>
+<text x="723" y="1282" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Cobertura por área, pendências e auditorias</text>
+<circle cx="709" cy="1307" r="3.7" fill="#a78bfa"/>
+<text x="723" y="1313" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Scripts de atualização e convenções do vault</text>
+<rect x="1290" y="1112" width="560" height="255" rx="18" fill="#101d2e" stroke="#2b4058" stroke-width="1"/>
+<text x="1312" y="1147" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="750" letter-spacing="1.3">99 · FONTES E ANEXOS</text>
+<text x="1312" y="1182" fill="#f1f6fc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" >Preservar origem e contexto</text>
+<circle cx="1319" cy="1214" r="3.7" fill="#fbbf24"/>
+<text x="1333" y="1220" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Pacotes, PDFs, trabalhos e exportações do Notion</text>
+<circle cx="1319" cy="1245" r="3.7" fill="#fbbf24"/>
+<text x="1333" y="1251" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Índice liga origens, anexos e notas convertidas</text>
+<circle cx="1319" cy="1276" r="3.7" fill="#fbbf24"/>
+<text x="1333" y="1282" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Acervo bruto separado do conteúdo curado</text>
+<circle cx="1319" cy="1307" r="3.7" fill="#fbbf24"/>
+<text x="1333" y="1313" fill="#c5d3e1" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="450" >Notas classificadas nas áreas temáticas</text>
+<rect x="70" y="1390" width="1780" height="48" rx="16" fill="url(#shine)" stroke="url(#shine)" stroke-width="0"/>
+<text x="960" y="1421" fill="#07111f" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="2">CONSULTAR  ·  ESTUDAR  ·  PRATICAR  ·  REVISAR  ·  CONECTAR</text>
+</svg>

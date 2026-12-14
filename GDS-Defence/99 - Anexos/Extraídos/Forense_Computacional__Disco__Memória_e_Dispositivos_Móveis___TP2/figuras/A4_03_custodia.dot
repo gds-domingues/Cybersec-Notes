@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.22",ranksep="0.30",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",color="#365FA0",fillcolor="#F2F7FA",fontname="DejaVu Sans",fontsize=12,penwidth=1.4,margin="0.20,0.13"];
+edge [color="#365FA0",penwidth=1.8,arrowsize=0.72];
+n0 [label="Identificação EV-001",shape=box,fillcolor="#365FA0",fontcolor="white"];
+n1 [label="Origem e revisão Git",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n0 -> n1;
+n2 [label="Aquisição e responsável",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n1 -> n2;
+n3 [label="Hash, data e hora",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n2 -> n3;
+n4 [label="Armazenamento e acessos",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n3 -> n4;
+n5 [label="Transferências e revalidação",shape=box,fillcolor="#365FA0",fontcolor="white"];
+n4 -> n5;
+}

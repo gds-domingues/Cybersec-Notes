@@ -1,0 +1,22 @@
+ATIVIDADE 3 — INDICADORES E HIPÓTESE DE PERSISTÊNCIA
+
+Este documento reúne dados de duas fontes distintas: a imagem de memória ws-log04-memoria.raw e a amostra didática svc_update.exe. Os valores pertencem ao cenário de laboratório e não devem ser tratados automaticamente como indicadores de ameaça real.
+
+A. REGISTROS DA IMAGEM DE MEMÓRIA
+- Processo: svc_update.exe, PID 4236, PPID 3712.
+- Caminho: C:\Users\l.moreira\AppData\Roaming\svc_update\svc_update.exe.
+- Script indicado: C:\Users\l.moreira\AppData\Roaming\svc_update\beacon.ps1.
+- Argumentos: -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File.
+- Estrutura de rede: 192.168.66.131:49746 -> 198.51.100.23:4444, ESTABLISHED, 2026-10-25 09:18:35 UTC.
+- Resultado de malfind: região PAGE_EXECUTE_READWRITE associada ao PID 4236.
+
+B. STRINGS DA AMOSTRA DIDÁTICA
+- SHA-256 do PE: 6b64e6a1d1f446ca0a2e73daab651ba90a93c0e3a3b3029e417d63afce022e26.
+- MD5 do PE: fd4374ceae1025362ff768786fa82d14.
+- Extensão .vlock e nota COMO_RECUPERAR.txt.
+- Arquivo demonstrativo autorun_simulado.txt.
+- Caminho textual de Registro: HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
+- Endpoint textual: 127.0.0.1:4444.
+
+CORRELAÇÃO E LIMITES
+198.51.100.23:4444 foi encontrado em estruturas da imagem de memória; 127.0.0.1:4444 aparece como string na amostra estática. Não são duas conexões da mesma execução. A amostra contém texto sobre Run/autorun, mas os registros não demonstram criação efetiva de chave. 198.51.100.0/24 é reservado para documentação e representa um indicador fictício neste cenário.

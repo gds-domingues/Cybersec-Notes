@@ -1,0 +1,5 @@
+ENTREGA TP3 — GABRIEL DOMINGUES
+
+Este pacote contém o relatório final em PDF, a fonte LaTeX, arquivos de texto organizados por atividade e o relatório HTML exportado do Autopsy com a pasta content/.
+
+As imagens de disco .dd e a imagem de memória .raw não foram incluídas devido ao tamanho. Os documentos registram os resultados disponíveis e explicitam limitações de escopo e validação. As versões das ferramentas são as indicadas nos registros de execução.

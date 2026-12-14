@@ -1,0 +1,390 @@
+Bluetooth ferramenta especializada
+==================================
+
+Seleção da ferramenta especializada
+
+Para complementar a investigação realizada mediante BlueZ, btmon e Wireshark, foi selecionada a plataforma Ubertooth One.
+
+O Ubertooth One constitui uma plataforma aberta destinada à experimentação e monitoramento de comunicações na faixa de 2,4 GHz.
+
+Sua utilização permite complementar a perspectiva disponibilizada pelas capturas realizadas na interface HCI.
+
+A documentação de referência encontra-se disponível em:
+
+https://github.com/greatscottgadgets/ubertooth
+
+Complementarmente:
+
+https://greatscottgadgets.com/ubertoothone/
+
+A utilização da ferramenta deverá ser restrita a dispositivos e ambientes autorizados.
+
+Arquitetura da plataforma
+
+A plataforma Ubertooth One integra componentes responsáveis pela recepção de sinais de radiofrequência, processamento e comunicação com o computador responsável pela análise.
+
+  Componente            Responsabilidade
+  --------------------- ---------------------------------------------------------------------
+  Antena                Recepção e transmissão de sinais na faixa de operação
+  Transceptor           Processamento de sinais de radiofrequência
+  Microcontrolador      Execução do firmware e controle das operações
+  Interface USB         Comunicação com o computador
+  Firmware              Implementação das funcionalidades disponibilizadas pelo equipamento
+  Ferramentas de host   Configuração, aquisição e processamento das informações
+
+  : Componentes funcionais do Ubertooth One.
+
+Arquitetura de aquisição complementar
+
+Dispositivo Bluetooth A
+↕
+Comunicação por radiofrequência
+↕
+Dispositivo Bluetooth B
+
+------------------------------------------------------------------------
+
+Monitoramento complementar
+Antena do Ubertooth One
+↓
+Transceptor e firmware
+↓
+Interface USB
+↓
+Ferramentas Ubertooth
+↓
+Arquivo de captura
+↓
+Wireshark e TShark
+↓
+Correlação com a captura HCI
+
+A utilização de dois pontos de aquisição permite comparar informações administrativas do controlador com informações observáveis na interface de radiofrequência.
+
+Comparação entre ferramentas
+
+  Critério              btmon                   Ubertooth One                     Wireshark
+  --------------------- ----------------------- --------------------------------- ---------------------------------
+  Categoria             Monitor HCI             Hardware especializado            Analisador de protocolos
+  Ponto de observação   Host/controlador        Radiofrequência                   Arquivo ou interface compatível
+  Comandos HCI          Disponíveis             Não observados diretamente        Conforme a captura
+  Advertising BLE       Conforme eventos HCI    Conforme capacidades de captura   Conforme a captura
+  Hardware adicional    Controlador Bluetooth   Ubertooth One                     Não para análise offline
+  Análise detalhada     Eventos Bluetooth       Informações de rádio              Dissecação de protocolos
+
+  : Comparação entre ferramentas de investigação.
+
+Instalação das ferramentas
+
+Em distribuições que disponibilizam os pacotes correspondentes, a instalação poderá ocorrer mediante:
+
+    sudo apt update
+
+    sudo apt install -y \
+      ubertooth \
+      libbtbb-dev \
+      wireshark \
+      tshark
+
+A disponibilidade deverá ser confirmada mediante:
+
+    apt-cache policy ubertooth
+
+    apt-cache policy libbtbb-dev
+
+Caso os pacotes não estejam disponíveis, deverá ser utilizada a documentação oficial do projeto.
+
+A versão do firmware deverá ser compatível com as ferramentas instaladas no computador.
+
+Identificação do equipamento
+
+Após conexão do equipamento à interface USB:
+
+    lsusb
+
+    ubertooth-util -h
+
+A consulta das informações de versão poderá utilizar, quando suportado:
+
+    ubertooth-util -v
+
+A disponibilidade dos comandos deverá ser confirmada na documentação da versão instalada.
+
+Monitoramento do ambiente de radiofrequência
+
+A ferramenta ubertooth-specan permite investigar informações relacionadas à atividade na faixa de operação.
+
+    ubertooth-specan -h
+
+Em uma instalação compatível:
+
+    ubertooth-specan
+
+O monitoramento deverá ocorrer em ambiente experimental controlado.
+
+A presença de atividade na faixa de 2,4 GHz não permite identificar automaticamente sua origem como Bluetooth.
+
+Outras tecnologias podem utilizar a mesma faixa.
+
+Captura Bluetooth Low Energy
+
+A ferramenta ubertooth-btle disponibiliza funcionalidades relacionadas à observação de comunicações BLE.
+
+Inicialmente, deverão ser consultadas as opções disponíveis.
+
+    ubertooth-btle -h
+
+Para versões que disponibilizam o modo de acompanhamento de conexões e saída PCAPNG mediante as opções correspondentes, poderá ser utilizado:
+
+    mkdir -p Evidencias/Ubertooth
+
+    sudo ubertooth-btle \
+      -f \
+      -c Evidencias/Ubertooth/captura_ble.pcapng
+
+A sintaxe deverá ser confirmada na ajuda da versão instalada antes da execução.
+
+A captura deverá ser limitada a um ambiente isolado contendo dispositivos de teste autorizados.
+
+A capacidade de acompanhar uma conexão depende das características do enlace, do firmware e das limitações do equipamento.
+
+Captura simultânea mediante btmon
+
+Para permitir a correlação entre os pontos de observação, deverá ser realizada uma captura HCI complementar.
+
+    sudo btmon \
+      -i hci0 \
+      -w Evidencias/Ubertooth/captura_hci.btsnoop
+
+Os horários dos computadores envolvidos deverão ser sincronizados e registrados.
+
+    timedatectl status
+
+    date -u +%FT%TZ
+
+A precisão temporal deverá ser considerada durante a comparação dos eventos.
+
+Análise das capturas produzidas
+
+A identificação dos metadados deverá ocorrer mediante:
+
+    capinfos \
+      Evidencias/Ubertooth/captura_ble.pcapng
+
+    capinfos \
+      Evidencias/Ubertooth/captura_hci.btsnoop
+
+A análise da captura aérea poderá utilizar:
+
+    tshark \
+      -r Evidencias/Ubertooth/captura_ble.pcapng \
+      -Y "btle" \
+      -V
+
+A análise dos eventos HCI:
+
+    tshark \
+      -r Evidencias/Ubertooth/captura_hci.btsnoop \
+      -Y "bthci_evt || bthci_cmd" \
+      -V
+
+A investigação deverá preservar a distinção entre os tipos de encapsulamento.
+
+Correlação temporal entre capturas
+
+Considerando dois pontos de observação, a diferença temporal entre eventos correspondentes pode ser representada por:
+
+Δt = t_(radio) − t_(HCI)
+
+A diferença observada pode ser influenciada por:
+
+-   Processamento do controlador;
+
+-   Latência da interface USB;
+
+-   Precisão dos relógios;
+
+-   Bufferização das ferramentas;
+
+-   Processamento do firmware;
+
+-   Resolução dos timestamps.
+
+A diferença não deverá ser interpretada automaticamente como latência exclusiva da comunicação Bluetooth.
+
+Exemplo de correlação experimental
+
+  Evento           Perspectiva HCI               Perspectiva aérea
+  ---------------- ----------------------------- ------------------------------------------------
+  Descoberta BLE   LE Advertising Report         Advertising PDU
+  Conexão          LE Connection Complete        Procedimento de iniciação do enlace
+  Segurança        Eventos HCI e mensagens SMP   Mensagens de segurança observáveis
+  Transferência    ACL e protocolos superiores   PDUs da camada de enlace
+  Desconexão       Disconnection Complete        Procedimento de encerramento, quando capturado
+
+  : Correspondências conceituais entre pontos de aquisição.
+
+A correspondência não é necessariamente individual entre quadros.
+
+Um evento HCI pode representar o resultado de múltiplas operações realizadas pelo controlador.
+
+Limitações da ferramenta especializada
+
+A utilização do Ubertooth One apresenta limitações que deverão ser consideradas.
+
+-   A captura não garante observação integral de todos os canais;
+
+-   Determinadas conexões podem não ser acompanhadas integralmente;
+
+-   A criptografia pode impedir a interpretação do conteúdo;
+
+-   O equipamento não oferece cobertura universal de todas as funcionalidades Bluetooth modernas;
+
+-   A interferência pode comprometer a qualidade da aquisição;
+
+-   A compatibilidade depende das versões de firmware e software;
+
+-   A ausência de um quadro na captura não comprova sua inexistência na comunicação original.
+
+A ferramenta deverá ser utilizada como complemento aos registros HCI, e não como substituição integral das demais evidências.
+
+Alternativa para análise sem hardware físico
+
+Na indisponibilidade do Ubertooth One, a metodologia permite analisar capturas BLE previamente disponibilizadas.
+
+Nesse contexto, será mantida a utilização do repositório:
+
+https://github.com/homewsn/bsniffhub
+
+As capturas poderão ser investigadas mediante Wireshark e TShark.
+
+    capinfos ble_referencia.pcap
+
+    tshark \
+      -r ble_referencia.pcap \
+      -q -z io,phs
+
+    tshark \
+      -r ble_referencia.pcap \
+      -Y "btle || btatt || btsmp" \
+      -V
+
+A análise offline constitui uma alternativa para investigação dos protocolos registrados.
+
+Entretanto, não comprova a execução física de uma captura com o Ubertooth One.
+
+O encapsulamento e a procedência do arquivo deverão ser verificados antes de atribuí-lo a determinada ferramenta de aquisição.
+
+Preservação das evidências da Atividade 4
+
+A preservação deverá manter os princípios estabelecidos nas atividades anteriores.
+
+Cada arquivo deverá possuir identificação, procedência, data de aquisição e hash.
+
+  ID         Artefato                        Finalidade
+  ---------- ------------------------------- -------------------------------------------
+  BT4-EV01   descoberta.btsnoop              Registro da descoberta física
+  BT4-EV02   pairing.btsnoop                 Registro do pareamento autorizado
+  BT4-EV03   resumo_filtros.csv              Consolidação dos filtros
+  BT4-EV04   diagnostico_automatizado.json   Eventos de interesse identificados
+  BT4-EV05   captura_ble.pcapng              Aquisição especializada, quando realizada
+  BT4-EV06   captura_hci.btsnoop             Aquisição HCI complementar
+  BT4-EV07   estado_antes.txt                Estado anterior à intervenção
+  BT4-EV08   estado_depois.txt               Estado posterior à intervenção
+  BT4-EV09   evidencia_teste.txt             Objeto de transferência autorizado
+  BT4-EV10   SHA256SUMS                      Manifesto de integridade
+
+  : Inventário previsto das evidências da Atividade 4.
+
+Geração do manifesto de integridade
+
+Após a produção dos arquivos, deverá ser gerado o manifesto de integridade.
+
+    cd Atividade_4
+
+    find Evidencias \
+      -type f \
+      ! -name SHA256SUMS \
+      -print0 \
+      | sort -z \
+      | xargs -0 sha256sum \
+      > SHA256SUMS
+
+A verificação posterior deverá ocorrer mediante:
+
+    sha256sum -c SHA256SUMS
+
+Os hashes deverão ser calculados sobre os arquivos efetivamente produzidos.
+
+Não deverão ser atribuídos valores criptográficos fictícios às evidências.
+
+Estrutura final dos artefatos
+
+A organização dos arquivos da Atividade 4 foi definida conforme a estrutura a seguir.
+
+    Atividade_4/
+    |
+    |-- Documentacao/
+    |   |
+    |   |-- bluetooth_descoberta.txt
+    |   |-- bluetooth_pairing.txt
+    |   |-- bluetooth_filtros.txt
+    |   |-- bluetooth_diagnostico.txt
+    |   |-- bluetooth_ferramenta_especializada.txt
+    |   |-- flag_atividade4.txt
+    |
+    |-- Laboratorio/
+    |   |
+    |   |-- Dockerfile
+    |   |-- aplicar_filtros.py
+    |   |-- diagnosticar_bluetooth.py
+    |   |-- executar_analise.sh
+    |
+    |-- Evidencias/
+    |   |
+    |   |-- Descoberta/
+    |   |   |-- descoberta.btsnoop
+    |   |
+    |   |-- Pareamento/
+    |   |   |-- pairing.btsnoop
+    |   |   |-- estado_antes.txt
+    |   |   |-- estado_depois.txt
+    |   |
+    |   |-- Analise/
+    |   |   |-- resumo_filtros.csv
+    |   |   |-- diagnostico_a2dp.csv
+    |   |   |-- diagnostico_hfp.txt
+    |   |   |-- diagnostico_obex.txt
+    |   |   |-- diagnostico_automatizado.json
+    |   |
+    |   |-- OBEX/
+    |   |   |-- evidencia_teste.txt
+    |   |
+    |   |-- Ubertooth/
+    |       |-- captura_ble.pcapng
+    |       |-- captura_hci.btsnoop
+    |
+    |-- SHA256SUMS
+    |
+    |-- README.md
+
+Os arquivos dependentes de hardware físico somente deverão ser incluídos como evidências experimentais após sua aquisição.
+
+As capturas públicas reutilizadas permanecerão armazenadas na estrutura da Atividade 3, evitando duplicação desnecessária dos arquivos originais.
+
+Consolidação das medidas corretivas
+
+  ID         Anomalia                   Medida corretiva                     Critério de validação
+  ---------- -------------------------- ------------------------------------ -------------------------------
+  BT-INC01   Controlador indisponível   Verificação de bloqueios e serviço   Descoberta operacional
+  BT-INC02   Falhas de autenticação     Revisão autorizada do pareamento     Autenticação concluída
+  BT-INC03   Desconexões recorrentes    Avaliação de sinal e enlace          Conexão estável no teste
+  BT-INC04   Ausência de áudio          Revisão de perfil e codec            Reprodução concluída
+  BT-INC05   Microfone indisponível     Seleção de perfil de telefonia       Áudio bidirecional disponível
+  BT-INC06   Transferência recusada     Revisão da autorização OBEX          Transferência íntegra
+
+  : Consolidação dos diagnósticos e medidas propostas.
+
+A metodologia permite relacionar os sintomas apresentados pelos dispositivos às diferentes camadas da arquitetura Bluetooth.
+
+A resolução deverá ser considerada confirmada somente quando os critérios de validação forem atendidos durante a execução dos procedimentos correspondentes.

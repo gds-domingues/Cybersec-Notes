@@ -1,0 +1,19 @@
+ATIVIDADE 2 — REGIÕES DE MEMÓRIA SINALIZADAS PELO MALFIND
+
+Imagem: /home/perito/evidencias/ws-log04-memoria.raw
+Ferramenta: Volatility 3 Framework 2.28.2
+Comando:
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.malware.malfind | tee /home/perito/relatorios/modulos_injetados.txt
+
+A saída registrou “PDB scanning finished” e apresentou regiões com permissão PAGE_EXECUTE_READWRITE:
+- PID 5616, SearchApp.exe: 0x1f8dabe0000–0x1f8dabfffff e 0x1f8dad50000–0x1f8dadb3fff.
+- PID 4236, svc_update.exe: 0x19c5de20000–0x19c5de2ffff.
+- PID 3340, powershell.exe: múltiplas regiões, incluindo 0x274993f0000–0x274993f6fff e 0x274b17e0000–0x274b17effff.
+
+VERIFICAÇÃO COMPLEMENTAR
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.psscan > /home/perito/relatorios/psscan.txt
+grep -i "svc_update" /home/perito/relatorios/psscan.txt
+Resultado: PID 4236, PPID 3712, svc_update.exe, EPROCESS 0xcb073ecdd080, criação em 2026-10-25 09:11:35 UTC.
+
+INTERPRETAÇÃO
+Permissões simultâneas de escrita e execução justificam inspeção adicional, mas não comprovam injeção ou atividade maliciosa. svc_update.exe também aparece associado a beacon.ps1 e a uma estrutura de conexão na porta 4444, o que fornece contexto para correlação. Os hexdumps completos não estão nos registros; portanto, não se conclui sobre o conteúdo das páginas.

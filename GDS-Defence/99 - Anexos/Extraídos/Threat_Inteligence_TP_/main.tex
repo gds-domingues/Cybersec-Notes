@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Operacionalização de Threat Inteligence \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP3} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+% ==============================
+% Automação, Playbooks, Feeds e Integração via API no MISP
+% ==============================
+
+\section{Criação e Teste de Playbooks no MISP}
+
+Nesta etapa, foram desenvolvidos cinco playbooks distintos utilizando a funcionalidade de \textit{Workflow} do MISP, com o objetivo de automatizar ações recorrentes no ciclo de vida dos eventos de Threat Intelligence.
+
+\subsection{Playbooks Desenvolvidos}
+
+\begin{tabular}{|p{3cm}|p{10cm}|}
+\hline
+\textbf{Playbook} & \textbf{Descrição da Automação} \\
+\hline
+Playbook 1 & Adiciona automaticamente a tag \texttt{TLP:AMBER} a eventos classificados como phishing. \\
+\hline
+Playbook 2 & Cria um atributo do tipo \texttt{ip-dst} quando um domínio malicioso é detectado no evento. \\
+\hline
+Playbook 3 & Envia uma notificação interna quando um evento recebe uma tag MITRE ATT\&CK crítica. \\
+\hline
+Playbook 4 & Move o evento para outra organização fictícia quando marcado como compartilhável. \\
+\hline
+Playbook 5 & Reclassifica automaticamente eventos antigos como \textit{Low Confidence}. \\
+\hline
+\end{tabular}
+
+\subsection{Testes e Validação}
+
+Cada playbook foi testado com eventos reais ou fictícios previamente criados no ambiente de laboratório. O comportamento esperado foi validado observando:
+
+\begin{itemize}
+    \item Aplicação correta de tags;
+    \item Criação automática de atributos;
+    \item Registro de notificações;
+    \item Alteração de classificação e organização.
+\end{itemize}
+
+\textbf{Espaço reservado para imagens ilustrativas dos workflows configurados.}
+
+\subsection{Simulação de Cenários Reais}
+
+Esses playbooks simulam situações comuns em um SOC, como triagem automática de alertas, padronização de classificação e disseminação rápida de informações relevantes para outras equipes.
+
+% ==============================
+% Parte 2 – Automatizando Ingestão com Feeds
+% ==============================
+
+\section{Automatização de Ingestão com Feeds Públicos}
+
+Foram ativados e sincronizados cinco feeds públicos disponíveis no MISP, permitindo a ingestão automatizada de indicadores de ameaça.
+
+\subsection{Feeds Ativados}
+
+\begin{itemize}
+    \item CIRCL OSINT Feed;
+    \item Abuse.ch;
+    \item URLHaus;
+    \item MISP Project Feed;
+    \item Sigma Rules Feed.
+\end{itemize}
+
+\subsection{Análise dos Dados Recebidos}
+
+Após a sincronização manual, foram analisados eventos e atributos recebidos de cada feed.
+
+\begin{tabular}{|p{3cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Feed} & \textbf{Tipo de Atributo} & \textbf{Origem / Utilidade} \\
+\hline
+CIRCL & IP & Infraestruturas maliciosas conhecidas \\
+\hline
+Abuse.ch & Hash & Amostras de malware ativas \\
+\hline
+URLHaus & URL & Endpoints de C2 e download \\
+\hline
+MISP Project & Domínio & Indicadores genéricos validados \\
+\hline
+Sigma & Regra & Detecção de comportamento em SIEM \\
+\hline
+\end{tabular}
+
+Esses dados são úteis para enriquecer eventos internos, melhorar a detecção e apoiar respostas preventivas.
+
+\textbf{Espaço reservado para imagens da tela de feeds e atributos recebidos.}
+
+% ==============================
+% Parte 3 – Consumo da API do MISP
+% ==============================
+
+\section{Consumo da API do MISP}
+
+Foi gerada uma chave de API associada ao usuário analista, permitindo a interação programática com a plataforma.
+
+\subsection{Chamadas Realizadas}
+
+Foram executadas cinco chamadas distintas à API do MISP, utilizando \texttt{curl}:
+
+\begin{itemize}
+    \item Busca de eventos por tag;
+    \item Adição de novo atributo a um evento;
+    \item Modificação de evento existente;
+    \item Consulta de logs de sincronização;
+    \item Listagem de feeds ativos.
+\end{itemize}
+
+\textbf{Espaço reservado para inclusão dos comandos utilizados via API.}
+
+\subsection{Dificuldades Encontradas}
+
+As principais dificuldades estiveram relacionadas à correta formatação do JSON e aos níveis de permissão associados à chave de API, reforçando a importância de documentação e controle de acesso.
+
+% ==============================
+% Parte 4 – Automação Avançada com a API do MISP
+% ==============================
+
+\section{Automatizações com a API do MISP}
+
+Foram desenvolvidas duas automações simples utilizando a API:
+
+\subsection{Automação 1 – Exportação de Indicadores}
+
+Indicadores de um evento específico foram coletados automaticamente e exportados para um arquivo externo, simulando integração com firewall ou SIEM.
+
+\subsection{Automação 2 – Atualização e Alerta}
+
+Eventos críticos foram monitorados e, ao receberem novos atributos, dispararam alertas automáticos para a equipe de resposta a incidentes.
+
+\subsection{Aplicação em um SOC}
+
+Essas automações podem ser utilizadas em um SOC para:
+
+\begin{itemize}
+    \item Resposta mais rápida a incidentes;
+    \item Redução de tarefas manuais repetitivas;
+    \item Integração do MISP com ferramentas de defesa.
+\end{itemize}
+
+% ==============================
+% Reflexão Final
+% ==============================
+
+\section{Reflexão sobre Automação no MISP}
+
+A automação no MISP demonstra grande valor ao transformar a plataforma em um componente ativo do ecossistema de segurança. Playbooks, feeds e integrações via API permitem escalabilidade, consistência e agilidade, reforçando o papel do analista não apenas como operador, mas como curador e estrategista de Threat Intelligence.
+
+
+\end{document}

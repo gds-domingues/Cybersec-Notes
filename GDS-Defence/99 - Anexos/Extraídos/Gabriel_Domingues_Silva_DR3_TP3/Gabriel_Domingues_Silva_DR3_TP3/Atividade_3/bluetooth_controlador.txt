@@ -1,0 +1,282 @@
+Bluetooth controlador
+=====================
+
+Preparação do ambiente de análise
+
+Para a investigação do controlador Bluetooth, foi definido um ambiente Linux baseado na distribuição Ubuntu 24.04 LTS.
+
+A escolha permite manter consistência com os laboratórios anteriores.
+
+O ambiente dispõe das seguintes ferramentas:
+
+  Ferramenta     Finalidade
+  -------------- --------------------------------------------
+  BlueZ          Implementação da pilha Bluetooth Linux
+  bluetoothctl   Gerenciamento interativo de dispositivos
+  btmon          Monitoramento da interface HCI
+  btmgmt         Gerenciamento de controladores Bluetooth
+  Wireshark      Inspeção gráfica das capturas
+  TShark         Processamento automatizado de capturas
+  Editcap        Conversão de formatos de captura
+  Capinfos       Investigação de metadados dos arquivos
+  Python 3       Automatização da análise
+  Git            Aquisição e identificação dos repositórios
+  SHA-256        Verificação de integridade
+
+  : Ferramentas empregadas na investigação Bluetooth.
+
+A instalação poderá ser realizada mediante:
+
+    sudo apt update
+
+    sudo apt install -y \
+      bluez \
+      bluetooth \
+      rfkill \
+      usbutils \
+      wireshark \
+      tshark \
+      git \
+      curl \
+      python3 \
+      python3-venv \
+      jq \
+      coreutils
+
+As versões efetivamente disponibilizadas deverão ser registradas.
+
+    bluetoothctl --version
+
+    btmon --version
+
+    tshark --version
+
+    editcap --version
+
+    python3 --version
+
+    git --version
+
+A identificação das versões apresenta relevância para a reprodução dos procedimentos, considerando que alterações nos dissectors podem influenciar a interpretação dos pacotes.
+
+Separação entre captura física e análise offline
+
+A investigação foi organizada em dois ambientes complementares.
+
+O primeiro corresponde ao sistema responsável pela interação com o controlador Bluetooth.
+
+O segundo corresponde ao ambiente responsável pela análise offline dos arquivos de evidência.
+
+Ambiente de aquisição
+Linux + BlueZ + Controlador Bluetooth
+↓
+btmon / Wireshark
+↓
+Captura original
+↓
+Preservação e cálculo SHA-256
+↓
+Ambiente de análise Docker
+TShark + Capinfos + Editcap + Python
+↓
+Extração de eventos e protocolos
+↓
+Relatório de investigação
+
+A separação permite que as ferramentas de análise sejam executadas em um ambiente reproduzível, sem conceder acesso desnecessário ao hardware Bluetooth.
+
+No contexto da análise offline, o Docker não necessita de acesso ao dispositivo USB Bluetooth, ao namespace de rede do host ou ao serviço D-Bus.
+
+Identificação do controlador físico
+
+A identificação inicial do controlador deverá ocorrer mediante:
+
+    lsusb
+
+    rfkill list
+
+    bluetoothctl list
+
+    sudo btmgmt info
+
+A ferramenta lsusb permite identificar dispositivos conectados ao barramento USB.
+
+A ferramenta rfkill permite verificar restrições administrativas ou físicas relacionadas aos dispositivos de comunicação sem fio.
+
+A ferramenta bluetoothctl permite identificar os controladores reconhecidos pela pilha BlueZ.
+
+O comando btmgmt info permite consultar informações administrativas e capacidades dos controladores disponíveis.
+
+Representação experimental do controlador
+
+Para fins de documentação, foi definido o seguinte controlador ilustrativo.
+
+    Controller: hci0
+
+    Address: 02:00:00:00:30:01
+
+    Powered: yes
+
+    Discoverable: no
+
+    Pairable: yes
+
+    Supported technologies:
+
+        BR/EDR
+        LE
+        Secure Connections
+
+Os valores apresentados são sintéticos e não correspondem à identificação de um equipamento físico efetivamente examinado.
+
+Consulta ao serviço Bluetooth
+
+O estado do serviço deverá ser consultado mediante:
+
+    systemctl status bluetooth
+
+    systemctl is-active bluetooth
+
+    journalctl -u bluetooth \
+      --since "10 minutes ago"
+
+Os registros do serviço podem apresentar informações relacionadas à inicialização, indisponibilidade de controladores e falhas de comunicação com dispositivos.
+
+A aquisição desses registros deverá ocorrer antes de eventuais reinicializações do serviço.
+
+Operações administrativas
+
+A ferramenta bluetoothctl disponibiliza uma interface para gerenciamento das principais operações Bluetooth.
+
+    bluetoothctl
+
+No ambiente interativo, poderão ser executados:
+
+    list
+
+    show
+
+    devices
+
+    power on
+
+    scan on
+
+Após o período autorizado de descoberta:
+
+    scan off
+
+    devices
+
+Cada comando representa uma operação administrativa que pode produzir eventos observáveis na interface HCI.
+
+  Comando    Finalidade
+  ---------- -------------------------------------------------
+  list       Identificação dos controladores
+  show       Consulta ao estado do controlador
+  devices    Identificação dos dispositivos conhecidos
+  power on   Ativação administrativa do controlador
+  scan on    Inicialização da descoberta
+  scan off   Encerramento da descoberta
+  info       Consulta aos metadados de dispositivo conhecido
+
+  : Operações administrativas do controlador.
+
+A execução de comandos que modifiquem o estado do controlador deverá ser restrita ao ambiente experimental autorizado.
+
+Em uma investigação de equipamento apreendido, qualquer alteração de estado deverá ser previamente avaliada e documentada.
+
+Monitoramento mediante btmon
+
+A ferramenta btmon permite observar comandos e eventos associados à infraestrutura Bluetooth Linux.
+
+A captura poderá ser inicializada mediante:
+
+    sudo btmon -i hci0
+
+Para armazenamento em arquivo:
+
+    sudo btmon \
+      -i hci0 \
+      -w captura_controlador.btsnoop
+
+A aquisição deverá ocorrer antes do início das operações experimentais.
+
+Em um segundo terminal:
+
+    bluetoothctl show
+
+    bluetoothctl scan on
+
+    sleep 15
+
+    bluetoothctl scan off
+
+O encerramento do btmon deverá ocorrer de forma controlada, preservando a evidência produzida.
+
+O arquivo gerado corresponde a um registro no formato Bluetooth snoop, não necessariamente ao formato libpcap tradicional.
+
+Eventos HCI relevantes
+
+   Código  Evento                    Relevância
+  -------- ------------------------- --------------------------------------------
+    0x01   Inquiry Complete          Encerramento da descoberta Classic
+    0x02   Inquiry Result            Identificação de dispositivos
+    0x03   Connection Complete       Resultado de conexão Classic
+    0x05   Disconnection Complete    Encerramento de conexão
+    0x06   Authentication Complete   Resultado de autenticação
+    0x08   Encryption Change         Alteração do estado de criptografia
+    0x0E   Command Complete          Conclusão de comando
+    0x0F   Command Status            Estado inicial de processamento de comando
+    0x3E   LE Meta Event             Eventos específicos de Bluetooth LE
+
+  : Eventos HCI de interesse forense.
+
+A distinção entre Command Status e Command Complete é importante para a correta reconstrução dos eventos.
+
+Determinados comandos assíncronos podem produzir uma confirmação inicial e, posteriormente, um evento correspondente ao resultado da operação.
+
+Análise dos códigos de estado
+
+Os eventos HCI podem disponibilizar códigos indicativos do resultado de determinadas operações.
+
+   Código  Significado                           Interpretação forense
+  -------- ------------------------------------- ---------------------------------------------------------------
+    0x00   Success                               Operação concluída com sucesso
+    0x04   Page Timeout                          Falha durante tentativa de estabelecimento de conexão Classic
+    0x05   Authentication Failure                Falha no procedimento de autenticação
+    0x06   PIN or Key Missing                    Material de autenticação indisponível
+    0x08   Connection Timeout                    Expiração da conexão
+    0x0C   Command Disallowed                    Operação não permitida no estado atual
+    0x13   Remote User Terminated Connection     Encerramento iniciado remotamente
+    0x16   Connection Terminated by Local Host   Encerramento iniciado localmente
+
+  : Códigos HCI relevantes para diagnóstico e investigação.
+
+Um código de falha não representa necessariamente atividade maliciosa.
+
+Falhas podem resultar de incompatibilidade, indisponibilidade, interferência, credenciais ausentes ou alterações de configuração.
+
+Identificação dos handles de conexão
+
+O controlador utiliza identificadores denominados connection handles para associar operações a conexões específicas.
+
+Esses identificadores permitem correlacionar:
+
+-   Estabelecimento de conexão;
+
+-   Pacotes ACL;
+
+-   Operações L2CAP;
+
+-   Autenticação;
+
+-   Alterações de criptografia;
+
+-   Encerramento de conexão.
+
+Um connection handle possui validade contextual associada à conexão e ao controlador que o atribuiu.
+
+Após o encerramento de uma conexão, determinados identificadores podem ser reutilizados.
+
+Portanto, a associação forense deverá considerar simultaneamente o handle, os timestamps e os eventos de estabelecimento e desconexão.

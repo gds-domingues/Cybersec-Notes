@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Gestão e Privacidade de Dados \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP1} \\[4\baselineskip]
+{\large \textsc{Prof. Heitor Mello}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Ponto de Partida}
+
+\subsection{Formatos de Tags e Exemplos de Uso no Mercado}
+
+Os formatos de tags são estruturas utilizadas para rotular, identificar e organizar informações em ambientes corporativos. A rotulagem adequada é essencial para classificação, rastreamento e proteção de dados.
+
+\subsubsection{Principais formatos de tags:}
+
+\begin{itemize}
+    \item \textbf{Tags Alfanuéricas:} Compostas por letras e números. Exemplo: \texttt{CL-INF-001} (Classificação: Informação Confidencial, ID 001).
+    \item \textbf{Tags Baseadas em Cores:} Utilizam cores para indicar o nível de sensibilidade da informação. Exemplo: \texttt{VERMELHO} para informações sigilosas.
+    \item \textbf{Tags Hierárquicas (ou em árvore):} Estruturadas por categorias e subcategorias. Exemplo: \texttt{Finanças/Relatórios/2025}.
+    \item \textbf{Tags Temporais:} Indicam a validade ou data de expiração de um dado. Exemplo: \texttt{EXPIRA:2025-12-31}.
+    \item \textbf{Tags de Classificação Sensível (usadas em DLP - Data Loss Prevention):} \texttt{PUBLICO}, \texttt{INTERNO}, \texttt{RESTRITO}, \texttt{CONFIDENCIAL}.
+\end{itemize}
+
+\subsubsection{Exemplos de uso no mercado:}
+
+\begin{itemize}
+    \item \textbf{Microsoft Purview (antigo Azure Information Protection):} Utiliza etiquetas como \texttt{Confidencial}, \texttt{Público}, \texttt{Regulamentado}, integradas ao Microsoft 365.
+    \item \textbf{Google Workspace:} Permite a criação de etiquetas personalizadas (tags) para e-mails e documentos, como \texttt{Pessoal}, \texttt{RH}, \texttt{Financeiro}.
+    \item \textbf{Amazon Web Services (AWS):} Utiliza tags para organização de recursos, como \texttt{Projeto=CloudMigration} ou \texttt{Ambiente=Produção}.
+\end{itemize}
+
+\subsection{Papéis e Responsabilidades no Processo de Classificação e Tratamento das Informações}
+
+Segundo a \textbf{ISO/IEC 27001} e a \textbf{ISO/IEC 27002}, o processo de classificação e tratamento da informação exige definição clara de papéis e responsabilidades.
+
+\subsubsection{Papéis envolvidos:}
+
+\begin{itemize}
+    \item \textbf{Proprietário da Informação (Information Owner):}
+        \begin{itemize}
+            \item Define o nível de classificação da informação.
+            \item Aprova o uso e o compartilhamento dos dados.
+            \item Responsável pela integridade e atualização da informação.
+        \end{itemize}
+
+    \item \textbf{Usuário da Informação (Information User):}
+        \begin{itemize}
+            \item Acessa e utiliza as informações conforme os níveis de permissão.
+            \item Reporta incidentes de segurança ou uso indevido.
+        \end{itemize}
+
+    \item \textbf{Administrador de Sistemas/Segurança da Informação:}
+        \begin{itemize}
+            \item Garante os controles técnicos de acesso e proteção dos dados.
+            \item Implementa soluções de criptografia, DLP e monitoramento.
+        \end{itemize}
+
+    \item \textbf{Data Protection Officer (DPO) ou Encarregado de Dados (LGPD):}
+        \begin{itemize}
+            \item Supervisiona o tratamento adequado de dados pessoais.
+            \item Atua como canal entre a organização, os titulares dos dados e a ANPD.
+        \end{itemize}
+\end{itemize}
+
+\subsection{Principais Fases de Tratamento das Informações}
+
+De acordo com a \textbf{Lei Geral de Proteção de Dados (LGPD)} e normas ISO como a \textbf{ISO/IEC 27701}, o tratamento de informações compreende diversas fases. Abaixo estão as principais:
+
+\begin{enumerate}
+    \item \textbf{Coleta:} Recebimento dos dados, podendo ser de forma direta (formulários, cadastros) ou indireta (cookies, sensores).
+    \item \textbf{Armazenamento:} Guarda segura da informação, respeitando políticas de retenção e criptografia.
+    \item \textbf{Uso:} Utilização para as finalidades previamente definidas e consentidas.
+    \item \textbf{Compartilhamento:} Transferência de dados entre departamentos ou para terceiros, devendo obedecer aos princípios da minimização e necessidade.
+    \item \textbf{Eliminação ou descarte:} Quando os dados deixam de ser necessários ou expira a base legal, devem ser eliminados de forma segura.
+    \item \textbf{Auditoria e Monitoramento:} Avaliação contínua dos processos para garantir conformidade com normas e leis.
+\end{enumerate}
+
+\subsection{Diferença entre Mapeamento de Dados e Inventário de Dados}
+
+\subsubsection*{Mapeamento de Dados (Data Mapping):}
+
+Processo técnico que identifica como os dados fluem dentro da organização. Visa entender a origem, transformação e destino dos dados.
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Documentar fluxos de dados (data flow), conexões entre sistemas, integrações e pontos de vulnerabilidade.
+    \item \textbf{Exemplo:} Dado coletado via app → processado em servidor interno → enviado à nuvem → compartilhado com parceiro.
+\end{itemize}
+
+\textbf{Ferramentas comuns:} Microsoft Purview, Collibra, OneTrust.
+
+\subsubsection*{Inventário de Dados (Data Inventory):}
+
+Catálogo estruturado de todos os ativos de informação da empresa, com suas classificações, localização, base legal, e finalidade.
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Permitir governança e rastreabilidade sobre os dados armazenados e tratados.
+    \item \textbf{Exemplo:} Nome do ativo: \texttt{Base de clientes 2024}; Tipo: \texttt{Dados pessoais}; Local: \texttt{Servidor interno X}; Finalidade: \texttt{Marketing}.
+\end{itemize}
+
+\textbf{Diferencial entre os dois:}
+
+\begin{itemize}
+    \item \textbf{Mapeamento:} Foca no “caminho” que o dado percorre.
+    \item \textbf{Inventário:} Foca em “o que” está sendo armazenado e tratado.
+\end{itemize}
+
+\textbf{Ambos são essenciais para:}
+
+\begin{itemize}
+    \item Cumprimento da \textbf{LGPD} (art. 37 – registro das atividades de tratamento).
+    \item Implementação eficaz da \textbf{ISO/IEC 27701} e controles do \textbf{Anexo A da ISO/IEC 27002}.
+\end{itemize}
+
+\section{Estudo de Caso 1 – Inventário de Dados}
+
+A construção de um inventário de dados é essencial para a governança da informação e conformidade com a \textbf{Lei Geral de Proteção de Dados (LGPD)}. A tabela a seguir apresenta 6 informações críticas para esse processo, suas descrições e exemplos práticos.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Informação} & \textbf{Descrição} & \textbf{Exemplo 1} & \textbf{Exemplo 2} & \textbf{Observações} \\
+\hline
+
+\textbf{Nome do Ativo} & Nome do conjunto de dados ou sistema que armazena informações & Base de Dados de Clientes & Sistema de Folha de Pagamento & Identificação do ativo facilita rastreabilidade. \\
+\hline
+
+\textbf{Tipo de Dado} & Categoria da informação armazenada (pessoal, sensível, financeiro etc.) & Dados Pessoais & Dados Financeiros e de Saúde & Define o nível de proteção necessário. \\
+\hline
+
+\textbf{Finalidade do Tratamento} & Razão pela qual o dado é coletado, armazenado ou processado & Marketing Direto & Gestão de Benefícios de Funcionários & Fundamenta a base legal do tratamento. \\
+\hline
+
+\textbf{Base Legal} & Fundamento jurídico que autoriza o tratamento (consentimento, contrato etc.) & Consentimento do Titular & Execução de Contrato Trabalhista & Alinhada com o art. 7º da LGPD. \\
+\hline
+
+\textbf{Responsável pelo Dado} & Pessoa ou departamento que administra e garante a conformidade da informação & Departamento de Marketing & Recursos Humanos & Papel alinhado à ISO/IEC 27001 e 27701. \\
+\hline
+
+\textbf{Local de Armazenamento} & Onde o dado é mantido, fisicamente ou em nuvem & Servidor Local (Data Center) & Google Workspace (nuvem) & Essencial para análise de risco e segurança. \\
+\hline
+\end{tabular}
+\caption{Informações utilizadas na construção de um Inventário de Dados}
+\label{tab:inventario-dados}
+\end{table}
+
+\section{Estudo de Caso 2 – Levantamento e Classificação de Informações \\ \large{Empresa MetaData}}
+
+A tabela a seguir apresenta informações extraídas do processo de desenvolvimento da MetaData, com respectivos responsáveis e classificações segundo os projetos ProntoMed e PJ-SToC-2025:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3.2cm}|p{3.6cm}|p{2.2cm}|p{2.2cm}|p{2.8cm}|p{2.8cm}|}
+\hline
+\textbf{Informação} & \textbf{Descrição} & \textbf{Gestor} & \textbf{Custodiante} & \textbf{Classificação ProntoMed} & \textbf{Classificação PJ-SToC-2025} \\
+\hline
+
+Relatório de Requisitos & Documento contendo requisitos funcionais e não funcionais definidos com o cliente & Gerente de Projetos & Setor de TI & \textbf{Confidencial} & \textbf{Sensível} \\
+\hline
+
+Código Fonte & Scripts e módulos do software armazenados em biblioteca de software da TI & Coordenador de Desenvolvimento & Setor de Desenvolvimento & \textbf{Confidencial} & \textbf{Sensível} \\
+\hline
+
+Documentos de Homologação & Registro formal da aprovação das funcionalidades desenvolvidas pelo cliente & Gerente de Projetos & Setor de TI & \textbf{Sensível} & \textbf{Restrito} \\
+\hline
+
+Relatório de Implementação & Relatório eletrônico de implantação de funcionalidades enviado ao cliente & Coordenador Técnico & Setor de TI & \textbf{Sensível} & \textbf{Restrito} \\
+\hline
+
+Emails de Comunicação & Comunicação com cliente sobre entregas, aprovações e atualizações & Gerente de Projetos & Setor de TI & \textbf{Restrito} & \textbf{Restrito} \\
+\hline
+
+Planejamento do Projeto & Documento com cronograma, recursos e marcos de entrega dos projetos & Gerente de Projetos & Setor de Desenvolvimento & \textbf{Confidencial} & \textbf{Sensível} \\
+\hline
+
+\end{tabular}
+\caption{Levantamento e Classificação de Informações da Empresa MetaData}
+\label{tab:classificacao-metadata}
+\end{table}
+
+
+\end{document}

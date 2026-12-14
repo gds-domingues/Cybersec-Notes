@@ -1,0 +1,222 @@
+---
+tipo: relatório
+tags:
+- area/manutencao
+- tipo/relatorio
+cobertura_conteudo: completa
+responsavel: gds_area_90
+estado_pendencia: sem_pendencias_identificadas
+pendencias: []
+---
+# Revisão do vault
+
+1940 notas preexistentes consideradas. 206 movimentos por assunto. A revisão é estrutural e usa título, metadados, cabeçalhos e conteúdo. Ela preserva as pendências da importação.
+
+## Movimentos
+
+- `01 - Fundamentos de segurança/Cybersecurity Foundations I.md` → Cybersecurity Foundations I
+- `02 - Redes e telecomunicações/DNS e roteamento/Digging DNS.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/Digging DNS|Digging DNS]]
+- `02 - Redes e telecomunicações/DNS e roteamento/DNS Records.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Attacking Web Applications with Ffuf/DNS Records|DNS Records]]
+- `02 - Redes e telecomunicações/DNS e roteamento/DNS Zone Transfers.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/DNS Zone Transfers|DNS Zone Transfers]]
+- `02 - Redes e telecomunicações/DNS e roteamento/DNS.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Information Gathering - Web Edition/DNS|DNS]]
+- `02 - Redes e telecomunicações/Firewall and IDS IPS Evasion.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Nmap Enumeration/Firewall and IDS IPS Evasion|Firewall and IDS IPS Evasion]]
+- `02 - Redes e telecomunicações/HTTP Headers.md` → HTTP Headers
+- `02 - Redes e telecomunicações/HTTP Methods and Codes.md` → HTTP Methods and Codes
+- `02 - Redes e telecomunicações/HTTP Requests and Responses.md` → HTTP Requests and Responses
+- `02 - Redes e telecomunicações/HTTP Requests.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/HTTP Requests|HTTP Requests]]
+- `02 - Redes e telecomunicações/HyperText Transfer Protocol (HTTP).md` → HyperText Transfer Protocol (HTTP)
+- `02 - Redes e telecomunicações/Hypertext Transfer Protocol Secure (HTTPS).md` → Hypertext Transfer Protocol Secure (HTTPS)
+- `02 - Redes e telecomunicações/Intro to HTTP Verb Tampering.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Intro to HTTP Verb Tampering|Intro to HTTP Verb Tampering]]
+- `02 - Redes e telecomunicações/Learn more about the TCP IP model.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/Learn more about the TCP IP model|Learn more about the TCP IP model]]
+- `02 - Redes e telecomunicações/Running SQLMap on an HTTP Request.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQLMap Essentials/Running SQLMap on an HTTP Request|Running SQLMap on an HTTP Request]]
+- `02 - Redes e telecomunicações/Subnetting and CIDR.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo II/Subnetting and CIDR|Subnetting and CIDR]]
+- `02 - Redes e telecomunicações/The OSI model.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo I/The OSI model|The OSI model]]
+- `03 - Sistemas e endpoints/Black Hat Bash.md` → [[03 - Sistemas e endpoints/Livros/Black Hat Bash/00 - Índice - Black Hat Bash|Black Hat Bash]]
+- `03 - Sistemas e endpoints/Básico de Bash.md` → [[03 - Sistemas e endpoints/Livros/Black Hat Bash/01 - Básico de Bash|Básico de Bash]]
+- `03 - Sistemas e endpoints/Certificações/Red Hat Certified Specialist in Security  Containers and OpenShift Container.md` → Red Hat Certified Specialist in Security  Containers and OpenShift Container
+- `03 - Sistemas e endpoints/Projetos/File permissions in Linux.md` → [[03 - Sistemas e endpoints/Linux/File permissions in Linux|File permissions in Linux]]
+- `03 - Sistemas e endpoints/Windows/O Sistema de Arquivos NTFS.md` → [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/O Sistema de Arquivos NTFS|O Sistema de Arquivos NTFS]]
+- `04 - Programação e automação/Certificações/Star Secure Programmer Expert- Android.md` → Star Secure Programmer Expert- Android
+- `04 - Programação e automação/JavaScript.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Introduction to Web Applications/JavaScript|JavaScript]]
+- `04 - Programação e automação/SQL filtering versus Linux filtering.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo IV/SQL filtering versus Linux filtering|SQL filtering versus Linux filtering]]
+- `04 - Programação e automação/Tools of the Trade  Linux and SQL IV.md` → Tools of the Trade  Linux and SQL IV
+- `05 - Arquitetura e engenharia de segurança/Linux architecture explained.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/04 - Linux e SQL/Módulo II/Linux architecture explained|Linux architecture explained]]
+- `05 - Arquitetura e engenharia de segurança/Security Principles - a923afaf6b.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]]
+- `05 - Arquitetura e engenharia de segurança/Security Principles - ee3d06967d.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]]
+- `05 - Arquitetura e engenharia de segurança/Security Principles.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Security Principles|Security Principles]]
+- `05 - Arquitetura e engenharia de segurança/Threat Modelling.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Threat Modelling|Threat Modelling]]
+- `06 - Identidade e acesso/Active Directory Basics.md` → Active Directory Basics
+- `06 - Identidade e acesso/Active Directory Hardening.md` → Active Directory Hardening
+- `06 - Identidade e acesso/Attacks on Authentication.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Attacks on Authentication|Attacks on Authentication]]
+- `06 - Identidade e acesso/Autenticação/Autenticação de Usuários e Controle de Acesso - 993ce158f1.md` → Autenticação de Usuários e Controle de Acesso - 993ce158f1
+- `06 - Identidade e acesso/Autenticação/Autenticação de Usuários e Controle de Acesso.md` → Autenticação de Usuários e Controle de Acesso
+- `06 - Identidade e acesso/Autenticação/The rise of SSO and MFA.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/The rise of SSO and MFA|The rise of SSO and MFA]]
+- `06 - Identidade e acesso/Authentication.md` → Authentication
+- `06 - Identidade e acesso/Breaching Active Directory.md` → Breaching Active Directory
+- `06 - Identidade e acesso/Certificações/Microsoft Certified  Security, Compliance, and Identity Fundamentals.md` → Microsoft Certified  Security, Compliance, and Identity Fundamentals
+- `06 - Identidade e acesso/Chaining IDOR Vulnerabilities.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Chaining IDOR Vulnerabilities|Chaining IDOR Vulnerabilities]]
+- `06 - Identidade e acesso/Enumerating Active Directory.md` → Enumerating Active Directory
+- `06 - Identidade e acesso/Exploiting Active Directory.md` → Exploiting Active Directory
+- `06 - Identidade e acesso/Identification and Authentication Failures (Prática) - 5c9266d9af.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]]
+- `06 - Identidade e acesso/Identification and Authentication Failures (Prática) - 86610207cf.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]]
+- `06 - Identidade e acesso/Identification and Authentication Failures (Prática).md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures (Prática)|Identification and Authentication Failures (Prática)]]
+- `06 - Identidade e acesso/Identification and Authentication Failures - c998bd76d8.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]]
+- `06 - Identidade e acesso/Identification and Authentication Failures - fd04d3b70c.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]]
+- `06 - Identidade e acesso/Identification and Authentication Failures.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Identification and Authentication Failures|Identification and Authentication Failures]]
+- `06 - Identidade e acesso/IDOR in Insecure APIs.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/IDOR in Insecure APIs|IDOR in Insecure APIs]]
+- `06 - Identidade e acesso/IDOR Prevention.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/IDOR Prevention|IDOR Prevention]]
+- `06 - Identidade e acesso/Intro to IDOR.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Intro to IDOR|Intro to IDOR]]
+- `06 - Identidade e acesso/Persisting Active Directory.md` → Persisting Active Directory
+- `06 - Identidade e acesso/Projetos/Python Password Generator.md` → [[04 - Programação e automação/Python/Python Password Generator|Python Password Generator]]
+- `06 - Identidade e acesso/What is Authentication.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/What is Authentication|What is Authentication]]
+- `07 - Criptografia e confiança digital/Projetos/Cryptography - Encrypt Decrypt Text Project.md` → [[07 - Criptografia e confiança digital/Criptografia aplicada/Cryptography - Encrypt Decrypt Text Project|Cryptography - Encrypt Decrypt Text Project]]
+- `08 - Segurança de aplicações e produtos/Blind SSRF.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Blind SSRF|Blind SSRF]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control (IDOR Challenge) - a2150d183b.md` → [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control (IDOR Challenge) - d289eea3da.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/OWASP Top 10/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control (IDOR Challenge).md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Broken Access Control (IDOR Challenge)|Broken Access Control (IDOR Challenge)]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control - 0e31b7cf8b.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/OWASP Top 10/Broken Access Control|Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control - 36ee46f4f2.md` → [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/Broken Access Control|Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Broken Access Control.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Broken Access Control|Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Broken Authentication.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/00 - Broken Authentication|Broken Authentication]]
+- `08 - Segurança de aplicações e produtos/Buffer Overflow Prep.md` → Buffer Overflow Prep
+- `08 - Segurança de aplicações e produtos/Buffer Overflow.md` → [[08 - Segurança de aplicações e produtos/Cursos/Buffer Overflow/00 - Curso - Buffer Overflow|Buffer Overflow]]
+- `08 - Segurança de aplicações e produtos/Exploiting SSRF.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Exploiting SSRF|Exploiting SSRF]]
+- `08 - Segurança de aplicações e produtos/Identifying SSRF.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Identifying SSRF|Identifying SSRF]]
+- `08 - Segurança de aplicações e produtos/Introduction to SSRF.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Introduction to SSRF|Introduction to SSRF]]
+- `08 - Segurança de aplicações e produtos/Mitigating SQL Injection.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/Mitigating SQL Injection|Mitigating SQL Injection]]
+- `08 - Segurança de aplicações e produtos/Perguntas sobre IDOR e Broken Access Control - 31e9cd8f55.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Perguntas sobre IDOR e Broken Access Control - d09b681ff9.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Perguntas sobre IDOR e Broken Access Control.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Perguntas sobre IDOR e Broken Access Control|Perguntas sobre IDOR e Broken Access Control]]
+- `08 - Segurança de aplicações e produtos/Preventing SSRF.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Server-side Attacks/Preventing SSRF|Preventing SSRF]]
+- `08 - Segurança de aplicações e produtos/Segurança Web/OWASP API Security Top 10 - 1.md` → OWASP API Security Top 10 - 1
+- `08 - Segurança de aplicações e produtos/Segurança Web/OWASP API Security Top 10 - 2.md` → OWASP API Security Top 10 - 2
+- `08 - Segurança de aplicações e produtos/Server-Side Request Forgery (SSRF) - 8216d82517.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]]
+- `08 - Segurança de aplicações e produtos/Server-Side Request Forgery (SSRF) - bcf3523131.md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]]
+- `08 - Segurança de aplicações e produtos/Server-Side Request Forgery (SSRF).md` → [[08 - Segurança de aplicações e produtos/Cursos/OWASP/Server-Side Request Forgery (SSRF)|Server-Side Request Forgery (SSRF)]]
+- `08 - Segurança de aplicações e produtos/SQL Injection Challenge.md` → SQL Injection Challenge
+- `08 - Segurança de aplicações e produtos/SQL Injection Fundamentals.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/SQL Injection Fundamentals/00 - SQL Injection Fundamentals|SQL Injection Fundamentals]]
+- `09 - Nuvem e plataformas/Cryptography and cloud security.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo IV/Cryptography and cloud security|Cryptography and cloud security]]
+- `09 - Nuvem e plataformas/docker-and-k8s-security.md` → docker-and-k8s-security
+- `09 - Nuvem e plataformas/Intro to Cloud Security.md` → Intro to Cloud Security
+- `09 - Nuvem e plataformas/The emergence of cloud security.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo I/The emergence of cloud security|The emergence of cloud security]]
+- `09 - Nuvem e plataformas/Virtualization and Containers.md` → Virtualization and Containers
+- `10 - DevSecOps e cadeia de software/DevSecOps and Cloud Security - 4ea390d262.md` → [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/DevSecOps and Cloud Security|DevSecOps and Cloud Security]]
+- `10 - DevSecOps e cadeia de software/DevSecOps and Cloud Security - 6c71ee7022.md` → [[01 - Fundamentos de segurança/Cursos/Uma Semana de CyberSec/DevSecOps and Cloud Security|DevSecOps and Cloud Security]]
+- `10 - DevSecOps e cadeia de software/DevSecOps and Cloud Security.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/DevSecOps and Cloud Security|DevSecOps and Cloud Security]]
+- `10 - DevSecOps e cadeia de software/devsecops.md` → devsecops
+- `10 - DevSecOps e cadeia de software/Introduction to DevSecOps.md` → Introduction to DevSecOps
+- `10 - DevSecOps e cadeia de software/sbom.md` → sbom
+- `11 - Segurança de dados e privacidade/Artigos/Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs)  O Bom, o Mau e o Feio.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs)  O Bom, o Mau e o Feio|Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs)  O Bom, o Mau e o Feio]]
+- `11 - Segurança de dados e privacidade/Information privacy  Regulations and compliance.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/Information privacy Regulations and compliance|Information privacy  Regulations and compliance]]
+- `11 - Segurança de dados e privacidade/The data lifecycle.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/The data lifecycle|The data lifecycle]]
+- `11 - Segurança de dados e privacidade/Virtual networks and privacy.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/03 - Redes/Módulo II/Virtual networks and privacy|Virtual networks and privacy]]
+- `12 - Gestão de vulnerabilidades e exposição/Approaches to vulnerability scanning.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Approaches to vulnerability scanning|Approaches to vulnerability scanning]]
+- `12 - Gestão de vulnerabilidades e exposição/Nessus Essentials.md` → Nessus Essentials
+- `12 - Gestão de vulnerabilidades e exposição/OpenVAS.md` → OpenVAS
+- `12 - Gestão de vulnerabilidades e exposição/Vulnerability Assessment.md` → [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Vulnerability Assessment|Vulnerability Assessment]]
+- `13 - Inteligência de vulnerabilidades/Artigos/Copy Fail  732 bytes para Root em todas as principais distribuições Linux.md` → [[03 - Sistemas e endpoints/Linux/Copy Fail  732 bytes para Root em todas as principais distribuições Linux|Copy Fail  732 bytes para Root em todas as principais distribuições Linux]]
+- `13 - Inteligência de vulnerabilidades/Artigos/Dirty Frag  Vulnerabilidade de Page Cache no Kernel Linux.md` → [[03 - Sistemas e endpoints/Linux/Dirty Frag  Vulnerabilidade de Page Cache no Kernel Linux|Dirty Frag  Vulnerabilidade de Page Cache no Kernel Linux]]
+- `13 - Inteligência de vulnerabilidades/CVEs/Análise da Backdoor XZ (CVE-2024-3094).md` → Análise da Backdoor XZ (CVE-2024-3094)
+- `14 - Red Team e avaliação de segurança/Additional CSRF Protection Bypasses.md` → Additional CSRF Protection Bypasses
+- `14 - Red Team e avaliação de segurança/Authentication Bypass via Direct Access.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Authentication Bypass via Direct Access|Authentication Bypass via Direct Access]]
+- `14 - Red Team e avaliação de segurança/Authentication Bypass via Parameter Modification.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Broken Authentication/Authentication Bypass via Parameter Modification|Authentication Bypass via Parameter Modification]]
+- `14 - Red Team e avaliação de segurança/Bug Bounty Course.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/00 - Curso - Bug Bounty Course|Bug Bounty Course]]
+- `14 - Red Team e avaliação de segurança/Bypassing Basic Authentication.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Bypassing Basic Authentication|Bypassing Basic Authentication]]
+- `14 - Red Team e avaliação de segurança/Básico de Pentest Web.md` → Básico de Pentest Web
+- `14 - Red Team e avaliação de segurança/Certificações/OffSec Wireless Professional.md` → OffSec Wireless Professional
+- `14 - Red Team e avaliação de segurança/Certificações/OSSTMM Wireless Security Expert.md` → OSSTMM Wireless Security Expert
+- `14 - Red Team e avaliação de segurança/Cryptography - Applying Brute Force Tools.md` → [[07 - Criptografia e confiança digital/Cursos/Aulas avulsas/Cryptography - Applying Brute Force Tools|Cryptography - Applying Brute Force Tools]]
+- `14 - Red Team e avaliação de segurança/Getting Started with a Pentest Distro.md` → [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Getting Started/Getting Started with a Pentest Distro|Getting Started with a Pentest Distro]]
+- `14 - Red Team e avaliação de segurança/Hack The Box.md` → Hack The Box
+- `14 - Red Team e avaliação de segurança/Hacking with PowerShell.md` → Hacking with PowerShell
+- `14 - Red Team e avaliação de segurança/JavaScript Deobfuscation.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/JavaScript Deobfuscation/00 - JavaScript Deobfuscation|JavaScript Deobfuscation]]
+- `14 - Red Team e avaliação de segurança/Mass IDOR Enumeration.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Web Attacks/Mass IDOR Enumeration|Mass IDOR Enumeration]]
+- `14 - Red Team e avaliação de segurança/Mr Robot CTF.md` → Mr Robot CTF
+- `14 - Red Team e avaliação de segurança/OverTheWire - 60be28d828.md` → OverTheWire - 60be28d828
+- `14 - Red Team e avaliação de segurança/OverTheWire.md` → OverTheWire
+- `14 - Red Team e avaliação de segurança/Penetration Testing Overview.md` → [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Overview|Penetration Testing Overview]]
+- `14 - Red Team e avaliação de segurança/Penetration Testing Process - 031016d992.md` → [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Process|Penetration Testing Process]]
+- `14 - Red Team e avaliação de segurança/Penetration Testing Process.md` → [[14 - Red Team e avaliação de segurança/Cursos/HTB - Penetration Tester/Penetration Testing Process/Penetration Testing Process - Nova base de dados|Penetration Testing Process]]
+- `14 - Red Team e avaliação de segurança/Penetration testing.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Penetration testing|Penetration testing]]
+- `14 - Red Team e avaliação de segurança/Pentest-Tools.md` → Pentest-Tools
+- `14 - Red Team e avaliação de segurança/Red Team Engagements.md` → Red Team Engagements
+- `14 - Red Team e avaliação de segurança/Red Team Fundamentals.md` → [[14 - Red Team e avaliação de segurança/Cursos/Red Team/Red Team Fundamentals|Red Team Fundamentals]]
+- `14 - Red Team e avaliação de segurança/Red Team OPSEC.md` → Red Team OPSEC
+- `14 - Red Team e avaliação de segurança/Red Team Recon.md` → Red Team Recon
+- `14 - Red Team e avaliação de segurança/Red Team.md` → [[14 - Red Team e avaliação de segurança/Cursos/Red Team/00 - Curso - Red Team|Red Team]]
+- `14 - Red Team e avaliação de segurança/Segurança Física.md` → [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/06 - Segurança Física|Segurança Física]]
+- `14 - Red Team e avaliação de segurança/Service Authentication Brute Forcing.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Login Brute Forcing/Service Authentication Brute Forcing|Service Authentication Brute Forcing]]
+- `14 - Red Team e avaliação de segurança/TryHackMe.md` → TryHackMe
+- `14 - Red Team e avaliação de segurança/Windows Privilege Escalation.md` → Windows Privilege Escalation
+- `15 - Blue Team e operações de segurança/Certificações/Mobile Device Security Analyst.md` → Mobile Device Security Analyst
+- `15 - Blue Team e operações de segurança/Overview of SIEM technology.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo I/Overview of SIEM technology|Overview of SIEM technology]]
+- `15 - Blue Team e operações de segurança/Playbooks, SIEM tools, and SOAR tools.md` → Playbooks, SIEM tools, and SOAR tools
+- `15 - Blue Team e operações de segurança/Search methods with SIEM tools.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo IV/Search methods with SIEM tools|Search methods with SIEM tools]]
+- `15 - Blue Team e operações de segurança/The future of SIEM tools.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo III/The future of SIEM tools|The future of SIEM tools]]
+- `15 - Blue Team e operações de segurança/Use SIEM tools to protect organizations.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/02 - Gestão de riscos/Módulo III/Use SIEM tools to protect organizations|Use SIEM tools to protect organizations]]
+- `16 - Engenharia de detecção e threat hunting/Bug Bounty Hunting Process.md` → Bug Bounty Hunting Process
+- `16 - Engenharia de detecção e threat hunting/Projetos/Log Analysis.md` → [[16 - Engenharia de detecção e threat hunting/Telemetria e logs/Log Analysis|Log Analysis]]
+- `16 - Engenharia de detecção e threat hunting/Projetos/SSH Honeypot.md` → [[16 - Engenharia de detecção e threat hunting/Detecção e hunting/SSH Honeypot|SSH Honeypot]]
+- `18 - Inteligência de ameaças e OSINT/Cyber Kill Chain - 2285f0b9e9.md` → [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Cyber Kill Chain|Cyber Kill Chain]]
+- `18 - Inteligência de ameaças e OSINT/Cyber Kill Chain.md` → [[15 - Blue Team e operações de segurança/Cursos/Frameworks de Defesa Cibernética/Cyber Kill Chain|Cyber Kill Chain]]
+- `18 - Inteligência de ameaças e OSINT/Inteligência de Ameaças - 1763643209.md` → Inteligência de Ameaças - 1763643209
+- `18 - Inteligência de ameaças e OSINT/Inteligência de Ameaças.md` → Inteligência de Ameaças
+- `18 - Inteligência de ameaças e OSINT/Introdução ao OSINT.md` → [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Introdução ao OSINT|Introdução ao OSINT]]
+- `18 - Inteligência de ameaças e OSINT/Open source intelligence.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Open source intelligence|Open source intelligence]]
+- `18 - Inteligência de ameaças e OSINT/OSINT Introdutório.md` → [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/00 - Curso - OSINT Introdutório|OSINT Introdutório]]
+- `18 - Inteligência de ameaças e OSINT/osint.md` → osint
+- `18 - Inteligência de ameaças e OSINT/Red Team Threat Intel.md` → Red Team Threat Intel
+- `18 - Inteligência de ameaças e OSINT/Shodan CLI.md` → Shodan CLI
+- `18 - Inteligência de ameaças e OSINT/Types of threat actors.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo III/Types of threat actors|Types of threat actors]]
+- `18 - Inteligência de ameaças e OSINT/Ética e Legalidade no Uso de Ferramentas OSINT.md` → [[18 - Inteligência de ameaças e OSINT/Cursos/OSINT Introdutório/Ética e Legalidade no Uso de Ferramentas OSINT|Ética e Legalidade no Uso de Ferramentas OSINT]]
+- `19 - Resposta a incidentes/Compreendendo a Importância dos Processos de Resposta a Incidentes.md` → [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/15 - Compreendendo a Importância dos Processos de Resposta a Incidentes|Compreendendo a Importância dos Processos de Resposta a Incidentes]]
+- `19 - Resposta a incidentes/Explicação de atividades apropriadas de resposta a incidentes.md` → [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/21 - Explicação de atividades apropriadas de resposta a incidentes|Explicação de atividades apropriadas de resposta a incidentes]]
+- `19 - Resposta a incidentes/Resposta a Incidentes de Segurança.md` → [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/12 - Resposta a Incidentes de Segurança|Resposta a Incidentes de Segurança]]
+- `19 - Resposta a incidentes/Traits of an effective threat model.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Traits of an effective threat model|Traits of an effective threat model]]
+- `20 - Forense digital/Autopsy.md` → Autopsy
+- `20 - Forense digital/Capítulo 11 - Automatizando a Análise de Memória com o Volatility.md` → [[04 - Programação e automação/Livros/Black Hat Python/11 - Automatizando a Análise de Memória com o Volatility|Capítulo 11 - Automatizando a Análise de Memória com o Volatility]]
+- `20 - Forense digital/Digital Forensics Examiner - 2a3f6dba5a.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]]
+- `20 - Forense digital/Digital Forensics Examiner - 3b7ade5852.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]]
+- `20 - Forense digital/Digital Forensics Examiner.md` → [[01 - Fundamentos de segurança/Cursos/30 Dias de CyberSec/Carreiras/Digital Forensics Examiner|Digital Forensics Examiner]]
+- `20 - Forense digital/Volatility.md` → Volatility
+- `21 - Análise de malware e engenharia reversa/Detecção e Análise de Malware e Intrusão em Redes.md` → Detecção e Análise de Malware e Intrusão em Redes
+- `21 - Análise de malware e engenharia reversa/Detecção e Análise de Malware e Intrusão na Rede.md` → Detecção e Análise de Malware e Intrusão na Rede
+- `21 - Análise de malware e engenharia reversa/Projetos/Malware Analysis Tool.md` → [[21 - Análise de malware e engenharia reversa/Análise de malware/Malware Analysis Tool|Malware Analysis Tool]]
+- `22 - Governança, riscos e conformidade/Auditoria de Segurança.md` → [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/11 - Auditoria de Segurança|Auditoria de Segurança]]
+- `22 - Governança, riscos e conformidade/Certificações/Assessing and Auditing Wireless Networks.md` → Assessing and Auditing Wireless Networks
+- `22 - Governança, riscos e conformidade/Certificações/Certified Authorization Professional.md` → Certified Authorization Professional
+- `22 - Governança, riscos e conformidade/Certificações/Certified Cloud Security Officer.md` → Certified Cloud Security Officer
+- `22 - Governança, riscos e conformidade/Certificações/Certified Windows Security Administrator.md` → Certified Windows Security Administrator
+- `22 - Governança, riscos e conformidade/Explicação dos Processos Associados à Avaliação e Gestão de Riscos com Terceiros.md` → [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/25 - Explicação dos Processos Associados à Avaliação e Gestão de Riscos com Terceiros|Explicação dos Processos Associados à Avaliação e Gestão de Riscos com Terceiros]]
+- `22 - Governança, riscos e conformidade/Governance & Regulation.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Governance & Regulation|Governance & Regulation]]
+- `22 - Governança, riscos e conformidade/Principle of least privilege.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo II/Principle of least privilege|Principle of least privilege]]
+- `22 - Governança, riscos e conformidade/Projetos/Conduct a security audit.md` → [[22 - Governança, riscos e conformidade/Auditoria e conformidade/Conduct a security audit|Conduct a security audit]]
+- `22 - Governança, riscos e conformidade/Resumo dos Elementos de Governança de Segurança Eficaz.md` → [[01 - Fundamentos de segurança/Livros/CompTIA Security+ SY0-701 Cert Guide/23 - Resumo dos Elementos de Governança de Segurança Eficaz|Resumo dos Elementos de Governança de Segurança Eficaz]]
+- `22 - Governança, riscos e conformidade/Risk Management.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Risk Management|Risk Management]]
+- `22 - Governança, riscos e conformidade/Vulnerability Management.md` → [[05 - Arquitetura e engenharia de segurança/Cursos/Security Engineer Introduction/Vulnerability Management|Vulnerability Management]]
+- `24 - Fatores humanos, fraude e abuso/Activity Exemplar  Use a playbook to respond to a phishing incident.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/06 - Detecção e resposta/Módulo III/Phishing response playbook - Exemplar|Activity Exemplar  Use a playbook to respond to a phishing incident]]
+- `24 - Fatores humanos, fraude e abuso/Detecção de Fraude, Spam e Phishing.md` → Detecção de Fraude, Spam e Phishing
+- `24 - Fatores humanos, fraude e abuso/Detecção de Fraudes, Spam e Phishing.md` → Detecção de Fraudes, Spam e Phishing
+- `24 - Fatores humanos, fraude e abuso/Engenharia Social.md` → [[14 - Red Team e avaliação de segurança/Livros/Hacking for Dummies/05 - Engenharia Social|Engenharia Social]]
+- `24 - Fatores humanos, fraude e abuso/Phishing - 02f6faecf0.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Phishing|Phishing]]
+- `24 - Fatores humanos, fraude e abuso/Phishing.md` → [[14 - Red Team e avaliação de segurança/Cursos/Bug Bounty Course/Cross-Site Scripting (XSS)/Phishing|Phishing]]
+- `24 - Fatores humanos, fraude e abuso/Projetos/Phishing Domain Detection.md` → [[24 - Fatores humanos, fraude e abuso/Fraude e abuso/Phishing Domain Detection|Phishing Domain Detection]]
+- `24 - Fatores humanos, fraude e abuso/Social Engineering - The Science of Human Hacking.md` → [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/00 - Índice - Social Engineering - The Science of Human Hacking|Social Engineering - The Science of Human Hacking]]
+- `24 - Fatores humanos, fraude e abuso/Social engineering tactics.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Social engineering tactics|Social engineering tactics]]
+- `24 - Fatores humanos, fraude e abuso/Types of phishing.md` → [[16 - Engenharia de detecção e threat hunting/Cursos/Google Cybersecurity/05 - Ativos e ameaças/Módulo IV/Types of phishing|Types of phishing]]
+- `24 - Fatores humanos, fraude e abuso/Um Olhar no Novo Mundo da Engenharia Social Profissional.md` → [[24 - Fatores humanos, fraude e abuso/Livros/Social Engineering - The Science of Human Hacking/01 - Um Olhar no Novo Mundo da Engenharia Social Profissional|Um Olhar no Novo Mundo da Engenharia Social Profissional]]
+- `25 - Hardware, firmware e sistemas embarcados/Análise de Sistemas IoT.md` → [[14 - Red Team e avaliação de segurança/Livros/Nmap para Iniciantes/13 - Análise de Sistemas IoT|Análise de Sistemas IoT]]
+- `25 - Hardware, firmware e sistemas embarcados/Projetos/ESP32 Telegram Bot.md` → ESP32 Telegram Bot
+- `25 - Hardware, firmware e sistemas embarcados/Segurança de Computadores e Dispositivos Móveis.md` → [[01 - Fundamentos de segurança/Livros/Cibersegurança Para Leigos - Os Primeiros Passos Para o Sucesso!/04 - Segurança de Computadores e Dispositivos Móveis|Segurança de Computadores e Dispositivos Móveis]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem|Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/CodeEnhancer  Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/CodeEnhancer  Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino|CodeEnhancer  Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/Como LLMs podem democratizar Cyber Threat Intelligence para pequenas empresas.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Como LLMs podem democratizar Cyber Threat Intelligence para pequenas empresas|Como LLMs podem democratizar Cyber Threat Intelligence para pequenas empresas]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/Conectando IA e segurança de software  Uma avaliação comparativa de vulnerabilidades em paradigmas de imp.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Conectando IA e segurança de software  Uma avaliação comparativa de vulnerabilidades em paradigmas de imp|Conectando IA e segurança de software  Uma avaliação comparativa de vulnerabilidades em paradigmas de imp]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/Fortalecendo a Segurança de Senhas com Honeywords e LLMs.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Fortalecendo a Segurança de Senhas com Honeywords e LLMs|Fortalecendo a Segurança de Senhas com Honeywords e LLMs]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/LLM para Segurança de SoC  Uma Mudança de Paradigma.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/LLM para Segurança de SoC  Uma Mudança de Paradigma|LLM para Segurança de SoC  Uma Mudança de Paradigma]]
+- `27 - Segurança de IA e aprendizado de máquina/Artigos/Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura par.md` → [[27 - Segurança de IA e aprendizado de máquina/Modelos de linguagem/Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura par|Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura par]]
+- `27 - Segurança de IA e aprendizado de máquina/IA, Machine Learning e Estatística - Uma Taxonomia.md` → [[27 - Segurança de IA e aprendizado de máquina/Livros/Inteligência Artificial para Cibersegurança/04 - IA, Machine Learning e Estatística - Uma Taxonomia|IA, Machine Learning e Estatística - Uma Taxonomia]]
+- `27 - Segurança de IA e aprendizado de máquina/IA, Machine Learning e Estatísticas – Uma Taxonomia.md` → IA, Machine Learning e Estatísticas – Uma Taxonomia
+- `27 - Segurança de IA e aprendizado de máquina/Projetos/Detecção de Vulnerabilidades em Código com Machine Learning.md` → Detecção de Vulnerabilidades em Código com Machine Learning
+- `27 - Segurança de IA e aprendizado de máquina/Projetos/Machine Learning based Password Strength Classification.md` → [[27 - Segurança de IA e aprendizado de máquina/Aprendizado de máquina/Machine Learning based Password Strength Classification|Machine Learning based Password Strength Classification]]
+- `27 - Segurança de IA e aprendizado de máquina/Projetos/Machine Learning to detect Malicious URLs.md` → [[27 - Segurança de IA e aprendizado de máquina/Aprendizado de máquina/Machine Learning to detect Malicious URLs|Machine Learning to detect Malicious URLs]]

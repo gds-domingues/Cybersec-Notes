@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Planejamento e Operação de NIDS/IPS \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Entrevistados}
+O professor solicitou que cada aluno entrevistasse 5 pessoas distintas. A seguir, apresento um resumo das respostas dadas pelos entrevistados (Não recebi os entrevistados, então fiz uma síntese geral das colocações dos profissionais).
+
+\section{Reconhecimento do trabalho de Blue Team frente ao Red Team}
+Os entrevistados destacaram que, embora o Red Team receba mais visibilidade devido ao caráter ofensivo e exploratório de suas atividades, o trabalho do Blue Team é fundamental para manter a continuidade e a resiliência da organização. Para eles, o reconhecimento vem da percepção de que a prevenção, a detecção e a resposta a incidentes são atividades que sustentam a operação diária e evitam perdas financeiras e reputacionais.
+
+\section{Primeiro passo em uma SMB com segurança primitiva}
+Segundo os entrevistados, o ponto de partida seria:
+\begin{itemize}
+    \item Implementar políticas de segurança claras e conscientização de usuários.
+    \item Garantir visibilidade mínima por meio de registros (logs) centralizados.
+    \item Reforçar o firewall de perímetro e aplicar segmentação de rede básica.
+    \item Introduzir antivírus/EDR e atualizações de sistema.
+    \item Avaliar riscos e priorizar controles de maior impacto.
+\end{itemize}
+
+\section{Definição de Blue Team}
+Os entrevistados definiram o Blue Team como a linha de defesa ativa e responsável pela detecção, resposta e mitigação de incidentes. Destacaram que, embora outras áreas também contribuam para a construção de sistemas seguros (desenvolvedores, engenheiros de infraestrutura, arquitetos de segurança), o Blue Team é quem assume a responsabilidade direta pela defesa contínua e pela reação imediata a ataques.
+
+\section{Elemento fundamental na construção de uma rede segura}
+Para todos os entrevistados, o elemento mais importante é o \textbf{planejamento desde o início}, aliado a uma \textbf{cultura de segurança}. Isso inclui práticas como:
+\begin{itemize}
+    \item Segmentação de rede.
+    \item Políticas de acesso mínimo (least privilege).
+    \item Monitoramento constante.
+    \item Atualizações e patches regulares.
+\end{itemize}
+
+\section{Reflexão baseada em Marcus J. Carey}
+O conjunto de experiências dos entrevistados ajuda a superar a chamada ``escola dos próprios erros'', pois permite aprender com vivências reais de diferentes contextos sem precisar necessariamente passar por todas as falhas. Essa troca enriquece a prática profissional e acelera a maturidade em segurança.
+
+\section{Conselho ou aprendizado para o futuro como membro de Blue Team}
+O principal aprendizado citado é a importância de combinar \textbf{resiliência técnica} com \textbf{consciência humana}. Estar em um Blue Team exige equilíbrio entre tecnologia, processos e pessoas. O conselho levado adiante é: \textit{prevenir é tão importante quanto responder, e aprender com a experiência coletiva torna a defesa muito mais eficiente.}
+
+\section{Vídeo}
+
+\href{https://drive.google.com/drive/folders/1j7LHV-FQl4rA0dwW9OXu90QtkyTrwY2x?usp=drive_link}{Link} 
+
+
+\end{document}

@@ -1,0 +1,149 @@
+filters:
+  and:
+  - file.ext == "md"
+  - tipo != "mapa-mental"
+  - file.inFolder("14 - Red Team e avaliação de segurança/Trabalhos acadêmicos")
+  - tipo != "agente"
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  competencias:
+    displayName: Competências
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega
+  criterios_avaliacao:
+    displayName: Critérios de avaliação
+  arquivo_origem:
+    displayName: Arquivo original
+  id_pratica:
+    displayName: Prática
+  titulo_pratica:
+    displayName: Proposta de prática
+  origem_pratica:
+    displayName: Contexto da proposta
+  rascunho_pratica:
+    displayName: Rascunho
+  competencias_importadas:
+    displayName: Marcadores de origem
+  fonte_anexo:
+    displayName: Fonte / enunciado
+  papel_estudo:
+    displayName: Função
+  obra:
+    displayName: Livro
+  curso:
+    displayName: Curso
+  modulo:
+    displayName: Módulo
+  capitulo:
+    displayName: Capítulo
+  disciplina:
+    displayName: Disciplina
+  etapa:
+    displayName: Etapa
+  paginas:
+    displayName: Páginas
+  capitulos_ausentes:
+    displayName: Capítulos ausentes
+  areas_de_origem:
+    displayName: Áreas de origem
+  tipo_mapa:
+    displayName: Tipo de mapa
+  origem_mapa:
+    displayName: Autoria
+  representa:
+    displayName: Representa
+views:
+- type: table
+  name: Notas por tipo
+  order: &id001
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+  groupBy:
+    property: tipo
+    direction: ASC
+- type: table
+  name: Revisão técnica pendente
+  order: *id001
+  filters: revisao_tecnica == "pendente"
+- type: table
+  name: Com pendências
+  order: *id001
+  filters: '!pendencias.isEmpty()'
+- type: table
+  name: Cobertura parcial
+  order: *id001
+  filters: cobertura_conteudo == "parcial"
+- type: table
+  name: Trabalhos acadêmicos
+  order: *id001
+  groupBy:
+    property: competencias
+    direction: ASC
+  filters: tipo == "trabalho-academico"
+- type: table
+  name: O que posso praticar?
+  order:
+  - file.name
+  - titulo_pratica
+  - competencias
+  - pre_requisitos
+  - entrega_esperada
+  - criterios_avaliacao
+  - areas_relacionadas
+  - origem_pratica
+  - id_pratica
+  - arquivo_origem
+  - fonte_anexo
+  - cobertura_conteudo
+  - responsavel
+  filters:
+    and:
+    - tipo == "trabalho-academico"
+    - not:
+      - or:
+        - rascunho_pratica == true
+        - estado_documento == "rascunho"
+        - status_documento == "rascunho"
+        - file.hasTag("estado/rascunho")
+        - id_pratica.isEmpty()
+        - titulo_pratica.isEmpty()
+        - competencias.isEmpty()
+        - origem_pratica.isEmpty()
+        - pre_requisitos.isEmpty()
+        - entrega_esperada.isEmpty()
+        - criterios_avaliacao.isEmpty()

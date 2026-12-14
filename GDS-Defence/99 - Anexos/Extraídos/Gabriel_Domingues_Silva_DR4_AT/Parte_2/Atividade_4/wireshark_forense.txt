@@ -1,0 +1,27 @@
+RETESTE DE ANÁLISE DE PACOTES — WIRESHARK/TShark 4.6.10
+Data: 05/12/2026
+
+Fonte
+SBT-PCAP2.pcapng, repositório https://github.com/tanupatwal/pcap-network-analysis, commit 17880efe209881e465709f2aa25bd6e3671b2bf3. SHA-256 do PCAPNG: B66799AB79ADA2069D3EE875EBBCF1B532B4208FC17DE977F1FD3F3626723D45. Para compatibilidade com NetworkMiner 3.2, foi gerada captura PCAP clássica captura_integrada.pcap, SHA-256 A0FCAF1F4D12249376B82FA65DD4A49ED89BDBA8595383FACC128B68DB5E7B4E. A análise independente foi executada com TShark 4.6.10, componente de linha de comando do Wireshark.
+
+Comandos de leitura e filtros display utilizados
+  tshark -r captura_integrada.pcap -q -z io,phs
+  tshark -r captura_integrada.pcap -q -z endpoints,ip
+  tshark -r captura_integrada.pcap -Y "http.request || ftp.request || ftp.response || ftp-data" -T fields -e frame.number -e frame.time_relative -e ip.src -e tcp.srcport -e ip.dst -e tcp.dstport -e _ws.col.Protocol -e _ws.col.Info
+  tshark -r captura_integrada.pcap -Y "ftp.request.command == RETR || ftp.request.command == PASS || http.request.method == GET" -T fields -e frame.number -e ip.src -e ip.dst -e ftp.request.command -e ftp.request.arg -e http.request.uri
+
+Resultados verificados
+- A captura contém 4.368 quadros Ethernet e 348.608 bytes segundo a hierarquia de protocolos.
+- A hierarquia registra 4.356 quadros IP, 4.339 TCP e 17 UDP, além de 12 quadros ARP.
+- Os endereços IPv4 com maior volume foram 192.168.56.1 (4.352 pacotes), 192.168.56.103 (2.319) e 192.168.56.111 (2.033). O broadcast 192.168.56.255 aparece em oito pacotes.
+- Quadro 4100: GET /index.html; resposta HTTP 200 no quadro 4111.
+- Quadro 4121: GET /password.txt; resposta HTTP 200 (text/plain) no quadro 4123. A resposta tem 26 bytes.
+- Quadro 4247: comando FTP PASS; quadro 4249: resposta 230 Login successful.
+- Quadro 4263: PORT anuncia modo ativo com porta de dados 49184; quadro 4269: RETR malware.exe; quadro 4316: resposta 226 Transfer complete.
+- O canal de controle FTP usa TCP/21 (tupla efetiva observada 192.168.56.103:49183 ↔ 192.168.56.1:21); o canal de dados é TCP/49184.
+
+Interpretação dos filtros
+O argumento -r abre a evidência em modo de leitura. O filtro -Y é filtro de exibição: seleciona quadros já presentes na captura após a decodificação. Não é filtro de captura BPF e não remove pacotes do arquivo-fonte. “http.request” seleciona requisições reconhecidas; “ftp.request” e “ftp.response” isolam comandos e respostas do canal de controle. “ftp-data” procura o canal de dados associado. “-T fields” apresenta campos decodificados, sem substituir a inspeção dos bytes, reassemblies e contexto da conversa.
+
+Conclusão
+A análise confirma em fonte independente os eventos observados pelo NetworkMiner: duas requisições GET, uma credencial FTP legível, abertura de canal ativo, solicitação RETR e conclusão reportada pelo servidor. O protocolo FTP e o HTTP dessa captura não fornecem confidencialidade criptográfica. O êxito do protocolo demonstra resposta/aplicação observada, mas não atribui operador, autorização, execução do binário ou relação com o caso de disco.

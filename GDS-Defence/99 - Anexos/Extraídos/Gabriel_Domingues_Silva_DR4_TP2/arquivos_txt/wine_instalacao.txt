@@ -1,0 +1,353 @@
+TP2 — CASO DFIR-001
+Arquivo: wine_instalacao.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+wine_instalacao.txt
+
+1. Identificação do ambiente
+
+A preparação inicial compreende a identificação do sistema operacional, da arquitetura, do kernel e dos recursos computacionais disponíveis.
+
+Os seguintes comandos permitem registrar essas informações:
+
+    cat /etc/os-release
+    uname -a
+    uname -m
+    hostnamectl
+    free -h
+    lsblk
+
+O ambiente de referência apresenta as características descritas na Tabela 1.
+
+  Componente                Configuração
+  ------------------------- -------------------
+  Sistema operacional       Kali Linux 2026.3
+  Arquitetura               AMD64 / x86_64
+  Ambiente gráfico          Xfce
+  Hipervisor                Oracle VirtualBox
+  Processadores virtuais    4 vCPUs
+  Memória RAM               8 GB
+  Armazenamento             80 GB
+  Hostname                  kali-forense
+  Usuário                   analista
+  Distribuição de pacotes   Kali Rolling
+
+  : Características da estação de análise
+
+A utilização de uma máquina virtual permite separar o ambiente de análise do sistema operacional hospedeiro e facilita a restauração de estados anteriores.
+
+Entretanto, a virtualização não substitui os mecanismos de proteção de evidências nem garante isolamento absoluto contra aplicações maliciosas.
+
+2. Atualização do gerenciador de pacotes
+
+A atualização dos índices dos repositórios é realizada por meio do APT.
+
+    sudo apt update
+
+O procedimento consulta os repositórios configurados no Kali Linux e identifica as versões disponíveis dos pacotes.
+
+Para examinar a versão candidata do Wine:
+
+    apt-cache policy wine
+    apt-cache policy wine64
+    apt-cache policy wine32
+
+A versão 10.0 foi identificada como referência no repositório de pacotes do Kali Linux.
+
+A versão efetivamente instalada deve ser confirmada após a conclusão do procedimento, pois a distribuição Kali Rolling recebe atualizações contínuas.
+
+3. Habilitação de suporte multiarch
+
+O suporte a aplicações Windows de 32 bits pode exigir bibliotecas adicionais da arquitetura i386.
+
+A habilitação dessa arquitetura é realizada por:
+
+    sudo dpkg --add-architecture i386
+    sudo apt update
+
+A verificação pode ser realizada utilizando:
+
+    dpkg --print-foreign-architectures
+
+A presença da arquitetura i386 indica que o gerenciador de pacotes está preparado para instalar bibliotecas correspondentes.
+
+A arquitetura adicional não altera a arquitetura principal do sistema operacional.
+
+4. Instalação do Wine
+
+A instalação dos componentes necessários pode ser realizada utilizando os pacotes oficiais do Kali Linux.
+
+    sudo apt install -y \
+        wine \
+        wine64 \
+        wine32:i386 \
+        winetricks
+
+Os pacotes desempenham funções complementares.
+
+  Pacote        Finalidade
+  ------------- ----------------------------------------------------------------------------
+  wine          Disponibiliza a camada de compatibilidade e os comandos principais.
+  wine64        Fornece suporte à execução de componentes Windows de 64 bits.
+  wine32:i386   Disponibiliza componentes necessários à execução de aplicações de 32 bits.
+  winetricks    Auxilia na instalação e configuração de componentes adicionais.
+
+  : Componentes utilizados na instalação do Wine
+
+A instalação de componentes adicionais por meio do Winetricks deve ocorrer somente quando exigida pela aplicação, pois bibliotecas externas podem modificar o comportamento do ambiente.
+
+5. Verificação da instalação
+
+Após a instalação, a versão do Wine pode ser identificada por:
+
+    wine --version
+
+A consulta dos pacotes instalados é realizada por:
+
+    dpkg-query -W \
+        wine \
+        wine64 \
+        wine32
+
+O caminho do executável pode ser identificado por:
+
+    command -v wine
+
+A documentação da versão é importante porque diferentes implementações podem apresentar comportamentos distintos na execução de ferramentas Windows.
+
+6. Criação de um prefix forense
+
+O Wine utiliza diretórios denominados prefixes para armazenar configurações e estruturas que representam um ambiente Windows.
+
+Para a atividade, foi definido um prefix dedicado à investigação forense.
+
+    mkdir -p "$HOME/.wine-forense"
+
+    export WINEPREFIX="$HOME/.wine-forense"
+    export WINEARCH=win64
+
+    wineboot --init
+
+O prefix utiliza a arquitetura de 64 bits.
+
+Sua configuração pode ser acessada por:
+
+    WINEPREFIX="$HOME/.wine-forense" \
+    winecfg
+
+A utilização de um prefix dedicado reduz a interferência de aplicações não relacionadas à investigação.
+
+Também facilita a documentação das bibliotecas, das configurações e das alterações realizadas durante os testes.
+
+7. Configuração de segurança
+
+O Wine pode permitir que aplicações Windows acessem diretórios do sistema Linux.
+
+Consequentemente, uma aplicação executada pelo Wine não deve ser considerada automaticamente isolada do sistema hospedeiro.
+
+Para reduzir a exposição das evidências, recomenda-se:
+
+1.  Executar o Wine sem privilégios administrativos.
+
+2.  Utilizar um prefix dedicado à atividade.
+
+3.  Não disponibilizar dispositivos físicos originais para a aplicação.
+
+4.  Utilizar cópias verificadas das imagens.
+
+5.  Restringir o acesso aos diretórios de evidências.
+
+6.  Evitar a execução de programas Windows de origem desconhecida.
+
+A configuração dos mapeamentos de unidades pode ser examinada no diretório:
+
+    ls -la \
+    "$HOME/.wine-forense/dosdevices"
+
+Mapeamentos amplos, como aqueles que permitem acesso à raiz do sistema Linux, devem ser avaliados antes da utilização de aplicações não confiáveis.
+
+A proteção de evidências deve ser implementada no sistema operacional e não depender exclusivamente das configurações do Wine.
+
+8. Seleção do repositório forense
+
+A base de evidências selecionada para a atividade corresponde ao projeto:
+
+    eribertomota/forensics-samples
+
+Endereço:
+
+    https://github.com/eribertomota/forensics-samples
+
+O projeto foi desenvolvido para disponibilizar arquivos e imagens de sistemas de arquivos utilizados em atividades educacionais e testes de ferramentas forenses.
+
+Entre os materiais disponibilizados, destacam-se:
+
+-   Imagens FAT32.
+
+-   Imagens NTFS.
+
+-   Imagens ext4.
+
+-   Imagens exFAT.
+
+-   Imagens Btrfs.
+
+-   Imagens ext2.
+
+-   Imagem com múltiplas partições.
+
+-   Documentos PDF, DOCX e ODT.
+
+-   Fotografias e arquivos gráficos.
+
+-   Arquivos de áudio e vídeo.
+
+-   Artefatos removidos intencionalmente.
+
+A seleção desse conjunto permite trabalhar com arquivos cuja procedência e estrutura de preparação estão documentadas pelo mantenedor do projeto.
+
+9. Obtenção do repositório
+
+Inicialmente, devem ser instaladas as dependências necessárias ao laboratório.
+
+    sudo apt install -y \
+        git \
+        xz-utils \
+        sleuthkit \
+        xxd \
+        coreutils \
+        file
+
+A estrutura principal do laboratório é criada por:
+
+    mkdir -p "$HOME/tp2-forense"
+
+    cd "$HOME/tp2-forense"
+
+O repositório pode ser obtido por:
+
+    git clone \
+    https://github.com/eribertomota/forensics-samples.git
+
+Após a obtenção, o diretório é acessado por:
+
+    cd forensics-samples
+
+A identificação da revisão do repositório é realizada utilizando:
+
+    git rev-parse HEAD
+
+O identificador do commit deve ser preservado na documentação técnica.
+
+Esse registro permite identificar a revisão exata dos arquivos utilizados na investigação.
+
+10. Identificação das evidências
+
+A listagem dos arquivos de sistemas de arquivos pode ser realizada por:
+
+    find . -maxdepth 1 \
+        -type f \
+        -name 'fs.*.xz' \
+        -print
+
+A estrutura documentada do repositório inclui:
+
+    fs.btrfs.xz
+    fs.exfat.xz
+    fs.ext2.xz
+    fs.ext4.xz
+    fs.multiple.xz
+    fs.ntfs.xz
+    fs.vfat.xz
+
+Para o TP2, foram selecionadas as seguintes evidências:
+
+  Arquivo          Sistema     Finalidade
+  ---------------- ----------- ----------------------------------------------------------
+  fs.vfat.xz       FAT32       Análise de estruturas FAT, diretórios e dados excluídos.
+  fs.ntfs.xz       NTFS        Análise de MFT, atributos e metadados.
+  fs.ext4.xz       ext4        Análise de inodes, superbloco e journal.
+  fs.multiple.xz   Múltiplos   Identificação de partições e sistemas de arquivos.
+
+  : Imagens selecionadas do repositório
+
+11. Preparação das imagens
+
+As imagens devem ser descompactadas preservando os arquivos originais.
+
+    xz -dk fs.vfat.xz
+    xz -dk fs.ntfs.xz
+    xz -dk fs.ext4.xz
+    xz -dk fs.multiple.xz
+
+A opção -k preserva o arquivo compactado.
+
+A opção -d realiza a descompactação.
+
+Os arquivos resultantes são utilizados nas atividades de análise.
+
+12. Registro de integridade
+
+A integridade das imagens deve ser documentada por meio de hashes criptográficos.
+
+    sha256sum \
+        fs.vfat \
+        fs.ntfs \
+        fs.ext4 \
+        fs.multiple
+
+Para preservar o registro:
+
+    sha256sum \
+        fs.vfat \
+        fs.ntfs \
+        fs.ext4 \
+        fs.multiple \
+        > ../hashes_origem.sha256
+
+Os valores calculados identificam o conteúdo das imagens utilizadas.
+
+O registro deve ser mantido juntamente com a identificação do commit do repositório.
+
+A correspondência entre hashes obtidos em momentos distintos permite verificar se houve alteração detectável nos arquivos.
+
+13. Identificação das partições
+
+A documentação do repositório informa que as imagens individuais possuem uma partição iniciada no setor 2048.
+
+Considerando setores de 512 bytes:
+
+2048 × 512 = 1.048.576
+
+Portanto, o deslocamento inicial da partição corresponde a:
+
+$$\boxed{1.048.576\ \text{bytes}}$$
+
+A estrutura de partições deve ser confirmada por:
+
+    mmls fs.vfat
+    mmls fs.ntfs
+    mmls fs.ext4
+    mmls fs.multiple
+
+A utilização do comando mmls permite identificar os setores de início e término das partições.
+
+O deslocamento efetivo deve ser confirmado antes de qualquer operação de montagem ou análise.
+
+14. Registro consolidado
+
+A Tabela 4 resume os componentes da preparação.
+
+  Elemento                   Identificação
+  -------------------------- ----------------------------------------------------------
+  Sistema operacional        Kali Linux 2026.3
+  Wine                       Versão 10.0 como referência; confirmar por wine –version
+  Arquitetura                AMD64 com suporte multiarch
+  Prefix                     $HOME/.wine-forense
+  Base de evidências         eribertomota/forensics-samples
+  Controle de versão         Commit obtido por git rev-parse HEAD
+  Sistemas selecionados      FAT32, NTFS e ext4
+  Algoritmo de integridade   SHA-256
+  Ferramenta de partições    The Sleuth Kit — mmls
+
+  : Registro da preparação do ambiente

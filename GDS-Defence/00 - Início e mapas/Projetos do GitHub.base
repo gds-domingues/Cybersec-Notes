@@ -1,0 +1,176 @@
+filters:
+  and:
+  - file.ext == "md"
+  - or:
+    - github_conta == "gds-domingues"
+    - '!codigo_github_projeto.isEmpty()'
+properties:
+  file.name:
+    displayName: Ficha
+  github_repositorio:
+    displayName: Repositório
+  github_tema:
+    displayName: Tema
+  github_linguagem:
+    displayName: Linguagem
+  github_origem:
+    displayName: Repositório de origem
+  github_licenca:
+    displayName: Licença
+  github_url:
+    displayName: GitHub
+  github_data_commit:
+    displayName: Data do commit
+  github_colecoes:
+    displayName: Presente também em
+  github_vinculo:
+    displayName: Correspondência
+  github_recuperado:
+    displayName: Reconstituído
+  cobertura_conteudo:
+    displayName: Cobertura da nota
+  estado_pendencia:
+    displayName: Pendência
+  responsavel:
+    displayName: Responsável
+  github_fork:
+    displayName: Fork
+  github_consulta:
+    displayName: Data da consulta
+  github_branch:
+    displayName: Ramo
+  github_codigo:
+    displayName: Código no vault
+  github_verificado_em:
+    displayName: Conferido em
+  codigo_github_projeto:
+    displayName: Projeto
+  codigo_github_arquivos:
+    displayName: Arquivos
+  codigo_github_estado:
+    displayName: Tipo de cópia
+  codigo_github_data:
+    displayName: Importação
+  github_associacao_revisada:
+    displayName: Revista
+views:
+- type: table
+  name: Acervo completo
+  order:
+  - file.name
+  - github_repositorio
+  - github_tema
+  - github_fork
+  - github_linguagem
+  - github_data_commit
+  - github_licenca
+  - github_url
+  sort:
+  - property: github_repositorio
+    direction: ASC
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+- type: table
+  name: Sem fork
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+    - github_fork == false
+  order:
+  - file.name
+  - github_repositorio
+  - github_tema
+  - github_linguagem
+  - github_data_commit
+  - github_url
+  sort:
+  - property: github_repositorio
+    direction: ASC
+- type: table
+  name: Forks e origens
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+    - github_fork == true
+  order:
+  - file.name
+  - github_repositorio
+  - github_origem
+  - github_tema
+  - github_licenca
+  - github_url
+  sort:
+  - property: github_repositorio
+    direction: ASC
+- type: table
+  name: Projetos em coleções
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+    - '!github_colecoes.isEmpty()'
+  order:
+  - file.name
+  - github_repositorio
+  - github_colecoes
+  - github_tema
+  - github_data_commit
+  - github_url
+  sort:
+  - property: github_repositorio
+    direction: ASC
+- type: table
+  name: Associações revistas
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+    - github_associacao_revisada == true
+  order:
+  - file.name
+  - github_repositorio
+  - github_vinculo
+  - github_codigo
+  - github_verificado_em
+  - estado_pendencia
+  sort:
+  - property: github_repositorio
+    direction: ASC
+- type: table
+  name: Pendências do acervo
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+    - estado_pendencia != "sem_pendencias_identificadas"
+  order:
+  - file.name
+  - github_repositorio
+  - estado_pendencia
+  - responsavel
+  - cobertura_conteudo
+  - github_url
+  sort:
+  - property: github_repositorio
+    direction: ASC
+- type: table
+  name: Código por projeto
+  filters:
+    and:
+    - github_conta == "gds-domingues"
+  order:
+  - file.name
+  - github_repositorio
+  - github_codigo
+  - github_verificado_em
+  - github_vinculo
+  - github_fork
+- type: table
+  name: Arquivos nas notas
+  filters:
+    and:
+    - '!codigo_github_projeto.isEmpty()'
+  order:
+  - file.name
+  - codigo_github_projeto
+  - codigo_github_arquivos
+  - codigo_github_estado
+  - codigo_github_data

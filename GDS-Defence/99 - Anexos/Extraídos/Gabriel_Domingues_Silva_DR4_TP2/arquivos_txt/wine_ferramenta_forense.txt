@@ -1,0 +1,331 @@
+TP2 — CASO DFIR-001
+Arquivo: wine_ferramenta_forense.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+wine_ferramenta_forense.txt
+
+1. Ferramenta selecionada
+
+Para a análise de compatibilidade, foi selecionado o WinHex, uma ferramenta Windows destinada à inspeção hexadecimal de arquivos e estruturas binárias.
+
+A utilização da ferramenta permite examinar diretamente o conteúdo dos arquivos sem depender exclusivamente da interpretação fornecida pelo sistema de arquivos.
+
+Entre as funcionalidades relevantes, destacam-se:
+
+-   Visualização de bytes.
+
+-   Identificação de assinaturas.
+
+-   Navegação por offsets.
+
+-   Inspeção de cabeçalhos.
+
+-   Pesquisa de sequências.
+
+-   Exame de arquivos binários.
+
+-   Comparação de conteúdo.
+
+O executável deve ser obtido por meio de distribuição autorizada pelo fornecedor, respeitando-se os requisitos de licenciamento.
+
+A avaliação concentra-se nas funcionalidades de leitura de arquivos e imagens forenses.
+
+Operações de aquisição física e recursos dependentes de drivers Windows não são considerados equivalentes à execução nativa sem validação específica.
+
+2. Preparação dos diretórios
+
+A organização da atividade utiliza diretórios específicos para aplicações, evidências e registros de execução.
+
+    mkdir -p \
+    "$HOME/tp2-forense/ferramentas/windows"
+
+    mkdir -p \
+    "$HOME/tp2-forense/evidencias/trabalho"
+
+    mkdir -p \
+    "$HOME/tp2-forense/relatorios/atividade1"
+
+O executável autorizado da ferramenta deve ser armazenado no diretório:
+
+    ~/tp2-forense/ferramentas/windows/
+
+3. Seleção da evidência
+
+A imagem NTFS foi selecionada como evidência principal para o exame hexadecimal.
+
+O arquivo utilizado é:
+
+    fs.ntfs
+
+A escolha do NTFS permite relacionar a inspeção hexadecimal com estruturas relevantes da investigação digital, incluindo:
+
+-   Master Boot Record.
+
+-   Setor de inicialização NTFS.
+
+-   BIOS Parameter Block.
+
+-   Assinatura OEM.
+
+-   Master File Table.
+
+-   Metadados de arquivos.
+
+A análise inicial concentra-se na estrutura de particionamento e no setor de inicialização do volume NTFS.
+
+4. Preparação da cópia de trabalho
+
+A imagem original deve permanecer preservada.
+
+A cópia destinada à análise é criada por:
+
+    cp \
+    "$HOME/tp2-forense/forensics-samples/fs.ntfs" \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A integridade da cópia pode ser verificada utilizando:
+
+    sha256sum \
+    "$HOME/tp2-forense/forensics-samples/fs.ntfs"
+
+    sha256sum \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+Os dois valores devem ser idênticos.
+
+A igualdade dos hashes indica que os conteúdos dos arquivos correspondem no momento da verificação.
+
+5. Restrição de escrita
+
+A cópia de trabalho pode ser configurada sem permissão convencional de escrita.
+
+    chmod 400 \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A verificação é realizada por:
+
+    stat -c '%A %U:%G %n' \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A configuração de permissões reduz o risco de modificações acidentais por aplicações executadas sem privilégios.
+
+Entretanto, essa medida não equivale a um bloqueador físico de escrita e não constitui proteção absoluta contra processos privilegiados.
+
+6. Execução da ferramenta via Wine
+
+A aplicação pode ser inicializada utilizando o prefix forense.
+
+    export WINEPREFIX="$HOME/.wine-forense"
+
+    wine \
+    "$HOME/tp2-forense/ferramentas/windows/WinHex.exe"
+
+Durante a execução, o arquivo fs.ntfs deve ser aberto exclusivamente para leitura.
+
+A interface da aplicação deve ser utilizada para navegar pelos offsets da imagem de disco.
+
+O procedimento permite comparar a interpretação hexadecimal com os resultados obtidos por ferramentas nativas do Kali Linux.
+
+7. Análise da estrutura MBR
+
+As imagens individuais do repositório possuem uma partição iniciada no setor 2048.
+
+O primeiro setor da imagem representa a área inicial do disco, na qual se encontra a estrutura de particionamento correspondente ao formato utilizado pelo arquivo.
+
+Para examinar os primeiros 512 bytes utilizando ferramenta nativa do Linux:
+
+    xxd -l 512 \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A estrutura convencional de um Master Boot Record possui 512 bytes.
+
+Entre os campos relevantes, destacam-se:
+
+  Offset        Tamanho     Descrição
+  ------------- ----------- ------------------------------------------------------
+  0x000–0x1BD   446 bytes   Área de código de inicialização e campos associados.
+  0x1BE–0x1FD   64 bytes    Tabela com quatro entradas de partição de 16 bytes.
+  0x1FE–0x1FF   2 bytes     Assinatura convencional 55 AA.
+
+  : Estrutura convencional do MBR
+
+A assinatura 55 AA deve ser verificada diretamente na imagem.
+
+Sua presença isolada não comprova a validade de toda a estrutura de particionamento.
+
+8. Localização do setor NTFS
+
+A documentação do repositório indica o início da partição no setor 2048.
+
+Considerando setores de 512 bytes:
+
+O = 2048 × 512
+
+O = 1.048.576 bytes
+
+Assim, o setor inicial do volume NTFS está localizado no offset:
+
+$$\boxed{\texttt{0x00100000}}$$
+
+A inspeção pode ser realizada no WinHex navegando até esse deslocamento absoluto da imagem.
+
+A confirmação independente pode ser realizada utilizando:
+
+    xxd \
+    -s 1048576 \
+    -l 512 \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+Esse comando apresenta os 512 bytes iniciais do volume NTFS.
+
+9. Identificação da assinatura NTFS
+
+O setor de inicialização NTFS possui uma identificação OEM convencional.
+
+A sequência ASCII é:
+
+    NTFS
+
+Sua representação no campo OEM ID corresponde a:
+
+    4E 54 46 53 20 20 20 20
+
+A sequência ocupa oito bytes e normalmente se encontra no offset relativo 0x03 do setor de inicialização NTFS.
+
+Considerando o início da partição no offset 0x00100000, o campo é esperado no offset absoluto:
+
+0x00100000 + 0x03 = 0x00100003
+
+O comando de verificação é apresentado a seguir:
+
+    xxd \
+    -s 1048579 \
+    -l 8 \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A identificação da assinatura permite verificar a correspondência entre o volume examinado e a estrutura NTFS.
+
+10. Exame do BIOS Parameter Block
+
+O setor de inicialização NTFS contém parâmetros utilizados na organização do volume.
+
+Entre eles, destacam-se:
+
+-   Bytes por setor.
+
+-   Setores por cluster.
+
+-   Quantidade total de setores.
+
+-   Localização da MFT.
+
+-   Localização da cópia da MFT.
+
+-   Informações sobre registros do sistema de arquivos.
+
+A Tabela 2 apresenta alguns campos relevantes.
+
+  Offset relativo   Tamanho   Campo
+  ----------------- --------- --------------------------------------------
+  0x03              8 bytes   Identificação OEM.
+  0x0B              2 bytes   Bytes por setor.
+  0x0D              1 byte    Setores por cluster.
+  0x28              8 bytes   Total de setores do volume.
+  0x30              8 bytes   Cluster inicial da MFT.
+  0x38              8 bytes   Cluster inicial da MFTMirr.
+  0x40              1 byte    Parâmetro de tamanho dos registros da MFT.
+
+  : Campos selecionados do setor de boot NTFS
+
+Os campos multibyte devem ser interpretados considerando a codificação little-endian utilizada pelo NTFS.
+
+A interpretação correta dos valores é necessária para localizar estruturas internas do volume.
+
+11. Validação com The Sleuth Kit
+
+Para comparar os resultados da inspeção hexadecimal, utiliza-se o The Sleuth Kit.
+
+A identificação das partições é realizada por:
+
+    mmls \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+A análise do sistema de arquivos pode ser realizada utilizando:
+
+    fsstat \
+    -o 2048 \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+O comando fsstat permite identificar informações relacionadas ao volume NTFS.
+
+A comparação deve considerar:
+
+1.  Offset inicial da partição.
+
+2.  Tamanho do setor.
+
+3.  Tamanho do cluster.
+
+4.  Localização da MFT.
+
+5.  Quantidade de setores.
+
+6.  Identificação do sistema de arquivos.
+
+A correspondência entre os campos interpretados manualmente e os resultados do The Sleuth Kit constitui um procedimento de validação cruzada.
+
+12. Análise complementar de arquivo gráfico
+
+Além da imagem NTFS, o repositório disponibiliza arquivos gráficos utilizados na construção das imagens de teste.
+
+Um dos arquivos documentados é:
+
+    original-files/pic1/debian.png
+
+O arquivo pode ser inspecionado utilizando o WinHex por meio do Wine.
+
+A assinatura convencional de um arquivo PNG é:
+
+    89 50 4E 47 0D 0A 1A 0A
+
+Essa assinatura é composta por oito bytes.
+
+A verificação independente pode ser realizada por:
+
+    xxd -l 16 \
+    original-files/pic1/debian.png
+
+O tipo identificado pelo sistema Linux pode ser consultado por:
+
+    file \
+    original-files/pic1/debian.png
+
+A inspeção permite comparar a identificação do formato de arquivo por assinatura hexadecimal e por ferramenta nativa.
+
+13. Registro dos procedimentos
+
+A Tabela 3 consolida os procedimentos de verificação definidos para a atividade.
+
+  Elemento      Procedimento                      Referência de validação
+  ------------- --------------------------------- -------------------------------------------
+  Imagem NTFS   Abertura hexadecimal no WinHex.   Leitura de bytes e navegação por offsets.
+  MBR           Inspeção do setor inicial.        Comparação com mmls.
+  Boot sector   Inspeção no offset 1.048.576.     Comparação com fsstat.
+  OEM ID        Leitura da assinatura NTFS.       Sequência NTFS seguida de espaços.
+  Arquivo PNG   Inspeção do cabeçalho.            Assinatura PNG convencional.
+  Integridade   SHA-256 antes e depois.           Correspondência dos hashes.
+
+  : Procedimentos de validação da análise via Wine
+
+14. Verificação final da integridade
+
+Após a análise, o hash da imagem de trabalho deve ser calculado novamente.
+
+    sha256sum \
+    "$HOME/tp2-forense/evidencias/trabalho/fs.ntfs"
+
+O resultado deve ser comparado com o hash obtido antes da abertura no WinHex.
+
+A igualdade entre os valores confirma que não houve alteração detectável no conteúdo da imagem durante o intervalo avaliado.
+
+A integridade da evidência deve ser verificada independentemente da aparente normalidade da execução da aplicação.

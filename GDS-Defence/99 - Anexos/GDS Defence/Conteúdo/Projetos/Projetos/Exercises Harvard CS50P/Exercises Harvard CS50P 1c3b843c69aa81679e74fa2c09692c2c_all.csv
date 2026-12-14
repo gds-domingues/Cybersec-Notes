@@ -1,0 +1,43 @@
+﻿Name,.py/file,Deadline,Exercise Number,Problem Set,Status,Tags,URL
+Bitcoin Price Index,../../../../../attachments/29828cba-8199-4415-9142-312d8fee51b1/bitcoin.py,,6,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/bitcoin/
+Watch on Youtube,../../../../../attachments/0c8b90c7-8f23-4326-8cae-e18ff83e67b3/watch.py,,2,7,Done,Regular Expressions,https://cs50.harvard.edu/python/2022/psets/7/watch/
+Little Professor,../../../../../attachments/c5f4fd00-8d92-4cd2-ab6f-39b135bd1716/professor.py,,5,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/professor/
+Final Project,"../../../../../attachments/3bb4a17c-c79a-4bdc-bf21-f4216be0e923/project.py, ../../../../../attachments/aac9495f-4bec-469f-af00-b137ca0b0afe/test_project.py, ../../../../../attachments/ffc7127a-3693-4937-b693-7ee5f371f4a5/README.md",,1,9,Done,Final Project,https://cs50.harvard.edu/python/2022/project/
+Grocery List,../../../../../attachments/1bbe41d7-0363-4fad-a7e8-512f36dd5d7f/grocery.py,"December 13, 2023",3,3,Done,Exceptions,https://cs50.harvard.edu/python/2022/psets/3/grocery/
+Einstein,../../../../../attachments/a4f191c6-de68-438a-94d0-6dd2eb10eb72/einstein.py,"November 2, 2023",4,0,Done,basics,https://cs50.harvard.edu/python/2022/psets/0/einstein/
+Fuel Gauge,../../../../../attachments/9d51d742-f467-4d8a-b645-174faae2c7e9/fuel.py,"December 11, 2023",1,3,Done,Exceptions,https://cs50.harvard.edu/python/2022/psets/3/fuel/
+Outdated,../../../../../attachments/5e3629d1-95ab-4665-9f93-eb737a52e70f/outdated.py,"December 14, 2023",4,3,Done,Exceptions,https://cs50.harvard.edu/python/2022/psets/3/outdated/
+Playback Speed,../../../../../attachments/69947d6f-940c-4deb-b621-cb912191effe/playback.py,"October 31, 2023",2,0,Done,basics,https://cs50.harvard.edu/python/2022/psets/0/playback/
+Working 9 to 5,"../../../../../attachments/2c56c21f-4bed-46c2-90be-4c6afda3fcc8/working.py, ../../../../../attachments/4a22a012-183f-411a-8e13-d2be611fe6d7/test_working.py",,3,7,Done,Regular Expressions,https://cs50.harvard.edu/python/2022/psets/7/working/
+Refueling,"../../../../../attachments/fe482142-bb89-441c-9372-80ba89defb0f/fuel.py, ../../../../../attachments/f165b835-82b1-435a-8f1c-d56f1946b6b6/test_fuel.py",,4,5,Done,Unit Tests,https://cs50.harvard.edu/python/2022/psets/5/test_fuel/
+Testing my twttr,"../../../../../attachments/c1241325-8940-426b-8dff-0e1931e11ea6/twttr.py, ../../../../../attachments/3481aeb3-e902-4331-8554-dfb8a7c644f0/test_twttr.py","December 18, 2023 → December 31, 2023",1,5,Done,Unit Tests,https://cs50.harvard.edu/python/2022/psets/5/test_twttr/
+Tip Calculator,../../../../../attachments/9d84269e-d5bf-4f0a-93a4-2c81b6cb0ad7/tip.py,"November 3, 2023",5,0,Done,basics,https://cs50.harvard.edu/python/2022/psets/0/tip/
+Scourgify,../../../../../attachments/25b25e51-afaa-4d58-8007-636ce6427dbc/scourgify.py,,3,6,Done,File I/O,https://cs50.harvard.edu/python/2022/psets/6/scourgify/
+Guessing Game,../../../../../attachments/d0630351-b48e-4326-8e0b-17ce390ef8a7/game.py,,4,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/game/
+Figlet,../../../../../attachments/a90b8e40-1ad1-47f1-84f9-12db9cf15390/figlet.py,,2,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/figlet/
+"Regular, um, Expressions","../../../../../attachments/bf2d705e-522d-4656-a24e-0299cfeba661/um.py, ../../../../../attachments/5a3afb35-237a-4284-9b99-03f437120728/test_um.py",,4,7,Done,Regular Expressions,https://cs50.harvard.edu/python/2022/psets/7/um/
+Math Interpreter,../../../../../attachments/7fc148e2-4826-420b-9461-890e48ef6f43/interpreter.py,"December 9, 2023",4,1,Done,Conditionals,https://cs50.harvard.edu/python/2022/psets/1/interpreter/
+CamelCase,../../../../../attachments/a2e15146-c6b1-4810-8f6c-742dbcd2aefa/camel.py,"November 13, 2023",1,2,Done,Loops,https://cs50.harvard.edu/python/2022/psets/2/camel/
+Making Faces,../../../../../attachments/d7012211-7af3-4015-afcf-d4ae5da6914a/faces.py,"November 1, 2023",3,0,Done,basics,https://cs50.harvard.edu/python/2022/psets/0/faces/
+File Extensions,../../../../../attachments/b1de5f1f-ec67-4827-8501-35abf7eaa19c/extensions.py,"November 8, 2023",3,1,Done,Conditionals,https://cs50.harvard.edu/python/2022/psets/1/extensions/
+Vanity Plates,../../../../../attachments/1ccd4bdf-08e5-4775-9617-ea028c2d3b3e/plates.py,"November 16, 2023",4,2,Done,Loops,https://cs50.harvard.edu/python/2022/psets/2/plates/
+Pizza Py,../../../../../attachments/e120547f-421b-4e93-a83e-71705688271e/pizza.py,,2,6,Done,File I/O,https://cs50.harvard.edu/python/2022/psets/6/pizza/
+Response Validation,../../../../../attachments/1b186b02-530b-4d55-9f39-3b239f72fd60/response.py,,5,7,Done,Regular Expressions,https://cs50.harvard.edu/python/2022/psets/7/response/
+NUMB3RS,"../../../../../attachments/34555475-d0a3-4ea3-a756-2333913d98db/numb3rs.py, ../../../../../attachments/b6813141-7e5b-466b-86d9-51e92701fa35/test_numb3rs.py",,1,7,Done,Regular Expressions,https://cs50.harvard.edu/python/2022/psets/7/numb3rs/
+Home Federal Savings Bank,../../../../../attachments/f0c2ba49-33aa-4ac8-b901-6067836961bf/bank.py,"December 7, 2023",2,1,Done,Conditionals,https://cs50.harvard.edu/python/2022/psets/1/bank/
+CS50 Shirtificate,../../../../../attachments/770e35ce-8e72-423d-8c75-a192ffed0f9a/shirtificate.py,,3,8,Done,Objected-Oriented,https://cs50.harvard.edu/python/2022/psets/8/shirtificate/
+Felipe’s Taqueria,../../../../../attachments/bdc15495-ff46-443a-96d1-115d86fa5ba7/taqueria.py,"December 12, 2023",2,3,Done,Exceptions,https://cs50.harvard.edu/python/2022/psets/3/taqueria/
+Adieu,../../../../../attachments/76ce62ce-c98c-4127-a042-87f20ccc729b/adieu.py,,3,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/adieu/
+Coke Machine,../../../../../attachments/274834d0-e406-479e-8348-6fc8d9786f1c/coke.py,"November 14, 2023",2,2,Done,Loops,https://cs50.harvard.edu/python/2022/psets/2/coke/
+Lines of Code,"../../../../../attachments/d545ab05-9a14-42eb-8333-cda188a63efa/lines.py, ../../../../../attachments/387092bd-7180-400e-89a8-e5f20e205283/test_lines.py",,1,6,Done,File I/O,https://cs50.harvard.edu/python/2022/psets/6/lines/
+Nutrition,../../../../../attachments/a8293a9b-6ce0-4f2f-a1de-71e1ee0a4d89/nutrition.py,"November 17, 2023",5,2,Done,Loops,https://cs50.harvard.edu/python/2022/psets/2/nutrition/
+Back to the Bank,"../../../../../attachments/0ba3fe13-e15f-43ad-947d-56beed9fba3a/bank.py, ../../../../../attachments/f15d586b-d56a-4e66-92b6-34625b0c1cd9/test_bank.py",,2,5,Done,Unit Tests,https://cs50.harvard.edu/python/2022/psets/5/test_bank/
+Meal Time,../../../../../attachments/2a76c774-15aa-4f5a-afa2-f14fa30bf9d9/meal.py,"November 10, 2023",5,1,Done,Conditionals,https://cs50.harvard.edu/python/2022/psets/1/meal/
+Seasons of Love,"../../../../../attachments/c1817f23-0d96-4c08-b57c-ff922e5a1b37/seasons.py, ../../../../../attachments/dcb07235-1e9d-4c43-acd8-d39ab1783a87/test_seasons.py",,1,8,Done,Objected-Oriented,https://cs50.harvard.edu/python/2022/psets/8/seasons/
+Cookie Jar,"../../../../../attachments/3455a53b-d1be-4951-b13a-dc0e703cbe82/jar.py, ../../../../../attachments/3b67b742-b0b3-47e6-866f-79c464b8b555/test_jar.py",,2,8,Done,Objected-Oriented,https://cs50.harvard.edu/python/2022/psets/8/jar/
+Re-requesting a Vanity Plate,"../../../../../attachments/8001c634-85da-45b5-a464-5079b95d3a4d/plates.py, ../../../../../attachments/0fccc91e-6c45-4241-a41d-b041114199f0/test_plates.py",,3,5,Done,Unit Tests,https://cs50.harvard.edu/python/2022/psets/5/test_plates/
+Just Setting up my Twttr,../../../../../attachments/5535c9b8-783f-4af1-a45c-9064012b32d3/twttr.py,"November 15, 2023",3,2,Done,Loops,https://cs50.harvard.edu/python/2022/psets/2/twttr/
+Emojize,../../../../../attachments/6b1fb166-0369-4ce6-9d98-304b2fd353e2/emojize.py,,1,4,Done,Libraries,https://cs50.harvard.edu/python/2022/psets/4/emojize/
+Indoor Voice,../../../../../attachments/ed8533e7-0fea-41c5-8bf9-6393030351f0/indoor.py,"October 30, 2023",1,0,Done,basics,https://cs50.harvard.edu/python/2022/psets/0/indoor/
+CS50 P-Shirt,../../../../../attachments/8269e022-e7f1-4503-9d9f-8faabad1477e/shirt.py,,4,6,Done,File I/O,https://cs50.harvard.edu/python/2022/psets/6/shirt/
+Deep Thought,../../../../../attachments/0079ddd8-136d-4478-8add-456e1c136331/deep.py,"November 6, 2023",1,1,Done,Conditionals,https://cs50.harvard.edu/python/2022/psets/1/deep/

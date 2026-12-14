@@ -1,0 +1,870 @@
+Docker captura
+==============
+
+Fundamentos da arquitetura Docker
+
+O Docker utiliza mecanismos de isolamento disponibilizados pelo kernel Linux para executar aplicações em ambientes denominados containers.
+
+Ao contrário das máquinas virtuais convencionais, os containers não necessitam de um kernel independente para cada aplicação, compartilhando os recursos disponibilizados pelo sistema operacional responsável por sua execução.
+
+Entre os principais mecanismos empregados encontram-se:
+
+-   Linux Namespaces;
+
+-   Control Groups (cgroups);
+
+-   Overlay File Systems;
+
+-   Linux Capabilities;
+
+-   Interfaces Ethernet virtuais;
+
+-   Bridges de rede;
+
+-   Mecanismos de filtragem de pacotes;
+
+-   Sistemas de armazenamento em camadas.
+
+Sob a perspectiva forense, os namespaces apresentam particular relevância, pois determinam quais recursos podem ser visualizados pelos processos executados em determinado container.
+
+  Namespace   Recurso isolado                       Relevância forense
+  ----------- ------------------------------------- --------------------------------------------------------
+  PID         Identificadores de processos          Identificação de processos executados no container
+  NET         Interfaces, rotas e conexões          Aquisição e análise das comunicações de rede
+  MNT         Pontos de montagem                    Identificação de arquivos e volumes acessíveis
+  UTS         Hostname e domínio                    Identificação lógica do ambiente
+  IPC         Comunicação entre processos           Investigação de mecanismos de comunicação local
+  USER        Identificadores de usuários           Análise de privilégios e permissões
+  CGROUP      Visibilidade dos grupos de controle   Contextualização dos recursos associados aos processos
+
+  : Namespaces Linux e sua relevância forense.
+
+Arquitetura de comunicação entre containers
+
+Em uma instalação convencional do Docker sobre Linux, os containers conectados a uma rede do tipo bridge utilizam interfaces Ethernet virtuais denominadas veth pairs.
+
+Cada par possui duas extremidades:
+
+1.  Uma extremidade localizada no namespace de rede do container;
+
+2.  Uma extremidade localizada no namespace de rede do sistema hospedeiro.
+
+A comunicação entre containers pode ocorrer por meio de uma bridge virtual responsável pelo encaminhamento dos quadros Ethernet.
+
+Container Cliente
+Processo de aplicação
+↓
+Interface eth0 – Namespace do cliente
+↓
+Interface veth – Host Linux
+↓
+Docker Bridge
+↓
+Interface veth – Host Linux
+↓
+Interface eth0 – Namespace do servidor
+↓
+Container Servidor
+
+A arquitetura demonstra que determinadas comunicações podem ocorrer integralmente dentro do sistema hospedeiro, sem atravessar sua interface física de rede.
+
+Consequentemente, uma captura realizada exclusivamente na interface física pode não apresentar visibilidade suficiente sobre os fluxos internos.
+
+Pontos de aquisição de evidências
+
+A captura de tráfego em ambientes Docker pode ser realizada em diferentes pontos da infraestrutura.
+
+  Ponto de captura              Visibilidade                            Limitação
+  ----------------------------- --------------------------------------- ------------------------------------------------------------------
+  Interface eth0 do container   Comunicações do namespace monitorado    Não observa outros namespaces diretamente
+  Interface veth no host        Tráfego associado ao container          Exige identificação correta da interface
+  Bridge Docker                 Tráfego observado na rede virtual       A visibilidade depende do encaminhamento e do ponto de aquisição
+  Interface física              Comunicações externas ao host           Pode não observar tráfego interno
+  Namespace compartilhado       Comunicações do container investigado   Exige permissões administrativas adequadas
+
+  : Pontos de aquisição de tráfego em ambientes Docker.
+
+Para a presente atividade, foi selecionada a captura diretamente na interface eth0 do container cliente.
+
+Essa abordagem permite associar os pacotes adquiridos ao namespace de rede responsável pela comunicação investigada.
+
+Planejamento do ambiente experimental
+
+O laboratório foi projetado utilizando três componentes:
+
+1.  forensic-client: responsável pela geração das requisições HTTP;
+
+2.  forensic-server: responsável pelo processamento das requisições e geração de logs;
+
+3.  forensic-collector: responsável pela aquisição complementar de evidências mediante compartilhamento autorizado do namespace do cliente.
+
+Foi definida uma rede independente daquela utilizada na Atividade 1, evitando conflitos de endereçamento.
+
+  Componente           Endereço IP     Finalidade
+  -------------------- --------------- -----------------------------------
+  forensic-client      10.20.0.10      Geração de tráfego HTTP
+  forensic-server      10.20.0.20      Servidor de aplicação TCP/8080
+  forensic-collector   Compartilhado   Aquisição no namespace do cliente
+  Gateway              10.20.0.1       Gateway lógico da rede Docker
+  Rede cloud-native    10.20.0.0/24    Segmento experimental isolado
+
+  : Endereçamento do laboratório Docker.
+
+Estrutura de diretórios
+
+A organização dos arquivos foi definida conforme a seguinte estrutura:
+
+    Atividade_2/
+    |
+    |-- Docker/
+    |   |-- Dockerfile
+    |   |-- compose.yaml
+    |   |-- server.py
+    |   |-- gerar_trafego.sh
+    |   |-- capturar_docker.sh
+    |
+    |-- Kubernetes/
+    |   |-- kind-config.yaml
+    |   |-- namespace.yaml
+    |   |-- server.yaml
+    |   |-- client.yaml
+    |   |-- service.yaml
+    |   |-- capturar_kubernetes.sh
+    |
+    |-- Evidencias/
+    |   |-- captura_docker_container.pcap
+    |   |-- captura_kubernetes.pcap
+    |   |-- container_stdout.log
+    |   |-- container_stderr.log
+    |   |-- docker_events.jsonl
+    |   |-- docker_inspect.json
+    |   |-- kubernetes_logs.txt
+    |   |-- SHA256SUMS
+    |
+    |-- Documentacao/
+        |-- docker_captura.txt
+        |-- kubernetes_captura.txt
+        |-- gcp_captura_metodologia.txt
+        |-- container_logs_analise.txt
+        |-- comparativo_cloud_captura.md
+        |-- flag_atividade2.txt
+
+Construção da imagem Docker
+
+Para manter a compatibilidade com o laboratório anterior, foi selecionado o Ubuntu 24.04 LTS como sistema operacional base.
+
+A imagem deverá disponibilizar ferramentas de diagnóstico, captura, análise de protocolos e execução de aplicações Python.
+
+Dockerfile
+
+    FROM ubuntu:24.04
+
+    ENV DEBIAN_FRONTEND=noninteractive
+
+    RUN apt-get update && apt-get install -y \
+        python3 \
+        python3-venv \
+        tcpdump \
+        tshark \
+        iproute2 \
+        iputils-ping \
+        curl \
+        jq \
+        procps \
+        coreutils \
+        ca-certificates \
+        && rm -rf /var/lib/apt/lists/*
+
+    WORKDIR /lab
+
+    COPY server.py /lab/server.py
+    COPY gerar_trafego.sh /lab/gerar_trafego.sh
+
+    RUN chmod +x /lab/gerar_trafego.sh
+
+    CMD ["sleep", "infinity"]
+
+A instalação das ferramentas possui as seguintes finalidades:
+
+  Ferramenta   Finalidade
+  ------------ ----------------------------------------------
+  Python 3     Implementação do servidor HTTP
+  tcpdump      Aquisição de pacotes de rede
+  TShark       Análise automatizada de protocolos
+  iproute2     Identificação de interfaces e rotas
+  curl         Geração controlada de requisições HTTP
+  jq           Processamento de registros JSON
+  procps       Identificação de processos
+  coreutils    Operações sobre arquivos e cálculo de hashes
+
+  : Ferramentas empregadas no laboratório Docker.
+
+As versões efetivamente instaladas deverão ser registradas durante a construção da imagem.
+
+    docker version
+    docker compose version
+    docker image ls --digests
+
+    python3 --version
+    tcpdump --version
+    tshark --version
+    curl --version
+
+Orquestração mediante Docker Compose
+
+O Docker Compose permite definir declarativamente os serviços, redes, volumes e configurações necessárias para a execução do laboratório.
+
+compose.yaml
+
+    services:
+
+      forensic-server:
+        build: .
+        image: forensic-cloud-native:tp3
+        container_name: forensic-server
+        command:
+          - python3
+          - -u
+          - /lab/server.py
+
+        networks:
+          cloud-native:
+            ipv4_address: 10.20.0.20
+
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
+            max-file: "3"
+
+      forensic-client:
+        image: forensic-cloud-native:tp3
+        container_name: forensic-client
+
+        command:
+          - sleep
+          - infinity
+
+        cap_drop:
+          - ALL
+
+        cap_add:
+          - NET_RAW
+
+        volumes:
+          - ../Evidencias:/evidencias
+
+        networks:
+          cloud-native:
+            ipv4_address: 10.20.0.10
+
+        depends_on:
+          - forensic-server
+
+      forensic-collector:
+        image: forensic-cloud-native:tp3
+        container_name: forensic-collector
+
+        command:
+          - sleep
+          - infinity
+
+        network_mode: "service:forensic-client"
+
+        cap_drop:
+          - ALL
+
+        cap_add:
+          - NET_RAW
+
+        volumes:
+          - ../Evidencias:/evidencias
+
+        depends_on:
+          - forensic-client
+
+    networks:
+
+      cloud-native:
+        name: cloud-native
+        driver: bridge
+        internal: true
+
+        ipam:
+          config:
+            - subnet: 10.20.0.0/24
+              gateway: 10.20.0.1
+
+A configuração internal: true foi empregada para restringir a conectividade externa da rede experimental.
+
+O compartilhamento do namespace mediante a configuração network_mode permite que o coletor visualize as interfaces e comunicações disponíveis ao cliente.
+
+A capacidade NET_RAW permite a abertura de sockets necessários à aquisição de pacotes.
+
+Não foi empregado o modo privilegiado, evitando a concessão indiscriminada de capacidades administrativas.
+
+Implementação do servidor HTTP
+
+O servidor foi projetado para produzir respostas HTTP determinísticas e registros estruturados em formato JSON.
+
+Foram definidos endpoints destinados à representação de operações legítimas, tentativas de acesso não autorizado e consultas a recursos inexistentes.
+
+  Endpoint           HTTP  Comportamento
+  ----------------- ------ --------------------------------
+  /health            200   Verificação de disponibilidade
+  /api/status        200   Consulta legítima ao serviço
+  /api/data          200   Consulta a dados fictícios
+  /admin             403   Acesso administrativo negado
+  /api/restricted    403   Recurso protegido
+  /unknown           404   Recurso inexistente
+
+  : Endpoints disponibilizados pelo servidor experimental.
+
+server.py
+
+    import json
+    import sys
+
+    from datetime import datetime, timezone
+    from http.server import BaseHTTPRequestHandler
+    from http.server import ThreadingHTTPServer
+
+
+    ROUTES = {
+        "/health": (
+            200,
+            {"status": "healthy"}
+        ),
+
+        "/api/status": (
+            200,
+            {"service": "cloud-native",
+             "status": "online"}
+        ),
+
+        "/api/data": (
+            200,
+            {"classification": "synthetic",
+             "records": [1, 2, 3, 4, 5]}
+        ),
+
+        "/admin": (
+            403,
+            {"error": "access_denied"}
+        ),
+
+        "/api/restricted": (
+            403,
+            {"error": "access_denied"}
+        )
+    }
+
+
+    class Handler(BaseHTTPRequestHandler):
+
+        protocol_version = "HTTP/1.1"
+
+        def do_GET(self):
+
+            status, payload = ROUTES.get(
+                self.path,
+                (404, {"error": "not_found"})
+            )
+
+            body = json.dumps(payload).encode()
+
+            self.send_response(status)
+
+            self.send_header(
+                "Content-Type",
+                "application/json"
+            )
+
+            self.send_header(
+                "Content-Length",
+                str(len(body))
+            )
+
+            self.send_header(
+                "Connection",
+                "close"
+            )
+
+            self.end_headers()
+
+            self.wfile.write(body)
+
+            self.close_connection = True
+
+            event = {
+                "timestamp": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+
+                "source_ip": self.client_address[0],
+                "source_port": self.client_address[1],
+                "method": "GET",
+                "path": self.path,
+                "status": status,
+                "response_bytes": len(body),
+
+                "user_agent": self.headers.get(
+                    "User-Agent", "-"
+                ),
+
+                "request_id": self.headers.get(
+                    "X-Request-ID", "-"
+                ),
+
+                "severity": (
+                    "WARNING" if status == 403
+                    else "INFO"
+                )
+            }
+
+            output = (
+                sys.stderr if status == 403
+                else sys.stdout
+            )
+
+            print(
+                json.dumps(event),
+                file=output,
+                flush=True
+            )
+
+        def log_message(self, format, *args):
+            pass
+
+
+    if __name__ == "__main__":
+
+        server = ThreadingHTTPServer(
+            ("0.0.0.0", 8080),
+            Handler
+        )
+
+        server.serve_forever()
+
+A aplicação permite estabelecer uma relação entre as evidências de rede e os registros produzidos pelo serviço.
+
+Cada requisição recebe um identificador definido pelo cliente mediante o cabeçalho X-Request-ID.
+
+Esse identificador facilita a correlação entre o conteúdo observado no arquivo PCAP e o registro correspondente produzido pela aplicação.
+
+Os eventos classificados com código HTTP 403 são encaminhados ao fluxo de erro padrão, enquanto os demais eventos são encaminhados à saída padrão.
+
+Essa decisão foi adotada especificamente para o laboratório, não representando uma regra obrigatória de implementação de servidores HTTP.
+
+Inicialização do ambiente
+
+A construção e inicialização dos containers deverá ocorrer mediante os seguintes comandos:
+
+    mkdir -p ../Evidencias
+
+    docker compose build forensic-server
+
+    docker compose up -d
+
+    docker compose ps
+
+    docker network inspect cloud-native
+
+    docker exec forensic-client ip -br address
+
+    docker exec forensic-client ip route
+
+Uma representação esperada da configuração de rede do container cliente encontra-se a seguir:
+
+    lo       UNKNOWN   127.0.0.1/8
+    eth0     UP        10.20.0.10/24
+
+A conectividade com o servidor poderá ser verificada por meio de uma requisição HTTP.
+
+    docker exec forensic-client \
+      curl -fsS http://10.20.0.20:8080/health
+
+Resposta esperada:
+
+    {"status": "healthy"}
+
+A verificação deverá ser realizada antes do início da aquisição principal, evitando a inclusão de requisições preliminares no conjunto experimental.
+
+Identificação do namespace de rede
+
+A identificação do processo principal associado ao container pode ser realizada mediante o comando docker inspect.
+
+    PID=$(docker inspect \
+      --format '{{.State.Pid}}' \
+      forensic-client)
+
+    echo "$PID"
+
+Em um host Linux com acesso direto ao Docker Engine, o namespace correspondente poderá ser inspecionado utilizando a ferramenta nsenter.
+
+    sudo nsenter -t "$PID" -n ip -br address
+
+    sudo nsenter -t "$PID" -n ip route
+
+    sudo nsenter -t "$PID" -n ss -tunap
+
+Esse procedimento permite investigar o namespace de rede sem a necessidade de instalar ferramentas adicionais diretamente no sistema investigado.
+
+Em ambientes Docker Desktop, a execução deverá considerar que o Docker Engine pode estar localizado em uma máquina virtual intermediária.
+
+Geração controlada de tráfego
+
+Foi definido um conjunto de dez requisições HTTP destinado à representação de operações normais e eventos de interesse forense.
+
+gerar_trafego.sh
+
+    #!/bin/bash
+
+    set -euo pipefail
+
+    SERVER="${1:-http://10.20.0.20:8080}"
+
+    PATHS=(
+      "/health"
+      "/api/status"
+      "/api/data"
+      "/api/data"
+      "/admin"
+      "/admin"
+      "/api/restricted"
+      "/unknown"
+      "/api/status"
+      "/health"
+    )
+
+    INDEX=0
+
+    for ENDPOINT in "${PATHS[@]}"; do
+
+        INDEX=$((INDEX + 1))
+
+        REQUEST_ID=$(printf "REQ-%03d" "$INDEX")
+
+        printf '%s %s %s\n' \
+          "$(date -u +%FT%TZ)" \
+          "$REQUEST_ID" \
+          "$ENDPOINT"
+
+        curl \
+          --silent \
+          --show-error \
+          --http1.1 \
+          --max-time 5 \
+          -H "Connection: close" \
+          -H "X-Request-ID: $REQUEST_ID" \
+          -A "TP3-Forensic-Lab/1.0" \
+          -w '\nHTTP_STATUS=%{http_code}\n' \
+          "$SERVER$ENDPOINT"
+
+        sleep 1
+
+    done
+
+A distribuição das requisições foi estabelecida conforme a tabela a seguir.
+
+   Ordem  Identificador   Recurso            HTTP
+  ------- --------------- ----------------- ------
+     1    REQ-001         /health            200
+     2    REQ-002         /api/status        200
+     3    REQ-003         /api/data          200
+     4    REQ-004         /api/data          200
+     5    REQ-005         /admin             403
+     6    REQ-006         /admin             403
+     7    REQ-007         /api/restricted    403
+     8    REQ-008         /unknown           404
+     9    REQ-009         /api/status        200
+    10    REQ-010         /health            200
+
+  : Sequência experimental de requisições HTTP.
+
+As requisições administrativas foram incluídas para representar eventos potencialmente suspeitos em um ambiente controlado.
+
+A presença de respostas HTTP 403, entretanto, não constitui isoladamente evidência de comprometimento.
+
+Captura diretamente na interface do container
+
+A aquisição principal deverá ser realizada mediante a ferramenta tcpdump, executada diretamente no container cliente.
+
+    docker exec forensic-client \
+      tcpdump \
+      -i eth0 \
+      -p \
+      -nn \
+      -s 0 \
+      -U \
+      -Z root \
+      -w /evidencias/captura_docker_container.pcap \
+      'tcp port 8080'
+
+Os parâmetros empregados possuem as seguintes finalidades:
+
+  Parâmetro       Finalidade
+  --------------- -------------------------------------------------------------------
+  -i eth0         Seleciona a interface de rede monitorada
+  -p              Evita a ativação do modo promíscuo
+  -nn             Desabilita a resolução de nomes e portas
+  -s 0            Solicita o comprimento máximo de captura
+  -U              Reduz o atraso na gravação dos pacotes
+  -Z root         Mantém o usuário de execução para gravação no volume experimental
+  -w              Define o arquivo de saída
+  tcp port 8080   Restringe a aquisição ao serviço investigado
+
+  : Parâmetros utilizados na aquisição com tcpdump.
+
+A opção -Z root foi adotada para evitar conflitos de escrita no volume compartilhado do laboratório.
+
+Em ambientes de produção, recomenda-se a utilização de um usuário dedicado à aquisição, com permissões estritamente necessárias.
+
+Após o início da captura, a geração de tráfego deverá ser realizada em um segundo terminal.
+
+    docker exec forensic-client \
+      bash /lab/gerar_trafego.sh
+
+Após a conclusão das dez requisições, a aquisição deverá ser interrompida mediante o sinal SIGINT, permitindo que a ferramenta finalize corretamente o arquivo PCAP.
+
+Automatização do procedimento de captura
+
+Para facilitar a reprodução do experimento, foi definido um script responsável pela inicialização da captura, geração de tráfego e encerramento da aquisição.
+
+capturar_docker.sh
+
+    #!/bin/bash
+
+    set -euo pipefail
+
+    CONTAINER="forensic-client"
+
+    PCAP="/evidencias/captura_docker_container.pcap"
+
+    docker exec "$CONTAINER" sh -c '
+        tcpdump -i eth0 -p -nn -s 0 -U -Z root \
+          -w /evidencias/captura_docker_container.pcap \
+          "tcp port 8080" \
+          > /tmp/tcpdump.stdout \
+          2> /tmp/tcpdump.stderr &
+
+        echo $! > /tmp/tp3-tcpdump.pid
+    '
+
+    stop_capture() {
+
+        docker exec "$CONTAINER" sh -c '
+            if test -f /tmp/tp3-tcpdump.pid; then
+                kill -INT "$(cat /tmp/tp3-tcpdump.pid)" \
+                  2>/dev/null || true
+            fi
+        ' || true
+
+    }
+
+    trap stop_capture EXIT
+
+    READY=0
+
+    for i in $(seq 1 20); do
+
+        if docker exec "$CONTAINER" \
+          grep -q "listening on" /tmp/tcpdump.stderr; then
+
+            READY=1
+            break
+
+        fi
+
+        sleep 1
+
+    done
+
+    if [ "$READY" -ne 1 ]; then
+
+        docker exec "$CONTAINER" \
+          cat /tmp/tcpdump.stderr
+
+        exit 1
+
+    fi
+
+    docker exec "$CONTAINER" \
+      bash /lab/gerar_trafego.sh
+
+    sleep 2
+
+    stop_capture
+
+    for i in $(seq 1 20); do
+
+        if docker exec "$CONTAINER" \
+          grep -q "packets captured" /tmp/tcpdump.stderr; then
+
+            break
+
+        fi
+
+        sleep 1
+
+    done
+
+    docker exec "$CONTAINER" \
+      cat /tmp/tcpdump.stderr
+
+    docker exec "$CONTAINER" \
+      test -s "$PCAP"
+
+    docker exec "$CONTAINER" \
+      sha256sum "$PCAP"
+
+    trap - EXIT
+
+O script incorpora uma etapa de verificação da inicialização do tcpdump, reduzindo a possibilidade de geração de tráfego antes do estabelecimento do ponto de captura.
+
+Aquisição complementar por namespace compartilhado
+
+Uma abordagem alternativa consiste na execução da ferramenta de captura no container coletor.
+
+    docker exec forensic-collector \
+      tcpdump -i eth0 -p -nn -s 0 -U -Z root \
+      -w /evidencias/captura_namespace.pcap \
+      'tcp port 8080'
+
+Como o coletor compartilha o namespace de rede do cliente, as interfaces observadas correspondem ao mesmo contexto de comunicação.
+
+Essa abordagem apresenta vantagens relacionadas à separação entre a aplicação investigada e as ferramentas responsáveis pela aquisição.
+
+Entretanto, o compartilhamento do namespace deve ser devidamente autorizado e documentado, uma vez que representa uma alteração no contexto operacional do ambiente.
+
+Análise preliminar do arquivo PCAP
+
+Após a aquisição, o arquivo deverá ser analisado mediante TShark e ferramentas complementares.
+
+    capinfos captura_docker_container.pcap
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -q -z io,phs
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -q -z conv,tcp
+
+A hierarquia de protocolos permite identificar os protocolos observados, enquanto a análise de conversações TCP possibilita a identificação dos pares de comunicação.
+
+Para interpretar explicitamente a porta 8080 como HTTP, foi definida a seguinte configuração de decodificação:
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.request"
+
+A extração das requisições pode ser automatizada:
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.request" \
+      -T fields \
+      -E header=y \
+      -E separator=, \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e ip.src \
+      -e ip.dst \
+      -e tcp.stream \
+      -e http.request.method \
+      -e http.request.uri \
+      -e http.user_agent
+
+A extração dos códigos de resposta HTTP deverá ocorrer mediante o seguinte procedimento:
+
+    tshark \
+      -r captura_docker_container.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.response" \
+      -T fields \
+      -e http.response.code \
+      | sort | uniq -c
+
+Resultado sintético esperado
+
+    6 200
+    3 403
+    1 404
+
+A distribuição corresponde à sequência experimental de requisições previamente definida.
+
+Filtros de investigação
+
+Foram selecionados filtros destinados à identificação de eventos específicos.
+
+  Filtro Wireshark                     Finalidade
+  ------------------------------------ -------------------------------------
+  ip.addr == 10.20.0.10                Comunicações associadas ao cliente
+  tcp.port == 8080                     Tráfego do serviço HTTP
+  http.request                         Requisições HTTP
+  http.response.code == 403            Respostas de acesso negado
+  http.response.code == 404            Consultas a recursos inexistentes
+  http.request.uri contains "/admin"   Consultas ao recurso administrativo
+  tcp.analysis.retransmission          Possíveis retransmissões TCP
+  tcp.flags.reset == 1                 Segmentos de reinicialização TCP
+
+  : Filtros aplicáveis à investigação do tráfego Docker.
+
+Resultados experimentais de referência
+
+Para a avaliação do procedimento, foi definido o seguinte conjunto sintético de resultados.
+
+  Indicador                           Valor de referência
+  ---------------------------------- ---------------------
+  Requisições HTTP                            10
+  Respostas HTTP                              10
+  Sessões TCP esperadas                       10
+  Respostas HTTP 200                           6
+  Respostas HTTP 403                           3
+  Respostas HTTP 404                           1
+  Pacotes descartados pelo coletor        A verificar
+  Quantidade total de pacotes             A verificar
+  Tamanho do arquivo PCAP                 A verificar
+
+  : Indicadores de referência da aquisição Docker.
+
+A quantidade total de pacotes não foi fixada previamente, pois pode variar em função da implementação TCP, do comportamento do kernel, da segmentação e das características da interface virtual.
+
+A proporção de respostas de acesso negado corresponde a:
+
+P_403 = (N_403) / (N_total) × 100
+
+Substituindo os valores:
+
+P_403 = (3) / (10)× 100 = 30%
+
+Analogamente, a proporção de requisições bem-sucedidas corresponde a:
+
+P_200 = (6) / (10)× 100 = 60%
+
+A proporção de consultas a recursos inexistentes corresponde a 10% do conjunto experimental.
+
+Esses indicadores representam a distribuição planejada das requisições, não uma medição de incidentes reais.
+
+Preservação da evidência
+
+A preservação do arquivo deverá ser realizada mediante o cálculo de um hash criptográfico SHA-256.
+
+    cd ../Evidencias
+
+    sha256sum captura_docker_container.pcap \
+      > docker_SHA256SUMS
+
+    sha256sum -c docker_SHA256SUMS
+
+A análise deverá ser realizada sobre uma cópia de trabalho.
+
+    mkdir -p trabalho
+
+    cp captura_docker_container.pcap \
+       trabalho/captura_docker_container.pcap
+
+O arquivo original deverá permanecer preservado, evitando alterações não documentadas.

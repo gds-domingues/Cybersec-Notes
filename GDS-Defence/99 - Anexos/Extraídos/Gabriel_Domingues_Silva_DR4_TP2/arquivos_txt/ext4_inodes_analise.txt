@@ -1,0 +1,279 @@
+TP2 — CASO DFIR-001
+Arquivo: ext4_inodes_analise.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+ext4_inodes_analise.txt
+
+1. Fundamentação do ext4
+
+O Fourth Extended Filesystem, conhecido como ext4, é um sistema de arquivos amplamente utilizado em distribuições GNU/Linux.
+
+Sua organização utiliza inodes para armazenar metadados relacionados a arquivos e diretórios.
+
+O ext4 também emprega grupos de blocos, bitmaps de alocação, estruturas de extensão e mecanismos de journaling.
+
+Esses recursos permitem gerenciar o armazenamento de arquivos e contribuir para a consistência do sistema de arquivos.
+
+2. Preparação da imagem ext4
+
+A imagem selecionada corresponde ao arquivo:
+
+    fs.ext4
+
+A descompactação é realizada por:
+
+    xz -dk fs.ext4.xz
+
+O hash SHA-256 deve ser calculado por:
+
+    sha256sum fs.ext4
+
+O registro deve ser preservado para verificação posterior.
+
+3. Identificação da partição
+
+A estrutura de partições pode ser examinada por:
+
+    mmls fs.ext4
+
+O início documentado da partição corresponde ao setor 2048.
+
+Portanto:
+
+2048 × 512 = 1.048.576
+
+O deslocamento inicial do volume é:
+
+$$\boxed{1.048.576\ \text{bytes}}$$
+
+4. Estrutura do superbloco
+
+O superbloco contém informações essenciais à interpretação do sistema de arquivos.
+
+Entre elas, destacam-se:
+
+-   Quantidade de inodes;
+
+-   Quantidade de blocos;
+
+-   Tamanho dos blocos;
+
+-   Blocos por grupo;
+
+-   Inodes por grupo;
+
+-   Estado do sistema de arquivos;
+
+-   Identificador UUID;
+
+-   Recursos habilitados;
+
+-   Informações de journaling.
+
+No ext4, o superbloco principal é localizado a 1024 bytes do início do sistema de arquivos.
+
+Considerando o deslocamento da partição:
+
+O_(SB) = 1.048.576 + 1024
+
+$$\boxed{O_{SB} = 1.049.600\ \text{bytes}}$$
+
+A leitura hexadecimal pode ser realizada por:
+
+    xxd -s 1049600 -l 1024 fs.ext4
+
+A assinatura convencional da família ext corresponde ao valor:
+
+    EF53
+
+No armazenamento little-endian, a sequência de bytes é apresentada como:
+
+    53 EF
+
+O campo de assinatura está localizado no deslocamento relativo 0x38 do superbloco.
+
+5. Validação do superbloco
+
+A ferramenta fsstat permite interpretar os campos estruturais do ext4.
+
+    fsstat -o 2048 fs.ext4
+
+O resultado permite identificar informações relacionadas ao superbloco, aos grupos de blocos e aos metadados do sistema de arquivos.
+
+A saída pode ser registrada por:
+
+    fsstat -o 2048 fs.ext4 \
+      > ../relatorios/atividade2/ext4_fsstat.txt
+
+6. Organização dos grupos de blocos
+
+O ext4 organiza o armazenamento em grupos de blocos.
+
+Cada grupo pode conter estruturas relacionadas à alocação e ao gerenciamento dos dados.
+
+Entre elas, destacam-se:
+
+-   Bitmap de blocos;
+
+-   Bitmap de inodes;
+
+-   Tabela de inodes;
+
+-   Blocos de dados;
+
+-   Metadados auxiliares.
+
+A organização em grupos permite distribuir os metadados e reduzir determinados custos de acesso.
+
+A Tabela 1 resume os principais componentes.
+
+  Estrutura               Finalidade
+  ----------------------- -----------------------------------------------------------------------------
+  Superbloco              Armazena parâmetros gerais do sistema de arquivos.
+  Descritores de grupos   Identificam estruturas dos grupos de blocos.
+  Bitmap de blocos        Representa o estado de alocação dos blocos.
+  Bitmap de inodes        Representa o estado de alocação dos inodes.
+  Tabela de inodes        Armazena registros de metadados.
+  Blocos de dados         Armazenam conteúdo de arquivos e diretórios.
+  Journal                 Registra informações transacionais de metadados, conforme o modo utilizado.
+
+  : Estruturas relevantes do ext4
+
+7. Estrutura dos inodes
+
+O inode é responsável por armazenar informações associadas a um arquivo ou diretório.
+
+Entre os campos relevantes à análise forense, destacam-se:
+
+-   Tipo do objeto;
+
+-   Permissões;
+
+-   Identificador do proprietário;
+
+-   Identificador do grupo;
+
+-   Tamanho;
+
+-   Contagem de links;
+
+-   Timestamps;
+
+-   Endereçamento dos dados;
+
+-   Atributos adicionais.
+
+O inode não armazena, necessariamente, o nome do arquivo.
+
+Os nomes são associados aos inodes por meio das entradas de diretório.
+
+Essa separação é relevante para compreender o funcionamento da exclusão de arquivos.
+
+8. Identificação dos inodes
+
+A listagem de arquivos pode ser realizada por:
+
+    fls -o 2048 fs.ext4
+
+Para percorrer os diretórios:
+
+    fls -r -p -o 2048 fs.ext4
+
+Os identificadores apresentados permitem localizar os inodes associados aos objetos.
+
+A análise de um inode específico é realizada por:
+
+    istat -o 2048 fs.ext4 <INODE>
+
+O valor INODE deve ser obtido na listagem da imagem.
+
+9. Interpretação dos timestamps
+
+O ext4 pode armazenar diferentes informações temporais associadas aos arquivos.
+
+Entre elas, destacam-se:
+
+-   atime: último acesso;
+
+-   mtime: última modificação do conteúdo;
+
+-   ctime: última alteração de metadados;
+
+-   crtime: criação do inode, quando disponível.
+
+A interpretação desses valores deve considerar o comportamento do sistema operacional e as opções de montagem.
+
+A ausência de atualização de determinados timestamps não significa necessariamente que o arquivo não tenha sido acessado.
+
+10. Estruturas de extensão
+
+O ext4 utiliza extents para representar intervalos de blocos associados aos arquivos.
+
+Uma extensão descreve uma sequência contígua de blocos.
+
+Essa abordagem reduz a necessidade de armazenar referências individuais para cada bloco de dados.
+
+Na análise forense, as informações de extensão podem auxiliar na localização do conteúdo armazenado.
+
+Entretanto, a exclusão de arquivos pode modificar ou remover referências necessárias à reconstrução das extensões anteriores.
+
+11. Análise do journal
+
+O ext4 pode utilizar um journal para registrar informações relacionadas às operações de atualização do sistema de arquivos.
+
+O journal contribui para a recuperação de consistência após interrupções inesperadas.
+
+Dependendo da configuração, pode registrar metadados e, em determinados modos, informações relacionadas aos dados dos arquivos.
+
+O journal não deve ser interpretado como um histórico completo de todas as operações.
+
+Sua capacidade de recuperação depende do modo de journaling, da reutilização dos registros e do estado do volume.
+
+12. Identificação do journal
+
+As informações gerais do sistema de arquivos podem ser examinadas por:
+
+    fsstat -o 2048 fs.ext4
+
+Também é possível examinar a imagem utilizando ferramentas especializadas da família ext.
+
+Para evitar modificações, a inspeção deve ocorrer sobre cópias de trabalho e em modo somente leitura.
+
+A presença de journal não garante a recuperação de arquivos excluídos.
+
+Sua análise deve ser interpretada em conjunto com os inodes, os diretórios e os blocos de dados.
+
+13. Identificação de arquivos excluídos
+
+A listagem de entradas excluídas pode ser realizada por:
+
+    fls -r -d -p -o 2048 fs.ext4
+
+O resultado deve ser examinado para identificar referências remanescentes a arquivos removidos.
+
+No ext4, a exclusão pode envolver:
+
+1.  Remoção da entrada de diretório.
+
+2.  Atualização da contagem de links do inode.
+
+3.  Liberação do inode quando não existem referências restantes.
+
+4.  Liberação dos blocos associados ao conteúdo.
+
+5.  Atualização de bitmaps e metadados.
+
+A recuperação depende da preservação das informações necessárias à localização dos dados.
+
+14. Recuperação de conteúdo
+
+Quando um inode e seus blocos permanecem acessíveis, o conteúdo pode ser extraído utilizando:
+
+    icat -o 2048 fs.ext4 <INODE> \
+      > arquivo_recuperado.bin
+
+A operação deve ser direcionada a um arquivo de saída fora da imagem original.
+
+A recuperação deve ser validada por inspeção do conteúdo e cálculo de hash.
+
+A ausência de recuperação por inode não comprova que todos os bytes tenham sido eliminados fisicamente do dispositivo.

@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.22",ranksep="0.30",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",color="#117C83",fillcolor="#F2F7FA",fontname="DejaVu Sans",fontsize=12,penwidth=1.4,margin="0.20,0.13"];
+edge [color="#117C83",penwidth=1.8,arrowsize=0.72];
+n0 [label="Kali Linux",shape=box,fillcolor="#117C83",fontcolor="white"];
+n1 [label="Verificar arquitetura",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n0 -> n1;
+n2 [label="Instalar Wine + dependências",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n1 -> n2;
+n3 [label="Criar prefixo isolado",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n2 -> n3;
+n4 [label="Validar winecfg",shape=box,fillcolor="#117C83",fontcolor="white"];
+n3 -> n4;
+}

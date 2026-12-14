@@ -1,0 +1,23 @@
+2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel qlen 1000
+    link/ether 52:54:00:77:00:10 brd ff:ff:ff:ff:ff:ff
+    inet 10.77.0.10/24 scope global eth0
+       valid_lft forever preferred_lft forever
+10.77.0.0/24 dev eth0 scope link  src 10.77.0.10 
+Sat Dec  5 16:43:06 UTC 2026
+2: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel qlen 1000
+    link/ether 52:54:00:77:00:20 brd ff:ff:ff:ff:ff:ff
+    inet 10.77.0.20/24 scope global eth0
+       valid_lft forever preferred_lft forever
+10.77.0.0/24 dev eth0 scope link  src 10.77.0.20 
+Sat Dec  5 16:43:06 UTC 2026
+
+tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+Connecting to 10.77.0.20:8080 (10.77.0.20:8080)
+saving to '/tmp/pdf'
+
+pdf                  100% |********************************| 18505  0:00:00 ETA
+'/tmp/pdf' saved
+f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c  /tmp/pdf
+15 packets captured
+15 packets received by filter
+0 packets dropped by kernel

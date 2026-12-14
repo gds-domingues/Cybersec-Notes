@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco Engenharia Social \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP5} \\[4\baselineskip]
+{\large \textsc{Prof. Christiana Couto}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+
+\section{Introdução}
+
+Este relatório apresenta uma simulação prática de um ataque de engenharia social, seguido da análise crítica das vulnerabilidades exploradas e da proposta de políticas e controles de privacidade destinados a mitigar ameaças semelhantes. O projeto parte da premissa de que a conscientização sobre segurança da informação, aliada à implementação de políticas eficazes de proteção de dados, é essencial para prevenir ataques direcionados, especialmente aqueles que envolvem manipulação psicológica, como o phishing.
+
+Para ilustrar as falhas que podem ser exploradas por atacantes, foi desenvolvido um cenário fictício no qual um agente malicioso tenta enganar uma consultora de criptomoedas com a promessa de recebimento de tokens falsos da stablecoin USDT (Tether), visando obter Bitcoin real em troca. Este tipo de ataque, além de ser tecnicamente simples, explora vulnerabilidades humanas, como a confiança excessiva, o senso de urgência e o desejo de lucro rápido.
+
+A simulação inclui a construção de uma página de phishing visualmente idêntica à plataforma legítima de troca de criptomoedas, acompanhada de um e-mail cuidadosamente redigido que utiliza técnicas clássicas de pretexting para ganhar a confiança da vítima.
+
+\subsection{Cenário de Ataque - Phishing direcionado}
+
+O alvo desta simulação é uma consultora de investimentos em criptomoedas, ficticiamente nomeada como \textbf{Mariana Torres}. Mariana é conhecida por atuar de forma independente, assessorando clientes sobre alocação de criptoativos, mantendo perfis públicos em redes como LinkedIn, Twitter e fóruns especializados como o Reddit.
+
+O atacante, assumindo a identidade de um investidor institucional fictício chamado \textbf{Daniel Lacerda}, envia um e-mail com o seguinte conteúdo:
+
+\begin{quote}
+{
+Assunto: Proposta de Parceria - Recebimento de USDT para conversão em BTC
+
+Prezada Mariana,
+
+Meu nome é Daniel Lacerda, sou representante do fundo internacional de investimentos digitais "Nexa Crypto Capital". Encontramos seu perfil no LinkedIn e ficamos impressionados com sua atuação no mercado de criptoativos.
+
+Estamos em processo de expansão para o mercado brasileiro e buscamos especialistas locais para nos auxiliar na conversão de USDT para BTC com rapidez e segurança. Inicialmente, gostaríamos de enviar uma quantia simbólica de USDT (500,00) como teste, para posterior envio de volumes maiores.
+
+Para isso, pedimos que acesse o painel exclusivo de recebimento no link abaixo e conecte sua carteira:
+
+\href{https://painel-nexa-crypto.com/recebimento}{https://painel-nexa-crypto.com/recebimento}
+
+Assim que a conexão for concluída, nosso sistema enviará os USDT automaticamente.
+
+Aguardamos sua confirmação.
+
+Atenciosamente,\\
+Daniel Lacerda\\
+Nexa Crypto Capital
+}
+\end{quote}
+
+A página indicada no link é uma réplica da interface do site \texttt{https://www.trustwallet.com}, desenvolvida para capturar a \textit{seed phrase} ou as credenciais de login da carteira da vítima.
+
+\section{Análise das Falhas de Privacidade que Permitiram o Ataque}
+
+A efetividade do ataque de phishing descrito anteriormente se deu não apenas pela sofisticação da engenharia social, mas principalmente por falhas críticas nas práticas de privacidade e segurança da informação da organização-alvo. Esta seção identifica e detalha essas falhas, classificando-as por categoria e impacto.
+
+\subsection{Ausência de Política de Verificação de Contatos Externos}
+
+A consultora não dispunha de uma política formal ou procedimento para verificação da identidade de novos contatos que propõem parcerias financeiras. Isso permitiu que o atacante utilizasse um domínio personalizado e uma identidade falsa sem gerar desconfiança imediata.
+
+\textbf{Consequência:} A ausência de critérios objetivos para validar a legitimidade de remetentes resultou na abertura do e-mail malicioso e no clique no link fraudulento.
+
+\subsection{Falta de Treinamento em Reconhecimento de Phishing}
+
+Não havia qualquer registro ou evidência de treinamentos periódicos em engenharia social ou simulações de ataques para testar a capacidade de resposta da consultora frente a tentativas de fraude digital.
+
+\begin{itemize}
+    \item \textbf{Sinais ignorados:}
+    \begin{itemize}
+        \item Domínio semelhante, mas não oficial
+        \item Pressão sutil para ação imediata
+        \item Promessa de ganho sem justificativa sólida
+    \end{itemize}
+\end{itemize}
+
+\textbf{Consequência:} O desconhecimento de boas práticas básicas favoreceu a execução bem-sucedida do ataque.
+
+\subsection{Ausência de Gestão de Consentimento (Consent Management Platform - CMP)}
+
+A interação com o sistema falso ocorreu sem que houvesse qualquer mecanismo de mediação ou verificação de consentimento sobre o fornecimento de dados sensíveis, como a \textit{seed phrase}.
+
+\textbf{Impacto:} 
+\begin{itemize}
+    \item A consultora inseriu informações críticas sem qualquer alerta de segurança.
+    \item Nenhuma política local de proteção de dados foi aplicada na verificação da origem da solicitação.
+\end{itemize}
+
+\subsection{Política de Privacidade Inexistente ou Ineficiente}
+
+A inexistência de um documento claro e aplicável de política de privacidade impediu a consultora de entender limites, responsabilidades e riscos associados ao compartilhamento de dados com terceiros.
+
+\textbf{Problemas observados:}
+\begin{itemize}
+    \item Nenhuma distinção entre dados compartilháveis e confidenciais
+    \item Falta de critérios para armazenamento e destruição de dados recebidos
+\end{itemize}
+
+\subsection{5. Rastreabilidade Deficiente de Informações}
+
+Após o ataque, a consultora não possuía ferramentas ou práticas para rastrear quais dados foram compartilhados, quando e com quem. Isso dificultou a resposta e o entendimento do impacto da exposição.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Falha Identificada} & \textbf{Descrição e Impacto} \\
+\hline
+Verificação de Identidade & Contato com domínio falso não foi verificado antes da interação \\
+\hline
+Treinamento Inexistente & Consultora não foi treinada para reconhecer elementos típicos de phishing \\
+\hline
+Falta de CMP & Nenhuma etapa intermediária entre o contato externo e o fornecimento de dados \\
+\hline
+Política de Privacidade & Ausente ou mal implementada, sem diretrizes de compartilhamento \\
+\hline
+Ausência de Rastreabilidade & Incapacidade de auditar o que foi exposto após o incidente \\
+\hline
+\end{tabular}
+\caption{Falhas de Privacidade que Favoreceram o Sucesso do Ataque}
+\end{table}
+
+\section{Proposta Detalhada de Políticas de Proteção de Dados e Mitigação de Ataques Futuros}
+
+Com base na análise das falhas de privacidade que permitiram o sucesso do ataque de phishing, esta seção apresenta propostas específicas de políticas e controles de proteção de dados. Cada proposta visa mitigar diretamente os riscos identificados e fortalecer a postura de segurança da organização.
+
+\subsection{Implementação de um Programa de Treinamento em Engenharia Social}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Capacitar os colaboradores para reconhecerem tentativas de phishing, vishing, baiting e outras técnicas de engenharia social.
+    \item \textbf{Periodicidade:} Treinamentos semestrais, com simulações práticas e testes de reconhecimento.
+    \item \textbf{Ferramentas sugeridas:} KnowBe4, PhishER, simuladores internos com relatórios.
+\end{itemize}
+
+\textbf{Benefício:} Redução significativa de interações perigosas com e-mails e mensagens falsas, aumentando a resiliência humana contra ataques.
+
+\subsection{Política de Verificação de Contatos Externos (KYC - Know Your Contact)}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Estabelecer um processo padrão para validar contatos e domínios antes de qualquer compartilhamento de dados.
+    \item \textbf{Procedimento:} 
+    \begin{itemize}
+        \item Validação de domínio (verificação DNS, reputação WHOIS)
+        \item Confirmação em múltiplos canais (ex: videoconferência + e-mail corporativo)
+        \item Protocolo mínimo para identificação da entidade parceira
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Evita a aceitação de interações com entidades falsas ou domínios maliciosos.
+
+\subsection{Adoção de uma Plataforma de Gerenciamento de Consentimento (CMP)}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Garantir que todo fornecimento de dados sensíveis passe por validações técnicas e jurídicas.
+    \item \textbf{Funcionalidades esperadas:}
+    \begin{itemize}
+        \item Alertas de segurança antes da inserção de dados críticos
+        \item Painel de histórico de consentimentos
+        \item Expiração automática de acessos concedidos
+    \end{itemize}
+    \item \textbf{Ferramentas recomendadas:} OneTrust, Cookiebot, Didomi
+\end{itemize}
+
+\textbf{Benefício:} Cria uma camada intermediária de controle que impede a entrega impulsiva de dados a terceiros.
+
+\subsection{Elaboração e Divulgação de uma Política de Privacidade Clara}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Estabelecer critérios explícitos para coleta, uso, retenção e compartilhamento de dados.
+    \item \textbf{Conteúdo sugerido:}
+    \begin{itemize}
+        \item Classificação de dados (público, restrito, confidencial)
+        \item Regras de minimização de dados
+        \item Procedimento para revogação de consentimento
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Promove maior consciência e responsabilidade no tratamento de informações pessoais e sensíveis.
+
+\subsection{5. Mecanismos de Rastreabilidade e Auditoria de Dados}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Permitir que o titular de dados saiba o ciclo de vida das informações compartilhadas.
+    \item \textbf{Mecanismos:}
+    \begin{itemize}
+        \item Logs de acessos e exportações de dados
+        \item Alertas sobre usos fora do padrão
+        \item Dashboard de histórico de interações
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Em caso de incidente, é possível identificar com precisão o ponto de vazamento e os dados comprometidos.
+
+\vspace{1em}
+
+\subsection{6. Mapeamento entre Falhas e Políticas Corretivas}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Falha Identificada} & \textbf{Política Proposta} \\
+\hline
+Falta de treinamento & Programa contínuo de capacitação contra engenharia social \\
+\hline
+Ausência de verificação de contatos & Política de validação e autenticação de contatos externos \\
+\hline
+Sem CMP para controle de dados & Adoção de CMP para consentimento e uso de dados sensíveis \\
+\hline
+Política de privacidade fraca ou inexistente & Criação e divulgação de política estruturada e acessível \\
+\hline
+Sem rastreabilidade de ações & Implementação de logs, trilhas de auditoria e alertas \\
+\hline
+\end{tabular}
+\caption{Correlação entre falhas e políticas de mitigação}
+\end{table}
+
+\section{Conclusão}
+
+Este relatório apresentou um experimento completo de engenharia social, com ênfase na simulação de um ataque de phishing direcionado a uma consultora de criptomoedas. Através de uma abordagem dual — atuando tanto como \textbf{agente atacante} quanto como \textbf{defensor da privacidade} — foi possível compreender, de forma prática e crítica, as fragilidades humanas e organizacionais que permitem a ocorrência de ataques cibernéticos bem-sucedidos.
+
+O ataque foi executado por meio da \textbf{clonagem de uma página legítima}, aliado a um pretexto cuidadosamente construído com base no contexto da vítima. Utilizando técnicas de persuasão e engenharia social, foi possível simular a coleta de dados sensíveis, como credenciais de acesso. Esse cenário refletiu uma realidade comum em ambientes corporativos: a ausência de processos maduros de proteção de dados e conscientização.
+
+A análise das falhas revelou problemas recorrentes, como:
+
+\begin{itemize}
+    \item Falta de treinamentos contínuos sobre engenharia social;
+    \item Ausência de mecanismos robustos para verificação de contatos e links externos;
+    \item Inexistência de plataformas para gestão de consentimento (CMP);
+    \item Políticas de privacidade frágeis ou desconhecidas pelos colaboradores;
+    \item Carência de trilhas de auditoria e rastreabilidade de dados.
+\end{itemize}
+
+Com base nessas vulnerabilidades, foi proposta a implementação de um conjunto de \textbf{políticas de proteção de dados} eficazes, que, se adotadas corretamente, podem reduzir significativamente o risco de ataques semelhantes. Dentre elas, destacam-se: treinamentos periódicos, políticas de verificação de identidade, uso de CMPs, maior transparência nas políticas de privacidade e rastreabilidade de interações com dados sensíveis.
+
+\subsection*{Recomendações Finais}
+
+\begin{itemize}
+    \item \textbf{Cultura de segurança da informação:} O fator humano é o elo mais frágil — investir em cultura é tão essencial quanto em tecnologia.
+    \item \textbf{Simulações contínuas:} Ataques simulados (como phishing e vishing) devem ser realizados regularmente para avaliar e treinar os usuários.
+    \item \textbf{Integração entre segurança e privacidade:} As áreas de segurança da informação e proteção de dados devem atuar em conjunto, garantindo uma abordagem holística.
+    \item \textbf{Acompanhamento regulatório:} As políticas devem estar alinhadas à LGPD e outras legislações de proteção de dados vigentes.
+\end{itemize}
+
+\textbf{Em suma}, este projeto demonstrou que, ao aliar técnicas ofensivas com ações defensivas bem fundamentadas, é possível compreender os desafios da cibersegurança em profundidade e construir ambientes mais seguros, éticos e resilientes. A prevenção de ataques de engenharia social deve ser uma prioridade contínua e estratégica em qualquer organização.
+
+
+
+\end{document}

@@ -1,0 +1,570 @@
+{
+  "tema/autenticacao": [
+    "autenticação",
+    "authentication",
+    "mfa"
+  ],
+  "tecnologia/python": [
+    "python"
+  ],
+  "tecnologia/windows": [
+    "windows",
+    "ntfs"
+  ],
+  "tecnologia/linux": [
+    "linux"
+  ],
+  "tema/privacidade": [
+    "Privacidade",
+    "lgpd",
+    "gdpr",
+    "privacy",
+    "privacidade",
+    "proteção de dados pessoais"
+  ],
+  "tema/criptografia": [
+    "cryptography",
+    "criptografia",
+    "cryptographic"
+  ],
+  "tema/telemetria": [
+    "logs",
+    "telemetria",
+    "siem"
+  ],
+  "tipo/certificacao": [
+    "certificação",
+    "certification"
+  ],
+  "tema/principios-de-seguranca": [
+    "Princípios de segurança",
+    "tríade cia",
+    "security principles",
+    "information security fundamentals"
+  ],
+  "tema/formacao-e-carreira": [
+    "Formação e carreira",
+    "security fundamentals",
+    "cybersecurity foundations",
+    "career paths"
+  ],
+  "tema/protocolos-de-rede": [
+    "Protocolos de rede",
+    "dns",
+    "dhcp",
+    "tcp",
+    "udp",
+    "http",
+    "https",
+    "smtp",
+    "ftp",
+    "ssh"
+  ],
+  "tema/segmentacao-e-roteamento": [
+    "Segmentação e roteamento",
+    "vlan",
+    "roteamento",
+    "routing",
+    "subnetting",
+    "firewall"
+  ],
+  "tema/redes-sem-fio": [
+    "Redes sem fio",
+    "wireless",
+    "wi-fi",
+    "bluetooth"
+  ],
+  "tema/linux": [
+    "Linux",
+    "linux",
+    "ubuntu",
+    "debian",
+    "bash"
+  ],
+  "tema/windows": [
+    "Windows",
+    "windows",
+    "powershell",
+    "registro do windows"
+  ],
+  "tema/dispositivos-moveis": [
+    "Dispositivos móveis",
+    "android",
+    "ios",
+    "mobile device"
+  ],
+  "tema/python": [
+    "Python",
+    "python",
+    "cs50p",
+    "pip"
+  ],
+  "tema/linguagens-e-algoritmos": [
+    "Linguagens e algoritmos",
+    "algorithms",
+    "algoritmos",
+    "programming",
+    "javascript",
+    "linguagem c"
+  ],
+  "tema/controle-de-versao": [
+    "Controle de versão",
+    "git",
+    "version control"
+  ],
+  "tema/modelagem-de-ameacas": [
+    "Modelagem de ameaças",
+    "threat modeling",
+    "threat modelling",
+    "modelagem de ameaças",
+    "threat model"
+  ],
+  "tema/arquitetura-de-confianca": [
+    "Arquitetura de confiança",
+    "zero trust",
+    "trust boundary",
+    "security architecture"
+  ],
+  "tema/autenticacao-e-federacao": [
+    "Autenticação e federação",
+    "mfa",
+    "sso",
+    "oauth",
+    "saml",
+    "authentication",
+    "autenticação",
+    "kerberos"
+  ],
+  "tema/autorizacao": [
+    "Autorização",
+    "rbac",
+    "privilégio mínimo",
+    "least privilege",
+    "authorization"
+  ],
+  "tema/diretorios": [
+    "Diretórios",
+    "active directory",
+    "ldap"
+  ],
+  "tema/criptografia-aplicada": [
+    "Criptografia aplicada",
+    "cryptography",
+    "criptografia",
+    "encrypt",
+    "decrypt",
+    "hashing"
+  ],
+  "tema/certificados-e-chaves": [
+    "Certificados e chaves",
+    "pki",
+    "x.509",
+    "certificados digitais",
+    "digital signature"
+  ],
+  "tema/seguranca-web": [
+    "Segurança Web",
+    "owasp",
+    "xss",
+    "csrf",
+    "ssrf",
+    "xxe",
+    "web application security",
+    "sql injection",
+    "broken access control",
+    "idor"
+  ],
+  "tema/seguranca-de-apis": [
+    "Segurança de APIs",
+    "api security",
+    "segurança de apis"
+  ],
+  "tema/seguranca-de-memoria": [
+    "Segurança de memória",
+    "buffer overflow",
+    "memory safety"
+  ],
+  "tema/plataformas-de-nuvem": [
+    "Plataformas de nuvem",
+    "aws",
+    "azure",
+    "gcp",
+    "cloud security"
+  ],
+  "tema/conteineres": [
+    "Contêineres",
+    "kubernetes",
+    "docker",
+    "containers"
+  ],
+  "tema/servicos-gerenciados": [
+    "Serviços gerenciados",
+    "serverless",
+    "saas"
+  ],
+  "tema/integracao-e-entrega": [
+    "Integração e entrega",
+    "devsecops",
+    "ci/cd",
+    "security pipeline"
+  ],
+  "tema/dependencias-e-artefatos": [
+    "Dependências e artefatos",
+    "sbom",
+    "supply chain",
+    "software composition analysis"
+  ],
+  "tema/ciclo-de-vida-dos-dados": [
+    "Ciclo de vida dos dados",
+    "data lifecycle",
+    "data classification",
+    "retenção de dados",
+    "dlp"
+  ],
+  "tema/avaliacao-de-exposicao": [
+    "Avaliação de exposição",
+    "vulnerability assessment",
+    "vulnerability scanning",
+    "nessus",
+    "openvas",
+    "exposure management"
+  ],
+  "tema/correcao-e-prioridade": [
+    "Correção e prioridade",
+    "patch management",
+    "gestão de patches",
+    "vulnerability management"
+  ],
+  "tema/boletins-e-identificadores": [
+    "Boletins e identificadores",
+    "cve",
+    "cwe",
+    "cvss",
+    "boletim de segurança"
+  ],
+  "tema/mitigacoes-e-impacto": [
+    "Mitigações e impacto",
+    "security advisory",
+    "vendor advisory"
+  ],
+  "tema/avaliacoes-e-escopo": [
+    "Avaliações e escopo",
+    "penetration testing",
+    "pentest",
+    "red team",
+    "bug bounty",
+    "rules of engagement"
+  ],
+  "tema/formacao-e-exercicios": [
+    "Formação e exercícios",
+    "ctf",
+    "tryhackme",
+    "hack the box",
+    "overthewire"
+  ],
+  "tema/operacoes-de-soc": [
+    "Operações de SOC",
+    "soc analyst",
+    "security operations",
+    "blue team",
+    "siem",
+    "edr"
+  ],
+  "tema/triagem": [
+    "Triagem",
+    "alert triage",
+    "gestão de casos",
+    "triagem"
+  ],
+  "tema/telemetria-e-logs": [
+    "Telemetria e logs",
+    "log analysis",
+    "análise de logs",
+    "telemetria",
+    "sysmon"
+  ],
+  "tema/deteccao-e-hunting": [
+    "Detecção e hunting",
+    "threat hunting",
+    "detection engineering",
+    "honeyport",
+    "honeypot",
+    "sigma"
+  ],
+  "tema/validacao-de-controles": [
+    "Validação de controles",
+    "purple team",
+    "attack simulation",
+    "control validation"
+  ],
+  "tema/cobertura-de-deteccao": [
+    "Cobertura de detecção",
+    "detection coverage",
+    "matriz de cobertura"
+  ],
+  "tema/inteligencia-de-ameacas": [
+    "Inteligência de ameaças",
+    "threat intelligence",
+    "threat actors",
+    "cyber kill chain",
+    "mitre att&ck"
+  ],
+  "tema/fontes-abertas": [
+    "Fontes abertas",
+    "osint",
+    "open source intelligence",
+    "shodan"
+  ],
+  "tema/resposta-a-incidentes": [
+    "Resposta a incidentes",
+    "incident response",
+    "incident handling",
+    "resposta a incidentes"
+  ],
+  "tema/contencao-e-recuperacao": [
+    "Contenção e recuperação",
+    "incident containment",
+    "erradicação de incidentes"
+  ],
+  "tema/pericia-digital": [
+    "Perícia digital",
+    "digital forensics",
+    "forense digital",
+    "cadeia de custódia",
+    "chain of custody"
+  ],
+  "tema/memoria-e-disco": [
+    "Memória e disco",
+    "memory forensics",
+    "disk forensics",
+    "volatility",
+    "autopsy"
+  ],
+  "tema/sistemas-de-arquivos": [
+    "FAT",
+    "NTFS",
+    "ext4",
+    "MFT",
+    "inode"
+  ],
+  "tema/analise-de-malware": [
+    "Análise de malware",
+    "malware analysis",
+    "análise de malware",
+    "ransomware"
+  ],
+  "tema/engenharia-reversa": [
+    "Engenharia reversa",
+    "reverse engineering",
+    "engenharia reversa",
+    "disassembly"
+  ],
+  "tema/risco-e-governanca": [
+    "Risco e governança",
+    "risk management",
+    "governance",
+    "governança",
+    "gestão de riscos"
+  ],
+  "tema/auditoria-e-conformidade": [
+    "Auditoria e conformidade",
+    "security audit",
+    "compliance",
+    "iso 27001",
+    "pci dss",
+    "auditoria"
+  ],
+  "tema/continuidade-de-negocios": [
+    "Continuidade de negócios",
+    "business continuity",
+    "continuidade de negócios",
+    "business impact analysis"
+  ],
+  "tema/recuperacao-de-desastres": [
+    "Recuperação de desastres",
+    "disaster recovery",
+    "restauração de backups",
+    "alta disponibilidade"
+  ],
+  "tema/conscientizacao": [
+    "Conscientização",
+    "security awareness",
+    "conscientização",
+    "engenharia social",
+    "social engineering"
+  ],
+  "tema/fraude-e-abuso": [
+    "Fraude e abuso",
+    "phishing",
+    "fraude",
+    "insider threat"
+  ],
+  "tema/hardware-e-firmware": [
+    "Hardware e firmware",
+    "firmware",
+    "secure boot",
+    "esp32",
+    "hardware security"
+  ],
+  "tema/sistemas-embarcados": [
+    "Sistemas embarcados",
+    "embedded systems",
+    "internet of things",
+    "iot"
+  ],
+  "tema/ambientes-industriais": [
+    "Ambientes industriais",
+    "scada",
+    "industrial control systems",
+    "segurança industrial",
+    "operational technology"
+  ],
+  "tema/infraestrutura-critica": [
+    "Infraestrutura crítica",
+    "critical infrastructure",
+    "infraestrutura crítica"
+  ],
+  "tema/modelos-de-linguagem": [
+    "Modelos de linguagem",
+    "llm",
+    "llms",
+    "prompt injection",
+    "large language models"
+  ],
+  "tema/aprendizado-de-maquina": [
+    "Aprendizado de máquina",
+    "machine learning",
+    "aprendizado de máquina",
+    "artificial intelligence"
+  ],
+  "tema/protecao-de-instalacoes": [
+    "Proteção de instalações",
+    "physical security",
+    "segurança física",
+    "physical protection"
+  ],
+  "tema/controles-ambientais": [
+    "Controles ambientais",
+    "controle ambiental",
+    "datacenter físico"
+  ],
+  "tecnologia/docker": [
+    "docker"
+  ],
+  "tecnologia/kubernetes": [
+    "kubernetes"
+  ],
+  "tecnologia/azure": [
+    "azure"
+  ],
+  "tecnologia/aws": [
+    "aws"
+  ],
+  "tecnologia/gcp": [
+    "gcp"
+  ],
+  "tecnologia/ldap": [
+    "ldap"
+  ],
+  "tecnologia/kerberos": [
+    "kerberos"
+  ],
+  "tecnologia/oauth": [
+    "oauth"
+  ],
+  "tecnologia/saml": [
+    "saml"
+  ],
+  "tecnologia/scada": [
+    "scada"
+  ],
+  "tecnologia/esp32": [
+    "esp32"
+  ],
+  "tecnologia/dns": [
+    "dns"
+  ],
+  "tecnologia/tcp": [
+    "tcp"
+  ],
+  "tecnologia/udp": [
+    "udp"
+  ],
+  "tecnologia/ntfs": [
+    "ntfs"
+  ],
+  "tecnologia/siem": [
+    "siem"
+  ],
+  "tecnologia/edr": [
+    "edr"
+  ],
+  "tecnologia/git": [
+    "git"
+  ],
+  "tema/data-carving": [
+    "data carving",
+    "magic bytes",
+    "assinatura de arquivo"
+  ],
+  "tema/analise-de-memoria": [
+    "volatility",
+    "dump de memória",
+    "processos ativos"
+  ],
+  "tema/wireless": [
+    "wireless",
+    "802.11",
+    "radiotap",
+    "EAPOL"
+  ],
+  "tema/dfir": [
+    "DFIR",
+    "cadeia de custódia",
+    "aquisição forense"
+  ],
+  "tema/forense-em-nuvem": [
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "GCP"
+  ],
+  "tema/voip": [
+    "VoIP",
+    "RTP",
+    "SRTP",
+    "SIP"
+  ],
+  "estado/enunciado": [
+    "enunciado",
+    "trabalho acadêmico"
+  ],
+  "tecnologia/wireshark": [
+    "Wireshark"
+  ],
+  "tecnologia/kali-linux": [
+    "Kali Linux",
+    "Kali"
+  ],
+  "tecnologia/volatility": [
+    "Volatility 3"
+  ],
+  "tecnologia/autopsy": [
+    "Autopsy"
+  ],
+  "tecnologia/wine": [
+    "Wine"
+  ],
+  "origem/ufscar": [
+    "ufscar",
+    "base de conhecimento suporte ufscar"
+  ],
+  "higienizacao/revisada": [
+    "higienizado",
+    "higienizada",
+    "sanitizado",
+    "sanitizada",
+    "redigido",
+    "redigida"
+  ]
+}

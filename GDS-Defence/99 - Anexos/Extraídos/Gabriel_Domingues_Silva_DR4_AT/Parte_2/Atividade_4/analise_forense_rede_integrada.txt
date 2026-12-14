@@ -1,0 +1,27 @@
+ANÁLISE FORENSE INTEGRADA DE REDE — ATIVIDADE 4
+Data: 05/12/2026
+
+Fontes independentes
+1. Captura pública SBT-PCAP2.pcapng, repositório tanupatwal/pcap-network-analysis, commit 17880efe209881e465709f2aa25bd6e3671b2bf3. Ela foi convertida em cópia PCAP clássica para leitura pelo NetworkMiner 3.2. A conversão foi conferida no TShark; o arquivo original foi preservado. A cópia contém 4.368 quadros, 348.608 bytes e intervalo de captura 00:10:48–00:14:16 UTC em 09/02/2020.
+2. captura_tcpdump.pcap, produzida na Atividade 2 no enlace de laboratório 10.77.0.0/24, serviço TCP/8080. Tem 20.045 bytes e SHA-256 528A240A2BC6A1B5E76ED6BE5EE9899507C42C101F9C06881466E57A50F0ACD3.
+3. A imagem de disco AT-NTFS-01 e o relatório do Autopsy são uma terceira fonte lógica examinada em atividades anteriores. A associação de um arquivo de disco a um pacote exige confirmação criptográfica e contextual, registrada em correlacao_rede_disco.txt.
+
+Achados de rede reproduzidos por ferramentas distintas
+- NetworkMiner 3.2 identificou quatro hosts, três objetos extraídos e uma linha de credencial FTP. Apresentou o host 192.168.56.103 como IEWIN7/Windows, 192.168.56.111 como Linux e 192.168.56.1 como MBP-S02917/Other.
+- TShark 4.6.10 decodificou 4.368 quadros, 4.356 IP, 4.339 TCP e 17 UDP. Os filtros HTTP/FTP localizaram GET /index.html e GET /password.txt, respostas HTTP 200, FTP USER anonymous, PASS, PORT e RETR malware.exe.
+- O arquivo password.txt tem 26 bytes e inclui a cadeia “WebAdmin Password: sbt123”. A ferramenta o reconstruiu de HTTP; a cadeia é segredo de demonstração no PCAP e não deve ser reutilizada como credencial real.
+- O canal FTP de controle registrou resposta 230 Login successful; NetworkMiner marca a validade da credencial como Unknown. O canal de dados TCP/49184 forneceu o objeto malware.exe de 73.802 bytes após RETR. O nome e o conteúdo PE não provam execução ou infecção.
+- A captura local tcpdump documenta GET /a-text.pdf de 10.77.0.20:8080 para 10.77.0.10:39804: 15 pacotes, zero descartes informados pelo kernel, corpo de 18.505 bytes.
+
+Correlação com armazenamento
+O SHA-256 do corpo PDF reconstruído na captura local é igual ao SHA-256 do documento registrado no Autopsy como objeto 79 (e objeto 175 na análise anterior). A igualdade de hash demonstra identidade dos bytes comparados, não identidade do evento de aquisição nem associação da captura GitHub ao disco. A sessão TCP local evidencia transferência HTTP no laboratório; para inferir autoria, origem da imagem, intenção de exfiltração ou cronologia do caso seriam necessários metadados de aquisição, identificadores do dispositivo, registros de endpoint e relógios sincronizados.
+
+Síntese DFIR
+Na leitura Red/Blue/Purple, o mapeamento autorizado descreve a superfície, a análise defensiva preserva e interpreta os pacotes, e a revisão conjunta converte observações em hipóteses testáveis. HTTP e FTP sem TLS expõem conteúdo e credenciais a um observador com acesso ao tráfego. A mitigação típica é usar TLS corretamente, restringir acesso à rede, monitorar transferências e proteger segredos. A captura de treinamento demonstra o risco técnico; por ser fonte pública e independente, ela não constitui evidência de intrusão no caso Autopsy.
+
+Limites e rastreabilidade
+Análise passiva não observa diretamente processos, ações do usuário ou escrita no disco. O PCAP não garante que o conteúdo represente todo o tráfego da rede; depende do ponto de coleta, filtro, buffers, offloads, truncamento e relógio. Hashes confirmam estabilidade de cópias comparadas, não autenticidade histórica. Cada fonte permanece individualizada por nome, origem, versão/commit, tamanho e hash, e artefatos extraídos são derivados da respectiva captura.
+
+Na captura pública, 192.168.56.1 pediu password.txt a 192.168.56.111 no quadro 4121 e recebeu a resposta no 4123. No FTP, 192.168.56.103 solicitou malware.exe a 192.168.56.1 como anonymous. O servidor declarou a transferência concluída. São dois diálogos com clientes diferentes. Não há evidência de reutilização da senha ou execução. No exercício SMTP, a sequência DATA, conteúdo MIME e resposta 250 ilustra como investigar uma possível saída de dados.
+Quadros, horários UTC e direções em Parte_2/Evidencias/captura_referencia.pcapng.txt.
+O discente criou com Scapy um exercício SMTP offline de 59 quadros, com horários e endereços de documentação. A mensagem de origem@example.org para destino@example.net contém o PDF do objeto 79. Em uma conexão ordenada sem retransmissões, o TShark exportou tcp.payload com o filtro tcp.dstport == 25. Após delimitar DATA e remover o terminador, o módulo email do Python decodificou o anexo MIME em Base64. Os 18.505 bytes coincidiram com o PDF original. O exercício representa uma possível saída de documento por e-mail. A correspondência foi introduzida no cenário e não comprova envio externo.

@@ -1,0 +1,12 @@
+Aquisição de arquivo em Windows — 2026-12-05 18:00:19.994675+00:00
+Origem descomprimida de eribertomota/forensics-samples/fs.ext4.xz
+BusyBox v1.39.0-FRP-6354-g5f09fb446 | https://frippery.org/files/busybox/busybox64.exe
+Diretório Parte_2/apoio
+busybox64.exe dd if=fs.ext4 of=reteste_fs_ext4.raw bs=4M
+12+1 records in
+12+1 records out
+
+Origem e cópia comparadas byte a byte. Cada arquivo tem 52428800 bytes.
+SHA-256 de ambos: ceede62e060bb75a17dcf307bf0e5eba2d0d2ba31255f60c3e73f56f96a2c9ba
+MD5 de ambos: 3148b989a5f0eec96adcc8d1557e0a65
+Esta execução substitui o comando anterior com sync, que preencheria o último bloco.

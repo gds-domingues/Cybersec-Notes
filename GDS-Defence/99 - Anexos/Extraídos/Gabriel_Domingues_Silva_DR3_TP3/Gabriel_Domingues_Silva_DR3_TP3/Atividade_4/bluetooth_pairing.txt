@@ -1,0 +1,298 @@
+Bluetooth pairing
+=================
+
+Fundamentos do pareamento
+
+O pareamento constitui um procedimento destinado ao estabelecimento de uma associação de segurança entre dispositivos Bluetooth.
+
+Durante esse processo, podem ser negociados mecanismos de autenticação, parâmetros criptográficos e informações necessárias ao estabelecimento de comunicações protegidas.
+
+O pareamento deverá ser diferenciado dos conceitos de conexão, bonding e confiança administrativa.
+
+  Conceito         Descrição
+  ---------------- ------------------------------------------------------------------------
+  Connection       Estabelecimento de um enlace de comunicação
+  Pairing          Procedimento de associação de segurança
+  Bonding          Armazenamento de informações de segurança para conexões posteriores
+  Authentication   Verificação relacionada à identidade ou posse de material de segurança
+  Encryption       Proteção criptográfica das informações transmitidas pelo enlace
+  Trust            Política administrativa de confiança aplicada pelo sistema operacional
+
+  : Distinção entre os mecanismos de associação Bluetooth.
+
+Um dispositivo conectado não está necessariamente pareado.
+
+Da mesma maneira, a existência de um registro de pareamento não implica a existência de uma conexão ativa.
+
+Métodos de associação
+
+Os métodos de associação dependem das capacidades de entrada e saída dos dispositivos e dos requisitos de segurança negociados.
+
+  Método               Funcionamento                       Consideração de segurança
+  -------------------- ----------------------------------- ------------------------------------------------------------
+  Just Works           Associação com interação reduzida   Não oferece autenticação contra MITM
+  Passkey Entry        Inserção ou confirmação de código   Pode oferecer proteção autenticada conforme o procedimento
+  Numeric Comparison   Comparação de valores exibidos      Depende da confirmação correta pelos participantes
+  Out-of-Band          Utilização de canal complementar    Depende das propriedades de segurança do canal utilizado
+
+  : Métodos de associação Bluetooth.
+
+A escolha do método não deverá ser realizada exclusivamente com base na conveniência operacional.
+
+Deverão ser considerados os requisitos de autenticação e as características das informações protegidas.
+
+Pareamento no Bluetooth Classic
+
+Em implementações compatíveis com Secure Simple Pairing, o processo pode envolver mecanismos de negociação de capacidades, autenticação e estabelecimento de chaves.
+
+As operações criptográficas podem utilizar mecanismos de troca de chaves baseados em curvas elípticas.
+
+A versão do procedimento e os algoritmos empregados dependem das capacidades negociadas pelos dispositivos.
+
+O fluxo conceitual pode ser representado conforme:
+
+Dispositivo A e Dispositivo B
+↓
+Estabelecimento da conexão
+↓
+Troca de capacidades de entrada e saída
+↓
+Seleção do método de associação
+↓
+Procedimento de autenticação
+↓
+Estabelecimento de material criptográfico
+↓
+Configuração da proteção do enlace
+↓
+Comunicação autorizada
+
+Pareamento Bluetooth Low Energy
+
+No Bluetooth Low Energy, os procedimentos de pareamento são coordenados pelo Security Manager Protocol.
+
+A negociação pode contemplar:
+
+-   Capacidades de entrada e saída;
+
+-   Requisitos de autenticação;
+
+-   Suporte a Secure Connections;
+
+-   Tamanho máximo da chave;
+
+-   Requisitos de bonding;
+
+-   Distribuição de chaves;
+
+-   Informações de identidade.
+
+Entre as mensagens relevantes do SMP encontram-se:
+
+   Opcode  Mensagem                       Finalidade
+  -------- ------------------------------ ------------------------------------------------------------
+    0x01   Pairing Request                Solicitação de pareamento
+    0x02   Pairing Response               Resposta à solicitação
+    0x03   Pairing Confirm                Confirmação criptográfica
+    0x04   Pairing Random                 Informação aleatória do procedimento
+    0x05   Pairing Failed                 Indicação de falha
+    0x06   Encryption Information         Distribuição de informação criptográfica, quando aplicável
+    0x08   Identity Information           Informação relacionada à identidade
+    0x09   Identity Address Information   Endereço associado à identidade
+    0x0B   Security Request               Solicitação de segurança
+    0x0C   Pairing Public Key             Troca de chave pública em Secure Connections
+    0x0D   Pairing DHKey Check            Verificação relacionada ao segredo compartilhado
+
+  : Mensagens SMP relevantes para diagnóstico.
+
+A sequência efetivamente observada depende da modalidade de pareamento utilizada.
+
+Nem todas as mensagens apresentadas estarão presentes em uma mesma sessão.
+
+Representação da troca de chaves
+
+Em procedimentos que utilizam Elliptic Curve Diffie–Hellman, cada participante possui uma chave privada e uma chave pública correspondente.
+
+Considerando as chaves privadas d_(A) e d_(B), e um ponto gerador G:
+
+Q_(A) = d_(A)G
+
+Q_(B) = d_(B)G
+
+O segredo compartilhado pode ser representado por:
+
+S_(A) = d_(A)Q_(B)
+
+S_(B) = d_(B)Q_(A)
+
+Consequentemente:
+
+S_(A) = S_(B) = d_(A)d_(B)G
+
+Essa representação descreve o princípio matemático da troca de chaves.
+
+Os procedimentos Bluetooth empregam funções adicionais de derivação, confirmação e autenticação definidas em suas especificações.
+
+A simples utilização de uma troca de chaves não garante autenticação contra intermediários.
+
+Preparação do procedimento autorizado
+
+Para o cenário experimental, foi definido o dispositivo fictício BT-HEADSET-01.
+
+    Device: BT-HEADSET-01
+
+    Address: 02:00:00:00:40:02
+
+    Transport: BR/EDR
+
+    Initial state:
+
+        Connected: no
+        Paired: no
+        Trusted: no
+
+O endereço apresentado constitui um identificador ilustrativo.
+
+Durante a execução física, deverá ser substituído pelo endereço de um dispositivo pertencente ao ambiente autorizado.
+
+Aquisição dos eventos de pareamento
+
+Antes do início do procedimento, deverá ser inicializada a captura.
+
+    mkdir -p Evidencias/Pareamento
+
+    sudo btmon \
+      -i hci0 \
+      -w Evidencias/Pareamento/pairing.btsnoop
+
+A captura deverá permanecer ativa durante o estabelecimento da conexão, pareamento e validação dos serviços.
+
+Execução do pareamento
+
+A interface administrativa poderá ser iniciada mediante:
+
+    bluetoothctl
+
+Em seguida:
+
+    power on
+
+    agent KeyboardDisplay
+
+    default-agent
+
+    scan on
+
+Após a identificação do dispositivo autorizado:
+
+    scan off
+
+    info 02:00:00:00:40:02
+
+    pair 02:00:00:00:40:02
+
+Eventuais solicitações de confirmação deverão ser avaliadas pelos responsáveis pelos dispositivos.
+
+Após o pareamento, a conexão poderá ser solicitada mediante:
+
+    connect 02:00:00:00:40:02
+
+    info 02:00:00:00:40:02
+
+A configuração de confiança persistente somente deverá ocorrer quando necessária e expressamente autorizada.
+
+    trust 02:00:00:00:40:02
+
+Dependendo da versão do BlueZ, o próprio comando pair pode realizar operações adicionais de conexão e confiança.
+
+O estado efetivo deverá ser confirmado mediante o comando info.
+
+Resultado esperado do pareamento
+
+Uma representação sintética do estado esperado é apresentada a seguir.
+
+    Device 02:00:00:00:40:02
+
+        Name: BT-HEADSET-01
+
+        Paired: yes
+
+        Bonded: yes
+
+        Connected: yes
+
+        ServicesResolved: yes
+
+O estado Trusted dependerá da política administrativa aplicada.
+
+A representação não corresponde à saída de um controlador físico efetivamente examinado.
+
+Eventos HCI associados ao pareamento
+
+Os eventos do controlador permitem investigar diferentes etapas do procedimento.
+
+   Código  Evento                      Finalidade
+  -------- --------------------------- -----------------------------------------------
+    0x06   Authentication Complete     Resultado da autenticação
+    0x08   Encryption Change           Alteração do estado de criptografia
+    0x16   PIN Code Request            Solicitação de código PIN
+    0x17   Link Key Request            Solicitação de chave de enlace
+    0x18   Link Key Notification       Notificação de chave de enlace
+    0x31   IO Capability Request       Solicitação de capacidades de entrada e saída
+    0x32   IO Capability Response      Resposta de capacidades
+    0x33   User Confirmation Request   Solicitação de confirmação
+    0x34   User Passkey Request        Solicitação de passkey
+    0x36   Simple Pairing Complete     Resultado do Secure Simple Pairing
+
+  : Eventos HCI relacionados ao pareamento Classic.
+
+A análise deverá considerar os códigos de resultado e a sequência temporal dos eventos.
+
+Filtros de investigação do pareamento
+
+A identificação de eventos de autenticação poderá utilizar:
+
+    bthci_evt.code == 0x06
+
+Para eventos de conclusão do Secure Simple Pairing:
+
+    bthci_evt.code == 0x36
+
+Para alterações do estado de criptografia:
+
+    bthci_evt.code == 0x08
+
+A investigação de pareamento BLE poderá utilizar:
+
+    btsmp
+
+Para identificação das solicitações e respostas:
+
+    btsmp.opcode == 0x01 ||
+    btsmp.opcode == 0x02
+
+Para identificação de falhas:
+
+    btsmp.opcode == 0x05
+
+Os campos deverão ser validados conforme a versão instalada do TShark.
+
+Distinção entre autenticação e criptografia
+
+A existência de uma conexão criptografada não demonstra necessariamente que o dispositivo remoto foi autenticado mediante um método resistente a MITM.
+
+Consequentemente, a análise deverá considerar separadamente:
+
+1.  Estabelecimento da conexão;
+
+2.  Método de associação;
+
+3.  Resultado da autenticação;
+
+4.  Estado da criptografia;
+
+5.  Requisitos de segurança do serviço;
+
+6.  Política de autorização.
+
+A investigação dessas propriedades permite avaliar se a proteção aplicada corresponde aos requisitos da aplicação.

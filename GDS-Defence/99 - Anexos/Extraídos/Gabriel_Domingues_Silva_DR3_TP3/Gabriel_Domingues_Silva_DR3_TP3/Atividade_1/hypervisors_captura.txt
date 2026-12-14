@@ -1,0 +1,178 @@
+Hypervisors captura
+===================
+
+Conceito de hypervisor
+
+O hypervisor corresponde à camada responsável pela criação, execução, gerenciamento e isolamento de máquinas virtuais.
+
+Sua função consiste em intermediar a utilização dos recursos físicos entre diferentes sistemas operacionais convidados.
+
+Entre os recursos virtualizados encontram-se:
+
+-   Processadores;
+
+-   Memória RAM;
+
+-   Dispositivos de armazenamento;
+
+-   Interfaces de rede;
+
+-   Controladores de entrada e saída;
+
+-   Dispositivos periféricos.
+
+Os hypervisors são tradicionalmente classificados em dois grupos principais.
+
+Hypervisor Tipo 1
+
+Os hypervisors Tipo 1, também denominados bare-metal, são arquiteturas nas quais a camada de virtualização opera diretamente sobre os recursos de hardware, sem depender de um sistema operacional hospedeiro convencional para executar as máquinas virtuais.
+
+Entre os exemplos encontram-se:
+
+-   VMware ESXi;
+
+-   Microsoft Hyper-V;
+
+-   Xen;
+
+-   KVM, integrado ao kernel Linux.
+
+Embora o KVM utilize o kernel Linux, sua classificação como Tipo 1 decorre da integração das funções de virtualização ao próprio kernel, com suporte de componentes em espaço de usuário.
+
+A arquitetura pode ser representada da seguinte forma:
+
+Máquinas Virtuais
+VM 1 VM 2 VM 3
+↓
+Hypervisor Tipo 1
+↓
+Hardware físico
+
+Essa arquitetura permite a implementação de mecanismos de monitoramento em switches virtuais, interfaces virtuais e sistemas administrativos da infraestrutura.
+
+Hypervisor Tipo 2
+
+Os hypervisors Tipo 2 são executados como aplicações sobre um sistema operacional hospedeiro.
+
+Entre os exemplos encontram-se:
+
+-   Oracle VirtualBox;
+
+-   VMware Workstation;
+
+-   VMware Fusion.
+
+Sua arquitetura pode ser representada por:
+
+Máquinas Virtuais
+↓
+Hypervisor Tipo 2
+↓
+Sistema Operacional Hospedeiro
+↓
+Hardware físico
+
+Nesse modelo, o processo de investigação também deve considerar os artefatos produzidos pelo sistema operacional hospedeiro, incluindo processos, arquivos temporários, registros de execução e interfaces de rede virtualizadas.
+
+Impacto dos modos de rede na captura
+
+Os modos de configuração da rede virtual influenciam diretamente a visibilidade disponível ao investigador.
+
+  Modo               Funcionamento                                                      Impacto forense
+  ------------------ ------------------------------------------------------------------ --------------------------------------------------------------
+  NAT                Compartilhamento de conectividade mediante tradução de endereços   Pode exigir correlação entre endereços internos e traduzidos
+  Bridge             Integração lógica da VM à rede externa                             Facilita identificação do endereço da máquina virtual
+  Host-only          Comunicação restrita ao host e às VMs associadas                   Exige monitoramento da interface virtual correspondente
+  Internal Network   Comunicação restrita ao segmento virtual configurado               Pode não produzir tráfego na interface física
+  Virtual Switch     Comutação de quadros entre interfaces virtuais                     Permite instrumentação e espelhamento quando suportados
+
+  : Impacto dos modos de rede sobre a aquisição forense.
+
+Análise de interfaces virtuais em Linux
+
+Em sistemas Linux utilizados como hosts de virtualização, a identificação das interfaces pode ser iniciada mediante os seguintes comandos:
+
+    ip -br address
+
+    ip -d link show
+
+    bridge link
+
+    bridge fdb show
+
+Os comandos permitem identificar:
+
+-   Interfaces físicas e virtuais;
+
+-   Endereços IP associados;
+
+-   Bridges existentes;
+
+-   Interfaces vinculadas aos bridges;
+
+-   Endereços MAC conhecidos pela tabela de encaminhamento.
+
+Em um ambiente KVM administrado pelo libvirt, também podem ser utilizados os seguintes comandos:
+
+    virsh list --all
+
+    virsh net-list --all
+
+    virsh domiflist vm-forense
+
+    virsh domblklist vm-forense
+
+    virsh dumpxml vm-forense
+
+O comando domiflist identifica as interfaces associadas à máquina virtual, enquanto domblklist permite identificar os dispositivos de armazenamento.
+
+O comando dumpxml disponibiliza a configuração da máquina virtual para análise administrativa e forense.
+
+Exemplo de saída simulada
+
+     Interface   Type      Source    Model    MAC
+     -------------------------------------------------------
+     vnet0       network   default   virtio   52:54:00:10:00:10
+     vnet1       network   default   virtio   52:54:00:10:00:20
+
+A identificação da interface virtual permite selecionar um ponto de captura mais próximo do sistema investigado.
+
+    sudo tcpdump -i vnet0 -nn -s 0 \
+      -w captura_vm_forense.pcap
+
+O parâmetro -s 0 solicita a captura com o comprimento máximo disponibilizado pela ferramenta, evitando a truncagem intencional dos pacotes pelo parâmetro de snapshot.
+
+Diferenças entre virtualização e containers
+
+Embora os containers também empreguem mecanismos de isolamento, sua arquitetura apresenta diferenças fundamentais em relação às máquinas virtuais.
+
+O Docker utiliza funcionalidades do kernel do sistema operacional, especialmente:
+
+-   Namespaces;
+
+-   Control Groups (cgroups);
+
+-   Sistemas de arquivos em camadas;
+
+-   Interfaces Ethernet virtuais (veth);
+
+-   Bridges de rede;
+
+-   Mecanismos de controle de capacidades.
+
+Os containers Linux normalmente compartilham o kernel do host Linux responsável por sua execução.
+
+Em instalações Docker Desktop sobre outros sistemas operacionais, esse kernel pode estar localizado em uma máquina virtual intermediária.
+
+  Característica   Máquina virtual                   Container
+  ---------------- --------------------------------- ------------------------------------
+  Kernel           Próprio                           Compartilhado com o host Linux
+  Isolamento       Virtualização de hardware         Isolamento de processos e recursos
+  Armazenamento    Disco virtual                     Camadas de imagem e volumes
+  Inicialização    Geralmente mais demorada          Geralmente mais rápida
+  Artefatos        Discos, snapshots e memória       Imagens, volumes, logs e metadados
+  Captura          Interface virtual ou hypervisor   Namespace, veth ou bridge
+
+  : Diferenças entre máquinas virtuais e containers.
+
+O Docker foi selecionado como plataforma experimental para a reprodução do tráfego de rede e da encapsulação VXLAN, mas não substitui integralmente a infraestrutura de virtualização gerenciada da AWS.

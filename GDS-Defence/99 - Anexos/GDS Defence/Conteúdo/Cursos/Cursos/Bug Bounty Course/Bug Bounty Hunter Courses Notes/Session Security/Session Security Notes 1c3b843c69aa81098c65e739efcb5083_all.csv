@@ -1,0 +1,14 @@
+﻿Nome,Página,Tags
+Obtaining Session Identifiers without User Interaction,4,Session Attacks
+Session Hijacking,2,Session Attacks
+Introduction to Sessions,1,Introduction
+Session Fixation,3,Session Attacks
+Cross-Site Request Forgery (GET-based),7,Session Attacks
+XSS & CSRF Chaining,9,Session Attacks
+Cross-Site Request Forgery (POST-based),8,Session Attacks
+Cross-Site Request Forgery (CSRF or XSRF),6,Session Attacks
+Open Redirect,12,Session Attacks
+Remediation Advice,13,Session Attacks
+Additional CSRF Protection Bypasses,11,Session Attacks
+Cross-Site Scripting (XSS),5,Session Attacks
+Exploiting Weak CSRF Tokens,10,Session Attacks

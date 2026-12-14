@@ -1,0 +1,13 @@
+RETESTE TP1 — AMBIENTE KALI E FERRAMENTAS FORENSES
+
+Ambiente: contêiner baseado na imagem oficial kalilinux/kali-rolling.
+Finalidade: análise de imagens e arquivos de evidência do laboratório.
+
+Ferramentas instaladas e verificadas:
+- The Sleuth Kit: fls e fsstat, para examinar sistemas de arquivos, metadados e entradas apagadas.
+- Volatility 3: análise de estruturas de processos, memória e rede em dumps compatíveis.
+- Foremost: recuperação por carving baseada em assinaturas de arquivos.
+
+O ambiente foi atualizado a partir dos repositórios Kali antes da instalação das ferramentas. A verificação operacional incluiu a consulta das versões e opções de uso e a execução das ferramentas sobre fontes do laboratório.
+
+Limite do ambiente: o contêiner fornece ferramentas de espaço de usuário e compartilha o kernel do host. Ele é adequado para examinar arquivos de evidência, mas não equivale a uma VM Kali nem demonstra acesso direto a dispositivos físicos, memória RAM do host, interfaces Wi-Fi ou configuração de swap.

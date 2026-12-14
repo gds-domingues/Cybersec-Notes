@@ -1,0 +1,171 @@
+TP2 — CASO DFIR-001
+Arquivo: wine_vs_windows_nativo.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+wine_vs_windows_nativo.txt
+
+1. Critérios de comparação
+
+A avaliação da confiabilidade forense deve considerar as características do ambiente de execução e os requisitos da ferramenta utilizada.
+
+Para comparar o Wine no Kali Linux com a execução nativa no Windows, foram estabelecidos os seguintes critérios:
+
+1.  Compatibilidade da aplicação.
+
+2.  Acesso ao sistema operacional.
+
+3.  Suporte a drivers.
+
+4.  Acesso a dispositivos físicos.
+
+5.  Interpretação de arquivos.
+
+6.  Integridade das evidências.
+
+7.  Reprodutibilidade.
+
+8.  Documentação.
+
+2. Execução nativa no Windows
+
+A execução nativa permite que a ferramenta utilize diretamente as interfaces disponibilizadas pelo Windows.
+
+Essa abordagem geralmente oferece maior compatibilidade para aplicações desenvolvidas especificamente para esse sistema.
+
+Entre suas vantagens, destacam-se:
+
+-   Utilização de APIs nativas.
+
+-   Suporte a drivers Windows.
+
+-   Maior compatibilidade com recursos especializados.
+
+-   Acesso a interfaces de armazenamento suportadas.
+
+-   Possibilidade de utilizar configurações homologadas pelo fornecedor.
+
+Entretanto, a execução nativa não garante a integridade das evidências.
+
+O sistema operacional e as aplicações também podem realizar operações de escrita.
+
+A utilização de bloqueadores de escrita e a verificação de hashes permanecem necessárias.
+
+3. Execução pelo Wine
+
+A execução pelo Wine permite utilizar determinadas aplicações Windows em uma estação Kali Linux.
+
+Essa abordagem apresenta vantagens relacionadas à integração com ferramentas nativas e à flexibilidade do laboratório.
+
+Entre elas, destacam-se:
+
+-   Execução de aplicações Windows compatíveis.
+
+-   Utilização de ferramentas Linux no mesmo ambiente.
+
+-   Criação de prefixos separados.
+
+-   Facilidade de comparação entre ferramentas.
+
+-   Menor necessidade de sistemas operacionais adicionais.
+
+Entretanto, a compatibilidade deve ser verificada para cada funcionalidade utilizada.
+
+4. Comparação técnica
+
+  Critério              Wine no Kali                                    Windows nativo
+  --------------------- ----------------------------------------------- ----------------------------------------------------------------
+  Arquitetura           Camada de compatibilidade.                      Execução nativa.
+  APIs                  Implementações do Wine.                         Interfaces oficiais Windows.
+  Drivers               Compatibilidade limitada com drivers Windows.   Suporte conforme o sistema e o fornecedor.
+  Acesso físico         Dependente do Linux e da compatibilidade.       Acesso por interfaces nativas disponíveis.
+  Leitura hexadecimal   Possível em aplicações compatíveis.             Suportada por aplicações nativas compatíveis.
+  Aquisição forense     Exige validação específica.                     Pode utilizar mecanismos nativos, também sujeitos à validação.
+  Metadados             Possíveis diferenças de representação.          Comportamento conforme as APIs Windows.
+  Integridade           Exige proteção e hashes.                        Exige proteção e hashes.
+  Reprodutibilidade     Depende das versões e configurações.            Depende das versões e configurações.
+
+  : Wine no Kali Linux e execução nativa no Windows
+
+5. Validação cruzada com ferramentas nativas
+
+A confiabilidade dos resultados obtidos por meio do Wine pode ser avaliada pela comparação com ferramentas nativas do Kali Linux.
+
+Para a imagem NTFS, foram selecionadas as seguintes ferramentas:
+
+-   xxd.
+
+-   file.
+
+-   mmls.
+
+-   fsstat.
+
+-   sha256sum.
+
+A Tabela 2 apresenta a finalidade de cada ferramenta.
+
+  Ferramenta   Finalidade
+  ------------ -----------------------------------------------------
+  xxd          Visualização hexadecimal de arquivos.
+  file         Identificação de formatos e assinaturas.
+  mmls         Análise da estrutura de partições.
+  fsstat       Interpretação de estruturas do sistema de arquivos.
+  sha256sum    Verificação de integridade do conteúdo.
+
+  : Ferramentas de validação cruzada
+
+6. Procedimento de comparação
+
+A comparação técnica deve seguir uma sequência padronizada.
+
+1.  Identificar a imagem NTFS.
+
+2.  Registrar seu hash SHA-256.
+
+3.  Confirmar o início da partição.
+
+4.  Abrir a imagem no WinHex pelo Wine.
+
+5.  Examinar o setor de boot.
+
+6.  Identificar a assinatura NTFS.
+
+7.  Consultar os mesmos offsets utilizando xxd.
+
+8.  Comparar os parâmetros com fsstat.
+
+9.  Encerrar a aplicação Windows.
+
+10. Recalcular o hash SHA-256.
+
+Esse procedimento permite avaliar a consistência da leitura hexadecimal sem depender exclusivamente de uma única ferramenta.
+
+7. Confiabilidade da inspeção hexadecimal
+
+A inspeção hexadecimal de arquivos de imagem é uma operação que pode ser validada por comparação direta dos bytes apresentados.
+
+Quando duas ferramentas independentes apresentam os mesmos dados para os mesmos offsets, obtém-se uma evidência de consistência da leitura realizada.
+
+Entretanto, a equivalência de leitura hexadecimal não comprova a equivalência de funcionalidades mais complexas, como:
+
+-   Aquisição física.
+
+-   Recuperação de arquivos.
+
+-   Interpretação de metadados.
+
+-   Análise de ADS.
+
+-   Reconstrução de estruturas NTFS.
+
+-   Operações com drivers.
+
+Cada funcionalidade deve ser validada separadamente.
+
+8. Recomendação técnica
+
+Para inspeção de arquivos binários e imagens forenses, o Wine pode constituir uma alternativa complementar, desde que a aplicação apresente compatibilidade adequada e os resultados sejam verificados.
+
+Para operações que dependem de drivers Windows ou acesso físico especializado, recomenda-se utilizar um ambiente nativo oficialmente suportado.
+
+A seleção da plataforma deve considerar a preservação das evidências, a confiabilidade da ferramenta e a possibilidade de reproduzir os procedimentos.

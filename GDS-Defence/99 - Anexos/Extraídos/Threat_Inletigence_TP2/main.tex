@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Operacionalização de Threat Inteligence \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Criação de Eventos no MISP}
+
+Nesta etapa, foram criados eventos fictícios no MISP com base em um cenário simulado de incidente de segurança, com o objetivo de exercitar a modelagem de ameaças, organização de atributos e aplicação de boas práticas de Threat Intelligence.
+
+\subsection{Descrição do Cenário}
+
+O cenário simulado consiste em uma campanha de \textit{spear-phishing} direcionada a colaboradores de uma empresa fictícia do setor financeiro. Os e-mails continham um anexo malicioso disfarçado de documento corporativo, cujo objetivo era executar um malware que se comunicava com uma infraestrutura de comando e controle (C2) externa.
+
+A partir desse cenário, foram criados cinco eventos distintos no MISP, representando variações da mesma campanha ao longo do tempo.
+
+\subsection{Eventos Criados}
+
+Cada evento foi preenchido com os seguintes campos básicos:
+
+\begin{itemize}
+    \item \textbf{Título:} Campanha de Phishing -- Julho 2025;
+    \item \textbf{Data:} conforme o dia simulado do incidente;
+    \item \textbf{Tipo de ameaça:} Phishing / Malware;
+    \item \textbf{Classificação:} Organização interna;
+    \item \textbf{Tags:} MITRE ATT\&CK (ex: \texttt{attack.t1566.001} -- Spearphishing Attachment).
+\end{itemize}
+
+\subsection{Atributos Adicionados}
+
+Em cada evento foram adicionados, no mínimo, os seguintes atributos:
+
+\begin{itemize}
+    \item \textbf{Endereço IP malicioso:} utilizado como servidor de C2;
+    \item \textbf{Hash SHA256:} referente ao arquivo malicioso anexado ao e-mail;
+    \item \textbf{Domínio suspeito:} usado para hospedagem do payload;
+    \item \textbf{Endereço de e-mail:} remetente utilizado no spear-phishing;
+    \item \textbf{URL de C2:} endpoint utilizado para comunicação após a infecção.
+\end{itemize}
+
+Esses atributos foram classificados adequadamente quanto ao tipo, categoria e nível de distribuição.
+
+% ==============================
+% Parte 2 – Expansão do Evento com Objetos
+% ==============================
+
+\section{Expansão do Evento com Objetos MISP}
+
+Após a criação dos eventos iniciais, foi realizada a expansão dos mesmos por meio da utilização de objetos MISP, permitindo maior contextualização e estruturação da informação.
+
+\subsection{Objetos Utilizados}
+
+Foram adicionados pelo menos dois objetos por evento, incluindo:
+
+\begin{itemize}
+    \item \textbf{Objeto \texttt{file}:} contendo metadados do arquivo malicioso, como nome, tamanho, tipo MIME, hash SHA256 e data de compilação;
+    \item \textbf{Objeto \texttt{email}:} com informações do e-mail de spear-phishing, incluindo remetente, destinatário, assunto, corpo e anexos.
+\end{itemize}
+
+\subsection{Relacionamentos e Referências}
+
+Foram criados relacionamentos entre atributos e objetos, como:
+
+\begin{itemize}
+    \item O arquivo malicioso relacionado à URL de C2;
+    \item O e-mail relacionado ao domínio suspeito;
+    \item Associação entre eventos distintos da mesma campanha fictícia.
+\end{itemize}
+
+Além disso, foram incluídas referências a fontes fictícias e links internos entre eventos para simular campanhas correlatas.
+
+Essa abordagem demonstrou como a simples adição de objetos transforma indicadores isolados em inteligência mais compreensível e acionável.
+
+% ==============================
+% Parte 3 – Compartilhamento e Delegação
+% ==============================
+
+\section{Compartilhamento e Delegação de Eventos}
+
+Nesta fase, os eventos foram preparados para compartilhamento controlado entre organizações fictícias.
+
+\subsection{Configuração de Compartilhamento}
+
+Os eventos foram configurados como compartilháveis com uma organização fictícia parceira, simulando um ambiente colaborativo de Threat Intelligence.
+
+Também foi testada a funcionalidade de delegação de eventos para outras instâncias MISP, de forma simulada, avaliando o fluxo de colaboração entre equipes.
+
+\subsection{Classificação com TLP}
+
+Foram aplicadas tags de classificação baseadas no \textit{Traffic Light Protocol}, incluindo:
+
+\begin{itemize}
+    \item \textbf{TLP:WHITE:} informações públicas;
+    \item \textbf{TLP:AMBER:} informações sensíveis para compartilhamento restrito;
+    \item \textbf{TLP:RED:} informações críticas, de uso interno.
+\end{itemize}
+
+\subsection{Reflexão sobre Compartilhamento}
+
+Em um contexto real, o compartilhamento adequado desses eventos pode:
+
+\begin{itemize}
+    \item Ajudar outras organizações a detectar campanhas semelhantes;
+    \item Reduzir o tempo de resposta a incidentes;
+    \item Fortalecer a colaboração entre equipes de segurança.
+\end{itemize}
+
+Por outro lado, o compartilhamento irrestrito pode expor informações sensíveis, reforçando a importância de políticas claras de classificação e acesso.
+
+% ==============================
+% Considerações Finais da Atividade
+% ==============================
+
+\section{Aprendizados}
+
+Com essa simulação, foi possível compreender melhor:
+
+\begin{itemize}
+    \item A importância da estruturação correta de eventos no MISP;
+    \item O valor agregado pelo uso de objetos e relacionamentos;
+    \item O papel das tags e do TLP no controle de disseminação da informação;
+    \item Como perfis de agentes de ameaça podem ser inferidos a partir de padrões de ataque.
+\end{itemize}
+
+A atividade reforçou que o MISP não é apenas um repositório de indicadores, mas uma plataforma colaborativa de inteligência, onde o papel do analista é fundamental para transformar dados brutos em conhecimento útil para a defesa.
+
+
+
+
+
+
+
+
+\end{document}

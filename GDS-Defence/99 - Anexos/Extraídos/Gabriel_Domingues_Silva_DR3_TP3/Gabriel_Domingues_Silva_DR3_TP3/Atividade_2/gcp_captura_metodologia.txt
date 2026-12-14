@@ -1,0 +1,372 @@
+Gcp captura metodologia
+=======================
+
+Fundamentos da investigação forense no GCP
+
+O Google Cloud Platform disponibiliza serviços de infraestrutura, armazenamento, virtualização, gerenciamento de identidades e execução de aplicações distribuídas.
+
+Assim como observado na AWS, a investigação forense depende dos mecanismos de observabilidade e das permissões disponibilizadas pelo provedor.
+
+Entre os serviços relevantes encontram-se:
+
+-   Compute Engine;
+
+-   Virtual Private Cloud;
+
+-   Google Kubernetes Engine;
+
+-   Cloud Logging;
+
+-   Cloud Monitoring;
+
+-   Cloud Audit Logs;
+
+-   VPC Flow Logs;
+
+-   Packet Mirroring;
+
+-   Cloud Storage;
+
+-   Identity and Access Management.
+
+A metodologia desenvolvida concentra-se nos mecanismos VPC Flow Logs e Packet Mirroring.
+
+Esses recursos apresentam características complementares para a identificação de fluxos de comunicação e aquisição de pacotes.
+
+GCP VPC Flow Logs
+
+O VPC Flow Logs permite registrar informações relacionadas a fluxos de comunicação observados na infraestrutura de rede do Google Cloud.
+
+Os registros são produzidos mediante mecanismos de amostragem e agregação.
+
+Consequentemente, não devem ser interpretados como representações integrais de todos os pacotes transmitidos.
+
+Entre os campos de interesse forense encontram-se:
+
+  Campo                  Finalidade
+  ---------------------- -------------------------------------------------------
+  connection.src_ip      Endereço IP de origem
+  connection.dest_ip     Endereço IP de destino
+  connection.src_port    Porta de origem
+  connection.dest_port   Porta de destino
+  connection.protocol    Identificador do protocolo IP
+  bytes_sent             Quantidade de bytes representada pelo registro
+  packets_sent           Quantidade de pacotes representada pelo registro
+  start_time             Início do intervalo registrado
+  end_time               Final do intervalo registrado
+  reporter               Perspectiva de observação do fluxo
+  src_instance           Metadados da instância de origem, quando disponíveis
+  dest_instance          Metadados da instância de destino, quando disponíveis
+
+  : Campos relevantes dos registros GCP VPC Flow Logs.
+
+Arquitetura experimental proposta para o GCP
+
+Foi definida uma infraestrutura conceitual composta por uma rede VPC, uma sub-rede e três instâncias.
+
+  Componente        Endereço       Finalidade
+  ----------------- -------------- ------------------------------
+  forensic-vpc      –              Rede virtual experimental
+  forensic-subnet   10.30.0.0/24   Segmentação dos recursos
+  gcp-client        10.30.0.10     Origem das comunicações
+  gcp-server        10.30.0.20     Servidor HTTP
+  gcp-collector     10.30.0.30     Coletor de tráfego espelhado
+
+  : Arquitetura conceitual do laboratório GCP.
+
+A infraestrutura foi definida metodologicamente, não tendo sido provisionada em uma conta real do Google Cloud.
+
+Configuração de variáveis administrativas
+
+A configuração deverá considerar um projeto autorizado e previamente preparado para a utilização dos serviços.
+
+    export PROJECT_ID="PROJETO_AUTORIZADO"
+
+    export REGION="us-central1"
+
+    export ZONE="us-central1-a"
+
+    export NETWORK="forensic-vpc"
+
+    export SUBNET="forensic-subnet"
+
+    gcloud config set project "$PROJECT_ID"
+
+A identificação da conta e do projeto deverá ser preservada como parte dos registros administrativos.
+
+    gcloud config list
+
+    gcloud auth list
+
+    gcloud version
+
+Criação da rede experimental
+
+A rede poderá ser criada mediante:
+
+    gcloud compute networks create "$NETWORK" \
+      --subnet-mode=custom
+
+A criação da sub-rede deverá considerar a habilitação dos registros de fluxo.
+
+    gcloud compute networks subnets create "$SUBNET" \
+      --network="$NETWORK" \
+      --region="$REGION" \
+      --range=10.30.0.0/24 \
+      --enable-flow-logs \
+      --logging-aggregation-interval=interval-5-sec \
+      --logging-flow-sampling=1.0 \
+      --logging-metadata=include-all
+
+A configuração de amostragem secundária igual a 1.0 não elimina os mecanismos de amostragem primária existentes na infraestrutura.
+
+Portanto, não representa garantia de observação de todos os pacotes transmitidos.
+
+Habilitação em uma sub-rede existente
+
+Caso a sub-rede já exista, a configuração poderá ser alterada mediante:
+
+    gcloud compute networks subnets update "$SUBNET" \
+      --region="$REGION" \
+      --enable-flow-logs \
+      --logging-aggregation-interval=interval-5-sec \
+      --logging-flow-sampling=1.0 \
+      --logging-metadata=include-all
+
+A configuração deverá ser posteriormente inspecionada.
+
+    gcloud compute networks subnets describe "$SUBNET" \
+      --region="$REGION" \
+      --format=json > gcp_subnet_metadata.json
+
+Consulta dos registros mediante Cloud Logging
+
+Os registros de fluxo podem ser consultados mediante a interface Cloud Logging.
+
+Um filtro destinado à identificação das comunicações associadas ao servidor experimental pode ser representado da seguinte forma:
+
+    resource.type="gce_subnetwork"
+
+    log_id("compute.googleapis.com/vpc_flows")
+
+    jsonPayload.connection.dest_ip="10.30.0.20"
+
+    jsonPayload.connection.dest_port=8080
+
+A consulta mediante Google Cloud CLI poderá ser realizada utilizando:
+
+    gcloud logging read \
+      'log_id("compute.googleapis.com/vpc_flows")
+       AND jsonPayload.connection.dest_ip="10.30.0.20"
+       AND jsonPayload.connection.dest_port=8080' \
+      --freshness=1h \
+      --limit=1000 \
+      --format=json \
+      > gcp_flow_logs.json
+
+Para uma investigação formal, recomenda-se a utilização de intervalos temporais absolutos, devidamente registrados em UTC.
+
+Representação sintética de um registro de fluxo
+
+    {
+      "connection": {
+        "src_ip": "10.30.0.10",
+        "dest_ip": "10.30.0.20",
+        "src_port": 49152,
+        "dest_port": 8080,
+        "protocol": 6
+      },
+
+      "bytes_sent": "840",
+
+      "packets_sent": "8",
+
+      "start_time": "2026-12-01T15:00:10Z",
+
+      "end_time": "2026-12-01T15:00:11Z",
+
+      "reporter": "SRC"
+    }
+
+O registro representa uma comunicação TCP originada na instância cliente e destinada ao servidor HTTP.
+
+Os valores são sintéticos e possuem finalidade exclusivamente demonstrativa.
+
+A identificação de códigos de resposta HTTP, como 200, 403 ou 404, não pode ser realizada diretamente a partir desse conjunto de metadados de fluxo.
+
+Para essa finalidade, torna-se necessária a correlação com registros de aplicação ou evidências de pacotes.
+
+GCP Packet Mirroring
+
+O Packet Mirroring permite copiar tráfego de rede associado a recursos selecionados e encaminhá-lo a uma infraestrutura responsável pela inspeção.
+
+Sua utilização apresenta relevância para:
+
+-   Monitoramento de comunicações;
+
+-   Investigação de incidentes;
+
+-   Análise de protocolos;
+
+-   Identificação de comportamentos anômalos;
+
+-   Alimentação de sensores IDS;
+
+-   Preservação de pacotes;
+
+-   Correlação com registros administrativos.
+
+A arquitetura utiliza uma política de espelhamento associada a recursos monitorados e a um destino coletor.
+
+O destino é normalmente implementado mediante um balanceador de carga interno compatível, configurado para atuar como coletor de Packet Mirroring.
+
+Google Cloud VPC
+Instância gcp-client
+↕ Comunicação original ↕
+Instância gcp-server
+
+------------------------------------------------------------------------
+
+Política de Packet Mirroring
+Seleção de instâncias, protocolos e direção
+↓
+Internal Passthrough Network Load Balancer
+↓
+Instância coletora
+↓
+tcpdump / IDS / Análise forense
+↓
+Arquivo PCAP
+
+Diferentemente da implementação experimental de encapsulamento VXLAN desenvolvida na Atividade 1, a metodologia GCP deverá considerar os mecanismos específicos de entrega de tráfego do Packet Mirroring.
+
+Não se deve presumir que ambos os provedores apresentem o mesmo formato de encapsulamento no coletor.
+
+Componentes da infraestrutura coletora
+
+A infraestrutura deverá possuir:
+
+1.  Instâncias responsáveis pela coleta;
+
+2.  Grupo de instâncias associado aos coletores;
+
+3.  Health check compatível;
+
+4.  Backend service regional;
+
+5.  Forwarding rule configurada como coletor de espelhamento;
+
+6.  Política de Packet Mirroring;
+
+7.  Regras de firewall compatíveis com o funcionamento da infraestrutura.
+
+A criação da política pressupõe que esses componentes tenham sido previamente configurados.
+
+Criação da política de espelhamento
+
+Considerando uma forwarding rule denominada forensic-mirror-ilb, a política poderá ser representada mediante:
+
+    gcloud compute packet-mirrorings create \
+      forensic-mirror-policy \
+      --region="$REGION" \
+      --network="$NETWORK" \
+      --collector-ilb=forensic-mirror-ilb \
+      --mirrored-tags=forensic-source \
+      --filter-protocols=tcp \
+      --filter-direction=BOTH
+
+As instâncias monitoradas deverão possuir a tag forensic-source.
+
+A política seleciona comunicações TCP nas direções de entrada e saída dos recursos monitorados.
+
+A configuração não restringe isoladamente a aquisição à porta TCP 8080, sendo necessário aplicar um filtro complementar no coletor quando essa restrição for desejada.
+
+Inspeção da política
+
+A identificação e preservação da configuração poderão ser realizadas mediante:
+
+    gcloud compute packet-mirrorings list
+
+    gcloud compute packet-mirrorings describe \
+      forensic-mirror-policy \
+      --region="$REGION" \
+      --format=json \
+      > gcp_packet_mirroring_metadata.json
+
+A preservação desses registros permite identificar quais recursos e protocolos estavam associados à política durante o período investigado.
+
+Captura na instância coletora
+
+A identificação das interfaces deverá ocorrer antes do início da aquisição.
+
+    ip -br address
+
+    ip route
+
+    sudo tcpdump -D
+
+Considerando que a interface identificada seja ens4, a aquisição poderá ser realizada mediante:
+
+    sudo tcpdump \
+      -i ens4 \
+      -nn \
+      -s 0 \
+      -U \
+      -w captura_gcp_mirroring.pcap \
+      'tcp port 8080'
+
+O nome da interface deverá ser substituído pelo valor efetivamente identificado na instância coletora.
+
+Preservação dos registros administrativos
+
+A investigação deverá considerar também os eventos administrativos registrados pelo Cloud Audit Logs.
+
+    gcloud logging read \
+      'log_id("cloudaudit.googleapis.com/activity")
+       AND protoPayload.serviceName="compute.googleapis.com"' \
+      --freshness=24h \
+      --limit=1000 \
+      --format=json \
+      > gcp_audit_logs.json
+
+Esses registros podem auxiliar na identificação de:
+
+-   Criação de instâncias;
+
+-   Alteração de regras de firewall;
+
+-   Modificação de configurações de rede;
+
+-   Criação de políticas de espelhamento;
+
+-   Alteração de recursos administrativos;
+
+-   Exclusão de componentes da infraestrutura.
+
+A correlação entre registros administrativos e evidências de rede permite contextualizar mudanças ocorridas durante o período investigado.
+
+Limitações metodológicas
+
+A investigação baseada em recursos GCP deverá considerar:
+
+-   Amostragem dos registros de fluxo;
+
+-   Intervalos de agregação;
+
+-   Permissões administrativas;
+
+-   Configuração de retenção;
+
+-   Possibilidade de descarte de pacotes;
+
+-   Capacidade da infraestrutura coletora;
+
+-   Criptografia dos protocolos de aplicação;
+
+-   Custos associados ao armazenamento e processamento;
+
+-   Restrições regionais e arquiteturais;
+
+-   Volatilidade dos recursos monitorados.
+
+A utilização conjunta de Packet Mirroring, VPC Flow Logs, Cloud Logging e Cloud Audit Logs proporciona diferentes perspectivas sobre os eventos investigados.

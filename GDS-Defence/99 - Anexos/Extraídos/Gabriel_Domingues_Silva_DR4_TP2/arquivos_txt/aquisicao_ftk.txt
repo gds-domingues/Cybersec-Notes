@@ -1,0 +1,193 @@
+TP2 — CASO DFIR-001
+Arquivo: aquisicao_ftk.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+aquisicao_ftk.txt
+
+1. Fundamentação do FTK Imager
+
+O FTK Imager, desenvolvido pela Exterro, é uma ferramenta de aquisição e inspeção de evidências digitais.
+
+A aplicação permite examinar dispositivos e imagens forenses, visualizar estruturas de armazenamento e produzir novas imagens de evidência.
+
+Entre suas funcionalidades, destacam-se:
+
+-   Aquisição de imagens;
+
+-   Visualização de sistemas de arquivos;
+
+-   Inspeção de arquivos;
+
+-   Exportação de evidências;
+
+-   Cálculo de hashes;
+
+-   Verificação de imagens;
+
+-   Registro de metadados do caso.
+
+A ferramenta é amplamente utilizada em procedimentos de aquisição e análise preliminar.
+
+2. Ambiente de execução
+
+A execução do FTK Imager pode ocorrer em ambiente Windows autorizado.
+
+A utilização nativa no Windows é preferível para procedimentos que dependam de acesso direto a dispositivos e interfaces de armazenamento.
+
+A execução via Wine pode ser utilizada para testes de compatibilidade e inspeção de determinadas imagens.
+
+Entretanto, a compatibilidade de funções específicas de aquisição deve ser validada antes de sua utilização em procedimentos que exijam confiabilidade forense.
+
+3. Identificação da evidência
+
+A imagem NTFS permanece como fonte principal de comparação.
+
+    fs.ntfs
+
+O objetivo consiste em produzir uma nova imagem a partir da fonte já preservada.
+
+A operação não exige acesso ao dispositivo físico originalmente utilizado para criar o arquivo.
+
+4. Carregamento da imagem
+
+No FTK Imager, a imagem pode ser carregada utilizando o menu:
+
+    File > Add Evidence Item
+
+Na janela de seleção, deve ser escolhida a opção correspondente a arquivo de imagem.
+
+    Image File
+
+Em seguida, deve ser selecionado:
+
+    fs.ntfs
+
+Após o carregamento, a imagem passa a integrar a árvore de evidências da aplicação.
+
+5. Inspeção inicial
+
+A inspeção deve verificar a identificação da imagem e a presença das estruturas esperadas.
+
+Entre os elementos de interesse, destacam-se:
+
+-   Estrutura de partições;
+
+-   Sistema de arquivos NTFS;
+
+-   Diretórios;
+
+-   Arquivos;
+
+-   Metadados;
+
+-   Registros excluídos;
+
+-   Conteúdo hexadecimal.
+
+A inspeção inicial permite confirmar que a ferramenta consegue interpretar a fonte selecionada.
+
+6. Criação de imagem forense
+
+A criação de uma nova imagem pode ser iniciada por meio do menu:
+
+    File > Create Disk Image
+
+O tipo de fonte deve corresponder à imagem selecionada.
+
+Quando disponível na versão utilizada, deve ser selecionada a opção de arquivo de imagem existente.
+
+O procedimento deve preservar a totalidade dos setores da fonte.
+
+7. Seleção do formato
+
+O FTK Imager oferece diferentes formatos de saída, conforme a versão e o tipo de aquisição.
+
+Entre os formatos utilizados em investigações digitais, destacam-se:
+
+-   RAW;
+
+-   E01;
+
+-   Outros formatos suportados pela versão instalada.
+
+Para comparação direta com dd e dcfldd, o formato RAW é o mais adequado.
+
+O formato RAW preserva a sequência de bytes sem a estrutura de contêiner característica de formatos como E01.
+
+8. Metadados do caso
+
+Durante a criação da imagem, devem ser registrados os metadados da investigação.
+
+  Campo                Registro
+  -------------------- ------------------------------------------------------
+  Case Number          DFIR-001
+  Evidence Number      EV-001-FTK
+  Unique Description   Aquisição RAW da imagem NTFS
+  Examiner             Analista responsável pelo caso
+  Notes                Imagem proveniente do repositório forensics-samples.
+
+  : Metadados da aquisição com FTK Imager
+
+Os campos devem ser preenchidos de acordo com as informações efetivamente disponíveis.
+
+9. Configuração do destino
+
+O destino da aquisição deve ser definido em diretório separado.
+
+    DFIR-001/aquisicoes/ftk/
+
+O nome da imagem pode seguir o padrão:
+
+    ntfs_ftk.raw
+
+Quando a ferramenta utilizar extensão automática, deve ser preservada a nomenclatura efetivamente gerada.
+
+A configuração de fragmentação deve ser documentada, pois pode influenciar a quantidade de arquivos produzidos.
+
+10. Verificação da imagem
+
+O FTK Imager disponibiliza mecanismos de verificação de imagens.
+
+O procedimento pode ser iniciado por:
+
+    File > Verify Drive/Image
+
+A verificação permite calcular hashes da evidência e comparar valores armazenados quando o formato oferece esse recurso.
+
+A documentação do FTK Imager descreve o uso de MD5 e SHA-1 na verificação de unidades e imagens.
+
+Para complementar a validação, deve ser calculado SHA-256 externamente.
+
+11. Validação externa
+
+A imagem RAW produzida deve ser comparada com a fonte utilizando:
+
+    sha256sum fs.ntfs
+
+    sha256sum ntfs_ftk.raw
+
+A igualdade dos valores é esperada quando a aquisição preserva integralmente a sequência de bytes da fonte.
+
+Em aquisições no formato E01, a comparação deve considerar o conteúdo lógico da imagem e não o hash do contêiner comprimido.
+
+12. Limitações do FTK Imager via Wine
+
+A execução do FTK Imager por meio do Wine pode apresentar limitações relacionadas à compatibilidade com APIs e dispositivos Windows.
+
+Entre os riscos técnicos, destacam-se:
+
+-   Falhas de acesso a dispositivos físicos;
+
+-   Incompatibilidade com determinadas interfaces de armazenamento;
+
+-   Problemas de permissões;
+
+-   Instabilidade em funções específicas;
+
+-   Diferenças no tratamento de erros;
+
+-   Necessidade de validação independente.
+
+A ausência de falhas visíveis não comprova, isoladamente, a equivalência entre execução via Wine e execução nativa no Windows.
+
+Para aquisições forenses formais, deve ser priorizado um ambiente cujo comportamento tenha sido validado.

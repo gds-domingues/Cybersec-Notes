@@ -1,0 +1,13 @@
+RETESTE TP1 — ETAPAS DO PROCESSO FORENSE COMPUTACIONAL
+
+O processo forense computacional foi organizado na seguinte ordem:
+
+1. Identificação e autorização: delimitar o incidente, as fontes de dados, o objetivo do exame, o escopo autorizado e os responsáveis.
+2. Preservação: proteger os dispositivos e dados contra alteração, registrar seu estado inicial e manter controle de acesso.
+3. Aquisição: obter uma cópia forense apropriada da fonte, documentando ferramenta, versão, parâmetros, data, horário e eventuais erros.
+4. Verificação de integridade e cadeia de custódia: calcular hashes, comparar origem e cópia quando aplicável e registrar cada acesso, transferência, armazenamento e responsável.
+5. Exame: localizar, extrair e classificar dados relevantes com ferramentas adequadas, preservando as fontes originais.
+6. Análise e correlação: relacionar artefatos de disco, memória, sistema operacional e rede, distinguindo observações diretas de inferências.
+7. Relatório e apresentação: descrever pergunta, método, resultados, interpretação, limitações e conclusões de forma reproduzível.
+
+A cadeia de custódia registra identificador da evidência, origem, responsável pela coleta, data e hora com fuso, método de aquisição, hashes, lacres ou controles de acesso, transferências e local de armazenamento. Em contexto corporativo, o processo também considera continuidade operacional, dados pessoais e resposta ao incidente. Em contexto judicial, a formalização deve observar os requisitos processuais e a jurisdição aplicável.

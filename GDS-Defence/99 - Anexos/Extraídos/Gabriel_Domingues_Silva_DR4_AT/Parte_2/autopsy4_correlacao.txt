@@ -1,0 +1,7 @@
+O discente confrontou /text1/a-text.pdf (MFT 100, objeto 79) com corpo.pdf (175), extraído de resposta.http (178) após o primeiro CRLF duplo. Ambos têm 18.505 bytes. O SHA-256 calculado pelo Autopsy coincide. A transferência local foi deliberada. A igualdade identifica conteúdo e não prova exfiltração histórica.
+79 a-text.pdf 18505 application/pdf f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c
+175 corpo.pdf 18505 application/pdf f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c
+176 http_pdu.pcap 18686 application/vnd.tcpdump.pcap f28e4958e09b3c1cb0c7ec6a96de45a065406dfaf692c2030a23fe25274f1199
+178 resposta.http 18578 application/x-httpresponse 847e61793126c3274ebeac69a4f89907a5bae021471bed245e526a34ce76fe29
+
+No TP3, pslist e netscan associaram o PID 4236 ao processo svc_update.exe e ao destino 198.51.100.23:4444. O caso AT-NTFS-01 não inclui esse dump. Nenhum identificador compartilhado liga o processo ao PDF do objeto 79.

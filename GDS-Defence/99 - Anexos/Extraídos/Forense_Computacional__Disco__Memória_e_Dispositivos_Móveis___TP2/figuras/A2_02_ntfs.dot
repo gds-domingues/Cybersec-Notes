@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.25",nodesep="0.22",ranksep="0.30",fontname="DejaVu Sans"];
+node [shape=box,style="rounded,filled",color="#3156A0",fillcolor="#F2F7FA",fontname="DejaVu Sans",fontsize=12,penwidth=1.4,margin="0.20,0.13"];
+edge [color="#3156A0",penwidth=1.8,arrowsize=0.72];
+n0 [label="Imagem fs.ntfs",shape=box,fillcolor="#3156A0",fontcolor="white"];
+n1 [label="Partição NTFS",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n0 -> n1;
+n2 [label="MFT: registro do arquivo",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n1 -> n2;
+n3 [label="Atributos $STANDARD_INFORMATION / $FILE_NAME",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n2 -> n3;
+n4 [label="$DATA e ADS",shape=box,fillcolor="#F2F7FA",fontcolor="#233044"];
+n3 -> n4;
+n5 [label="Metadados e recuperação",shape=box,fillcolor="#3156A0",fontcolor="white"];
+n4 -> n5;
+}

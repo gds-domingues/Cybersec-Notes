@@ -1,0 +1,20 @@
+ATIVIDADE 4 — CONFIGURAÇÃO DO CASO NO AUTOPSY
+
+Ferramenta: Autopsy 4.23.1
+Caso: ws-log04-valdoria-domingues
+Identificador registrado: DR4-TP3 Gabriel Domingues
+Examinador informado: Gabriel Domingues
+Data de organização desta documentação: 28/11/2026
+Tipo de fonte: Disk Image or VM File
+Fonte adicionada: ws-log04.dd
+Fuso horário configurado: America/Sao_Paulo
+Fontes de dados: 1
+
+CARACTERIZAÇÃO DA FONTE
+Tamanho informado: aproximadamente 1,0 GB. O comando file identificou tabela de partição DOS/MBR e partição ID 0x07 iniciada no setor 2048. fsstat -o 2048 identificou NTFS, volume WS-LOG04, setores de 512 bytes.
+
+IMPORTAÇÃO E INGESTÃO
+A fonte foi adicionada ao caso. A árvore Data Sources apresentou a partição vol2 e diretórios como compartilhado, logs e Users. O relatório registra a ingestão com estado COMPLETED.
+
+RELATÓRIO E LIMITAÇÃO
+O relatório exportado é relatorio_autopsy.html, acompanhado da pasta content/. Os registros fornecidos não contêm hash calculado para a imagem completa; nenhum valor foi presumido.

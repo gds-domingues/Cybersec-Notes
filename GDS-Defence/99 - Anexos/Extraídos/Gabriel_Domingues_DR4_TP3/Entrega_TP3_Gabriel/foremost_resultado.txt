@@ -1,0 +1,27 @@
+ATIVIDADE 1 — RESULTADO DO FOREMOST
+
+Imagem: /home/perito/evidencias/pendrive-logistica.dd
+SHA-256 registrado: 16a8b47fc708f226887847c4496a76fdcee925bca6a63ffa27c879a0098a1948
+Tamanho indicado no audit.txt: 64 MiB (67.108.864 bytes)
+Data indicada no audit.txt: 23/11/2026
+
+COMANDO E CONFIGURAÇÃO
+foremost -i /home/perito/evidencias/pendrive-logistica.dd -o /home/perito/casos/saida_foremost
+Configuração: /etc/foremost.conf
+Saída: /home/perito/casos/saida_foremost
+Conferência: tail -30 /home/perito/casos/saida_foremost/audit.txt
+
+OBJETOS LISTADOS NO AUDIT.TXT
+00004067.jpg | 12 KB | offset 2082304
+00004093.jpg | 12 KB | offset 2095616
+00004118.jpg | 12 KB | offset 2108416
+00004152.zip | 324 B | offset 2125824
+00004144.png | 2 KB | offset 2121728 | dimensões 500 × 300
+00004150.pdf | 783 B | offset 2124800
+
+Total: 6 objetos (3 JPG, 1 ZIP, 1 PNG e 1 PDF).
+
+O registro associa “OPERACAO MARE ALTA - fase 3” a anotacoes/observacoes.txt e “cais 4 - galpao 7 - patio 2” a anotacoes/contatos.txt.
+
+CONCLUSÃO E LIMITES
+O audit.txt documenta seis objetos identificados por regras de carving na imagem. A listagem não basta para afirmar integridade dos objetos; cada saída requer validação estrutural e contextual. Os trechos são pistas do cenário e não identificam responsáveis.

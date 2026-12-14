@@ -1,0 +1,19 @@
+﻿Nome,Página,Tags
+Preventing XSLT Injection,18,XSLT Injection
+Intro to XSLT Injection,16,XSLT Injection
+Introduction to SSRF,2,SSRF
+Exploiting SSTI - Jinja2,10,SSTI
+Identifying SSTI,9,SSTI
+Introduction to SSI Injection,13,SSI Injection
+Exploiting SSI Injection,14,SSI Injection
+SSTI Tools of the Trade & Preventing SSTI,12,SSTI
+Preventing SSI Injection,15,SSI Injection
+Preventing SSRF,6,SSRF
+Identifying SSRF,3,SSRF
+Template Engines,7,SSTI
+Introduction to SSTI,8,SSTI
+Blind SSRF,5,SSRF
+Exploiting SSRF,4,SSRF
+Exploiting SSTI - Twig,11,SSTI
+Exploiting XSLT Injection,17,XSLT Injection
+Introduction to Server-side Attacks,1,Introduction

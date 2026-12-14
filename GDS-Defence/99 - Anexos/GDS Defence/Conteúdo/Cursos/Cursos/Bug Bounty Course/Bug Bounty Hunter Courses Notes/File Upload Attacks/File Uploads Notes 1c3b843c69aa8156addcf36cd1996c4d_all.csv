@@ -1,0 +1,11 @@
+﻿Nome,Página,Tags
+Limited File Uploads,8,Other Upload Attacks
+Absent Validation,2,Basic Exploitation
+Upload Exploitation,3,Basic Exploitation
+Client-Side Validation,4,Bypassing Filters
+Type Filters,7,Bypassing Filters
+Blacklist Filters,5,Bypassing Filters
+Other Upload Attacks,9,Other Upload Attacks
+Preventing File Upload Vulnerabilities,10,Prevention
+Whitelist Filters,6,Bypassing Filters
+Intro to File Upload Attacks,1,Introduction

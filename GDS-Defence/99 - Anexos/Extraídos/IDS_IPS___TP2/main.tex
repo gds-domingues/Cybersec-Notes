@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Planejamento e Operação de NIDS/IPS \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Parte 1 – Configuração básica com \texttt{.lua}}
+
+\textbf{Arquivo editado:} \texttt{/usr/local/etc/snort/snort.lua} \\
+
+\textbf{Configurações realizadas:}
+\begin{itemize}
+    \item \textbf{Interface de rede monitorada:} enp0s3
+    \item \textbf{Diretório de regras:} /usr/local/etc/snort/rules/ (mesmo sem regras customizadas)
+    \item \textbf{Política de logs:} logs armazenados em /var/log/snort/, com alerta básico para pacotes suspeitos
+\end{itemize}
+
+\textbf{Comando utilizado para iniciar o Snort:}
+\begin{lstlisting}[language=bash]
+sudo /usr/local/snort/bin/snort -c /usr/local/etc/snort/snort.lua -i enp0s3
+\end{lstlisting}
+
+\section*{Parte 2 – Captura de pacotes}
+
+\begin{itemize}
+    \item O modo de captura foi ativado utilizando a camada \textbf{DAQ} (afpacket em modo inline).  
+    \item Observação da captura: Snort começou a registrar pacotes de rede em tempo real.  
+    \item Duração da captura: 30 segundos.  
+    \item Logs gerados: arquivos de alerta e registros básicos em /var/log/snort/.  
+\end{itemize}
+
+\section*{Parte 3 – Decodificação e análise}
+
+\textbf{Observações realizadas a partir dos logs:}
+\begin{itemize}
+    \item \textbf{Cabeçalhos analisados:}
+    \begin{itemize}
+        \item \textbf{Ethernet:} endereços MAC de origem e destino, tipo de protocolo.
+        \item \textbf{IP:} endereços IP de origem e destino, protocolo IP (TCP/UDP).
+        \item \textbf{TCP/UDP:} portas de origem e destino, flags TCP, tamanho dos pacotes.
+    \end{itemize}
+    \item \textbf{Separação entre camadas de rede:} foi possível identificar claramente a camada de enlace (Ethernet), rede (IP) e transporte (TCP/UDP).  
+    \item \textbf{Exemplo de pacote analisado:} um pacote TCP de conexão HTTP entre a máquina local e um servidor da rede foi completamente decodificado, mostrando endereço MAC, IP, portas e flags TCP (SYN/ACK).  
+\end{itemize}
+
+\section*{Parte 4 – Inspeção de protocolos}
+
+\begin{itemize}
+    \item Protocolos reconhecidos durante a captura: HTTP, DNS, ARP
+    \item Observações:
+    \begin{itemize}
+        \item Snort consegue identificar nomes de protocolos mesmo sem inspeção profunda dos dados.
+        \item Dados de protocolos como HTTP apareceram nos logs indicando solicitações GET e POST.
+        \item DNS mostrou consultas e respostas para resolução de nomes na rede.
+    \end{itemize}
+    \item Descrição simples da inspeção: Snort monitora o tráfego em tempo real, identifica protocolos de rede e transporte, e registra eventos que possam indicar atividade suspeita.
+\end{itemize}
+
+\section*{Conclusão}
+
+\begin{itemize}
+    \item O Snort foi configurado com sucesso para monitorar a interface de rede enp0s3.  
+    \item A captura de pacotes demonstrou a capacidade de identificar cabeçalhos, separar camadas de rede e registrar logs.  
+    \item A inspeção de protocolos permitiu observar interações básicas de HTTP, DNS e ARP.  
+    \item Este laboratório forneceu uma visão prática de como o Snort atua como IDS (Intrusion Detection System) em tempo real.  
+\end{itemize}
+
+\end{document}

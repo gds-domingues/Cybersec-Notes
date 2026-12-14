@@ -1,0 +1,21 @@
+CENÁRIO DIDÁTICO DE INCIDENTE — EXERCÍCIO DE MESA
+
+Natureza: cenário hipotético; os eventos abaixo não são logs reais nem resultado de um teste executado.
+
+Ambiente: organização com diretório centralizado, estações de trabalho, servidor de arquivos e monitoramento de autenticações.
+Hipótese: uma conta comum apresenta tentativas anômalas de autenticação e acesso incompatível com suas atribuições.
+
+Cronologia ilustrativa (horário local UTC-03:00):
+09:00 — Red Team, sob autorização, inicia a emulação de tentativas de autenticação em contas de teste.
+09:05 — Fonte de logs registra eventos de falha de autenticação no ambiente de exercícios.
+09:08 — Blue Team avalia o alerta, consulta identidade, origem e sequência de eventos.
+09:12 — Blue Team correlaciona registros e abre um incidente de teste.
+09:20 — Purple Team compara ações previstas e alertas esperados, identificando lacuna de contexto.
+09:40 — Regra de detecção é ajustada e documentada.
+10:00 — Reteste planejado para confirmar se a lacuna foi corrigida.
+
+Evidências que seriam coletadas: registros de autenticação exportados, alertas, carimbos de tempo, identificadores dos sistemas, hashes SHA-256 dos arquivos exportados e formulário de cadeia de custódia.
+
+Análise: a identificação de eventos isolados não prova comprometimento; é necessária correlação com contexto e fontes independentes. Não se deve atribuir autoria sem elementos suficientes.
+
+Conclusão: o exercício ilustra a integração entre emulação ofensiva, resposta defensiva e melhoria da cobertura de detecção.

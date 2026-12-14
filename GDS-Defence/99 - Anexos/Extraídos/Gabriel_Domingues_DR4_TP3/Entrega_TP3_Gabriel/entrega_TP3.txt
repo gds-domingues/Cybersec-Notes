@@ -1,0 +1,23 @@
+DR4 — TP3 | FORENSE COMPUTACIONAL
+SUMÁRIO TÉCNICO DA ENTREGA
+Responsável indicado nos arquivos: Gabriel Domingues
+Data de organização: 28/11/2026
+
+ATIVIDADE 1 — RECUPERAÇÃO E DATA CARVING
+Fonte: pendrive-logistica.dd. Foremost registrou seis objetos (3 JPG, 1 PNG, 1 PDF e 1 ZIP); Scalpel, quatro (3 JPG e 1 PDF); PhotoRec, seis (3 JPG, 1 PNG, 1 PDF e 1 ZIP). Foram documentadas assinaturas e o arquivo anotacoes.zip. As contagens descrevem as execuções e configurações registradas; não constituem comparação universal de desempenho.
+Arquivos: foremost_resultado.txt, scalpel_resultado.txt, photorec_resultado.txt, assinaturas_arquivo.txt, arquivo_interesse_forense.txt e flag_atividade1.txt.
+
+ATIVIDADE 2 — ANÁLISE DE MEMÓRIA
+Fonte: ws-log04-memoria.raw. Ferramenta: Volatility 3 Framework 2.28.2. Foram documentados windows.info, windows.pslist, windows.cmdline, windows.psscan, windows.netscan e windows.malware.malfind. Entre os achados transcritos estão svc_update.exe (PID 4236), referência a beacon.ps1, endpoint 198.51.100.23:4444 e regiões PAGE_EXECUTE_READWRITE. A tentativa de windows.hashdump foi rejeitada por plugin inválido; não houve extração de credenciais.
+Arquivos: volatility_config.txt, volatility_perfil.txt, processos_ativos.txt, conexoes_rede.txt, modulos_injetados.txt, credenciais_dump.txt e flag_atividade2.txt.
+
+ATIVIDADE 3 — AMOSTRA DIDÁTICA
+A amostra svc_update/svc_update.exe foi submetida a análise estática de hashes, formatos, strings e importações. A etapa em máquina virtual isolada documentou a preparação da cena e artefatos textuais demonstrativos. O material didático descreve a amostra como inerte; os registros não demonstram criptografia real ou persistência efetiva. A amostra e a imagem de memória da Atividade 2 são fontes distintas.
+Arquivos: artefatos_malware.txt, analise_estatica.txt, analise_dinamica.txt, iocs_persistencia.txt, indicadores_ransomware.txt e flag_atividade3.txt.
+
+ATIVIDADE 4 — AUTOPSY
+Ferramenta: Autopsy 4.23.1 | Caso: ws-log04-valdoria-domingues | Fonte: ws-log04.dd. O relatório registra ingestão concluída com Hash Lookup, File Type Identification e Keyword Search. A pesquisa apresentou nove ocorrências e a timeline 23 eventos no intervalo selecionado. Foram marcados COMO_RECUPERAR.txt, doc_01.docx.vlock e svc_update.exe. Este último é um stub textual na imagem, distinto do executável analisado na Atividade 3.
+Arquivos: autopsy_config.txt, autopsy_ingestao.txt, autopsy_timeline.txt, autopsy_artefatos.txt, relatorio_autopsy.html e flag_atividade4.txt.
+
+ESCOPO E LIMITAÇÕES
+Os arquivos registram comandos, resultados transcritos e limitações interpretativas. As imagens brutas .dd e .raw não estão incluídas devido ao tamanho; sem elas não é possível reexecutar as análises. Os registros não apresentam hash de integridade para ws-log04.dd. A pasta content/ acompanha o relatório HTML exportado do Autopsy.

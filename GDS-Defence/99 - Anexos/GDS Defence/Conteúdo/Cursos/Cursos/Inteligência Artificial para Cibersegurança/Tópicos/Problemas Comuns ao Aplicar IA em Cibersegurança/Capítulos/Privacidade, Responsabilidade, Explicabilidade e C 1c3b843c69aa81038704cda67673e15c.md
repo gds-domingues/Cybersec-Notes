@@ -1,0 +1,1 @@
+# Privacidade, Responsabilidade, Explicabilidade e Confiança – IA Responsável

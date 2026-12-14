@@ -1,0 +1,162 @@
+TP2 — CASO DFIR-001
+Arquivo: exclusao_dados_recuperacao.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+exclusao_dados_recuperacao.txt
+
+1. Conceito de exclusão lógica
+
+A exclusão convencional de um arquivo não implica necessariamente a eliminação imediata de todos os bytes que compõem seu conteúdo.
+
+Em diversos sistemas de arquivos, a exclusão modifica estruturas de metadados e libera regiões para reutilização.
+
+Os dados podem permanecer presentes no armazenamento até que sejam sobrescritos ou descartados por mecanismos específicos.
+
+A possibilidade de recuperação depende das características do sistema de arquivos, do dispositivo e das operações posteriores à exclusão.
+
+2. Exclusão no FAT32
+
+No FAT32, a exclusão convencional pode modificar o primeiro byte da entrada de diretório para o marcador 0xE5.
+
+Além disso, a cadeia de clusters associada ao arquivo pode ser liberada na tabela FAT.
+
+O conteúdo pode permanecer nos clusters anteriormente utilizados.
+
+A recuperação depende da preservação dos dados e das informações necessárias à reconstrução do arquivo.
+
+Arquivos fragmentados podem apresentar maiores dificuldades de recuperação.
+
+3. Exclusão no NTFS
+
+No NTFS, a exclusão pode envolver a atualização do estado de alocação do registro MFT e a liberação dos clusters anteriormente utilizados.
+
+O registro MFT pode permanecer parcialmente preservado até sua reutilização.
+
+Isso pode permitir a identificação de:
+
+-   Nome do arquivo;
+
+-   Referência ao diretório;
+
+-   Timestamps;
+
+-   Atributos;
+
+-   Localização anterior dos dados.
+
+A recuperação depende da preservação dos registros e dos clusters.
+
+A presença de metadados remanescentes não garante a integridade do conteúdo recuperado.
+
+4. Exclusão no ext4
+
+No ext4, a exclusão pode remover a referência do diretório ao inode correspondente.
+
+Quando a contagem de links atinge zero e não existem referências abertas que mantenham o arquivo ativo, o sistema pode liberar o inode e seus blocos.
+
+A liberação das estruturas de alocação pode dificultar a reconstrução do conteúdo.
+
+Dependendo das condições do volume, fragmentos de dados podem permanecer no armazenamento.
+
+Entretanto, a recuperação de arquivos excluídos no ext4 pode ser mais complexa quando os metadados de endereçamento são removidos.
+
+5. Comparativo dos mecanismos
+
+  Critério       FAT32                                    NTFS                                 ext4
+  -------------- ---------------------------------------- ------------------------------------ ------------------------------------------
+  Metadados      Entradas de diretório e tabela FAT.      Registros MFT e atributos.           Inodes e entradas de diretório.
+  Exclusão       Marca entrada e libera clusters.         Atualiza estado de alocação.         Remove referências e libera recursos.
+  Recuperação    Depende de entradas e clusters.          Depende de MFT e clusters.           Depende de inodes, blocos e referências.
+  Fragmentação   Pode dificultar a reconstrução.          Pode exigir reconstrução dos runs.   Pode exigir reconstrução de extents.
+  Journaling     Não possui journal nativo equivalente.   Possui estruturas de journaling.     Pode utilizar journal JBD2.
+
+  : Comparação dos mecanismos de exclusão
+
+6. Influência da sobrescrita
+
+A sobrescrita representa um fator importante na recuperação.
+
+Quando os blocos anteriormente utilizados são reutilizados para armazenar novos dados, o conteúdo antigo pode ser substituído.
+
+A recuperação integral de um arquivo pode tornar-se inviável quando seus blocos foram sobrescritos.
+
+A recuperação parcial pode permanecer possível quando somente parte dos dados foi substituída.
+
+7. Influência do TRIM
+
+Em dispositivos SSD, comandos de descarte como TRIM podem informar ao dispositivo que determinadas regiões não contêm mais dados necessários.
+
+O comportamento posterior depende do dispositivo, do controlador, do sistema operacional e da implementação do armazenamento.
+
+Consequentemente, a exclusão de arquivos em dispositivos SSD pode apresentar características distintas daquelas observadas em discos magnéticos.
+
+A presença de TRIM não permite concluir, isoladamente, que todos os dados foram imediatamente eliminados fisicamente.
+
+8. Estratégias de recuperação
+
+A recuperação forense pode utilizar diferentes abordagens.
+
+1.  Recuperação baseada em metadados.
+
+2.  Recuperação baseada em registros excluídos.
+
+3.  Reconstrução de cadeias de clusters.
+
+4.  Reconstrução de extents.
+
+5.  File carving.
+
+6.  Análise de áreas não alocadas.
+
+7.  Análise de estruturas transacionais remanescentes.
+
+A seleção da técnica depende do sistema de arquivos e do estado das evidências.
+
+9. File carving
+
+O file carving consiste na identificação e recuperação de dados a partir de padrões e estruturas reconhecíveis.
+
+A técnica pode utilizar assinaturas de arquivos para localizar conteúdos em regiões não alocadas.
+
+Entre os formatos frequentemente examinados, destacam-se:
+
+-   JPEG;
+
+-   PNG;
+
+-   PDF;
+
+-   ZIP;
+
+-   MP4;
+
+-   Documentos Office.
+
+Entretanto, a identificação de uma assinatura não garante a recuperação de um arquivo completo.
+
+Arquivos fragmentados, sobrescritos ou sem estruturas finais identificáveis podem apresentar limitações de recuperação.
+
+10. Aplicação ao repositório
+
+O repositório forensics-samples possui arquivos de referência e diretórios removidos durante a criação das imagens.
+
+Essa característica permite comparar os arquivos originalmente inseridos com os artefatos remanescentes nos sistemas de arquivos.
+
+Os diretórios removidos documentados incluem:
+
+    audio2/
+    movie2/
+    pic2/
+    text2/
+
+A comparação pode ser realizada utilizando as listagens:
+
+    fls -r -d -p -o 2048 fs.vfat
+
+    fls -r -d -p -o 2048 fs.ntfs
+
+    fls -r -d -p -o 2048 fs.ext4
+
+A presença de arquivos na estrutura original do repositório não garante que todos sejam recuperáveis em cada imagem.
+
+A recuperação deve ser avaliada individualmente para cada sistema de arquivos.

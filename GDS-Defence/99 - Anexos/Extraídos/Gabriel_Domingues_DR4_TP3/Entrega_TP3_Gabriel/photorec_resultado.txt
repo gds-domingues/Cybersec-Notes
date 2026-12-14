@@ -1,0 +1,27 @@
+ATIVIDADE 1 — RESULTADO DO PHOTOREC
+
+Ferramenta: PhotoRec 7.2 (versão indicada como fevereiro de 2024)
+Imagem: /home/perito/evidencias/pendrive-logistica.dd
+Tamanho exibido: 67 MB / 64 MiB
+Modo registrado: somente leitura.
+
+PROCEDIMENTO REGISTRADO
+1. Seleção da imagem pendrive-logistica.dd.
+2. Seleção da partição FAT32 LBA [LOGISTICA], 129024 setores.
+3. Seleção de Other (FAT/NTFS/HFS+/ReiserFS).
+4. Exibição das opções Free (espaço não alocado) e Whole (partição inteira).
+5. Seleção de diretório de destino externo à fonte.
+
+RESULTADO
+A interface informou “6 files saved in /home/perito/casos/recup_dir directory” e “Recovery completed”. A listagem posterior foi localizada em /home/perito/casos/recup_dir.1/:
+f0002019.jpg — aproximadamente 13 KB
+f0002045.jpg — aproximadamente 13 KB
+f0002070.jpg — aproximadamente 13 KB
+f0002096.png — aproximadamente 3,0 KB
+f0002102.pdf — 783 bytes
+f0002104_anotacoes.zip — 324 bytes
+
+O diretório também continha report.xml, gerado pela ferramenta e não contabilizado como objeto recuperado.
+
+COMPARAÇÃO
+PhotoRec e Foremost registraram seis objetos (3 JPG, 1 PNG, 1 PDF e 1 ZIP). Scalpel registrou quatro (3 JPG e 1 PDF) na configuração documentada. A contagem não estabelece superioridade nem valida a integridade dos arquivos.

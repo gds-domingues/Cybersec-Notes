@@ -1,0 +1,550 @@
+{
+  "records": [
+    {
+      "zip": "Análise_Técnica_de_Redes_e_Reconstrução_de_Ataques_com_Wireshark___TP3.zip",
+      "sha256": "02e3a2ae8abf82fd76d7664f4e419d4632bcdb98b76e542bf4f1f2ed6629d77e",
+      "files": 2,
+      "note": "02 - Redes e telecomunicações/Trabalhos acadêmicos/Análise de redes com Wireshark/TP3 - Redes híbridas e conexões Bluetooth.md",
+      "map": "02 - Redes e telecomunicações/Trabalhos acadêmicos/Análise de redes com Wireshark/TP3 - Materiais/Mapa mental - TP3 - Redes híbridas e conexões Bluetooth.md",
+      "area": "02 - Redes e telecomunicações"
+    },
+    {
+      "zip": "Auditoria_de_Segurança_em_Aplicações_Web___AT.zip",
+      "sha256": "2b10af701f0451354e6ff21787553afe18bbf322d1ef95993b7cfc309141c2a8",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/AT - Auditoria web e reteste de controles.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/Mapas/Mapa mental - AT - Auditoria web e reteste de controles.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Auditoria_de_Segurança_em_Aplicações_Web___TP1.zip",
+      "sha256": "b9f4f16cf89a1558a1e503e38b511cbc59817b2dc37920c0261580c4e2a92e04",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/TP1 - Primeiro relatório de auditoria web.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/Mapas/Mapa mental - TP1 - Primeiro relatório de auditoria web.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Auditoria_de_Segurança_em_Aplicações_Web___TP2.zip",
+      "sha256": "6c0f4e734d02601802ff365fb3f0a2592e80e3f1e8ac614c8ff475638b2a94b9",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/TP2 - Triagem de achados em formulários web.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/Mapas/Mapa mental - TP2 - Triagem de achados em formulários web.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Auditoria_de_Segurança_em_Aplicações_Web___TP3.zip",
+      "sha256": "8676d8bec1e8252c20b1be175dbdfc296a1ccd9f06c127a78224b6d65740b085",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/TP3 - Ciclo de sessão e autorização na web.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Auditoria de aplicações web/Mapas/Mapa mental - TP3 - Ciclo de sessão e autorização na web.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Automação_e_Exploração_em_Segurança_Ofensiva_com_Kali_Linux__TP_2.zip",
+      "sha256": "f447cc488731f58bb5fc96d1cc998f2df444c70370bd524f337553c9cff67a64",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/TP2 - Permissões e manutenção no Linux.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/Mapas/Mapa mental - TP2 - Permissões e manutenção no Linux.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Automação_e_Exploração_em_Segurança_Ofensiva_com_Kali_Linux___AT.zip",
+      "sha256": "e82c86afcafeef09055fa8a8d8ef14b736914fbcfce400126652eabfc83c1244",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/AT - Revisão de controles de um laboratório Linux.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/Mapas/Mapa mental - AT - Revisão de controles de um laboratório Linux.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Automação_e_Exploração_em_Segurança_Ofensiva_com_Kali_Linux___TP1.zip",
+      "sha256": "3a478c30a6c89c2ad32a1653adb7335ad00c74f714eb460117c31bde115474c2",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/TP1 - Inventário de um ambiente isolado.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/Mapas/Mapa mental - TP1 - Inventário de um ambiente isolado.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Automação_e_Exploração_em_Segurança_Ofensiva_com_Kali_Linux___TP3.zip",
+      "sha256": "6da052d6e6e810656ebdfa755170d531f9dabd82110f04c586c0975ea50aa306",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/TP3 - Confiabilidade de automações locais.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Automação com Kali Linux/Mapas/Mapa mental - TP3 - Confiabilidade de automações locais.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Comando_e_Controle_com_Empire_e_Metasploit___AT.zip",
+      "sha256": "06dee0fbca7c0970f7f6285aef2e60194fe735c4443a7099fbb470a6d705f704",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/AT - Governança de sessões remotas.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/Mapas/Mapa mental - AT - Governança de sessões remotas.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Comando_e_Controle_com_Empire_e_Metasploit___TP1.zip",
+      "sha256": "b5cdda5a0fcf9d74a5a224c42f53a9871f7011c85914f96840c35ddd2d73b0df",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/TP1 - Comparação de canais de administração.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/Mapas/Mapa mental - TP1 - Comparação de canais de administração.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Comando_e_Controle_com_Empire_e_Metasploit___TP2.zip",
+      "sha256": "e49864a14e27a2c4e336fd2ecc874a4bff9ce385cb61c7e25a45051e65a550ba",
+      "files": 2,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/TP2 - Acessos entre segmentos de rede.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/Mapas/Mapa mental - TP2 - Acessos entre segmentos de rede.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Comando_e_Controle_com_Empire_e_Metasploit___TP3.zip",
+      "sha256": "359fe33156ffb551ef73f55c2c0b0fddbbeebb4461881a09d1789caa5b2f51ba",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/TP3 - Movimentação de dados entre sistemas.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Comando e controle com Empire e Metasploit/Mapas/Mapa mental - TP3 - Movimentação de dados entre sistemas.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Engenharia_Social___AT.zip",
+      "sha256": "047df161582e6109877d780d0dc5c2b9879f47a309157bafdcd8ba7425c4d131",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/AT - Comunicação segura sob pressão.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/Mapas/Mapa mental - AT - Comunicação segura sob pressão.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Engenharia_Social___TP1.zip",
+      "sha256": "b64be649197941ae585320c1c7c497bc390dfca786994df020447930bdd80829",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/TP1 - Fatores humanos e conscientização.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/Mapas/Mapa mental - TP1 - Fatores humanos e conscientização.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Engenharia_Social___TP2.zip",
+      "sha256": "bdfef7d9d1e7139f23bc9be0da1351c6b032b5e05a74c14fd0a34ebd0cee8a79",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/TP2 - Exposição involuntária em fotos e anúncios.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/Mapas/Mapa mental - TP2 - Exposição involuntária em fotos e anúncios.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Engenharia_Social___TP3.zip",
+      "sha256": "cf055aa4565b4605867dafdedc4c00a1353225dbedd1c0ebed029c27e11e4a60",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/TP3 - Autenticidade de mensagens e páginas de acesso.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Engenharia social/Mapas/Mapa mental - TP3 - Autenticidade de mensagens e páginas de acesso.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Extrato_de_monitorias_do_bloco___Segurança_Ofensiva_com_Red_Team__26E1_.zip",
+      "sha256": "8ee26f27f51ec08f4141b346377bfa6df738a8edb322e2f63f02c28e4f9e5993",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/26E1 - Diário de aprendizagem em monitorias.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/Mapas/Mapa mental - 26E1 - Diário de aprendizagem em monitorias.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Forense_Computacional__Disco__Memória_e_Dispositivos_Móveis___TP1.zip",
+      "sha256": "16e9b761ea5226dbd61f27103eb06c69e945190824e847f5029475334e22f848",
+      "files": 1,
+      "note": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP1 - Preparação de uma estação forense.md",
+      "map": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/Mapas/Mapa mental - TP1 - Preparação de uma estação forense.md",
+      "area": "20 - Forense digital"
+    },
+    {
+      "zip": "Forense_Computacional__Disco__Memória_e_Dispositivos_Móveis___TP2.zip",
+      "sha256": "d080445c7bfbb84d11bb7ab55cf370cbba8d0fde5fe3104a447845d86449377b",
+      "files": 25,
+      "note": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP2 - Sistemas de arquivos e aquisição forense.md",
+      "map": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP2 - Materiais/Mapa mental - TP2 - Sistemas de arquivos e aquisição forense.md",
+      "area": "20 - Forense digital"
+    },
+    {
+      "zip": "Gabriel_Domingues_DR4_TP3.zip",
+      "sha256": "94a3fb3c086210078bedc884f5af25efc7403edbb232edca425809d2e9d62a51",
+      "files": 39,
+      "note": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP3 - Linha do tempo de um caso no Autopsy.md",
+      "map": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP3 - Materiais/Mapa mental - TP3 - Linha do tempo de um caso no Autopsy.md",
+      "area": "20 - Forense digital"
+    },
+    {
+      "zip": "Gabriel_Domingues_Silva_DR3_TP3.zip",
+      "sha256": "b226d10ca898d45704ac9f90fa964be3ca537c508dc125b9fc8d4bbfea233da5",
+      "files": 34,
+      "note": "09 - Nuvem e plataformas/Trabalhos acadêmicos/Análise de redes com Wireshark/TP3 - Visibilidade entre nuvem e contêineres.md",
+      "map": "09 - Nuvem e plataformas/Trabalhos acadêmicos/Análise de redes com Wireshark/TP3 - Materiais/Mapa mental - TP3 - Visibilidade entre nuvem e contêineres.md",
+      "area": "09 - Nuvem e plataformas"
+    },
+    {
+      "zip": "Gabriel_Domingues_Silva_DR4_AT.zip",
+      "sha256": "e0e2a11b2786970468522c622c569a1c9a0e8260e08f4eaf4aa60cc9a7a54d39",
+      "files": 65,
+      "note": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/AT - Investigação integrada de disco, rede e voz.md",
+      "map": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/AT - Materiais/Mapa mental - AT - Investigação integrada de disco, rede e voz.md",
+      "area": "20 - Forense digital",
+      "origem_externa": "Documents/AT-forense-disco-memoria"
+    },
+    {
+      "zip": "Gabriel_Domingues_Silva_DR4_TP1.zip",
+      "sha256": "39b11698b2f77a21817f819f296de713e49299e6aae70c0fc59a9a49d5a84b1c",
+      "files": 22,
+      "note": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Forense computacional/TP1 - Cooperação entre equipes na preservação de evidências.md",
+      "map": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Forense computacional/TP1 - Materiais/Mapa mental - TP1 - Cooperação entre equipes na preservação de evidências.md",
+      "area": "17 - Purple Team e validação de controles"
+    },
+    {
+      "zip": "Gabriel_Domingues_Silva_DR4_TP2.zip",
+      "sha256": "555daaeb55e8bb4a1e3f7968c6efd8d0914fc678072f9324a9de23ff90593a81",
+      "files": 25,
+      "note": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP2 - Auditoria da cadeia de custódia digital.md",
+      "map": "20 - Forense digital/Trabalhos acadêmicos/Forense computacional/TP2 - Materiais/Mapa mental - TP2 - Auditoria da cadeia de custódia digital.md",
+      "area": "20 - Forense digital"
+    },
+    {
+      "zip": "Gestão_de_segurança_e_continuidade_dos_negócios___AT.zip",
+      "sha256": "c5dce8b4cf3b658fd761ae77a39659ded9459f02ca0eb3928cc3949687b18d30",
+      "files": 1,
+      "note": "23 - Continuidade e resiliência/Trabalhos acadêmicos/Segurança e continuidade dos negócios/AT - Gestão de continuidade e risco de terceiros.md",
+      "map": "23 - Continuidade e resiliência/Trabalhos acadêmicos/Segurança e continuidade dos negócios/Mapas/Mapa mental - AT - Gestão de continuidade e risco de terceiros.md",
+      "area": "23 - Continuidade e resiliência"
+    },
+    {
+      "zip": "Gestão_e_Privacidade_de_Dados___AT.zip",
+      "sha256": "98d49a3ec6d4fcd77d307ea57a73d5033faf03c7a26d04c3bbc2a84a76c5ff88",
+      "files": 2,
+      "note": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/AT - Privacidade desde a classificação até a análise.md",
+      "map": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/Mapas/Mapa mental - AT - Privacidade desde a classificação até a análise.md",
+      "area": "11 - Segurança de dados e privacidade"
+    },
+    {
+      "zip": "Gestão_e_Privacidade_de_Dados___TP1.zip",
+      "sha256": "9ecb6ddb5474e59282961b7dede2c675e56832fad9f898ef7af7256265661276",
+      "files": 1,
+      "note": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/TP1 - Inventário e fluxo de dados pessoais.md",
+      "map": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/Mapas/Mapa mental - TP1 - Inventário e fluxo de dados pessoais.md",
+      "area": "11 - Segurança de dados e privacidade"
+    },
+    {
+      "zip": "Gestão_e_Privacidade_de_Dados___TP2.zip",
+      "sha256": "551318e967bdc387db5a46039192b5766fed165f9bc1ebd28ee67446b3329854",
+      "files": 1,
+      "note": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/TP2 - Dados compartilhados com fornecedores.md",
+      "map": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/Mapas/Mapa mental - TP2 - Dados compartilhados com fornecedores.md",
+      "area": "11 - Segurança de dados e privacidade"
+    },
+    {
+      "zip": "Gestão_e_Privacidade_de_Dados___TP3.zip",
+      "sha256": "6ba7a8beb78b810d351912770fd13e2080c43620f66069ca6ed8c4fb1709a6b9",
+      "files": 1,
+      "note": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/TP3 - Decisão de privacidade em telemedicina.md",
+      "map": "11 - Segurança de dados e privacidade/Trabalhos acadêmicos/Gestão e privacidade de dados/Mapas/Mapa mental - TP3 - Decisão de privacidade em telemedicina.md",
+      "area": "11 - Segurança de dados e privacidade"
+    },
+    {
+      "zip": "IDS_IPS_TP3.zip",
+      "sha256": "a14f2ac0b1bd35f2a1e4ea4161665180f0845b2ca8eaf0a7399d6a95e20467f3",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/TP3 - Reconstrução de conexões em um sensor de rede.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/Mapas/Mapa mental - TP3 - Reconstrução de conexões em um sensor de rede.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "IDS_IPS___TP1.zip",
+      "sha256": "080df68a78b716af09bc6c303bee3799153c32ae97b3327679afba60d8a2bc3e",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/TP1 - Escolha entre detecção e prevenção.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/Mapas/Mapa mental - TP1 - Escolha entre detecção e prevenção.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "IDS_IPS___TP2.zip",
+      "sha256": "15bd1c84ad639c2b46b45c21962ecfb2ed14009132285a9dbc750de442429304",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/TP2 - Leitura de pacotes e registros do Snort.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Planejamento e operação de IDS e IPS/Mapas/Mapa mental - TP2 - Leitura de pacotes e registros do Snort.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Pentest_Moderno_com_APIs_e_IA___AT.zip",
+      "sha256": "d523af60adc2534a86caea980001e0cd4b12a4c5ffa5f440884f489f502c5b4a",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/AT - Revisão final de APIs e IA.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/Mapas/Mapa mental - AT - Revisão final de APIs e IA.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Pentest_Moderno_com_APIs_e_IA___TP1.zip",
+      "sha256": "d987b3f7acac09f6b2de49c5cbb4d8e3e51a756a52e2b6d01686d8fd6274024c",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/TP1 - Fronteiras de confiança em sistemas com IA.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/Mapas/Mapa mental - TP1 - Fronteiras de confiança em sistemas com IA.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Pentest_Moderno_com_APIs_e_IA___TP2.zip",
+      "sha256": "5bb25fb4d7b9cc2e1644b08593ba463d5db8fd6e26b9741241e9c6e63a828549",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/TP2 - Arquitetura isolada para serviços de IA.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/Mapas/Mapa mental - TP2 - Arquitetura isolada para serviços de IA.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Pentest_Moderno_com_APIs_e_IA___TP3.zip",
+      "sha256": "05c997237a97e3633b108fbaa562d56f9290438ed1f58a7cd4a90c3da07a906e",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/TP3 - Acesso a objetos e validação de APIs.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Pentest moderno com APIs e IA/Mapas/Mapa mental - TP3 - Acesso a objetos e validação de APIs.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Pentest_Ofensivo_com_Metasploit__Exploração_e_Pós_Exploração___AT.zip",
+      "sha256": "8a7383ef9f2347325d029611c7e88e4de755699962747919b334698ac1004113",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/AT - Relatório executivo de avaliação técnica.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/Mapas/Mapa mental - AT - Relatório executivo de avaliação técnica.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Pentest_Ofensivo_com_Metasploit__Exploração_e_Pós_Exploração___TP1.zip",
+      "sha256": "e2974b1890b0f1b7dd074932590d69d8ea65bed8e57f4c634ae65a8604549ca9",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/TP1 - Escopo e autorização de uma avaliação.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/Mapas/Mapa mental - TP1 - Escopo e autorização de uma avaliação.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Pentest_Ofensivo_com_Metasploit__Exploração_e_Pós_Exploração___TP2.zip",
+      "sha256": "69ac969e2887b2a11a2d294ba957dfc1db2c6c7eb7173da7ec92ba87b8105f46",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/TP2 - Confiança em evidências de endpoint.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/Mapas/Mapa mental - TP2 - Confiança em evidências de endpoint.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Pentest_Ofensivo_com_Metasploit__Exploração_e_Pós_Exploração___TP3.zip",
+      "sha256": "465d089e5a3e8bc3503225084885669998bc1108c51426b990ba08434a36c4ca",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/TP3 - Ciclo de atualização de aplicativos cliente.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Avaliação com Metasploit/Mapas/Mapa mental - TP3 - Ciclo de atualização de aplicativos cliente.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Planejamento_SIEM.zip",
+      "sha256": "5b80cc50ebd93438cdd5cd2b361a8225799bef547bfb9f2ff884e08bcd6a31fc",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Gestão de vulnerabilidades com HIDS e SIEM/AT - Planejamento de um SIEM.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Gestão de vulnerabilidades com HIDS e SIEM/Mapas/Mapa mental - AT - Planejamento de um SIEM.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco_2___AT.zip",
+      "sha256": "0652001342ec6d42cc7aac27ff1cd1197569bcb6c9b2390a00f70e145671ccea",
+      "files": 1,
+      "note": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/AT - Programa de governança de segurança.md",
+      "map": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/Mapas/Mapa mental - AT - Programa de governança de segurança.md",
+      "area": "22 - Governança, riscos e conformidade"
+    },
+    {
+      "zip": "Projeto_de_Bloco_2___TP2.zip",
+      "sha256": "77ab072b7220990988e565d84a7e773ee324045b9d6f7202f8e43585c12dacbd",
+      "files": 3,
+      "note": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/TP2 - Arquitetura e governança de dados.md",
+      "map": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/Mapas/Mapa mental - TP2 - Arquitetura e governança de dados.md",
+      "area": "22 - Governança, riscos e conformidade"
+    },
+    {
+      "zip": "Projeto_de_Bloco_2___TP3.zip",
+      "sha256": "c13e7675bacce8296c8c584668d859c0c9158966d9e2af44a89e60f0d3933dd3",
+      "files": 1,
+      "note": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/TP3 - Continuidade de negócios e recuperação de desastres.md",
+      "map": "22 - Governança, riscos e conformidade/Trabalhos acadêmicos/Projeto de bloco 2 - Governança/Mapas/Mapa mental - TP3 - Continuidade de negócios e recuperação de desastres.md",
+      "area": "22 - Governança, riscos e conformidade"
+    },
+    {
+      "zip": "Projeto_de_Bloco_Blue_Team_TP3.zip",
+      "sha256": "c642cfd9da22afc070a14167ff3ff79a0ba9808c28dbfb0d1a93b4ea8976e42b",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/TP3 - Enriquecimento de alertas com inteligência.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/Mapas/Mapa mental - TP3 - Enriquecimento de alertas com inteligência.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco_Blue_Team_TP5.zip",
+      "sha256": "8423ac6b92a0a072ec50c58d2fdc141a5b92b0f0bd5a31366f280a07e0632c59",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/TP5 - Do alerta ao encerramento de um caso.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/Mapas/Mapa mental - TP5 - Do alerta ao encerramento de um caso.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Blue_Team_AT.zip",
+      "sha256": "d9a0ee3790ec84d9bb4a9c0199a7b883cf5d97219d35139ebb1a809d16f39697",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/AT - Arquitetura integrada de um SOC.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/Mapas/Mapa mental - AT - Arquitetura integrada de um SOC.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Purple_Team__Segurança_de_Aplicações_e_Computação_Forense___TP1.zip",
+      "sha256": "8878d8733cc535bbb80e6af6db23468a9d009a00be23b2c0c6f89f37799efd35",
+      "files": 3,
+      "note": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Projeto de bloco - Purple Team/TP1 - Validação colaborativa de controles web.md",
+      "map": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Projeto de bloco - Purple Team/Mapas/Mapa mental - TP1 - Validação colaborativa de controles web.md",
+      "area": "17 - Purple Team e validação de controles"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Purple_Team__Segurança_de_Aplicações_e_Computação_Forense___TP2.zip",
+      "sha256": "97086fd28152604b37561939ed1f2ec6ec845978c3381f2c8f2e2c57d1216d8c",
+      "files": 16,
+      "note": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Projeto de bloco - Purple Team/TP2-3 - Correlação de eventos de aplicação e rede.md",
+      "map": "17 - Purple Team e validação de controles/Trabalhos acadêmicos/Projeto de bloco - Purple Team/Mapas/Mapa mental - TP2-3 - Correlação de eventos de aplicação e rede.md",
+      "area": "17 - Purple Team e validação de controles"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Segurança_Ofensiva_com_Red_Team___TP1.zip",
+      "sha256": "2dec4312a10301e34c41858ce7bc8b5be11d9b710e3c9d8740c0cd886d68c6f8",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/TP1 - Resiliência de estações de laboratório.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/Mapas/Mapa mental - TP1 - Resiliência de estações de laboratório.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Segurança_Ofensiva_com_Red_Team___TP2.zip",
+      "sha256": "201e13cb48b7087c0699e5d99197361ec5a0c56a0dfde1771191d67782fbec0f",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/TP2 - Monitoramento de processos e contas.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/Mapas/Mapa mental - TP2 - Monitoramento de processos e contas.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Segurança_Ofensiva_com_Red_Team___TP4.zip",
+      "sha256": "35ffa55b9a724c58cd9336ec00fa36cfb4e6436e75e226187a599ed902437213",
+      "files": 1,
+      "note": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Projeto de bloco - Red Team/TP4 - Priorização de riscos em aplicações legadas.md",
+      "map": "08 - Segurança de aplicações e produtos/Trabalhos acadêmicos/Projeto de bloco - Red Team/Mapas/Mapa mental - TP4 - Priorização de riscos em aplicações legadas.md",
+      "area": "08 - Segurança de aplicações e produtos"
+    },
+    {
+      "zip": "Projeto_de_Bloco__Segurança_Ofensiva_com_Red_Team___TP5.zip",
+      "sha256": "17e8adbd985fec6c05dc16b8fec37ef538e75308f89aae8a318f94aa53611c2d",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/TP5 - Proteção de identidades administrativas.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Projeto de bloco - Red Team/Mapas/Mapa mental - TP5 - Proteção de identidades administrativas.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco___Blue_Team_TP1.zip",
+      "sha256": "d10f99acd0c51930fe71e31b5c6d058d5d054c48e6143a989c799b039e83e8fd",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/TP1 - Primeiras prioridades de uma equipe defensiva.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/Mapas/Mapa mental - TP1 - Primeiras prioridades de uma equipe defensiva.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_Bloco___TP5.zip",
+      "sha256": "8f7962d8d9336dd7411ad9ed03202ad125504d1bde99b4e87d31e873c77ac31b",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Projeto de bloco - Engenharia social/TP5 - Resposta a fraude e proteção de dados.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Projeto de bloco - Engenharia social/Mapas/Mapa mental - TP5 - Resposta a fraude e proteção de dados.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Projeto_de_bloco_Blue_Team_TP2.zip",
+      "sha256": "512d7534e64ef8e0ef970c45c12134b2cc89e813a5177708324101208c3bc42d",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/TP2 - Tratamento de alertas e resposta supervisionada.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Projeto de bloco - Blue Team/Mapas/Mapa mental - TP2 - Tratamento de alertas e resposta supervisionada.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Projeto_de_bloco___TP4.zip",
+      "sha256": "1106cc91cdf665712d8ae34f42d61ad1f701cd83643d524b5a473ff27271ac7c",
+      "files": 1,
+      "note": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Projeto de bloco - Engenharia social/TP4 - Governança de riscos humanos.md",
+      "map": "24 - Fatores humanos, fraude e abuso/Trabalhos acadêmicos/Projeto de bloco - Engenharia social/Mapas/Mapa mental - TP4 - Governança de riscos humanos.md",
+      "area": "24 - Fatores humanos, fraude e abuso"
+    },
+    {
+      "zip": "Reconhecimento_e_Cracking__OSINT__Nmap__Nessus_e_Hashcat__TP1.zip",
+      "sha256": "bd058811cc81fe25191070e5c1f8d3c843bdf2834c4040fb6c37c29ff1fa6eab",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/TP1 - Exposição pública e privacidade.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/Mapas/Mapa mental - TP1 - Exposição pública e privacidade.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Reconhecimento_e_Cracking__OSINT__Nmap__Nessus_e_Hashcat___AT.zip",
+      "sha256": "36efb8aa419254fe470db1dec82fe0879674c3b2ab0c9f59e1aec999daafd539",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/AT - Proteção de dados expostos em relatórios.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/Mapas/Mapa mental - AT - Proteção de dados expostos em relatórios.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Reconhecimento_e_Cracking__OSINT__Nmap__Nessus_e_Hashcat___TP2.zip",
+      "sha256": "c0107ad2e838e41ae4a87030cf5a1f6e2bd227b34a1104bd66255f77595fbc0f",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/TP2 - Qualidade de um inventário de serviços.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/Mapas/Mapa mental - TP2 - Qualidade de um inventário de serviços.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Reconhecimento_e_Cracking__OSINT__Nmap__Nessus_e_Hashcat___TP3.zip",
+      "sha256": "bde131dfdfa4b4799ec047758dcbbaa6b865d17d6d657ebd64e2fc6b682aab48",
+      "files": 1,
+      "note": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/TP3 - Fila de correções de infraestrutura.md",
+      "map": "14 - Red Team e avaliação de segurança/Trabalhos acadêmicos/Reconhecimento e cracking/Mapas/Mapa mental - TP3 - Fila de correções de infraestrutura.md",
+      "area": "14 - Red Team e avaliação de segurança"
+    },
+    {
+      "zip": "Resposta_a_Incidentes_SOAR_TP2.zip",
+      "sha256": "45477b990bc3caf64767b54c6ed80cc1540d7f6ee95210e8a4d432a8c9bf8b3c",
+      "files": 1,
+      "note": "19 - Resposta a incidentes/Trabalhos acadêmicos/Resposta a incidentes com SOAR/TP2 - Resposta a incidentes com apoio de SOAR.md",
+      "map": "19 - Resposta a incidentes/Trabalhos acadêmicos/Resposta a incidentes com SOAR/Mapas/Mapa mental - TP2 - Resposta a incidentes com apoio de SOAR.md",
+      "area": "19 - Resposta a incidentes"
+    },
+    {
+      "zip": "Resposta_a_Inicdentes_SOAR.zip",
+      "sha256": "ee64b8f3310e9be4754dc8b541d78d077036efd2b3c87c94428c3d564130998a",
+      "files": 1,
+      "note": "19 - Resposta a incidentes/Trabalhos acadêmicos/Resposta a incidentes com SOAR/TP1 - Estrutura e métricas de um SOC.md",
+      "map": "19 - Resposta a incidentes/Trabalhos acadêmicos/Resposta a incidentes com SOAR/Mapas/Mapa mental - TP1 - Estrutura e métricas de um SOC.md",
+      "area": "19 - Resposta a incidentes"
+    },
+    {
+      "zip": "SIEM_TP2.zip",
+      "sha256": "c6bcf8d2dab33f86ada50d7ca7e6ac6c1d8fa92fde754444c6b354c8f67591c7",
+      "files": 1,
+      "note": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Gestão de vulnerabilidades com HIDS e SIEM/TP2 - Classificação de alertas com Wazuh e Shuffle.md",
+      "map": "15 - Blue Team e operações de segurança/Trabalhos acadêmicos/Gestão de vulnerabilidades com HIDS e SIEM/Mapas/Mapa mental - TP2 - Classificação de alertas com Wazuh e Shuffle.md",
+      "area": "15 - Blue Team e operações de segurança"
+    },
+    {
+      "zip": "Threat_Inletigence_TP2.zip",
+      "sha256": "523b3e6c071ae8a05b7ad2f8719557b45ce141de7e594a41f6388b1c6c7fb6ef",
+      "files": 1,
+      "note": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/TP2 - Compartilhamento responsável no MISP.md",
+      "map": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/Mapas/Mapa mental - TP2 - Compartilhamento responsável no MISP.md",
+      "area": "18 - Inteligência de ameaças e OSINT"
+    },
+    {
+      "zip": "Threat_Inteligence_TP1.zip",
+      "sha256": "05693b63846080bd58e9ca369a8c0eb27e82def4899078c5b3c311c7d0066b65",
+      "files": 1,
+      "note": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/TP1 - Desenho de um programa de inteligência de ameaças.md",
+      "map": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/Mapas/Mapa mental - TP1 - Desenho de um programa de inteligência de ameaças.md",
+      "area": "18 - Inteligência de ameaças e OSINT"
+    },
+    {
+      "zip": "Threat_Inteligence_TP_.zip",
+      "sha256": "0fb32e915d48d29b9539430644bcc878feeb4100b77eddac6667d5301628385f",
+      "files": 1,
+      "note": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/TP3 - Revisão de fontes e automações de inteligência.md",
+      "map": "18 - Inteligência de ameaças e OSINT/Trabalhos acadêmicos/Inteligência de ameaças/Mapas/Mapa mental - TP3 - Revisão de fontes e automações de inteligência.md",
+      "area": "18 - Inteligência de ameaças e OSINT"
+    }
+  ],
+  "errors": []
+}

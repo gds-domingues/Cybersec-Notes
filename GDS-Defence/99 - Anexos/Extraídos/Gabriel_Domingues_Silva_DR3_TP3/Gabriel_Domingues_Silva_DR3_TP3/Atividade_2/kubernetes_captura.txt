@@ -1,0 +1,590 @@
+Kubernetes captura
+==================
+
+Fundamentos da arquitetura Kubernetes
+
+O Kubernetes corresponde a uma plataforma de orquestração destinada ao gerenciamento automatizado de aplicações executadas em containers.
+
+Sua arquitetura permite distribuir aplicações entre diferentes nós computacionais, gerenciando aspectos como escalabilidade, disponibilidade, descoberta de serviços e recuperação de falhas.
+
+Entre seus principais componentes encontram-se:
+
+-   Kubernetes API Server;
+
+-   etcd;
+
+-   Scheduler;
+
+-   Controller Manager;
+
+-   Kubelet;
+
+-   Container Runtime;
+
+-   Container Network Interface (CNI);
+
+-   Pods;
+
+-   Services;
+
+-   Deployments.
+
+  Componente          Responsabilidade                      Relevância forense
+  ------------------- ------------------------------------- ----------------------------------------
+  API Server          Interface administrativa do cluster   Auditoria de operações administrativas
+  etcd                Armazenamento do estado do cluster    Configurações e estados persistidos
+  Scheduler           Distribuição dos Pods                 Identificação do nó de execução
+  Kubelet             Gerenciamento local dos Pods          Eventos operacionais e estados
+  Container Runtime   Execução dos containers               Logs, imagens e metadados
+  CNI                 Conectividade entre Pods              Interfaces, rotas e fluxos de rede
+  Pod                 Unidade de execução                   Processos, comunicações e registros
+  Service             Abstração de acesso aos Pods          Mapeamento de serviços e destinos
+
+  : Componentes Kubernetes e sua relevância forense.
+
+Modelo de comunicação entre Pods
+
+Os Pods constituem unidades fundamentais de execução no Kubernetes.
+
+Containers pertencentes ao mesmo Pod normalmente compartilham o namespace de rede, incluindo endereços IP e interfaces.
+
+A comunicação entre Pods distintos depende da implementação de rede utilizada pelo cluster.
+
+Pod Cliente
+Container de aplicação
+↓
+Namespace de rede do Pod
+↓
+Interface virtual / CNI
+↓
+Rede do nó Kubernetes
+↓
+Rede interna do cluster
+↓
+Pod Servidor
+Aplicação HTTP – TCP/8080
+
+Dependendo da implementação CNI, o tráfego pode ser transportado mediante roteamento direto, bridges, encapsulamento VXLAN ou outros mecanismos.
+
+Consequentemente, o investigador deverá identificar a arquitetura efetivamente utilizada antes de selecionar o ponto de aquisição.
+
+Seleção da plataforma experimental
+
+Para a implementação do cluster local, foi selecionada a ferramenta Kubernetes in Docker (kind).
+
+Essa ferramenta permite executar nós Kubernetes utilizando containers Docker, facilitando a reprodução do laboratório sem a necessidade de provisionamento de máquinas virtuais independentes.
+
+  Tecnologia      Finalidade
+  --------------- -------------------------------------
+  Docker Engine   Execução dos nós do cluster
+  kind            Criação do cluster Kubernetes local
+  kubectl         Administração do cluster
+  containerd      Runtime utilizado nos nós kind
+  CNI             Comunicação entre os Pods
+  tcpdump         Aquisição de tráfego
+  TShark          Análise dos arquivos PCAP
+
+  : Tecnologias empregadas no laboratório Kubernetes.
+
+As versões deverão ser registradas mediante:
+
+    docker version
+
+    kind version
+
+    kubectl version --client
+
+    kubectl version
+
+Configuração do cluster
+
+Foi definida uma arquitetura composta por um nó de controle e dois nós de execução.
+
+kind-config.yaml
+
+    kind: Cluster
+    apiVersion: kind.x-k8s.io/v1alpha4
+
+    networking:
+
+      podSubnet: "10.244.0.0/16"
+
+      serviceSubnet: "10.96.0.0/12"
+
+    nodes:
+
+      - role: control-plane
+
+      - role: worker
+
+      - role: worker
+
+A utilização de dois nós de execução permite investigar comunicações entre Pods localizados em diferentes nós do cluster.
+
+A criação deverá ocorrer mediante:
+
+    kind create cluster \
+      --name forensic-lab \
+      --config kind-config.yaml
+
+A validação inicial deverá ser realizada mediante:
+
+    kubectl cluster-info
+
+    kubectl get nodes -o wide
+
+    kubectl get pods -A -o wide
+
+    kubectl get services -A
+
+Representação esperada dos nós
+
+    NAME                         STATUS   ROLES
+    forensic-lab-control-plane   Ready    control-plane
+    forensic-lab-worker          Ready    <none>
+    forensic-lab-worker2         Ready    <none>
+
+Importação da imagem experimental
+
+A imagem construída no laboratório Docker deverá ser reutilizada no cluster Kubernetes.
+
+    kind load docker-image \
+      forensic-cloud-native:tp3 \
+      --name forensic-lab
+
+A reutilização da imagem permite manter a consistência entre as aplicações executadas nos dois ambientes.
+
+Criação do namespace experimental
+
+Para separar logicamente os recursos utilizados na investigação, foi definido um namespace exclusivo.
+
+namespace.yaml
+
+    apiVersion: v1
+    kind: Namespace
+
+    metadata:
+
+      name: forensic-lab
+
+      labels:
+        purpose: forensic-analysis
+
+A criação deverá ocorrer mediante:
+
+    kubectl apply -f namespace.yaml
+
+Implementação do Pod servidor
+
+O servidor deverá ser executado no primeiro nó de trabalho do cluster.
+
+server.yaml
+
+    apiVersion: v1
+    kind: Pod
+
+    metadata:
+
+      name: forensic-server
+
+      namespace: forensic-lab
+
+      labels:
+        app: forensic-server
+
+    spec:
+
+      nodeSelector:
+        kubernetes.io/hostname: forensic-lab-worker
+
+      containers:
+
+        - name: server
+
+          image: forensic-cloud-native:tp3
+
+          imagePullPolicy: Never
+
+          command:
+            - python3
+            - -u
+            - /lab/server.py
+
+          ports:
+
+            - containerPort: 8080
+
+          readinessProbe:
+
+            httpGet:
+              path: /health
+              port: 8080
+
+            initialDelaySeconds: 2
+            periodSeconds: 5
+
+          securityContext:
+
+            allowPrivilegeEscalation: false
+
+            capabilities:
+              drop:
+                - ALL
+
+A utilização do parâmetro nodeSelector permite determinar o nó responsável pela execução do Pod.
+
+A configuração imagePullPolicy: Never determina que a imagem previamente importada seja utilizada, evitando consultas desnecessárias a registries externos.
+
+Implementação do Pod cliente
+
+O Pod cliente deverá ser executado no segundo nó de trabalho.
+
+client.yaml
+
+    apiVersion: v1
+    kind: Pod
+
+    metadata:
+
+      name: forensic-client
+
+      namespace: forensic-lab
+
+      labels:
+        app: forensic-client
+
+    spec:
+
+      nodeSelector:
+        kubernetes.io/hostname: forensic-lab-worker2
+
+      containers:
+
+        - name: client
+
+          image: forensic-cloud-native:tp3
+
+          imagePullPolicy: Never
+
+          command:
+            - sleep
+            - infinity
+
+          securityContext:
+
+            allowPrivilegeEscalation: false
+
+            capabilities:
+
+              drop:
+                - ALL
+
+              add:
+                - NET_RAW
+
+          volumeMounts:
+
+            - name: evidence
+              mountPath: /evidencias
+
+      volumes:
+
+        - name: evidence
+          emptyDir: {}
+
+O volume emptyDir permite armazenar temporariamente as evidências produzidas no Pod.
+
+Entretanto, esse volume não constitui armazenamento forense permanente, uma vez que seu conteúdo poderá ser perdido com a remoção do Pod.
+
+Por esse motivo, os arquivos deverão ser exportados imediatamente após a aquisição.
+
+Criação do Service
+
+Foi definido um Service do tipo ClusterIP para disponibilizar o servidor HTTP dentro da rede interna do cluster.
+
+service.yaml
+
+    apiVersion: v1
+    kind: Service
+
+    metadata:
+
+      name: forensic-service
+
+      namespace: forensic-lab
+
+    spec:
+
+      type: ClusterIP
+
+      selector:
+        app: forensic-server
+
+      ports:
+
+        - name: http
+
+          protocol: TCP
+
+          port: 8080
+
+          targetPort: 8080
+
+A utilização do Service permite que o cliente acesse a aplicação por meio de um nome DNS interno, independentemente do endereço IP atribuído ao Pod servidor.
+
+Inicialização dos recursos
+
+Os recursos deverão ser inicializados mediante:
+
+    kubectl apply -f namespace.yaml
+
+    kubectl apply -f server.yaml
+
+    kubectl apply -f client.yaml
+
+    kubectl apply -f service.yaml
+
+    kubectl wait \
+      --for=condition=Ready \
+      pod/forensic-server \
+      -n forensic-lab \
+      --timeout=120s
+
+    kubectl wait \
+      --for=condition=Ready \
+      pod/forensic-client \
+      -n forensic-lab \
+      --timeout=120s
+
+A configuração poderá ser inspecionada utilizando:
+
+    kubectl get pods \
+      -n forensic-lab \
+      -o wide
+
+    kubectl get services \
+      -n forensic-lab
+
+    kubectl get endpointslices \
+      -n forensic-lab
+
+Representação sintética do endereçamento
+
+  Recurso            IP ilustrativo   Localização
+  ------------------ ---------------- ----------------------
+  forensic-server    10.244.1.2       forensic-lab-worker
+  forensic-client    10.244.2.2       forensic-lab-worker2
+  forensic-service   10.96.100.10     ClusterIP
+
+  : Representação do endereçamento Kubernetes.
+
+Os endereços apresentados são ilustrativos e deverão ser substituídos pelos valores efetivamente atribuídos durante a criação do cluster.
+
+Identificação das interfaces de rede
+
+A inspeção das interfaces deverá ser realizada diretamente nos Pods.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- ip -br address
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- ip route
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-server \
+      -- ip -br address
+
+A investigação complementar dos nós poderá ocorrer mediante:
+
+    docker exec forensic-lab-worker \
+      ip -br address
+
+    docker exec forensic-lab-worker2 \
+      ip -br address
+
+    docker exec forensic-lab-worker \
+      ip route
+
+    docker exec forensic-lab-worker2 \
+      ip route
+
+Esse procedimento permite identificar os segmentos responsáveis pela comunicação entre os Pods e os nós do cluster.
+
+Aquisição de tráfego entre Pods
+
+A aquisição deverá ser realizada diretamente na interface eth0 do Pod cliente.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- tcpdump \
+         -i eth0 \
+         -p \
+         -nn \
+         -s 0 \
+         -U \
+         -Z root \
+         -w /evidencias/captura_kubernetes.pcap \
+         'tcp port 8080'
+
+Em um segundo terminal, deverá ser iniciada a geração das requisições experimentais.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- bash /lab/gerar_trafego.sh \
+         http://forensic-service:8080
+
+A comunicação ocorrerá entre Pods executados em diferentes nós do cluster.
+
+A utilização do Service introduz uma camada adicional de abstração, responsável por direcionar a comunicação ao endpoint correspondente.
+
+Exportação da evidência
+
+Após o encerramento da captura, o arquivo deverá ser exportado para o sistema responsável pela preservação.
+
+    kubectl cp \
+      forensic-lab/forensic-client:\
+    /evidencias/captura_kubernetes.pcap \
+      ../Evidencias/captura_kubernetes.pcap
+
+Uma alternativa que não depende do mecanismo de arquivamento utilizado pelo comando kubectl cp consiste na leitura direta do arquivo.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- cat /evidencias/captura_kubernetes.pcap \
+      > ../Evidencias/captura_kubernetes.pcap
+
+O procedimento não deverá utilizar a opção de terminal interativo, evitando possíveis alterações na representação binária do arquivo.
+
+Verificação da integridade da transferência
+
+A integridade deverá ser verificada mediante a comparação dos hashes calculados antes e depois da exportação.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- sha256sum \
+         /evidencias/captura_kubernetes.pcap
+
+No sistema responsável pela preservação:
+
+    sha256sum ../Evidencias/captura_kubernetes.pcap
+
+A condição esperada é:
+
+H_(Pod) = H_(Host)
+
+Na qual:
+
+-   H_(Pod) representa o hash calculado no interior do Pod;
+
+-   H_(Host) representa o hash calculado após a exportação da evidência.
+
+A igualdade dos hashes indica que não foram identificadas alterações no conteúdo binário durante a transferência.
+
+Captura complementar de consultas DNS
+
+O Kubernetes utiliza mecanismos de descoberta de serviços baseados em DNS.
+
+A comunicação com o Service poderá produzir consultas relacionadas ao nome interno:
+
+    forensic-service.forensic-lab.svc.cluster.local
+
+A captura complementar poderá incluir tráfego DNS.
+
+    kubectl exec \
+      -n forensic-lab \
+      forensic-client \
+      -- tcpdump -i eth0 -p -nn -s 0 -U -Z root \
+         -w /evidencias/kubernetes_dns.pcap \
+         'port 53 or tcp port 8080'
+
+A análise deverá considerar que mecanismos de cache DNS podem reduzir a quantidade de consultas efetivamente observadas.
+
+    tshark \
+      -r kubernetes_dns.pcap \
+      -Y "dns" \
+      -T fields \
+      -e frame.time_epoch \
+      -e ip.src \
+      -e ip.dst \
+      -e dns.qry.name \
+      -e dns.a
+
+A correlação entre consultas DNS e conexões TCP pode auxiliar na reconstrução das relações entre serviços distribuídos.
+
+Análise dos resultados
+
+A análise das requisições deverá utilizar os mesmos critérios estabelecidos no laboratório Docker.
+
+    tshark \
+      -r captura_kubernetes.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.request" \
+      -T fields \
+      -e ip.src \
+      -e ip.dst \
+      -e tcp.stream \
+      -e http.request.uri
+
+Os códigos de resposta poderão ser contabilizados mediante:
+
+    tshark \
+      -r captura_kubernetes.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.response" \
+      -T fields \
+      -e http.response.code \
+      | sort | uniq -c
+
+Resultado de referência
+
+  Indicador                         Valor esperado
+  -------------------------------- ----------------
+  Pods experimentais                      2
+  Nós de execução envolvidos              2
+  Services investigados                   1
+  Requisições HTTP experimentais          10
+  Respostas HTTP 200                      6
+  Respostas HTTP 403                      3
+  Respostas HTTP 404                      1
+
+  : Resultados de referência do laboratório Kubernetes.
+
+As requisições de verificação de disponibilidade produzidas pela readiness probe não integram as dez requisições experimentais.
+
+A identificação dessas verificações deverá considerar o endereço de origem, o User-Agent e a ausência dos identificadores experimentais REQ-001 a REQ-010.
+
+Aquisição de metadados Kubernetes
+
+Complementarmente ao arquivo PCAP, deverão ser preservadas informações administrativas do cluster.
+
+    kubectl get pods \
+      -n forensic-lab \
+      -o json > kubernetes_pods.json
+
+    kubectl get services \
+      -n forensic-lab \
+      -o json > kubernetes_services.json
+
+    kubectl get nodes \
+      -o json > kubernetes_nodes.json
+
+    kubectl get events \
+      -n forensic-lab \
+      -o json > kubernetes_events.json
+
+    kubectl get endpointslices \
+      -n forensic-lab \
+      -o json > kubernetes_endpoints.json
+
+Esses artefatos permitem contextualizar os endereços IP, identificadores de Pods, nós de execução e configurações de serviço existentes durante o período investigado.
+
+A preservação dos metadados apresenta particular relevância em razão da possibilidade de recriação dos Pods e consequente alteração de seus endereços IP.

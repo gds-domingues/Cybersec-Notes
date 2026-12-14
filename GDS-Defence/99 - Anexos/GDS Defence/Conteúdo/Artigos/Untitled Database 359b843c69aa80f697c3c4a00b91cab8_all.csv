@@ -1,0 +1,35 @@
+﻿Nome,Assuntos,DOI,Publicação,Tipo de Estudo
+Um protocolo de acordo de chaves semicetralizado integrado a múltiplas técnicas de comunicação segura para sistemas de direção autônoma baseados em LLM,"Agentes IA, Criptografia, LLM, Mult Agents",10.1016/j.jisa.2025.104012,Não iniciada,Empírico
+"Dirty Frag: Vulnerabilidade de Page Cache no Kernel Linux ","Kernel, Linux, Vulnerabilidade",CVE-2026-43284 / CVE-2026-43500,Publicado,Vulnerabilidade
+"Uma pesquisa sobre segurança e privacidade de grandes modelos de linguagem (LLMs): O Bom, o Mau e o Feio","Agentes IA, LLM, Pesquisa, Privacidade",10.1016/j.hcc.2024.100211,Publicado,Survey
+Ataques Automáticos e Universais de Injeção de Prompt contra Grandes Modelos de Linguagem,"LLM, Prompt Injection, Vulnerabilidade",10.48550/arXiv.2403.04957,Publicado,Empírico
+Conectando IA e segurança de software: Uma avaliação comparativa de vulnerabilidades em paradigmas de implantação de agentes LLM,"Agentes IA, LLM, LLM Security, Mult Agents, Segurança de Software",10.1016/j.ins.2026.123231,Não iniciada,Empírico
+CodeEnhancer: Aprimoramento de código Python gerado por LLM por meio da integração de SAST e ajuste fino (fine-tuning),"LLM, LLM Security, Segurança de Software, Vulnerabilidade",10.1016/j.knosys.2026.115925,Não iniciada,Empírico
+Copy Fail: 732 bytes para Root em todas as principais distribuições Linux,"Kernel, Linux, Vulnerabilidade",CVE-2026-31431,Publicado,Vulnerabilidade
+LLM para Segurança de SoC: Uma Mudança de Paradigma,"LLM, LLM Security, Pesquisa, SOC",10.1109/TCAD.2024.10596266,Publicado,Empírico
+Defesa Contra Ataques Indiretos de Injeção de Prompt Usando Spotlighting,"LLM, LLM Security, Prompt Injection",10.48550/arXiv.2403.14720,Publicado,Empírico
+Defesa Contra Injeção de Prompt Usando Poucos Tokens Defensivos,"LLM, LLM Security, Prompt Injection",,Publicado,Empírico
+Defendendo Contra Injeção de Prompt com DataFilter,"LLM, LLM Security, Prompt Injection",10.48550/arXiv.2510.19207,Publicado,Empírico
+Como LLMs podem democratizar Cyber Threat Intelligence para pequenas empresas,"CTI, LLM, LLM Security, Pesquisa, Segurança de Software",10.1016/j.future.2026.108514,Publicado,Empírico
+Fortalecendo a Segurança de Senhas com Honeywords e LLMs,"Criptografia, LLM, LLM Security, Pesquisa, Privacidade, Segurança de Software",10.1016/j.jisa.2025.104129,Publicado,Empírico
+PHP2Shell por dentro: quando o tratamento de erro do PHP abre caminho para execução remota de código,"CTI, Pesquisa, SOC, Segurança de Software, Vulnerabilidade",,Em andamento,Vulnerabilidade
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,
+,,,Não iniciada,

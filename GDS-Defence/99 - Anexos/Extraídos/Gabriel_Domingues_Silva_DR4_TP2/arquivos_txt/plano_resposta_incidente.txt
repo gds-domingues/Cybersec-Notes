@@ -1,0 +1,229 @@
+TP2 — CASO DFIR-001
+Arquivo: plano_resposta_incidente.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+plano_resposta_incidente.txt
+
+1. Identificação do incidente
+
+O plano de resposta foi estruturado para um cenário envolvendo a identificação de arquivos excluídos de uma estação de trabalho institucional.
+
+O caso recebeu o identificador:
+
+DFIR-001
+
+O evento inicial consiste no relato de ausência de arquivos armazenados em diretórios de trabalho.
+
+A investigação busca determinar a extensão da perda de dados, identificar artefatos remanescentes e avaliar a possibilidade de recuperação.
+
+2. Descrição do cenário
+
+Uma estação de trabalho institucional apresentou ausência de arquivos anteriormente armazenados em diretórios utilizados para atividades administrativas.
+
+O responsável pelo equipamento comunicou a ocorrência à equipe de segurança da informação.
+
+A equipe iniciou o processo de triagem para determinar se a remoção decorreu de falha operacional, erro humano ou atividade não autorizada.
+
+Para a análise forense, foram selecionadas as imagens disponibilizadas pelo repositório forensics-samples.
+
+As imagens utilizadas correspondem aos sistemas:
+
+-   FAT32;
+
+-   NTFS;
+
+-   ext4.
+
+Essas imagens permitem examinar diferentes mecanismos de exclusão e persistência de metadados.
+
+O cenário não pressupõe que as três imagens representem necessariamente dispositivos pertencentes a uma mesma estação real.
+
+Elas constituem fontes independentes de evidências para comparação dos mecanismos de armazenamento e recuperação.
+
+3. Classificação inicial
+
+A classificação inicial considera a possibilidade de comprometimento da integridade e disponibilidade dos arquivos.
+
+A confidencialidade também deverá ser avaliada caso existam indícios de acesso ou divulgação não autorizada.
+
+  Critério             Classificação
+  -------------------- ----------------------------------------------
+  Identificador        DFIR-001
+  Categoria            Possível exclusão não autorizada de arquivos
+  Ativo afetado        Estação de trabalho institucional
+  Impacto principal    Integridade e disponibilidade
+  Confidencialidade    A determinar
+  Prioridade inicial   Média, sujeita à reavaliação
+  Estado               Em investigação
+
+  : Classificação inicial do incidente
+
+A classificação deve ser reavaliada conforme novas informações sejam identificadas.
+
+4. Objetivos da investigação
+
+O plano estabelece os seguintes objetivos:
+
+1.  Preservar as evidências digitais.
+
+2.  Identificar os arquivos excluídos.
+
+3.  Examinar os metadados remanescentes.
+
+4.  Avaliar a possibilidade de recuperação dos arquivos.
+
+5.  Determinar se existem indicadores de atividade suspeita.
+
+6.  Documentar os procedimentos.
+
+7.  Avaliar impactos operacionais.
+
+8.  Identificar eventuais obrigações relacionadas à LGPD.
+
+5. Identificação das evidências
+
+A base de evidências corresponde ao repositório:
+
+    https://github.com/eribertomota/forensics-samples
+
+As imagens selecionadas são:
+
+    fs.vfat
+    fs.ntfs
+    fs.ext4
+
+A identificação da revisão do repositório deve ser realizada por:
+
+    cd ~/tp2-forense/forensics-samples
+
+    git rev-parse HEAD
+
+O identificador do commit deve ser registrado para permitir a reprodução da análise.
+
+6. Preservação das evidências
+
+Antes da análise, os hashes das imagens devem ser calculados.
+
+    sha256sum fs.vfat
+    sha256sum fs.ntfs
+    sha256sum fs.ext4
+
+Os valores devem ser preservados em registro específico.
+
+    sha256sum \
+        fs.vfat \
+        fs.ntfs \
+        fs.ext4 \
+        > ../casos/DFIR-001/hashes/origem.sha256
+
+A análise deve ocorrer sobre cópias de trabalho, mantendo-se os arquivos de referência preservados.
+
+7. Identificação de partições
+
+A primeira etapa da análise técnica consiste em identificar as partições.
+
+    mmls fs.vfat
+
+    mmls fs.ntfs
+
+    mmls fs.ext4
+
+A documentação do repositório indica o início das partições individuais no setor 2048.
+
+Esse deslocamento deve ser confirmado em cada imagem antes da análise.
+
+8. Identificação de arquivos excluídos
+
+A investigação utiliza o comando fls para identificar entradas excluídas.
+
+    fls -r -d -p -o 2048 fs.vfat
+
+    fls -r -d -p -o 2048 fs.ntfs
+
+    fls -r -d -p -o 2048 fs.ext4
+
+Os resultados devem ser comparados com os diretórios documentados no repositório.
+
+Entre os diretórios removidos durante a preparação das imagens, destacam-se:
+
+    audio2/
+    movie2/
+    pic2/
+    text2/
+
+A existência de uma entrada excluída não comprova a intenção do usuário nem a ocorrência de atividade maliciosa.
+
+A atribuição de autoria depende de evidências adicionais.
+
+9. Análise dos metadados
+
+Após a identificação dos registros relevantes, a análise utiliza o comando istat.
+
+    istat -o 2048 fs.ntfs <ID_MFT>
+
+    istat -o 2048 fs.ext4 <INODE>
+
+O procedimento permite examinar os metadados associados aos arquivos.
+
+Entre os elementos de interesse, destacam-se:
+
+-   Identificadores;
+
+-   Timestamps;
+
+-   Estado de alocação;
+
+-   Tamanho;
+
+-   Localização de dados;
+
+-   Atributos;
+
+-   Referências a diretórios.
+
+10. Recuperação de arquivos
+
+A recuperação pode ser realizada utilizando o comando icat, quando os metadados necessários permanecem disponíveis.
+
+Exemplo de sintaxe:
+
+    icat -o 2048 fs.ntfs <ID_MFT> \
+      > arquivo_recuperado.bin
+
+Os arquivos recuperados devem ser armazenados em diretório separado das evidências originais.
+
+O hash do conteúdo recuperado deve ser calculado para permitir sua identificação posterior.
+
+11. Plano de ações
+
+  Etapa           Ação                                                  Responsável
+  --------------- ----------------------------------------------------- -----------------------
+  Identificação   Registrar o evento e os ativos envolvidos.            Equipe de segurança
+  Preservação     Calcular hashes e proteger evidências.                Analista forense
+  Triagem         Priorizar fontes de dados.                            Equipe DFIR
+  Análise         Examinar estruturas e metadados.                      Analista forense
+  Contenção       Restringir atividades que possam ampliar o impacto.   Equipe de resposta
+  Recuperação     Restaurar arquivos quando apropriado.                 Equipe de suporte
+  Documentação    Consolidar evidências e conclusões.                   Responsável pelo caso
+
+  : Plano de resposta ao incidente DFIR-001
+
+12. Critérios de encerramento
+
+O incidente poderá ser considerado tecnicamente encerrado quando:
+
+1.  As evidências relevantes estiverem preservadas.
+
+2.  Os procedimentos estiverem documentados.
+
+3.  A extensão do impacto tiver sido avaliada.
+
+4.  As medidas de contenção e correção tiverem sido concluídas.
+
+5.  A recuperação tiver sido validada.
+
+6.  As obrigações de comunicação tiverem sido avaliadas.
+
+7.  O relatório final tiver sido consolidado.
+
+A ausência de evidências suficientes para atribuição de autoria deve ser expressamente registrada no encerramento.

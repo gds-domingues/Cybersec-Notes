@@ -1,0 +1,11 @@
+ATIVIDADE 2 — TENTATIVA DE ENUMERAÇÃO DE CREDENCIAIS
+
+Imagem: /home/perito/evidencias/ws-log04-memoria.raw
+Comando registrado:
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.hashdump 2>&1 | tee /home/perito/relatorios/credenciais_dump.txt
+
+RESULTADO
+A ferramenta retornou: “vol: error: argument PLUGIN: invalid choice windows.hashdump”. Na versão 2.28.2, esse identificador não constava entre os plugins reconhecidos. A saída listou opções, incluindo windows.registry.* e windows.info, mas o comando não executou a extração solicitada.
+
+CONCLUSÃO
+A tentativa está documentada; não foram obtidos hashes de senha ou outras credenciais por esse comando. Não se afirma que credenciais tenham sido extraídas. O erro indica que o nome do plugin não foi aceito pela versão/CLI utilizada e não permite concluir sobre a presença ou ausência de credenciais na imagem.

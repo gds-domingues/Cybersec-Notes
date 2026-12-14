@@ -1,0 +1,1197 @@
+Aws traffic mirroring
+=====================
+
+Planejamento do ambiente experimental
+
+Para a reprodução dos mecanismos de espelhamento de tráfego, foi projetado um ambiente experimental baseado em containers Docker conectados a uma rede virtual isolada.
+
+O ambiente utiliza três componentes:
+
+1.  EC2 Source: representa a instância monitorada e realiza requisições HTTP;
+
+2.  Application Server: representa um servidor de aplicação responsável por responder às requisições;
+
+3.  Forensic Collector: representa o destino responsável pelo recebimento de pacotes encapsulados em VXLAN.
+
+  Componente           Endereço IP   Responsabilidade
+  -------------------- ------------- ----------------------------------
+  ec2-source           10.10.0.10    Origem da comunicação monitorada
+  application-server   10.10.0.20    Serviço HTTP TCP/8080
+  forensic-collector   10.10.0.30    Recepção VXLAN UDP/4789
+  Gateway Docker       10.10.0.1     Gateway lógico da rede
+
+  : Endereçamento do ambiente experimental.
+
+Ferramentas utilizadas
+
+  Ferramenta       Versão adotada          Finalidade
+  ---------------- ----------------------- ------------------------------------
+  Docker Engine    Estável disponível      Execução dos containers
+  Docker Compose   V2 atualizada           Orquestração do laboratório
+  Ubuntu           24.04 LTS               Sistema base do laboratório
+  Python           3.12.x                  Serviço HTTP e automação
+  Scapy            Versão estável          Encapsulamento de pacotes
+  tcpdump          Versão do repositório   Aquisição de tráfego
+  TShark           Versão do repositório   Análise de protocolos
+  AWS CLI          2.x                     Configuração da infraestrutura AWS
+  SHA-256          FIPS 180-4              Verificação de integridade
+
+  : Ferramentas previstas para o laboratório.
+
+A utilização de versões efetivamente instaladas deverá ser confirmada durante a execução mediante a extensão dos registros de inventário.
+
+Para garantir reprodutibilidade, as versões e os digests das imagens deverão ser fixados após a construção do ambiente.
+
+Arquitetura lógica
+
+Rede virtual cloud-forense – 10.10.0.0/24
+ec2-source
+10.10.0.10
+↕ HTTP/TCP 8080 ↕
+application-server
+10.10.0.20
+
+------------------------------------------------------------------------
+
+Espelhamento da comunicação em ec2-source
+↓
+Encapsulamento VXLAN – VNI 100
+↓ UDP 4789
+forensic-collector
+10.10.0.30
+↓
+captura_aws_mirroring.pcap
+↓
+Análise e verificação SHA-256
+
+Construção da imagem Docker
+
+O ambiente utiliza uma imagem personalizada contendo as ferramentas necessárias para geração, aquisição e análise de tráfego.
+
+Dockerfile
+
+    FROM ubuntu:24.04
+
+    ENV DEBIAN_FRONTEND=noninteractive
+    ENV TZ=UTC
+
+    RUN apt-get update && apt-get install -y \
+        python3 \
+        python3-venv \
+        python3-pip \
+        tcpdump \
+        tshark \
+        iproute2 \
+        iputils-ping \
+        curl \
+        ca-certificates \
+        coreutils \
+        && rm -rf /var/lib/apt/lists/*
+
+    RUN python3 -m venv /opt/venv
+
+    RUN /opt/venv/bin/pip install \
+        --no-cache-dir --upgrade pip scapy
+
+    ENV PATH="/opt/venv/bin:${PATH}"
+
+    WORKDIR /lab
+
+    CMD ["sleep", "infinity"]
+
+A imagem disponibiliza um ambiente Linux comum aos três componentes experimentais.
+
+A utilização de um ambiente virtual Python evita conflitos com o gerenciamento de pacotes da distribuição Linux.
+
+O pacote Scapy permite manipular estruturas de protocolos, incluindo cabeçalhos Ethernet, IP, UDP e VXLAN.
+
+Orquestração mediante Docker Compose
+
+compose.yaml
+
+    services:
+
+      ec2-source:
+        build: .
+        container_name: ec2-source
+        command: sleep infinity
+        cap_add:
+          - NET_RAW
+        volumes:
+          - ./scripts:/lab/scripts:ro
+          - ./evidencias:/evidencias
+        networks:
+          cloud-forense:
+            ipv4_address: 10.10.0.10
+
+      application-server:
+        build: .
+        container_name: application-server
+        command:
+          - python3
+          - -u
+          - /lab/scripts/http_server.py
+        volumes:
+          - ./scripts:/lab/scripts:ro
+        networks:
+          cloud-forense:
+            ipv4_address: 10.10.0.20
+
+      forensic-collector:
+        build: .
+        container_name: forensic-collector
+        command: sleep infinity
+        cap_add:
+          - NET_RAW
+        volumes:
+          - ./evidencias:/evidencias
+        networks:
+          cloud-forense:
+            ipv4_address: 10.10.0.30
+
+    networks:
+      cloud-forense:
+        name: cloud-forense
+        driver: bridge
+        internal: true
+        ipam:
+          config:
+            - subnet: 10.10.0.0/24
+              gateway: 10.10.0.1
+
+A rede foi definida como interna para restringir as comunicações experimentais ao segmento virtual configurado.
+
+Os containers utilizados para captura recebem a capacidade NET_RAW, necessária para operações com sockets de baixo nível.
+
+Não foi utilizada a opção privileged, evitando a concessão desnecessária de privilégios abrangentes.
+
+Implementação do servidor HTTP
+
+O servidor de aplicação será responsável pela produção de respostas determinísticas, permitindo a análise posterior do conteúdo transportado.
+
+http_server.py
+
+    from http.server import BaseHTTPRequestHandler
+    from http.server import HTTPServer
+
+    import json
+    from datetime import datetime, timezone
+
+
+    class ForensicHandler(BaseHTTPRequestHandler):
+
+        protocol_version = "HTTP/1.1"
+
+        def do_GET(self):
+
+            if self.path == "/health":
+                status = 200
+                payload = {"status": "healthy"}
+
+            elif self.path == "/api/status":
+                status = 200
+                payload = {
+                    "service": "forensic-lab",
+                    "status": "online"
+                }
+
+            elif self.path == "/api/restricted":
+                status = 403
+                payload = {
+                    "error": "access_denied"
+                }
+
+            else:
+                status = 404
+                payload = {
+                    "error": "not_found"
+                }
+
+            body = json.dumps(payload).encode()
+
+            self.send_response(status)
+
+            self.send_header(
+                "Content-Type", "application/json"
+            )
+
+            self.send_header(
+                "Content-Length", str(len(body))
+            )
+
+            self.send_header("Connection", "close")
+
+            self.end_headers()
+            self.wfile.write(body)
+
+            event = {
+                "timestamp": datetime.now(
+                    timezone.utc
+                ).isoformat(),
+                "src_ip": self.client_address[0],
+                "method": "GET",
+                "path": self.path,
+                "status": status
+            }
+
+            print(json.dumps(event), flush=True)
+
+
+    server = HTTPServer(
+        ("0.0.0.0", 8080),
+        ForensicHandler
+    )
+
+    server.serve_forever()
+
+O servidor disponibiliza três endpoints principais:
+
+  Endpoint           HTTP Status  Finalidade
+  ----------------- ------------- ----------------------------------------
+  /health                200      Verificação de disponibilidade
+  /api/status            200      Consulta de estado do serviço
+  /api/restricted        403      Representação de acesso não autorizado
+  /unknown               404      Requisição a recurso inexistente
+
+  : Endpoints experimentais do servidor HTTP.
+
+O registro HTTP 403 representa uma rejeição na camada de aplicação, não devendo ser confundido com um registro REJECT de um controle de segurança da camada de rede.
+
+Implementação do espelhamento VXLAN
+
+Para reproduzir o funcionamento conceitual do Traffic Mirroring, foi elaborado um programa Python destinado à captura das comunicações HTTP e ao envio de cópias encapsuladas para o coletor forense.
+
+mirror.py
+
+    from scapy.all import (
+        sniff,
+        send,
+        Ether,
+        IP,
+        UDP,
+        VXLAN
+    )
+
+    SOURCE = "10.10.0.10"
+    COLLECTOR = "10.10.0.30"
+    APPLICATION = "10.10.0.20"
+
+    VNI = 100
+
+    counter = 0
+
+
+    def mirror_packet(packet):
+
+        global counter
+
+        if not packet.haslayer(Ether):
+            return
+
+        if not packet.haslayer(IP):
+            return
+
+        inner_frame = Ether(bytes(packet[Ether]))
+
+        mirrored_packet = (
+            IP(
+                src=SOURCE,
+                dst=COLLECTOR
+            )
+            / UDP(
+                sport=55000,
+                dport=4789
+            )
+            / VXLAN(
+                flags=0x08,
+                vni=VNI
+            )
+            / inner_frame
+        )
+
+        send(
+            mirrored_packet,
+            verbose=False
+        )
+
+        counter += 1
+
+        print(
+            f"mirrored={counter} "
+            f"vni={VNI} "
+            f"collector={COLLECTOR}",
+            flush=True
+        )
+
+
+    capture_filter = (
+        "tcp port 8080 "
+        "and host 10.10.0.10 "
+        "and host 10.10.0.20"
+    )
+
+    print("Traffic mirroring laboratory started", flush=True)
+
+    sniff(
+        iface="eth0",
+        filter=capture_filter,
+        prn=mirror_packet,
+        store=False
+    )
+
+O funcionamento do programa pode ser dividido em seis etapas principais.
+
+1.  Monitoramento da interface eth0 do container de origem;
+
+2.  Seleção de pacotes TCP associados à porta 8080;
+
+3.  Preservação do quadro Ethernet observado;
+
+4.  Construção de cabeçalhos externos IP e UDP;
+
+5.  Adição do cabeçalho VXLAN com VNI 100;
+
+6.  Encaminhamento da cópia ao coletor forense.
+
+O filtro restringe a captura às comunicações entre os componentes autorizados do laboratório.
+
+Como o tráfego de espelhamento utiliza UDP 4789, ele não corresponde ao filtro TCP 8080, evitando a recaptura recursiva dos próprios pacotes encapsulados.
+
+A implementação constitui uma reprodução experimental do transporte VXLAN e não uma implementação completa do serviço gerenciado da AWS.
+
+Entre as diferenças encontram-se o ponto de aquisição, o cálculo da porta UDP de origem, o tratamento de carga, a aplicação de filtros e os mecanismos de atribuição disponibilizados pela infraestrutura real.
+
+Inicialização do ambiente
+
+A estrutura de diretórios prevista para o laboratório é representada a seguir.
+
+    atividade1/
+    |-- Dockerfile
+    |-- compose.yaml
+    |-- scripts/
+    |   |-- http_server.py
+    |   |-- mirror.py
+    |   |-- gerar_trafego.sh
+    |   |-- extrair_vxlan.py
+    |   `-- gerar_flowlogs.py
+    `-- evidencias/
+
+A inicialização poderá ser realizada mediante:
+
+    mkdir -p scripts evidencias
+
+    docker compose build --pull
+
+    docker compose up -d
+
+    docker compose ps
+
+    docker network inspect cloud-forense
+
+Para registrar o inventário das ferramentas utilizadas, propõe-se a execução dos seguintes comandos:
+
+    docker version
+
+    docker compose version
+
+    docker exec ec2-source python3 --version
+
+    docker exec ec2-source tcpdump --version
+
+    docker exec forensic-collector tshark --version
+
+    docker exec ec2-source pip show scapy
+
+O inventário permite associar cada aquisição à versão efetivamente utilizada da ferramenta correspondente.
+
+Aquisição dos pacotes espelhados
+
+O coletor forense deverá iniciar a captura antes do início da geração do tráfego experimental.
+
+    docker exec -it forensic-collector \
+      tcpdump -i eth0 -nn -s 0 -U \
+      'udp dst port 4789' \
+      -w /evidencias/captura_aws_mirroring.pcap
+
+Os parâmetros apresentam as seguintes finalidades:
+
+  Parâmetro           Finalidade
+  ------------------- --------------------------------------------------------------------------------------
+  -i eth0             Seleciona a interface monitorada
+  -nn                 Desabilita resolução de nomes e portas
+  -s 0                Solicita comprimento máximo de captura
+  -U                  Realiza gravação dos pacotes sem esperar o preenchimento completo do buffer de saída
+  udp dst port 4789   Seleciona o tráfego VXLAN
+  -w                  Define o arquivo de saída
+
+  : Parâmetros empregados na captura de tráfego.
+
+Em um segundo terminal, deverá ser iniciada a reprodução do mecanismo de espelhamento:
+
+    docker exec -it ec2-source \
+      python3 /lab/scripts/mirror.py
+
+Em um terceiro terminal, poderá ser realizada a geração controlada das comunicações.
+
+Geração de tráfego experimental
+
+Para possibilitar a análise de diferentes condições de resposta HTTP, foi planejado um conjunto de requisições controladas.
+
+gerar_trafego.sh
+
+    #!/bin/sh
+
+    set -eu
+
+    BASE_URL="http://10.10.0.20:8080"
+
+    for endpoint in \
+        /health \
+        /api/status \
+        /api/status \
+        /api/restricted \
+        /unknown \
+        /health
+    do
+
+        printf "\nRequest: %s\n" "$endpoint"
+
+        curl \
+          --silent \
+          --show-error \
+          --max-time 5 \
+          --http1.1 \
+          --header "Connection: close" \
+          --write-out "\nHTTP status: %{http_code}\n" \
+          "${BASE_URL}${endpoint}"
+
+        sleep 1
+
+    done
+
+A execução será realizada no container de origem:
+
+    docker exec ec2-source \
+      sh /lab/scripts/gerar_trafego.sh
+
+O programa realiza seis requisições HTTP independentes.
+
+Foram incluídos acessos bem-sucedidos, uma tentativa de acesso a um endpoint restrito e uma consulta a um recurso inexistente.
+
+Saída esperada da execução
+
+    Request: /health
+    {"status": "healthy"}
+    HTTP status: 200
+
+    Request: /api/status
+    {"service": "forensic-lab", "status": "online"}
+    HTTP status: 200
+
+    Request: /api/status
+    {"service": "forensic-lab", "status": "online"}
+    HTTP status: 200
+
+    Request: /api/restricted
+    {"error": "access_denied"}
+    HTTP status: 403
+
+    Request: /unknown
+    {"error": "not_found"}
+    HTTP status: 404
+
+    Request: /health
+    {"status": "healthy"}
+    HTTP status: 200
+
+Os resultados sintéticos representam o comportamento determinístico estabelecido pelo servidor experimental.
+
+Após a geração das comunicações, o programa de espelhamento e o tcpdump deverão ser interrompidos de maneira controlada para permitir a conclusão da gravação das evidências.
+
+Captura de referência
+
+Para validar o processo de espelhamento, também deverá ser realizada uma captura de referência diretamente na interface do container monitorado.
+
+    docker exec -it ec2-source \
+      tcpdump -i eth0 -nn -s 0 -U \
+      'tcp port 8080 and host 10.10.0.20' \
+      -w /evidencias/captura_referencia.pcap
+
+Esse processo deverá ocorrer simultaneamente à captura realizada no coletor.
+
+A comparação entre a captura de referência e os pacotes desencapsulados permite identificar possíveis perdas, duplicações ou divergências.
+
+A ordem dos pacotes pode variar em decorrência do processamento paralelo e dos mecanismos de buffering.
+
+Desencapsulamento dos pacotes
+
+Após a aquisição, o conteúdo VXLAN deverá ser interpretado para recuperação dos quadros Ethernet internos.
+
+extrair_vxlan.py
+
+    from scapy.all import (
+        PcapReader,
+        PcapWriter,
+        Ether,
+        UDP,
+        VXLAN
+    )
+
+    INPUT = "/evidencias/captura_aws_mirroring.pcap"
+
+    OUTPUT = "/evidencias/captura_aws_interna.pcap"
+
+    valid_packets = 0
+    discarded_packets = 0
+
+    writer = PcapWriter(
+        OUTPUT,
+        linktype=1,
+        sync=True
+    )
+
+    with PcapReader(INPUT) as reader:
+
+        for packet in reader:
+
+            if not packet.haslayer(UDP):
+                discarded_packets += 1
+                continue
+
+            if packet[UDP].dport != 4789:
+                discarded_packets += 1
+                continue
+
+            if packet.haslayer(VXLAN):
+                vxlan = packet[VXLAN]
+            else:
+                vxlan = VXLAN(
+                    bytes(packet[UDP].payload)
+                )
+
+            if vxlan.vni != 100:
+                discarded_packets += 1
+                continue
+
+            inner = Ether(
+                bytes(vxlan.payload)
+            )
+
+            inner.time = packet.time
+
+            writer.write(inner)
+
+            valid_packets += 1
+
+    writer.close()
+
+    print(f"Extracted packets: {valid_packets}")
+    print(f"Discarded packets: {discarded_packets}")
+
+O procedimento realiza a leitura sequencial da captura original, identifica os pacotes VXLAN e preserva seus quadros internos em um novo arquivo PCAP.
+
+O timestamp atribuído ao quadro extraído corresponde ao momento de aquisição do pacote encapsulado pelo coletor, não necessariamente ao instante exato de transmissão do quadro original.
+
+O arquivo original deverá permanecer preservado, enquanto o arquivo desencapsulado será classificado como evidência derivada.
+
+Geração de registros de fluxo representativos
+
+Como o ambiente Docker não disponibiliza nativamente o serviço gerenciado VPC Flow Logs, foi planejado um programa para gerar registros representativos a partir dos pacotes desencapsulados.
+
+gerar_flowlogs.py
+
+    from collections import defaultdict
+
+    from scapy.all import (
+        PcapReader,
+        IP,
+        TCP,
+        UDP
+    )
+
+    INPUT = "/evidencias/captura_aws_interna.pcap"
+
+    OUTPUT = "/evidencias/vpc_flow_logs_simulados.log"
+
+    flows = defaultdict(
+        lambda: {
+            "packets": 0,
+            "bytes": 0,
+            "start": None,
+            "end": None
+        }
+    )
+
+    with PcapReader(INPUT) as reader:
+
+        for packet in reader:
+
+            if not packet.haslayer(IP):
+                continue
+
+            ip = packet[IP]
+
+            if packet.haslayer(TCP):
+                src_port = packet[TCP].sport
+                dst_port = packet[TCP].dport
+
+            elif packet.haslayer(UDP):
+                src_port = packet[UDP].sport
+                dst_port = packet[UDP].dport
+
+            else:
+                src_port = 0
+                dst_port = 0
+
+            timestamp = int(float(packet.time))
+
+            interval = timestamp // 60
+
+            key = (
+                interval,
+                ip.src,
+                ip.dst,
+                src_port,
+                dst_port,
+                ip.proto
+            )
+
+            flow = flows[key]
+
+            flow["packets"] += 1
+            flow["bytes"] += len(bytes(ip))
+
+            if flow["start"] is None:
+                flow["start"] = timestamp
+
+            flow["start"] = min(
+                flow["start"],
+                timestamp
+            )
+
+            flow["end"] = timestamp if (
+                flow["end"] is None
+            ) else max(
+                flow["end"],
+                timestamp
+            )
+
+
+    with open(OUTPUT, "w") as output:
+
+        for key, flow in sorted(flows.items()):
+
+            _, src, dst, sport, dport, proto = key
+
+            fields = [
+                2,
+                "000000000000",
+                "eni-00000000000000001",
+                src,
+                dst,
+                sport,
+                dport,
+                proto,
+                flow["packets"],
+                flow["bytes"],
+                flow["start"],
+                flow["end"],
+                "ACCEPT",
+                "OK"
+            ]
+
+            output.write(
+                " ".join(map(str, fields)) + "\n"
+            )
+
+    print(f"Generated flow records: {len(flows)}")
+
+O programa agrupa os pacotes de acordo com:
+
+-   Intervalo temporal de 60 segundos;
+
+-   Endereço IP de origem;
+
+-   Endereço IP de destino;
+
+-   Porta de origem;
+
+-   Porta de destino;
+
+-   Protocolo de transporte.
+
+Também são calculados os totais de pacotes, bytes e os limites temporais dos registros.
+
+A classificação ACCEPT representa uma convenção do laboratório para as comunicações observadas.
+
+O programa não consegue determinar, exclusivamente por meio da captura, a decisão administrativa de um Security Group ou Network ACL real.
+
+Consequentemente, registros REJECT não deverão ser inferidos automaticamente a partir da ausência de respostas ou da existência de códigos HTTP de erro.
+
+Metodologia de configuração em uma AWS EC2 real
+
+A implementação equivalente em uma infraestrutura AWS autorizada necessita da configuração de recursos específicos do provedor.
+
+Os comandos subsequentes representam a metodologia de configuração, utilizando identificadores previamente definidos por meio de variáveis de ambiente.
+
+Etapa 1 – Identificação das interfaces
+
+    aws ec2 describe-network-interfaces \
+      --filters "Name=vpc-id,Values=$VPC_ID" \
+      --query 'NetworkInterfaces[].{
+        ENI:NetworkInterfaceId,
+        IP:PrivateIpAddress,
+        Instance:Attachment.InstanceId
+      }' \
+      --output table
+
+A identificação das interfaces é necessária para determinar a origem e o destino do espelhamento.
+
+A instância utilizada como origem deverá possuir suporte ao recurso Traffic Mirroring.
+
+Etapa 2 – Criação do destino
+
+    TARGET_ID=$(aws ec2 create-traffic-mirror-target \
+      --network-interface-id "$ENI_COLLECTOR" \
+      --description "Coletor forense TP3" \
+      --query \
+      'TrafficMirrorTarget.TrafficMirrorTargetId' \
+      --output text)
+
+A interface do coletor deverá possuir regras de segurança que permitam o recebimento autorizado de comunicações UDP destinadas à porta 4789.
+
+Também deverá existir conectividade válida por meio das tabelas de roteamento associadas.
+
+Etapa 3 – Criação do filtro
+
+    FILTER_ID=$(aws ec2 create-traffic-mirror-filter \
+      --description "Filtro HTTP forense TP3" \
+      --query \
+      'TrafficMirrorFilter.TrafficMirrorFilterId' \
+      --output text)
+
+O filtro será utilizado para limitar o escopo da aquisição às comunicações relevantes.
+
+Etapa 4 – Configuração do tráfego de saída
+
+    aws ec2 create-traffic-mirror-filter-rule \
+      --traffic-mirror-filter-id "$FILTER_ID" \
+      --traffic-direction egress \
+      --rule-number 100 \
+      --rule-action accept \
+      --protocol 6 \
+      --source-cidr-block 10.10.0.10/32 \
+      --destination-cidr-block 10.10.0.20/32 \
+      --destination-port-range \
+        FromPort=8080,ToPort=8080
+
+A regra seleciona as requisições TCP enviadas pela instância monitorada ao servidor de aplicação.
+
+Etapa 5 – Configuração do tráfego de entrada
+
+    aws ec2 create-traffic-mirror-filter-rule \
+      --traffic-mirror-filter-id "$FILTER_ID" \
+      --traffic-direction ingress \
+      --rule-number 100 \
+      --rule-action accept \
+      --protocol 6 \
+      --source-cidr-block 10.10.0.20/32 \
+      --destination-cidr-block 10.10.0.10/32 \
+      --source-port-range \
+        FromPort=8080,ToPort=8080
+
+A regra complementar seleciona as respostas encaminhadas pelo servidor de aplicação ao cliente monitorado.
+
+Etapa 6 – Criação da sessão
+
+    SESSION_ID=$(aws ec2 create-traffic-mirror-session \
+      --network-interface-id "$ENI_SOURCE" \
+      --traffic-mirror-target-id "$TARGET_ID" \
+      --traffic-mirror-filter-id "$FILTER_ID" \
+      --session-number 1 \
+      --virtual-network-id 100 \
+      --description "Sessao forense TP3" \
+      --query \
+      'TrafficMirrorSession.TrafficMirrorSessionId' \
+      --output text)
+
+A sessão estabelece a associação entre a interface monitorada, o destino e as regras de seleção.
+
+A ausência do parâmetro de comprimento dos pacotes solicita o espelhamento integral dos pacotes selecionados, sujeito às limitações técnicas do serviço e da MTU.
+
+Etapa 7 – Verificação administrativa
+
+    aws ec2 describe-traffic-mirror-sessions \
+      --traffic-mirror-session-ids "$SESSION_ID" \
+      --output json
+
+Representação sintética da configuração
+
+    {
+      "NetworkInterfaceId": "eni-00000000000000001",
+      "TrafficMirrorTargetId": "tmt-00000000000000001",
+      "TrafficMirrorFilterId": "tmf-00000000000000001",
+      "TrafficMirrorSessionId": "tms-00000000000000001",
+      "SessionNumber": 1,
+      "VirtualNetworkId": 100,
+      "Description": "Sessao forense TP3"
+    }
+
+Os identificadores apresentados são representativos e não correspondem a recursos efetivamente provisionados.
+
+Etapa 8 – Captura na instância coletora
+
+    ip -br address
+
+    sudo tcpdump -i ens5 -nn -s 0 -U \
+      'udp dst port 4789' \
+      -w captura_aws_mirroring.pcap
+
+O nome ens5 representa uma interface hipotética da instância coletora e deverá ser substituído pelo nome efetivamente identificado no sistema operacional.
+
+Etapa 9 – Encerramento da sessão
+
+Após a conclusão da aquisição, a sessão experimental poderá ser removida mediante:
+
+    aws ec2 delete-traffic-mirror-session \
+      --traffic-mirror-session-id "$SESSION_ID"
+
+Os recursos auxiliares deverão ser removidos somente quando não forem utilizados por outras sessões e após a preservação de seus metadados administrativos.
+
+A remoção evita a manutenção desnecessária de recursos de monitoramento e a geração de custos adicionais.
+
+Análise dos pacotes mediante TShark
+
+A inspeção inicial deverá identificar os protocolos presentes na captura.
+
+    tshark -r captura_aws_mirroring.pcap \
+      -d udp.port==4789,vxlan \
+      -q -z io,phs
+
+O parâmetro -d estabelece a interpretação explícita da porta UDP 4789 como VXLAN.
+
+A inspeção dos identificadores de rede virtual pode ser realizada mediante:
+
+    tshark -r captura_aws_mirroring.pcap \
+      -d udp.port==4789,vxlan \
+      -Y "vxlan" \
+      -T fields \
+      -e frame.number \
+      -e ip.src \
+      -e ip.dst \
+      -e vxlan.vni
+
+Para simplificar a identificação das comunicações originais, a análise também deverá utilizar o arquivo PCAP desencapsulado.
+
+    tshark -r captura_aws_interna.pcap \
+      -q -z conv,tcp
+
+O comando permite identificar os endpoints envolvidos nas conversações TCP, assim como os volumes de pacotes e bytes registrados.
+
+Extração das requisições HTTP
+
+    tshark -r captura_aws_interna.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.request" \
+      -T fields \
+      -e frame.number \
+      -e frame.time_epoch \
+      -e tcp.stream \
+      -e ip.src \
+      -e ip.dst \
+      -e http.request.method \
+      -e http.request.uri
+
+Extração dos códigos de resposta
+
+    tshark -r captura_aws_interna.pcap \
+      -d tcp.port==8080,http \
+      -Y "http.response" \
+      -T fields \
+      -e frame.number \
+      -e tcp.stream \
+      -e http.response.code
+
+A utilização do campo tcp.stream permite correlacionar as requisições com suas respectivas respostas dentro da captura analisada.
+
+Resultados experimentais representativos
+
+Para a elaboração da análise, foi estabelecida uma captura sintética de referência contendo seis sessões HTTP.
+
+Os valores a seguir representam um conjunto ilustrativo coerente com o cenário planejado, devendo ser substituídos pelos valores efetivamente calculados a partir dos arquivos PCAP quando estes forem produzidos.
+
+  Indicador                                    Resultado sintético
+  ------------------------------------------ ---------------------
+  Pacotes da captura de referência                              78
+  Pacotes VXLAN recebidos                                       78
+  Pacotes internos extraídos                                    78
+  Pacotes descartados no desencapsulamento                       0
+  Sessões TCP                                                    6
+  Requisições HTTP                                               6
+  Respostas HTTP                                                 6
+  Respostas HTTP 200                                             4
+  Respostas HTTP 403                                             1
+  Respostas HTTP 404                                             1
+  Identificador VXLAN                                          100
+
+  : Resultados sintéticos da aquisição experimental.
+
+A taxa ilustrativa de aquisição pode ser calculada mediante:
+
+T_aquisicao = (N_espelhados) / (N_referencia) × 100
+
+Substituindo os valores do cenário sintético:
+
+T_aquisicao = (78) / (78) × 100
+
+T_aquisicao = 100%
+
+A taxa de perda aparente pode ser representada por:
+
+T_perda = (N_referencia-N_espelhados) / (N_referencia) × 100
+
+T_perda = (78-78) / (78) × 100
+
+T_perda = 0%
+
+A igualdade entre as quantidades de pacotes não comprova, isoladamente, a integridade do espelhamento.
+
+Uma validação mais rigorosa deverá comparar o conteúdo dos quadros internos, identificando possíveis duplicações, perdas compensadas ou alterações.
+
+Análise da distribuição das respostas HTTP
+
+A distribuição sintética das respostas HTTP foi estabelecida conforme o comportamento esperado do servidor experimental.
+
+   Código  Classificação               Quantidade   Percentual
+  -------- ------------------------- ------------ ------------
+    200    Requisição bem-sucedida              4       66,67%
+    403    Acesso proibido                      1       16,67%
+    404    Recurso inexistente                  1       16,67%
+   Total                                        6         100%
+
+  : Distribuição das respostas HTTP no cenário experimental.
+
+A proporção de requisições malsucedidas corresponde a:
+
+T_erro = (N_403+N_404) / (N_requisicoes) × 100
+
+T_erro = (1+1) / (6) × 100
+
+T_erro ≈ 33,33%
+
+Embora esse percentual represente uma quantidade relevante de requisições malsucedidas, o pequeno tamanho da amostra e a geração deliberada dos eventos impedem sua utilização como indicador estatístico de comprometimento.
+
+Estimativa do overhead do encapsulamento
+
+Considerando uma comunicação encapsulada com Ethernet externo, IPv4 sem opções, UDP e VXLAN, o overhead nominal pode ser estimado mediante a soma dos respectivos cabeçalhos.
+
+  Cabeçalho             Tamanho
+  ------------------ ----------
+  Ethernet externo     14 bytes
+  IPv4 externo         20 bytes
+  UDP                   8 bytes
+  VXLAN                 8 bytes
+  Total nominal        50 bytes
+
+  : Overhead nominal na representação Ethernet capturada.
+
+O valor desconsidera tags VLAN, FCS, opções IP e outras estruturas adicionais.
+
+Para os 78 quadros do cenário ilustrativo:
+
+O_(total) = 78 × 50
+
+O_total = 3900 bytes
+
+A representação capturada em PCAP não corresponde necessariamente ao volume integral transmitido no meio físico.
+
+A AWS documenta parâmetros próprios de sobrecarga e MTU, incluindo uma diferença de 54 bytes para determinados cenários IPv4, que deverá ser considerada em uma implantação real.
+
+Identificação de eventos de interesse forense
+
+Entre as comunicações previstas no cenário experimental, destaca-se a requisição destinada ao endpoint:
+
+    GET /api/restricted HTTP/1.1
+    Host: 10.10.0.20:8080
+    Connection: close
+
+A resposta esperada corresponde a:
+
+    HTTP/1.1 403 Forbidden
+    Content-Type: application/json
+    Content-Length: 26
+    Connection: close
+
+    {"error": "access_denied"}
+
+O evento representa uma tentativa de acesso a uma funcionalidade restrita da aplicação.
+
+A identificação do código HTTP 403 permite verificar que o servidor respondeu à requisição, mas recusou a disponibilização do recurso solicitado.
+
+O registro pode ser correlacionado com:
+
+-   Endereço IP de origem;
+
+-   Endereço IP de destino;
+
+-   Porta da aplicação;
+
+-   Identificador do fluxo TCP;
+
+-   Horário da requisição;
+
+-   Código de resposta HTTP;
+
+-   Logs internos do servidor;
+
+-   Metadados da instância monitorada.
+
+Em uma investigação real, essas informações poderiam auxiliar na identificação de tentativas de acesso indevido, exploração de aplicações ou reconhecimento de funcionalidades protegidas.
+
+Entretanto, a existência de uma única resposta HTTP 403 não comprova a ocorrência de atividade maliciosa.
+
+Reconstrução cronológica dos eventos
+
+A partir do roteiro de geração de tráfego, foi estabelecida a seguinte linha temporal representativa.
+
+  Horário UTC   Evento                          Resultado
+  ------------- ------------------------------- ------------
+  14:00:00      Inicialização do coletor        Ativo
+  14:00:05      Inicialização do espelhamento   Ativo
+  14:00:10      GET /health                     HTTP 200
+  14:00:11      GET /api/status                 HTTP 200
+  14:00:12      GET /api/status                 HTTP 200
+  14:00:13      GET /api/restricted             HTTP 403
+  14:00:14      GET /unknown                    HTTP 404
+  14:00:15      GET /health                     HTTP 200
+  14:00:20      Encerramento da captura         Finalizado
+  14:00:25      Desencapsulamento VXLAN         Previsto
+  14:00:30      Verificação de integridade      Prevista
+
+  : Linha temporal sintética dos eventos experimentais.
+
+A utilização do horário UTC facilita a correlação entre artefatos produzidos em diferentes sistemas e regiões.
+
+Os timestamps individuais deverão ser obtidos diretamente dos arquivos e registros gerados na execução posterior.
+
+Preservação dos logs dos containers
+
+Os logs da aplicação deverão ser exportados antes da remoção do ambiente experimental.
+
+    docker logs --timestamps application-server \
+      > evidencias/application_server.log 2>&1
+
+    docker logs --timestamps ec2-source \
+      > evidencias/ec2_source.log 2>&1
+
+    docker inspect ec2-source \
+      > evidencias/ec2_source_metadata.json
+
+    docker network inspect cloud-forense \
+      > evidencias/network_metadata.json
+
+Os logs do programa de espelhamento iniciado mediante docker exec deverão ser registrados separadamente, pois não são necessariamente incorporados aos logs do processo principal do container.
+
+Validação da integridade das evidências
+
+A preservação das evidências deverá utilizar funções criptográficas de hash, permitindo detectar alterações posteriores nos arquivos adquiridos.
+
+Foi selecionado o algoritmo SHA-256.
+
+O procedimento pode ser executado mediante:
+
+    cd evidencias
+
+    find . -maxdepth 1 -type f \
+      ! -name SHA256SUMS \
+      -print0 \
+      | sort -z \
+      | xargs -0 -r sha256sum \
+      > SHA256SUMS
+
+A verificação posterior será realizada por:
+
+    sha256sum -c SHA256SUMS
+
+Resultado esperado da verificação
+
+    ./captura_aws_mirroring.pcap: OK
+    ./captura_aws_interna.pcap: OK
+    ./captura_referencia.pcap: OK
+    ./vpc_flow_logs_simulados.log: OK
+    ./application_server.log: OK
+    ./ec2_source_metadata.json: OK
+    ./network_metadata.json: OK
+
+Os valores concretos dos hashes deverão ser calculados somente após a produção dos respectivos arquivos.
+
+Não foram atribuídos valores SHA-256 fictícios a arquivos ainda não gerados.
+
+A correspondência dos hashes verifica a integridade dos arquivos em relação ao manifesto de referência, cuja própria integridade também deverá ser protegida.
+
+Cadeia de custódia
+
+A cadeia de custódia deverá documentar as operações realizadas sobre cada evidência digital.
+
+  ID     Artefato                      Classificação
+  ------ ----------------------------- --------------------------
+  EV01   captura_aws_mirroring.pcap    Aquisição original
+  EV02   captura_aws_interna.pcap      Evidência derivada
+  EV03   captura_referencia.pcap       Aquisição de referência
+  EV04   vpc_flow_logs_simulados.log   Registro derivado
+  EV05   application_server.log        Registro de aplicação
+  EV06   ec2_source_metadata.json      Metadados
+  EV07   network_metadata.json         Configuração de rede
+  EV08   SHA256SUMS                    Manifesto de integridade
+
+  : Inventário previsto das evidências digitais.
+
+A documentação individual deverá conter:
+
+-   Identificador da evidência;
+
+-   Descrição do artefato;
+
+-   Origem dos dados;
+
+-   Responsável pela aquisição;
+
+-   Data e horário em UTC;
+
+-   Ferramenta utilizada;
+
+-   Versão da ferramenta;
+
+-   Hash SHA-256;
+
+-   Local de armazenamento;
+
+-   Registro de transferências e manipulações.
+
+A aquisição original deverá permanecer preservada, preferencialmente em armazenamento com controles de acesso, proteção contra alterações e políticas de retenção adequadas.
+
+As operações de inspeção, filtragem e desencapsulamento deverão ocorrer sobre cópias de trabalho.
+
+Limitações técnicas identificadas
+
+A reprodução experimental apresenta limitações que devem ser consideradas na interpretação dos resultados.
+
+1.  O ambiente Docker não reproduz integralmente o hypervisor gerenciado pela AWS;
+
+2.  O espelhamento implementado mediante Scapy ocorre na interface observada pelo container;
+
+3.  Os registros de fluxo gerados localmente não constituem registros oficiais do VPC Flow Logs;
+
+4.  A captura não permite recuperar automaticamente o conteúdo de sessões criptografadas;
+
+5.  A disponibilidade da captura depende da carga computacional, do buffering e da capacidade do coletor;
+
+6.  O encapsulamento pode introduzir limitações relacionadas à MTU e à fragmentação;
+
+7.  O serviço AWS Traffic Mirroring possui categorias de tráfego não suportadas, incluindo determinadas comunicações ARP, DHCP e serviços de infraestrutura;
+
+8.  Pacotes rejeitados por determinados controles de entrada podem não alcançar o ponto de espelhamento;
+
+9.  A aquisição de tráfego não substitui a análise de memória, disco, identidades e registros administrativos;
+
+10. Os indicadores quantitativos apresentados são sintéticos e necessitam de validação experimental.

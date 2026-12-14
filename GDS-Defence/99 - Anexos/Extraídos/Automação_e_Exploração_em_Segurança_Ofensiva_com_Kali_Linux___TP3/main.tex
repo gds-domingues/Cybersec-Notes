@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Automação e Exploração em Segurança Ofensiva com Kali Linux \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E1-1}}\\[1\baselineskip]
+{\large \textbf{Tema: TP3} } \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Introdução}
+
+A automação de tarefas e o domínio de ferramentas de linha de comando são competências fundamentais para profissionais que atuam na área de Segurança da Informação, especialmente em contextos de \textit{Red Team} e segurança ofensiva. Em ambientes de teste de intrusão e análise de vulnerabilidades, é comum a necessidade de executar diversas tarefas repetitivas, como verificação de conectividade, coleta de informações sobre sistemas e controle de múltiplos processos em execução.
+
+Nesse contexto, o uso de \textbf{scripts em ambiente Linux}, particularmente utilizando a linguagem \textit{Bash}, torna-se uma estratégia eficiente para aumentar a produtividade, reduzir erros operacionais e padronizar procedimentos técnicos. A automação permite que atividades que normalmente exigiriam grande esforço manual sejam executadas de forma rápida, organizada e reproduzível.
+
+Este trabalho teve como objetivo explorar conceitos fundamentais relacionados à criação e ao gerenciamento de scripts no ambiente Linux, aplicados ao contexto de segurança ofensiva. Inicialmente, foi desenvolvido um script simples utilizando variáveis e operadores para automatizar uma tarefa repetitiva. Em seguida, foram incorporadas estruturas de controle, permitindo que o script tomasse decisões baseadas em diferentes condições de execução.
+
+Posteriormente, o script foi aprimorado para aceitar argumentos de entrada por meio da estrutura \texttt{getopts}, possibilitando maior flexibilidade e reutilização em diferentes cenários. Por fim, foram explorados conceitos de gerenciamento de processos no sistema operacional Linux, incluindo execução em segundo plano, controle de \textit{jobs} e envio de sinais para pausar ou encerrar processos.
+
+Ao longo das atividades, buscou-se demonstrar como técnicas simples de automação podem ser aplicadas para otimizar tarefas comuns em ambientes de testes de segurança, contribuindo para a eficiência operacional e para o desenvolvimento de boas práticas no uso de ferramentas de linha de comando.
+
+\section{Scripts básicos}
+
+A automação é um componente fundamental em atividades de segurança ofensiva, especialmente em fases de reconhecimento, enumeração e validação de hipóteses. Durante um teste de segurança ou exercício de Red Team, diversas tarefas precisam ser repetidas várias vezes, como consultas a serviços de rede, testes de conectividade ou coleta de informações de múltiplos alvos.
+
+Nesse contexto, a utilização de \textbf{scripts simples} permite automatizar tarefas repetitivas, reduzindo erros humanos, aumentando a eficiência operacional e padronizando procedimentos. Nesta atividade, foi desenvolvido um script utilizando \textbf{variáveis e operadores} com o objetivo de automatizar uma tarefa comum em cenários de segurança ofensiva.
+
+\subsection{Script desenvolvido}
+
+O script abaixo foi implementado utilizando \textbf{Bash}, linguagem amplamente utilizada em sistemas Linux e frequentemente empregada em ambientes de testes de segurança. O objetivo do script é realizar uma verificação de conectividade (\textit{ping}) em uma lista de hosts definida em uma variável.
+
+\begin{verbatim}
+#!/bin/bash
+
+# Lista de alvos
+targets=("192.168.0.1" "192.168.0.10" "192.168.0.20")
+
+# Contador de hosts ativos
+ativos=0
+
+for host in "${targets[@]}"
+do
+    echo "Testando conectividade com $host"
+
+    ping -c 1 $host > /dev/null 2>&1
+
+    if [ $? -eq 0 ]
+    then
+        echo "Host $host está ativo"
+        ((ativos=ativos+1))
+    else
+        echo "Host $host está inativo"
+    fi
+
+    echo "-----------------------------"
+done
+
+echo "Total de hosts ativos: $ativos"
+\end{verbatim}
+
+\subsection{Descrição dos comandos utilizados}
+
+O script utiliza diversos elementos fundamentais da linguagem Bash. A Tabela \ref{tab:comandos_script} apresenta os principais comandos e estruturas utilizados.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\
+\hline
+\textbf{\#\!/bin/bash} & Define que o script será executado utilizando o interpretador Bash. \\
+\hline
+\textbf{targets=(...)} & Cria uma variável do tipo vetor contendo os endereços IP que serão analisados. \\
+\hline
+\textbf{for host in ...} & Estrutura de repetição que percorre todos os elementos da lista de alvos. \\
+\hline
+\textbf{ping -c 1} & Envia um único pacote ICMP para verificar se o host está acessível. \\
+\hline
+\textbf{\$?} & Armazena o código de retorno do último comando executado. Valor 0 indica sucesso. \\
+\hline
+\textbf{if [ condição ]} & Estrutura condicional utilizada para avaliar o resultado do comando ping. \\
+\hline
+\textbf{((ativos=ativos+1))} & Operador aritmético utilizado para incrementar o contador de hosts ativos. \\
+\hline
+\textbf{echo} & Exibe mensagens no terminal para informar o progresso da execução. \\
+\hline
+\end{tabular}
+\caption{Comandos e estruturas utilizados no script}
+\label{tab:comandos_script}
+\end{table}
+
+\subsection{Uso de variáveis e operadores}
+
+O script utiliza variáveis e operadores para controlar a execução e armazenar resultados intermediários.
+
+\begin{itemize}
+
+\item \textbf{Variável de lista:} utilizada para armazenar os endereços IP dos alvos que serão analisados.
+
+\item \textbf{Variável contadora:} a variável \texttt{ativos} registra quantos hosts responderam ao teste de conectividade.
+
+\item \textbf{Operador aritmético:} o operador \texttt{((ativos=ativos+1))} incrementa o contador sempre que um host responde ao ping.
+
+\item \textbf{Operador de comparação:} o operador \texttt{-eq} é utilizado para verificar se o código de retorno do comando é igual a zero.
+
+\end{itemize}
+
+Esses elementos permitem que o script tome decisões automaticamente com base nos resultados obtidos durante a execução.
+
+\subsection{Automatização da tarefa repetitiva}
+
+A tarefa automatizada pelo script consiste na \textbf{verificação de conectividade de múltiplos hosts}. Em um cenário manual, o analista precisaria executar o comando \texttt{ping} individualmente para cada endereço IP, o que se torna ineficiente quando o número de alvos é elevado.
+
+A automação permite:
+
+\begin{itemize}
+
+\item Executar o teste em diversos hosts de forma sequencial;
+\item Padronizar a coleta de resultados;
+\item Reduzir o tempo necessário para a atividade de reconhecimento;
+\item Minimizar erros operacionais.
+
+\end{itemize}
+
+\subsection{Aplicação em segurança ofensiva}
+
+Scripts como o apresentado podem ser utilizados em diversas fases de um teste de segurança ofensiva, especialmente durante atividades de \textbf{Reconhecimento (Recon)} e \textbf{Enumeração}. Entre as aplicações possíveis, destacam-se:
+
+\begin{itemize}
+
+\item Identificação rápida de hosts ativos em uma rede;
+\item Preparação de listas de alvos para ferramentas como Nmap;
+\item Integração com pipelines automatizados de coleta de informações;
+\item Validação de acessibilidade antes da execução de testes mais avançados.
+
+\end{itemize}
+
+Dessa forma, mesmo scripts simples podem representar um ganho significativo de produtividade em ambientes de segurança ofensiva, permitindo que o analista concentre esforços em atividades analíticas mais complexas.
+
+\subsection{Itens de verificação}
+
+A avaliação do script desenvolvido pode ser resumida na Tabela \ref{tab:verificacao_script}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|p{8cm}|}
+\hline
+\textbf{Critério} & \textbf{Status} & \textbf{Observação} \\
+\hline
+Script executa sem erros & \textbf{Atendido} & O script foi executado em ambiente Linux sem apresentar falhas. \\
+\hline
+Uso correto de variáveis & \textbf{Atendido} & Variáveis foram utilizadas para armazenar alvos e contabilizar hosts ativos. \\
+\hline
+Uso de operadores & \textbf{Atendido} & Operadores aritméticos e de comparação foram aplicados corretamente. \\
+\hline
+Automação de tarefa repetitiva & \textbf{Atendido} & A verificação de múltiplos hosts foi automatizada por meio de estrutura de repetição. \\
+\hline
+\end{tabular}
+\caption{Itens de verificação do script}
+\label{tab:verificacao_script}
+\end{table}
+
+\section{Estruturas de controle}
+
+Em atividades de segurança ofensiva, scripts automatizados frequentemente precisam tomar decisões com base nas respostas obtidas de sistemas e serviços. Para isso, utilizam-se \textbf{estruturas de controle}, que permitem que o programa altere seu fluxo de execução de acordo com determinadas condições.
+
+Entre as estruturas mais utilizadas em scripts de automação estão as condicionais (\texttt{if}), estruturas de múltipla escolha (\texttt{case}) e estruturas de repetição (\texttt{for} e \texttt{while}). Nesta etapa, o script desenvolvido anteriormente foi expandido para incorporar essas estruturas, permitindo respostas diferentes dependendo do estado dos hosts analisados.
+
+\subsection{Script com estruturas de controle}
+
+O script abaixo realiza testes de conectividade em uma lista de hosts e classifica o resultado obtido, utilizando \textbf{loop}, \textbf{condicionais} e \textbf{estrutura case}.
+
+\begin{verbatim}
+#!/bin/bash
+
+# Lista de alvos
+targets=("192.168.0.1" "192.168.0.10" "192.168.0.20")
+
+# Contadores
+ativos=0
+inativos=0
+
+for host in "${targets[@]}"
+do
+    echo "Verificando host: $host"
+
+    ping -c 1 $host > /dev/null 2>&1
+    resultado=$?
+
+    case $resultado in
+        0)
+            echo "Host $host está ativo"
+            ((ativos=ativos+1))
+            ;;
+        1)
+            echo "Host $host não respondeu"
+            ((inativos=inativos+1))
+            ;;
+        *)
+            echo "Erro inesperado ao verificar $host"
+            ;;
+    esac
+
+    echo "-----------------------------"
+done
+
+echo "Resumo da verificação:"
+echo "Hosts ativos: $ativos"
+echo "Hosts inativos: $inativos"
+\end{verbatim}
+
+\subsection{Estruturas de controle utilizadas}
+
+O script utiliza diferentes estruturas para controlar o fluxo de execução. A Tabela \ref{tab:estruturas_controle} apresenta as estruturas aplicadas.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Estrutura} & \textbf{Descrição} \\
+\hline
+\textbf{for} & Estrutura de repetição utilizada para percorrer todos os hosts definidos na lista de alvos. \\
+\hline
+\textbf{case} & Estrutura condicional utilizada para tratar diferentes códigos de retorno do comando \texttt{ping}. \\
+\hline
+\textbf{variáveis de controle} & Variáveis como \texttt{resultado}, \texttt{ativos} e \texttt{inativos} armazenam estados intermediários do script. \\
+\hline
+\textbf{operadores aritméticos} & Utilizados para incrementar os contadores de hosts ativos e inativos. \\
+\hline
+\end{tabular}
+\caption{Estruturas de controle utilizadas no script}
+\label{tab:estruturas_controle}
+\end{table}
+
+\subsection{Testes realizados}
+
+Foram realizados testes para verificar como o script reage a diferentes condições de rede. Os cenários simulados incluem hosts ativos, hosts inativos e respostas inesperadas.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|p{7cm}|}
+\hline
+\textbf{Host} & \textbf{Resultado do teste} & \textbf{Resposta do script} \\
+\hline
+192.168.0.1 & Host ativo & O script identifica o host como ativo e incrementa o contador correspondente. \\
+\hline
+192.168.0.10 & Host inativo & O script registra que o host não respondeu e incrementa o contador de hosts inativos. \\
+\hline
+192.168.0.20 & Sem resposta ICMP & O script registra o host como inativo após falha no teste de conectividade. \\
+\hline
+\end{tabular}
+\caption{Resultados dos testes realizados}
+\end{table}
+
+\subsection{Registro dos resultados}
+
+Ao final da execução, o script apresenta um resumo consolidado com os resultados obtidos durante a verificação dos hosts.
+
+\begin{verbatim}
+Resumo da verificação:
+Hosts ativos: 1
+Hosts inativos: 2
+\end{verbatim}
+
+Esse tipo de registro facilita a análise rápida da situação da rede, permitindo que o analista identifique quais sistemas estão acessíveis e potencialmente disponíveis para etapas posteriores do teste de segurança.
+
+\subsection{Aplicação em segurança ofensiva}
+
+A utilização de estruturas de controle torna os scripts significativamente mais flexíveis e inteligentes. Em cenários reais de testes de segurança, essas estruturas podem ser utilizadas para:
+
+\begin{itemize}
+
+\item Executar ações diferentes dependendo da resposta de um serviço;
+\item Automatizar verificações de múltiplas portas ou hosts;
+\item Filtrar resultados relevantes durante atividades de reconhecimento;
+\item Integrar resultados de diversas ferramentas em um único fluxo automatizado.
+
+\end{itemize}
+
+Dessa forma, a implementação de estruturas de controle permite transformar scripts simples em ferramentas mais robustas para automação de tarefas em ambientes de \textbf{Red Team}.
+
+\subsection{Itens de verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|p{8cm}|}
+\hline
+\textbf{Critério} & \textbf{Status} & \textbf{Observação} \\
+\hline
+Estruturas de controle implementadas & \textbf{Atendido} & O script utiliza estruturas \texttt{for} e \texttt{case} para controlar o fluxo de execução. \\
+\hline
+Resposta a diferentes condições & \textbf{Atendido} & O script identifica hosts ativos, inativos e possíveis erros. \\
+\hline
+Resultados documentados & \textbf{Atendido} & Os resultados são exibidos ao final da execução e registrados no resumo da análise. \\
+\hline
+\end{tabular}
+\caption{Itens de verificação da Parte 2}
+\end{table}
+
+\section{Entrada de argumentos}
+
+Em atividades de automação utilizadas em segurança ofensiva, é comum que scripts precisem ser executados com diferentes parâmetros dependendo do cenário analisado. Para isso, utiliza-se a entrada de argumentos via linha de comando, permitindo maior flexibilidade e reutilização do código.
+
+No ambiente Linux, a estrutura \texttt{getopts} é amplamente utilizada em scripts Bash para processar opções e argumentos fornecidos pelo usuário. Com ela, é possível alterar o comportamento do script dinamicamente, definindo parâmetros como alvo, quantidade de pacotes enviados ou modo de execução.
+
+Nesta etapa, o script desenvolvido anteriormente foi adaptado para aceitar argumentos fornecidos pelo usuário, possibilitando que o analista escolha o host alvo e a quantidade de pacotes de teste enviados durante a verificação de conectividade.
+
+\subsection{Script com entrada de argumentos utilizando getopts}
+
+O script abaixo demonstra a utilização da estrutura \texttt{getopts} para interpretar argumentos da linha de comando.
+
+\begin{verbatim}
+#!/bin/bash
+
+while getopts "h:c:" opcao
+do
+    case $opcao in
+        h)
+            host=$OPTARG
+            ;;
+        c)
+            count=$OPTARG
+            ;;
+        *)
+            echo "Uso: $0 -h <host> -c <quantidade>"
+            exit 1
+            ;;
+    esac
+done
+
+if [ -z "$host" ]
+then
+    echo "Erro: é necessário informar um host."
+    echo "Uso: $0 -h <host> -c <quantidade>"
+    exit 1
+fi
+
+if [ -z "$count" ]
+then
+    count=1
+fi
+
+echo "Executando teste de conectividade"
+echo "Host: $host"
+echo "Pacotes enviados: $count"
+
+ping -c $count $host
+\end{verbatim}
+
+\subsection{Descrição dos parâmetros}
+
+O script foi projetado para aceitar diferentes parâmetros que alteram sua execução. A Tabela \ref{tab:parametros_script} apresenta as opções implementadas.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Opção} & \textbf{Descrição} \\
+\hline
+\textbf{-h} & Define o host ou endereço IP que será analisado pelo script. \\
+\hline
+\textbf{-c} & Define a quantidade de pacotes ICMP enviados durante o teste de conectividade. \\
+\hline
+\end{tabular}
+\caption{Parâmetros aceitos pelo script}
+\label{tab:parametros_script}
+\end{table}
+
+A utilização de \texttt{getopts} permite que o script interprete corretamente os argumentos fornecidos, armazenando seus valores em variáveis que serão utilizadas posteriormente durante a execução.
+
+\subsection{Exemplos de execução}
+
+A seguir são apresentados alguns exemplos de execução do script com diferentes argumentos.
+
+\begin{verbatim}
+./scan.sh -h 192.168.0.1 -c 3
+\end{verbatim}
+
+Nesse caso, o script realiza três testes de conectividade contra o host informado.
+
+\begin{verbatim}
+./scan.sh -h 192.168.0.10
+\end{verbatim}
+
+Quando a opção \texttt{-c} não é informada, o script utiliza o valor padrão de um pacote ICMP.
+
+\subsection{Resultados dos testes}
+
+Foram realizados testes utilizando diferentes combinações de argumentos para verificar o comportamento do script.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|p{6cm}|}
+\hline
+\textbf{Comando executado} & \textbf{Resultado} & \textbf{Observação} \\
+\hline
+./scan.sh -h 192.168.0.1 -c 3 & Host respondeu aos pacotes & Script executou três tentativas de ping conforme especificado. \\
+\hline
+./scan.sh -h 192.168.0.10 & Host não respondeu & Script utilizou o valor padrão de um pacote ICMP. \\
+\hline
+./scan.sh -c 3 & Erro exibido & Script solicitou que o usuário informasse o host obrigatório. \\
+\hline
+\end{tabular}
+\caption{Testes realizados com diferentes argumentos}
+\end{table}
+
+\subsection{Aplicação em segurança ofensiva}
+
+A utilização de argumentos em scripts é extremamente útil em cenários de segurança ofensiva, pois permite que uma mesma ferramenta seja reutilizada em diferentes situações. Entre as aplicações possíveis, destacam-se:
+
+\begin{itemize}
+
+\item Execução rápida de testes contra múltiplos alvos;
+\item Integração do script com outras ferramentas automatizadas;
+\item Customização de parâmetros de varredura sem necessidade de modificar o código;
+\item Criação de rotinas de automação mais flexíveis durante atividades de reconhecimento.
+
+\end{itemize}
+
+Dessa forma, a implementação de entrada de argumentos aumenta significativamente a versatilidade do script, permitindo que ele seja utilizado em diferentes etapas de um processo de análise de segurança.
+
+\subsection{Itens de verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|p{8cm}|}
+\hline
+\textbf{Critério} & \textbf{Status} & \textbf{Observação} \\
+\hline
+Script aceita argumentos corretamente & \textbf{Atendido} & O script utiliza a estrutura \texttt{getopts} para interpretar argumentos fornecidos na linha de comando. \\
+\hline
+Opções modificam o comportamento & \textbf{Atendido} & Os parâmetros permitem alterar o host analisado e a quantidade de pacotes enviados. \\
+\hline
+Testes documentados & \textbf{Atendido} & Diferentes execuções foram realizadas e registradas na tabela de resultados. \\
+\hline
+\end{tabular}
+\caption{Itens de verificação da Parte 3}
+\end{table}
+
+\section{Gerenciamento de processos}
+
+Em sistemas Linux, o gerenciamento de processos é uma habilidade fundamental para administradores e profissionais de segurança da informação. Durante atividades de segurança ofensiva, diversas ferramentas podem ser executadas simultaneamente, como scanners de rede, scripts de automação e ferramentas de coleta de informações. Dessa forma, compreender como iniciar, pausar, retomar e encerrar processos torna-se essencial para manter o controle do ambiente de testes.
+
+Nesta etapa, o script desenvolvido anteriormente foi executado em segundo plano e seu comportamento foi controlado utilizando os comandos \texttt{jobs}, \texttt{bg}, \texttt{fg} e sinais enviados por meio do comando \texttt{kill}. Essas ferramentas permitem ao analista gerenciar processos em execução no terminal de maneira eficiente.
+
+\subsection{Execução do script em segundo plano}
+
+A execução em segundo plano permite que um processo continue rodando sem bloquear o terminal. Isso é especialmente útil quando o script executa tarefas demoradas, como varreduras de rede ou testes repetitivos.
+
+Para executar o script em segundo plano, foi utilizado o operador \texttt{\&} ao final do comando.
+
+\begin{verbatim}
+./scan.sh -h 192.168.0.1 -c 10 &
+\end{verbatim}
+
+Após a execução, o sistema retorna um identificador de trabalho (\textit{job ID}) e o identificador do processo (\textit{PID}), indicando que o processo foi iniciado em segundo plano.
+
+\subsection{Listagem de processos com jobs}
+
+O comando \texttt{jobs} foi utilizado para listar os processos que estão sendo executados em segundo plano no terminal atual.
+
+\begin{verbatim}
+jobs
+\end{verbatim}
+
+Exemplo de saída:
+
+\begin{verbatim}
+[1]+  Running    ./scan.sh -h 192.168.0.1 -c 10 &
+\end{verbatim}
+
+A saída mostra que o processo identificado como trabalho número 1 está em execução.
+
+\subsection{Pausa do processo}
+
+Um processo em execução pode ser pausado utilizando o sinal \texttt{SIGSTOP}. No terminal interativo, também é possível utilizar a combinação de teclas:
+
+\begin{verbatim}
+CTRL + Z
+\end{verbatim}
+
+Após a pausa, o processo passa para o estado de \textit{Stopped}. O comando \texttt{jobs} pode ser utilizado novamente para confirmar a mudança de estado.
+
+\begin{verbatim}
+jobs
+\end{verbatim}
+
+Exemplo de saída:
+
+\begin{verbatim}
+[1]+  Stopped    ./scan.sh -h 192.168.0.1 -c 10
+\end{verbatim}
+
+\subsection{Retomada do processo}
+
+Depois de pausado, o processo pode ser retomado em segundo plano utilizando o comando \texttt{bg}.
+
+\begin{verbatim}
+bg %1
+\end{verbatim}
+
+Nesse comando, \texttt{\%1} representa o número do trabalho exibido pelo comando \texttt{jobs}. O processo volta a ser executado em segundo plano.
+
+Caso seja necessário trazer o processo novamente para primeiro plano, pode-se utilizar:
+
+\begin{verbatim}
+fg %1
+\end{verbatim}
+
+\subsection{Encerramento do processo}
+
+Para encerrar um processo em execução, foi utilizado o comando \texttt{kill}, que envia sinais ao processo identificado.
+
+Primeiramente, obtém-se o identificador do processo:
+
+\begin{verbatim}
+jobs -l
+\end{verbatim}
+
+Exemplo de saída:
+
+\begin{verbatim}
+[1]+  3452 Running    ./scan.sh -h 192.168.0.1 -c 10 &
+\end{verbatim}
+
+Em seguida, o processo pode ser encerrado com:
+
+\begin{verbatim}
+kill 3452
+\end{verbatim}
+
+Caso o processo não responda ao sinal padrão (\texttt{SIGTERM}), pode-se utilizar um sinal mais forte:
+
+\begin{verbatim}
+kill -9 3452
+\end{verbatim}
+
+Esse comando envia o sinal \texttt{SIGKILL}, que força o encerramento imediato do processo.
+
+\subsection{Resumo das operações realizadas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Ação} & \textbf{Comando utilizado} \\
+\hline
+Execução em segundo plano & \texttt{./scan.sh -h 192.168.0.1 -c 10 \&} \\
+\hline
+Listagem de processos & \texttt{jobs} \\
+\hline
+Pausa do processo & \texttt{CTRL + Z} \\
+\hline
+Retomar em segundo plano & \texttt{bg \%1} \\
+\hline
+Trazer para primeiro plano & \texttt{fg \%1} \\
+\hline
+Encerrar processo & \texttt{kill PID} \\
+\hline
+Encerramento forçado & \texttt{kill -9 PID} \\
+\hline
+\end{tabular}
+\caption{Resumo dos comandos utilizados para gerenciamento de processos}
+\end{table}
+
+\subsection{Aplicação em segurança ofensiva}
+
+O gerenciamento adequado de processos é particularmente importante em ambientes de testes de segurança. Durante atividades de reconhecimento e enumeração, ferramentas como scanners de portas, scripts de automação e ferramentas de análise podem gerar processos longos ou simultâneos.
+
+A capacidade de executar processos em segundo plano permite que o analista continue utilizando o terminal para outras tarefas enquanto ferramentas automatizadas continuam operando. Além disso, o controle de sinais permite pausar ou encerrar processos que estejam consumindo recursos excessivos ou que já tenham cumprido seu objetivo.
+
+Essas habilidades contribuem para uma operação mais organizada e eficiente durante exercícios de \textbf{Red Team}.
+
+\subsection{Itens de verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|p{8cm}|}
+\hline
+\textbf{Critério} & \textbf{Status} & \textbf{Observação} \\
+\hline
+Script executado em segundo plano & \textbf{Atendido} & O script foi iniciado utilizando o operador \texttt{\&}. \\
+\hline
+Uso de jobs e sinais & \textbf{Atendido} & Foram utilizados os comandos \texttt{jobs}, \texttt{bg}, \texttt{fg} e \texttt{kill}. \\
+\hline
+Compreensão sobre processos & \textbf{Atendido} & Foram demonstradas as etapas de iniciar, pausar, retomar e encerrar processos. \\
+\hline
+\end{tabular}
+\caption{Itens de verificação da Parte 4}
+\end{table}
+
+
+\section*{Conclusão}
+
+O desenvolvimento deste trabalho permitiu demonstrar a importância da automação e do domínio de scripts no ambiente Linux para atividades relacionadas à segurança ofensiva. Ao longo das etapas realizadas, foi possível observar como recursos básicos da linguagem Bash, como variáveis, operadores e estruturas de controle, podem ser utilizados para criar ferramentas simples capazes de automatizar tarefas repetitivas.
+
+A implementação de estruturas condicionais e de repetição possibilitou que o script respondesse de maneira dinâmica a diferentes cenários, tornando sua execução mais inteligente e adaptável. Além disso, a utilização do mecanismo \texttt{getopts} permitiu a inclusão de argumentos de entrada, aumentando significativamente a flexibilidade do script e permitindo sua reutilização em diferentes situações de análise.
+
+Outro aspecto relevante abordado foi o gerenciamento de processos no sistema operacional Linux. A execução de scripts em segundo plano, o uso de comandos como \texttt{jobs}, \texttt{bg} e \texttt{fg}, bem como o envio de sinais para controle de processos, demonstraram como é possível administrar múltiplas tarefas simultaneamente em um ambiente de linha de comando.
+
+De modo geral, as atividades realizadas evidenciam que mesmo scripts relativamente simples podem representar ferramentas valiosas no contexto de segurança da informação. A automação de tarefas contribui para a eficiência das operações, reduz o tempo gasto em atividades repetitivas e permite que o profissional concentre seus esforços em análises mais complexas e estratégicas durante exercícios de segurança ofensiva.
+
+Dessa forma, o domínio dessas técnicas constitui uma base importante para o desenvolvimento de habilidades mais avançadas em testes de intrusão, análise de vulnerabilidades e operações de \textit{Red Team}.
+
+\end{document}

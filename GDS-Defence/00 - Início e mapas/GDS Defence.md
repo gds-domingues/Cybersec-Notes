@@ -1,0 +1,390 @@
+---
+tipo: índice
+notion_id: 1c3b843c69aa80daa0bdd378e47eece7
+fonte_url: https://app.notion.com/p/1c3b843c69aa80daa0bdd378e47eece7
+titulo_original: GDS Defence
+caminho_original: []
+tags_originais: []
+ultima_edicao_origem: '2026-04-06T16:33:41.911Z'
+tags:
+- area/inicio-e-mapas
+- tipo/indice
+- origem/gds-defence
+estado_importacao: parcial
+cobertura_conteudo: a_revisar
+responsavel: gds_area_00
+revisao_tecnica: pendente
+estado_pendencia: em_revisao
+pendencias:
+- A página de origem/importação está marcada como parcial; confirmar o escopo pretendido e recuperar ou referenciar o conteúdo-fonte ausente.
+---
+# GDS Defence
+
+[[HOME|Início]]  ·  [[00 - Início e mapas/Mapa geral|Áreas]]  ·  [[00 - Início e mapas/Cursos|Cursos]]
+
+
+Todo o conteúdo desta página foi criado e disponibilizado gratuitamente por mim, Gabriel Domingues, Engenheiro Eletricista pela USP, graduando em Segurança da Informação, Analista e Engenheiro de Segurança da Informação, 
+
+[https://github.com/gds-domingues](https://github.com/gds-domingues)
+
+[Conteúdo](https://app.notion.com/p/1c3b843c69aa8167af77cd5be55b4e4b)
+
+- [[00 - Início e mapas/Artigos|Artigos]]
+- [[00 - Início e mapas/Cursos|Cursos]]
+- [[00 - Início e mapas/Biblioteca|Biblioteca]]
+- [[00 - Início e mapas/Projetos|Projetos]]
+- [[00 - Início e mapas/Cibersecurity Certifications|Cibersecurity Certifications]]
+- [[14 - Red Team e avaliação de segurança/Referências/CTFs|CTFs]]
+- [[14 - Red Team e avaliação de segurança/Referências/The Art of Hacking|The Art of Hacking]]
+- [[00 - Início e mapas/Roadmaps|Roadmaps]]
+- [[00 - Início e mapas/Glossário|Glossário]]
+- [[00 - Início e mapas/Conteúdos Diversos|Conteúdos Diversos]]
+- Notícias
+
+
+[Base vinculada](https://app.notion.com/p/1c3b843c69aa81f6b97df6f06b4b68f6)
+
+- CompTIA Security+
+- Practical Career-Ready Professional
+- CyberSAFE
+- ACertified SCADA Security Architect
+- Certified Windows Security Administrator
+- Certified Data Privacy Solutions Engineer
+- Certified Healthcare Information Systems Security Professional
+- Physical Security Professional
+- CSA Certificate of Cloud Security Knowledge
+- Certified Information Systems Security Manager
+- Certified Social Media Intelligence Analyst
+- Certified Security Leadership Officer
+- OffSec Exploitation Expert
+- Certified Forensic Examiner
+- Certified Protection Professional
+- EnCase Certified eDiscovery Practitioner
+- Microsoft Information Protection Administrator
+- Data Protection Foundation
+- Star Secure Programmer Expert- Android
+- Holistic Information Security Practitioner
+- Cisco Certified Network Professional - Security
+- Microsoft 365 Certified  Security Administrator Associate
+- Continuous Monitoring Certification
+- Certified Security Awareness Practitioner
+- Certified ISO 27001 ISMS Lead Auditor
+- ACE Cloud Security Expert
+- Certified Expert Reverse Engineering Analyst
+- OffSec Experienced Penetration Tester
+- Secure Software Programmer- .NET
+- OffSec Certified Professional
+- Juniper Networks Certified Expert
+- Certified Software Security Tester
+- CREST Registered Technical Security Architect
+- Certified Digital Forensic Examiner
+- EC-Council Certified Incident Handler
+- Certified Expert Security Analyst
+- Response and Industrial Defense
+- Certified Cyber Resilience Practitioner
+- Certified Cybersecurity Analyst
+- Certified Information Privacy Manager
+- Certified Cyber Threat Hunting Professional
+- Certified Expert RMF Professional
+- Cyber Security Audit
+- Cisco Certified Network Associate - CyberOps
+- Certified Cyber Threat Analyst
+- OffSec macOS Researcher
+- Information Systems Security Management Professional
+- CREST Certified Incident Manager
+- Certified Cloud Security Officer
+- OffSec Web Assessor
+- Certified Social Media Intelligence Expert
+- Information Security Professional
+- Practical Junior Malware Researcher
+- Certified Information Privacy Technologist
+- Certified Penetration Tester
+- Cyber Incident Response Management Foundation
+- CREST Certified Simulated Attack Specialist
+- Certified Counterintelligence Threat Analyst
+- Ethical Hacking Practitioner
+- EXIN Secure Programming Foundation
+- Certified Virtualization Forensics Engineer
+- Certified Red Team Operations Professional
+- Managing Cyber Security Risk
+- Juniper Networks Certified Associate
+- NIST Cyber Security Professional Foundation
+- Certified Information Systems Risk Manager
+- Certified Penetration Tester - 99260bd796
+- EXIN Privacy & Data Protection Essentials
+- Professional Certified Investigator
+- Incident Response for Business Professionals
+- Systems and Network Auditor
+- Certified Hacker Analyst Trainer
+- CyberSec First Responder
+- Certified Advanced Software Security Tester
+- Certified Executive Leader
+- Network Security Professional
+- Certified ISO 27005 ISMS Risk Management
+- Cisco Certified Internetwork Expert - Security
+- Certification in Risk Management Assurance
+- Secure Software Programmer-Java
+- EC-Council Certified SOC Analyst
+- Certified Computer Forensics Examiner
+- NIST Cyber Security Professional Practiioner
+- Security Leadership
+- Star Expert Security Specialist
+- EXIN Ethical Hacking Foundation
+- Exploit Researcher and Advanced Penetration Tester
+- EC-Council Certified Security Analyst
+- OffSec Defensive Analyst
+- Information Systems Security Architecture Professional
+- Certified CyberDefender
+- EC-Council Certified Secure Computer User
+- CREST Certified Threat Intelligence Manager
+- Certified BS 10012 PIMS Lead Implementer
+- Critical Controls Certification
+- OSSTMM Professional Security Tester
+- Certified In Risk and Information Systems Control
+- CREST Registered Penetration Tester
+- CREST Certified Malware Reverse Engineer
+- Certified Project Manager
+- CREST Certified Wireless Specialist
+- IT-Security Practitioner
+- ISO 31000 Certified Lead Risk Manager
+- EC-Council Cloud Security Engineer
+- GIAC Information Security Fundamentals
+- Certified Organized Retail Crime Investigator
+- Certified Red Team Expert
+- Certified Information Systems Security Tester
+- Certified Penetration Tester - fdec55ca64
+- OSSTMM Professional Security Expert
+- Certified in the Governance of Enterprise IT
+- Certified Cyber Intelligence Investigator
+- CREST Registered Threat Intelligence Analyst
+- Juniper Networks Certified Specialist
+- Certified Expert Cloud Security
+- Certified Cryptocurrency Forensic Investigator
+- Associate Protection Professional
+- EnCase Certified Examiner
+- OffSec Web Expert
+- Assessing and Auditing Wireless Networks
+- Certified Workplace violence and threat specialist
+- Advanced Smartphone Forensics
+- Battlefield Forensics and Acquisition
+- Certified Hacker Analyst
+- CREST Practitioner Security Analyst
+- Information Security 20 Security Controls
+- Reverse Engineering Malware
+- Certified Red Team Operator
+- Certified Disaster Recovery Engineer
+- Certified Forensic Analyst
+- Information Systems Certification & Accreditation Professional
+- Systems Security Certified Practitioner
+- Certified Information Security Management Systems Lead Auditor
+- EXIN Privacy and Data Protection Practitioner
+- Qualification in Internal Audit Leadership
+- EC-Council Information Security Manager
+- Certified IoT Security Practitioner (CIoTSP)
+- Cyber Secure Coder
+- EC-Council Certified Network Defender
+- Strategic Planning, Policy, and Leadership
+- Certified Forensic Analyst - 2814236b59
+- EXIN Cyber & IT Security Foundation
+- Star Cyber Secure User
+- Cyber Security Technical Foundations
+- Certified Azure Web Application Security Professional
+- Palo Alto Networks Certified Detection and Remediation Analyst
+- Juniper Networks Certified Design Specialist Security
+- Network Security Architect
+- Information Systems Security Engineering Professional
+- Certified Security Awareness 2
+- ISO IEC 27001 Practitioner - Information Security Officer
+- Secure Programming Foundation
+- Nova página
+- Certified ISO 27001 ISMS Lead Implementer
+- Certified Mobile Forensics Examiner
+- Network Security Expert
+- Certified in CyberSecurity
+- IT-Security Expert
+- Certified Cyber Intelligence Professional
+- Certified Cyber Security Foundation
+- EXIN Privacy & Data Protection Foundation
+- Certified Data Recovery Professional
+- Mobile Device Security Analyst
+- Network Security Specialist
+- Certified Internal Auditor
+- Law of Data Security & Investigations
+- EC-Council Licensed Penetration Tester (Master)
+- Enterprise Vulnerability Assessor
+- Cyber Struggle Aegis
+- Open FAIR Foundation
+- Security Expert
+- Open Source Intelligence
+- Certified Detection Analyst
+- ISO 27001 2013 ISMS Certified Lead Auditor
+- Certified Information Systems Auditor
+- ACA Cloud Security Certification
+- California Consumer Privacy Act Foundation
+- Web Application Penetration Tester
+- EC-Council Certified Security Analyst (Practical)
+- OffSec Wireless Professional
+- Certified Data Protection Officer
+- EnCase Certified Forensic Security Responder
+- Implementing IT Governance – Foundation & Principles
+- Palo Alto Networks Certified Network Security Engineer
+- EC-Council Certified Ethical Hacker
+- CREST Certified Network Intrusion Analyst
+- Cyber Threat Intelligence
+- Certified in Open Source Intelligence
+- Certified Virtualization Principles
+- EITCA Information Technologies Security Academy
+- EC-Council Certified Security Specialist
+- Security Essentials
+- Offensive Mobile Security Expert
+- Network Forensic Analyst
+- Defensible Security Architecture
+- Certified EU General Data Protection Regulation Foundation
+- Certified Incident Handler
+- Certified Secure Web Application Engineer - cfccde82ea
+- Certified Human Trafficking Investigator
+- OSSTMM Certified Trust Analyst
+- Critical Infrastructure Protection
+- Certified Red Team Lead
+- IT-Security Foundation
+- Kali Linux Certified Professional
+- EC-Council Certified Application Security Engineer Java
+- Star Forensic investigator in Computer Hacking-007
+- Security Operations Certified
+- CREST Practitioner Threat Intelligence Analyst
+- SABSA Chartered Security Architect – Master Certificate
+- Star Secure Programmer Expert- .Net
+- EXIN Information Security Management ISO27001 Professional
+- ISO 27001 ISMS Certified Internal Auditor
+- Certified Wireless Specialist
+- Certified CMMC Professional
+- Cisco Certified Network Associate - Security
+- CompTIA Pentest+
+- Palo Alto Networks Certified Network Security Administrator
+- CCC Professional Cloud Security Manager
+- Certified ISO 27001 ISMS Foundation
+- Linux Professional Institute LPIC-3 Security
+- Certified Information Security Manager
+- Data Protection Practitioner
+- Star Secure Cyber Analytics
+- Star Secure Programmer Expert- PHP
+- ISO IEC 27001 Foundation
+- Red Hat Certified Specialist in Security  Containers and OpenShift Container
+- Ethical Hacking Foundation
+- Cyber Security Fundamentals
+- Certified Perimeter Protection Analyst
+- Certified Reverse Engineering Analyst
+- ISO 27001-27002 Lead Auditor
+- Certified Azure Red Team Professional
+- Certified Professional Ethical Hacker - 077e15bca8
+- OSSTMM Professional Security Analyst
+- OffSec Certified Expert3
+- ISO 27001 2013 ISMS Foundation
+- Practical Network Penetration Tester
+- Microsoft Certified  Identity and Access Administrator Associate
+- Certified Penetration Testing Consultant
+- EXIN Information Security Management ISO27001 Foundation
+- Certified Cyber Security Architect
+- Certified Introduction to Data Protection
+- Certified Expert Penetration Tester
+- Microsoft Certified  Security Operations Analyst Associate
+- Palo Alto Networks Certified Cybersecurity Entry-level Technician
+- CREST Certified Web Application Tester
+- Certified Network Forensics Examiner
+- Certified Expert in Cyber Investigations
+- Certified ISO 27001 ISMS Internal Auditor
+- ISO 27002 Lead Implementer
+- PCI DSS Implementation
+- Certified Data Protection Officer - d47d402c3d
+- Cloud Security Automation
+- CryptoCurrency Security Standard Auditor
+- Certified Information Security Systems Auditor
+- EC-Council Certified Threat Intelligence Analyst
+- Palo Alto Networks Certified Security Automation Engineer
+- Microsoft Certified  Azure Security Engineer Associate
+- Certified Mobile and Web Application Penetration Tester
+- ISO 27002 Foundation
+- Certified Cloud Security Professional
+- EC-Council Certified Encryption Specialist
+- Certified Security Compliance Specialist
+- Certified IPv6 Security Specialist
+- Foundational Cybersecurity Technologies
+- CompTIA Advanced Security Practitioner
+- Certified Expert Hunt Team
+- Certified Information Privacy Professional
+- TOGAF 9 Foundation
+- Certified Cyber Threat Intelligence Analyst
+- Certified Professional Ethical Hacker
+- CREST Practitioner Intrusion Analyst
+- Check Point Certified Security Administrator
+- Certified Information Systems Security Manager - 5cdc289a07
+- Python Coder
+- Defending Advanced Threats
+- OffSec Security Exploit Developer
+- Certified Security Principles
+- Certified Information Systems Security Professional
+- TOGAF 9 Certified
+- Cyber Struggle Ranger
+- Certified Virtualization Systems Engineer
+- Certified Incident Handling Engineer
+- CREST Certified Host Intrusion Analyst
+- Linux Professional Institute Security Essentials
+- Certified Authorization Professional
+- Jamf Certified Endpoint Security Admin
+- Certified Professional Criminal Investigator
+- Microsoft Certified  Cybersecurity Architect Expert
+- Certified Expert Independent Assessor
+- EXIN Information Security Management ISO27001 Expert
+- Certified PowerShell Hacker
+- Certified Enterprise Defender
+- Juniper Networks Certified Professional
+- OSSTMM Wireless Security Expert
+- CREST Certified Infrastructure Tester
+- Network Security Analyst
+- Certified Secure Software Lifecycle Professional
+- Star Secure Programmer Expert- Java
+- Certified Information Security Professional
+- ACP Cloud Security Certification
+- CREST Certified Simulated Attack Manager
+- Certified Information Systems Security Officer
+- EC-Council Certified Application Security Engineer .Net
+- Google Professional Cloud Security Engineer
+- Certified Security Awareness 1
+- Palo Alto Networks Prisma Certified Cloud Security Engineer
+- Certified Secure Web Application Engineer
+- Cyber Security Practitioner
+- Certified Blockchain Security Professional
+- Dark Web Foundation
+- Star Certified Ethical Hacking Expert
+- Certified Intrusion Analyst
+- SABSA Chartered Security Architect – Practitioner Certificate
+- Global Industrial Cyber Security Professional
+- Certified Information Security Management Systems Lead Implementer
+- Star Mobile Forensic and Advance Security
+- CREST Registered Intrusion Analyst
+- Certified Expert Program Manager
+- Microsoft Certified  Security, Compliance, and Identity Fundamentals
+- CompTIA Cyber Security Analyst
+- Public Cloud Security
+- Network Security Professional Associate
+- Certified Virtualization Engineer
+- AWS Certified Security - Specialty
+- Certified Vulnerability Assessor
+- Certified EU General Data Protection Regulation Practitioner
+- SABSA Chartered Security Architect – Foundation Certificate
+- EC-Council Certified Ethical Hacker Practical (Master)
+- Certified UNIX Security Administrator
+- Certified IT-Security Officer
+- Penetration Tester
+- EC-Council Certified Chief Information Security Officer
+- Red Hat Certified Specialist in Security  Linux
+- EC-Council Disaster Recovery Professional
+- EC-Council Computer Hacking Forensic Investigator
+- Certified Security Awareness Instructor
+- Certified Web Application Defender
+- Certified Red Team Master
+- Check Point Certified Security Expert
+
+
+
+Área: [[Mapa geral]]. [Original no Notion](https://app.notion.com/p/1c3b843c69aa80daa0bdd378e47eece7)

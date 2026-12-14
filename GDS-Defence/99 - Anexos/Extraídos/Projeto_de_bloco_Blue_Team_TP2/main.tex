@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco Blue Team \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Criação de Regras, Simulação de Ataques e Resposta a Incidentes}
+
+Nesta parte, o foco é a atuação prática do analista SOC no ciclo completo de \textbf{detecção, alerta e resposta}, utilizando regras personalizadas no Snort 3 integradas ao Wazuh. O objetivo é demonstrar a capacidade do ambiente em identificar comportamentos suspeitos, correlacionar eventos e acionar respostas adequadas.
+
+\subsection{Etapa 1 -- Criação de Regras Personalizadas no Snort 3}
+
+O primeiro passo consiste na criação de regras customizadas para detectar padrões simples, porém representativos, de atividades potencialmente maliciosas.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o ambiente onde o Snort 3 está instalado.
+    \item Criar ou editar um arquivo de regras personalizado, por exemplo:
+\end{itemize}
+
+\begin{verbatim}
+/etc/snort/rules/local.rules
+\end{verbatim}
+
+\begin{itemize}
+    \item Adicionar as seguintes regras:
+\end{itemize}
+
+\subsubsection{Exemplos de Regras Criadas}
+
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Regra} & \textbf{Descrição} \\
+\hline
+Conteúdo HTTP & Detecção da palavra ``senha'' em tráfego HTTP \\
+\hline
+Porta 6667 & Identificação de conexões IRC \\
+\hline
+Varredura TCP & Possível tentativa de port scan \\
+\hline
+\end{tabular}
+
+\begin{verbatim}
+alert tcp any any -> any 80 (
+    msg:"HTTP contendo palavra senha";
+    content:"senha";
+    http_client_body;
+    sid:1000001;
+)
+
+alert tcp any any -> any 6667 (
+    msg:"Conexao IRC detectada";
+    sid:1000002;
+)
+
+alert tcp any any -> any any (
+    flags:S;
+    threshold:type both, track by_src, count 10, seconds 5;
+    msg:"Possivel varredura de portas TCP";
+    sid:1000003;
+)
+\end{verbatim}
+
+\begin{itemize}
+    \item Reiniciar o Snort 3 com as regras ativas.
+\end{itemize}
+
+\subsubsection{Resultado Esperado}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Critério} & \textbf{Evidência Esperada} \\
+\hline
+Regras carregadas & Snort inicia sem erros \\
+\hline
+SID válido & Identificadores únicos reconhecidos \\
+\hline
+Mensagens & Alertas com descrição clara \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Arquivo de regras customizadas do Snort.
+
+\subsection{Etapa 2 -- Simulação de Eventos no Ambiente}
+
+Com as regras ativas, o próximo passo é gerar tráfego que dispare cada um dos alertas configurados.
+
+\subsubsection{Simulações Realizadas}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Tipo de Evento} & \textbf{Comando de Simulação} \\
+\hline
+HTTP com palavra-chave & curl ou requisição HTTP contendo ``senha'' \\
+\hline
+Conexão IRC & nc ou telnet para porta 6667 \\
+\hline
+Varredura TCP & nmap com múltiplas portas \\
+\hline
+\end{tabular}
+
+\begin{verbatim}
+curl http://servidor_teste/?credencial=senha123
+
+nc 127.0.0.1 6667
+
+nmap -p 1-100 127.0.0.1
+\end{verbatim}
+
+\subsubsection{Validação}
+
+\begin{itemize}
+    \item Observar o terminal onde o Snort está em execução.
+    \item Confirmar o disparo dos três alertas configurados.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Terminal exibindo alertas do Snort em tempo real.
+
+\subsection{Etapa 3 -- Confirmação dos Alertas no Wazuh}
+
+Após a geração dos alertas no Snort, é necessário validar se esses eventos foram coletados, processados e exibidos corretamente pelo Wazuh.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o painel do Wazuh.
+    \item Navegar até a seção de eventos ou alertas de segurança.
+    \item Localizar os eventos originados pelo Snort.
+\end{itemize}
+
+\subsubsection{Elementos de Análise}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo} & \textbf{Análise} \\
+\hline
+Agente & Host onde o Snort está em execução \\
+\hline
+Tipo de alerta & Correspondente à regra do Snort \\
+\hline
+Timestamp & Horário coerente com a simulação \\
+\hline
+Enriquecimento & IPs, portas ou contexto adicional \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Dashboard do Wazuh com alertas do Snort.
+
+\subsection{Etapa 4 -- Ativação de Respostas no Wazuh}
+
+Nesta etapa, demonstra-se a capacidade do Wazuh de apoiar tanto respostas automatizadas quanto ações manuais de um analista SOC.
+
+\subsubsection{Resposta Automática (Active Response)}
+
+\begin{itemize}
+    \item Configurar uma resposta ativa no Wazuh para bloquear um IP suspeito.
+    \item Associar a resposta a alertas de varredura ou atividade suspeita.
+\end{itemize}
+
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\
+\hline
+Gatilho & Alerta do Snort (ex: port scan) \\
+\hline
+Ação & Bloqueio de IP via firewall \\
+\hline
+Objetivo & Conter a ameaça automaticamente \\
+\hline
+\end{tabular}
+
+\subsubsection{Resposta Manual Simulada}
+
+\begin{itemize}
+    \item Criar uma anotação ou arquivo local indicando a triagem do alerta.
+    \item Registrar informações como SID, IP de origem e decisão tomada.
+\end{itemize}
+
+\begin{verbatim}
+echo "Alerta Snort SID 1000003 analisado.
+IP de origem identificado como scanner.
+Evento classificado e monitorado." > /tmp/triagem_snort.txt
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Evidência de resposta automática e registro manual.
+
+\subsection{Integração Snort e Wazuh: Detecção, Alerta e Resposta}
+
+A integração entre Snort e Wazuh segue uma lógica clara e progressiva. O Snort atua como sensor de rede, detectando padrões suspeitos e gerando alertas. Esses alertas são coletados pelo Wazuh, que centraliza, correlaciona e enriquece os eventos, permitindo tanto respostas automáticas quanto ações manuais orientadas por análise humana.
+
+\vspace{0.3cm}
+Esse fluxo demonstra, de forma prática, como ferramentas distintas se complementam dentro de um SOC, fortalecendo a capacidade de defesa e resposta a incidentes.
+
+\end{document}

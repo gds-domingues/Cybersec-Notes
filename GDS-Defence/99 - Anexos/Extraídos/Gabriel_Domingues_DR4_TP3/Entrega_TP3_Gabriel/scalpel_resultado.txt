@@ -1,0 +1,33 @@
+ATIVIDADE 1 — RESULTADO DO SCALPEL
+
+Imagem: /home/perito/evidencias/pendrive-logistica.dd
+Ferramenta: Scalpel 1.60
+Configuração: /home/perito/casos/scalpel.conf
+Saída: /home/perito/casos/saida_scalpel
+
+COMANDO
+scalpel -c /home/perito/casos/scalpel.conf -o /home/perito/casos/saida_scalpel /home/perito/evidencias/pendrive-logistica.dd
+Conferência: tail -30 /home/perito/casos/saida_scalpel/audit.txt
+Data indicada no audit.txt: 23/11/2026.
+
+OBJETOS LISTADOS
+Arquivo | Offset | Tamanho | Cortado
+00000003.pdf | 2124800 | 783 bytes | NO
+00000002.jpg | 2108416 | 12965 bytes | NO
+00000001.jpg | 2095616 | 25765 bytes | NO
+00000000.jpg | 2082304 | 39077 bytes | NO
+
+Total: 4 objetos (3 JPG e 1 PDF).
+
+RESULTADO POR REGRA
+- JPG JFIF: 3.
+- JPG Exif: 0.
+- GIF: 0.
+- PNG: 0.
+- PDF com delimitador final configurado: 1.
+- ZIP: 0.
+
+COMPARAÇÃO COM FOREMOST
+Foremost registrou seis objetos (3 JPG, 1 PNG, 1 PDF e 1 ZIP); Scalpel, quatro (3 JPG e 1 PDF). Houve coincidência nos offsets JPG 2082304, 2095616 e 2108416 e no PDF 2124800. Nesta configuração, Scalpel não registrou o PNG nem o ZIP listados pelo Foremost.
+
+As diferenças são compatíveis com regras de assinatura, delimitação e configuração distintas. A contagem não demonstra superioridade geral, e a integridade dos objetos requer validação separada.

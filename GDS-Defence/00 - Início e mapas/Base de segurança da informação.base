@@ -1,0 +1,495 @@
+filters:
+  and:
+  - file.ext == "md"
+  - tipo != "mapa-mental"
+  - '!file.inFolder("99 - Anexos")'
+  - tipo != "agente"
+  - '!file.inFolder("90 - Manutenção/Modelos de estudo")'
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  competencias:
+    displayName: Competências
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega
+  criterios_avaliacao:
+    displayName: Critérios de avaliação
+  arquivo_origem:
+    displayName: Arquivo original
+  id_pratica:
+    displayName: Prática
+  titulo_pratica:
+    displayName: Proposta de prática
+  origem_pratica:
+    displayName: Contexto da proposta
+  rascunho_pratica:
+    displayName: Rascunho
+  competencias_importadas:
+    displayName: Marcadores de origem
+  fonte_anexo:
+    displayName: Fonte / enunciado
+  papel_estudo:
+    displayName: Função
+  obra:
+    displayName: Livro
+  curso:
+    displayName: Curso
+  modulo:
+    displayName: Módulo
+  capitulo:
+    displayName: Capítulo
+  disciplina:
+    displayName: Disciplina
+  etapa:
+    displayName: Etapa
+  paginas:
+    displayName: Páginas
+  capitulos_ausentes:
+    displayName: Capítulos ausentes
+  areas_de_origem:
+    displayName: Áreas de origem
+  tipo_mapa:
+    displayName: Tipo de mapa
+  origem_mapa:
+    displayName: Autoria
+  representa:
+    displayName: Representa
+views:
+- type: table
+  name: Notas por tipo
+  groupBy:
+    property: tipo
+    direction: ASC
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Importadas
+  filters: notion_id != null
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Importação parcial
+  filters: estado_importacao == "parcial"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Revisão técnica pendente
+  filters: revisao_tecnica == "pendente"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Com pendências
+  filters: '!pendencias.isEmpty()'
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Pendências abertas
+  filters: estado_pendencia == "aberta"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Em revisão
+  filters: estado_pendencia == "em_revisao"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Sem pendências identificadas
+  filters: estado_pendencia == "sem_pendencias_identificadas"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Cobertura a revisar
+  filters: cobertura_conteudo == "a_revisar"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Não aplicável
+  filters: cobertura_conteudo == "nao_aplicavel"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Cobertura parcial
+  filters: cobertura_conteudo == "parcial"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Cobertura completa
+  filters: cobertura_conteudo == "completa"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Trilha de alertas
+  filters: trilha == "investigacao-de-alertas"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Pendências como notas
+  filters: tipo == "pendencia"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Trabalhos acadêmicos
+  filters: tipo == "trabalho-academico"
+  groupBy:
+    property: competencias
+    direction: ASC
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Projetos
+  filters: tipo == "projeto"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Certificações
+  filters: tipo == "certificação"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: O que posso praticar?
+  filters:
+    and:
+    - tipo == "trabalho-academico"
+    - not:
+      - or:
+        - rascunho_pratica == true
+        - estado_documento == "rascunho"
+        - status_documento == "rascunho"
+        - file.hasTag("estado/rascunho")
+        - id_pratica.isEmpty()
+        - titulo_pratica.isEmpty()
+        - competencias.isEmpty()
+        - origem_pratica.isEmpty()
+        - pre_requisitos.isEmpty()
+        - entrega_esperada.isEmpty()
+        - criterios_avaliacao.isEmpty()
+  order:
+  - file.name
+  - titulo_pratica
+  - competencias
+  - pre_requisitos
+  - entrega_esperada
+  - criterios_avaliacao
+  - areas_relacionadas
+  - origem_pratica
+  - id_pratica
+  - arquivo_origem
+  - fonte_anexo
+  - cobertura_conteudo
+  - responsavel
+- type: table
+  name: Recuperar material
+  filters: estado_importacao == "parcial"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Validar conteúdo técnico
+  filters: revisao_tecnica == "pendente"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Decidir classificação
+  filters: cobertura_conteudo == "a_revisar"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Pré-requisitos a detalhar
+  filters:
+    and:
+    - tipo == "trabalho-academico"
+    - pre_requisitos.isEmpty()
+  order:
+  - file.name
+  - titulo_pratica
+  - pre_requisitos
+  - competencias
+  - responsavel
+  - arquivo_origem
+  - fonte_anexo
+- type: table
+  name: Entrega e avaliação a validar
+  filters:
+    and:
+    - tipo == "trabalho-academico"
+    - or:
+      - entrega_esperada.isEmpty()
+      - criterios_avaliacao.isEmpty()
+  order:
+  - file.name
+  - titulo_pratica
+  - entrega_esperada
+  - criterios_avaliacao
+  - origem_pratica
+  - revisao_tecnica
+  - responsavel
+  - arquivo_origem
+  - fonte_anexo
+- type: table
+  name: Práticas a completar
+  filters:
+    and:
+    - tipo == "trabalho-academico"
+    - or:
+      - rascunho_pratica == true
+      - estado_documento == "rascunho"
+      - status_documento == "rascunho"
+      - file.hasTag("estado/rascunho")
+      - id_pratica.isEmpty()
+      - titulo_pratica.isEmpty()
+      - competencias.isEmpty()
+      - origem_pratica.isEmpty()
+  order:
+  - file.name
+  - titulo_pratica
+  - id_pratica
+  - competencias
+  - origem_pratica
+  - rascunho_pratica
+  - competencias_importadas
+  - responsavel
+  - arquivo_origem
+  - fonte_anexo

@@ -1,0 +1,18 @@
+FERRAMENTAS FORENSES — KALI LINUX
+
+Autopsy: interface para exame de sistemas de arquivos, imagens de disco, metadados e artefatos. A versão empacotada em Linux pode diferir da plataforma Autopsy moderna. Verificar disponibilidade: apt-cache policy autopsy. Instalar se houver pacote apropriado: sudo apt install autopsy. Validar: dpkg-query -W autopsy.
+
+The Sleuth Kit: utilitários para partições, sistemas de arquivos e metadados. Instalar: sudo apt install sleuthkit. Verificar: dpkg-query -W sleuthkit. Exemplos: mmls evidencia.img; fsstat -o OFFSET evidencia.img; fls -r evidencia.img. OFFSET deve ser identificado para a imagem examinada.
+
+Foremost: recuperação de arquivos por assinatura (file carving). Instalar: sudo apt install foremost. Exemplo: foremost -i evidencia.img -o recuperados. Saída deve estar em armazenamento separado da origem.
+
+Binwalk: identificação de estruturas embutidas em firmware e arquivos binários. Instalar: sudo apt install binwalk. Exemplo: binwalk firmware.bin. Evitar extrair conteúdo não confiável fora de ambiente isolado.
+
+Volatility 3: análise de imagens de memória. Dependências: git, python3, python3-venv, python3-pip. Repositório oficial: https://github.com/volatilityfoundation/volatility3. Instalar em ambiente virtual Python isolado. Exemplo: python vol.py -f memoria.raw windows.info. O sucesso depende de formato, símbolos e compatibilidade da imagem.
+
+COMANDOS DE INVENTÁRIO
+apt-cache policy autopsy sleuthkit foremost binwalk
+dpkg-query -W autopsy sleuthkit foremost binwalk
+/opt/volatility3/.venv/bin/python -m pip show volatility3
+
+Registrar versões efetivamente instaladas, hash/commit do Volatility 3 e parâmetros usados em cada caso. Não atribuir números de versão sem consulta à máquina.

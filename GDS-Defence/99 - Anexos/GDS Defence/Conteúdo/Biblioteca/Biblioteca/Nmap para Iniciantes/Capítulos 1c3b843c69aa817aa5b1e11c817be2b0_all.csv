@@ -1,0 +1,21 @@
+﻿Name,Capítulo,Parte,Tópico
+FAQ do Nmap,19,6,Apêndices
+Automação de Escaneamentos,15,5,Integrações Avançadas
+Instalando o Nmap,2,1,Introdução ao Nmap
+Recursos Adicionais,18,6,Apêndices
+Nmap em Ambientes Empresariais,16,5,Integrações Avançadas
+Tipos de Escaneamento,4,2,Técnicas de Escaneamento
+Otimização de Performance,7,3,Otimização e Personalização
+Reconhecimento e Enumeração,10,4,Casos de Uso
+O que é o Nmap?,1,1,Introdução ao Nmap
+Conclusão,20,6,Apêndices
+Bypass de Firewalls e IDS,6,2,Técnicas de Escaneamento
+Formatos de Saída,9,3,Otimização e Personalização
+Monitoramento de Rede,12,4,Casos de Uso
+Comandos Nmap de Referência,17,6,Apêndices
+Análise de Sistemas IoT,13,4,Casos de Uso
+Scripts Nmap Scripting Engine (NSE),8,3,Otimização e Personalização
+Opções Avançadas de Escaneamento,5,2,Técnicas de Escaneamento
+Auditoria de Segurança,11,4,Casos de Uso
+Uso do Nmap com Outras Ferramentas,14,5,Integrações Avançadas
+Entendendo a Linha de Comando,3,1,Introdução ao Nmap

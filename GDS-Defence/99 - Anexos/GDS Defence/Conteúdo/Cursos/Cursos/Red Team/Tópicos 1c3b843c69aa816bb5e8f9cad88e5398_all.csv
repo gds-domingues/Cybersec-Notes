@@ -1,0 +1,36 @@
+﻿Tópico,Descrição,Select
+Active Directory Basics,Esta sala introduzirá os conceitos básicos e a funcionalidade oferecida pelo Active Directory.,Comprometendo o Active Directory
+Breaching Active Directory,"Esta rede aborda técnicas e ferramentas que podem ser usadas para obter o primeiro conjunto de credenciais do Active Directory, que podem, então, ser usadas para enumerar o AD.",Comprometendo o Active Directory
+Red Team OPSEC,Aprenda como aplicar o processo de Segurança Operacional (OPSEC) para equipes de Red Team.,Fundamentos de Red Team
+The Lay of the Land,Aprenda e experimente na prática as tecnologias e produtos de segurança comuns usados em ambientes corporativos; abordando tanto soluções de segurança baseadas em hosts quanto em redes.,Pós-Comprometimento
+Enumeration,Esta sala é uma introdução à enumeração ao explorar um ambiente corporativo desconhecido.,Pós-Comprometimento
+Signature Evasion,"Aprenda a quebrar assinaturas e evadir antivírus comuns, utilizando abordagens modernas independentes de ferramentas.",Evasão de Host Windows
+Windows Internals,Aprenda e compreenda os fundamentos de como o Windows opera em seu núcleo.,Evasão de Host Windows
+Password Attacks,Esta sala apresenta as técnicas fundamentais para realizar um ataque de senha bem-sucedido em diversos serviços e cenários.,Acesso Inicial
+Persisting Active Directory,Aprenda sobre técnicas comuns de persistência no Active Directory que podem ser usadas após o comprometimento para garantir que a equipe de defesa (blue team) não consiga remover seu acesso durante um exercício de Red Team.,Comprometendo o Active Directory
+Windows Local Persistence,Aprenda as técnicas de persistência mais comuns usadas em máquinas Windows.,Pós-Comprometimento
+Enumerating Active Directory,"Esta sala aborda várias técnicas de enumeração do Active Directory, seus casos de uso e limitações.",Comprometendo o Active Directory
+Intro to C2,Aprenda os fundamentos de Comando e Controle (C2) para aprimorar suas habilidades como Red Teamer e simplificar sua próxima avaliação de Red Team!,Fundamentos de Red Team
+Windows Privilege Escalation,Aprenda os fundamentos das técnicas de escalonamento de privilégios no Windows.,Pós-Comprometimento
+Firewalls,"Aprenda e experimente diversas técnicas de evasão de firewalls, como troca de portas (port hopping) e tunelamento de portas (port tunneling).",Evasão de Segurança de Rede
+Exploiting Active Directory,Aprenda técnicas comuns de exploração do Active Directory que podem ajudá-lo a atingir seu objetivo em um ambiente AD.,Comprometendo o Active Directory
+AV Evasion: Shellcode,"Aprenda sobre codificação de shellcode, empacotamento, binders e crypters.",Evasão de Host Windows
+Phishing,"Aprenda o que é phishing e por que ele é importante em uma operação de Red Team. Você configurará uma infraestrutura de phishing, escreverá um e-mail convincente e tentará induzir seu alvo a abrir o e-mail em uma simulação prática.",Acesso Inicial
+Sandbox Evasion,Aprenda sobre os mecanismos de defesa ativa que os Blue Teamers podem implementar para identificar adversários em seu ambiente.,Evasão de Segurança de Rede
+Red Team Recon,"Aprenda a usar DNS, buscas avançadas, Recon-ng e Maltego para coletar informações sobre seu alvo.",Acesso Inicial
+Introduction to Windows API,Aprenda a interagir com a API Win32 e compreenda sua ampla gama de casos de uso.,Evasão de Host Windows
+Data Exfiltration,Uma introdução às técnicas de exfiltração de dados e tunelamento através de diversos protocolos.,Pós-Comprometimento
+Living Off the Land,"Aprenda o conceito essencial de ""Living Off the Land"" em operações de Red Team, que envolve o uso de ferramentas e recursos já presentes no sistema-alvo para evitar detecção e reduzir a dependência de ferramentas externas.",Evasão de Host Windows
+Bypassing UAC,Aprenda as maneiras comuns de contornar o Controle de Conta de Usuário (UAC) em hosts Windows.,Evasão de Host Windows
+Lateral Movement and Pivoting,Aprenda sobre as técnicas comuns usadas para movimentação lateral em uma rede Windows.,Pós-Comprometimento
+Obfuscation Principles,Aproveite práticas de ofuscação de software independentes de ferramentas para ocultar funções maliciosas e criar código único.,Evasão de Host Windows
+Network Security Solutions,"Aprenda e experimente diversas técnicas de evasão de IDS/IPS, como a manipulação de protocolos e payloads.",Evasão de Segurança de Rede
+Weaponization,"Compreenda e explore técnicas comuns de ""weaponization"" (preparação de ataques) usadas em Red Teaming. Você aprenderá a criar payloads personalizados usando métodos amplamente utilizados na indústria para obter acesso inicial.",Acesso Inicial
+Runtime Detection Evasion,"Aprenda a contornar medidas comuns de detecção em tempo de execução, como o AMSI, utilizando abordagens modernas e independentes de ferramentas.",Evasão de Host Windows
+Abusing Windows Internals,"Aproveite os componentes internos do Windows para escapar de soluções de detecção comuns, utilizando abordagens modernas e independentes de ferramentas específicas.",Evasão de Host Windows
+Introduction to Antivirus,Compreenda como o software antivírus funciona e quais técnicas de detecção são usadas para contornar verificações de arquivos maliciosos.,Evasão de Host Windows
+Red Team Threat Intel,Aplique inteligência de ameaças em operações de Red Team e na emulação de adversários.,Fundamentos de Red Team
+Evading Logging and Monitoring,"Aprenda a contornar registros e monitoramento de sistema comuns, como o ETW, utilizando abordagens modernas independentes de ferramentas.",Evasão de Host Windows
+Red Team Engagements,"Aprenda as etapas e procedimentos de uma operação de Red Team, incluindo planejamento, frameworks e documentação.",Fundamentos de Red Team
+Credentials Harvesting,Aplique modelos de autenticação atuais utilizados em ambientes modernos a uma abordagem de Red Team.,Comprometendo o Active Directory
+Red Team Fundamentals,"Aprenda sobre os fundamentos de uma operação de Red Team, os principais componentes e partes interessadas envolvidas, e como o Red Teaming difere de outras atividades de segurança cibernética.",Fundamentos de Red Team

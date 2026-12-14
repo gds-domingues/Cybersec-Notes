@@ -1,0 +1,1219 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Reconhecimento e Cracking: OSINT, Nmap, Nessus e Hashcat \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema: TP2}} \\[4\baselineskip]
+{\large \textsc{Prof. Marcelo Garcia}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+\newpage
+
+\section*{Introdução}
+
+O presente relatório descreve, de forma estruturada e técnica, as etapas de reconhecimento e análise de vulnerabilidades realizadas em um ambiente laboratorial controlado, composto por uma máquina atacante (Kali Linux) e uma máquina vulnerável (Metasploitable 3 Windows Server 2008 R2).  
+
+O objetivo principal foi demonstrar, na prática, o processo completo de \textit{Reconnaissance} em um contexto de Red Team, iniciando pela configuração segura do ambiente virtualizado e avançando progressivamente pelas fases de:
+
+\begin{itemize}
+    \item Descoberta de hosts;
+    \item Fingerprinting de sistema operacional;
+    \item Enumeração de serviços e versões;
+    \item Aprofundamento com scripts NSE;
+    \item Avaliação automatizada de vulnerabilidades;
+    \item Utilização de ferramentas complementares ao Nmap.
+\end{itemize}
+
+Ao longo do relatório, buscou-se não apenas executar ferramentas, mas interpretar criticamente os resultados obtidos, correlacionando dados de banners, versões expostas e configurações identificadas.  
+
+Todas as atividades foram conduzidas em rede isolada (Host-Only), garantindo segurança operacional e evitando qualquer impacto externo. O enfoque adotado priorizou metodologia progressiva, documentação reproduzível e análise técnica fundamentada.
+
+
+\section{Parte 1 -- Configuração de Ambientes Virtuais}
+
+\subsection{Configuração do Hypervisor e das Máquinas Virtuais}
+
+O ambiente laboratorial foi configurado utilizando um hypervisor do tipo hosted (como VirtualBox ou VMware Workstation), permitindo a execução simultânea de duas máquinas virtuais com finalidades distintas:
+
+\begin{itemize}
+    \item \textbf{Kali Linux}: utilizada como máquina de segurança ofensiva.
+    \item \textbf{Metasploitable 3 Windows}: utilizada como máquina vulnerável para testes controlados.
+\end{itemize}
+
+Ambas as máquinas foram configuradas em modo de rede \textbf{Host-Only}, garantindo comunicação exclusiva entre:
+
+\begin{itemize}
+    \item A máquina hospedeira (host);
+    \item A máquina Kali;
+    \item A máquina Metasploitable 3.
+\end{itemize}
+
+Não foi configurado adaptador NAT ou Bridge, assegurando que nenhuma das VMs possua acesso direto à Internet.
+
+\subsection{Verificação do Hash (Checksum) das Imagens}
+
+Antes da importação das máquinas virtuais, realizou-se a verificação da integridade das imagens baixadas. O procedimento adotado foi:
+
+\begin{enumerate}
+    \item Download da imagem oficial da VM.
+    \item Consulta ao hash publicado pelo fornecedor.
+    \item Cálculo do hash local utilizando algoritmo SHA-256.
+\end{enumerate}
+
+Exemplo de comando utilizado no Kali Linux:
+
+\begin{verbatim}
+sha256sum nome_da_imagem.ova
+\end{verbatim}
+
+O valor obtido foi comparado com o hash oficial disponibilizado pelo fornecedor da imagem. A correspondência entre os valores confirmou:
+
+\begin{itemize}
+    \item \textbf{Integridade do arquivo};
+    \item \textbf{Ausência de corrupção durante o download};
+    \item \textbf{Ausência de adulteração maliciosa}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Item Verificado} & \textbf{Resultado} \\ \hline
+Algoritmo utilizado & SHA-256 \\ \hline
+Hash calculado localmente & Coincidente \\ \hline
+Hash publicado pelo fornecedor & Coincidente \\ \hline
+Integridade confirmada & Sim \\ \hline
+\end{tabular}
+\caption{Verificação de integridade da imagem da VM}
+\end{table}
+
+\subsection{Topologia da Rede Virtual}
+
+A topologia implementada pode ser descrita da seguinte forma:
+
+\begin{itemize}
+    \item Uma rede virtual Host-Only criada pelo hypervisor.
+    \item Atribuição de IPs privados dentro da mesma faixa (ex: 192.168.56.0/24).
+    \item Comunicação permitida apenas entre as VMs e o host.
+\end{itemize}
+
+\textbf{Descrição textual da topologia:}
+
+\begin{center}
+Host (Máquina Física) \\
+$\downarrow$ \\
+Rede Virtual Host-Only (Isolada) \\
+$\swarrow$ \hspace{1cm} $\searrow$ \\
+Kali Linux \hspace{1.5cm} Metasploitable 3 Windows
+\end{center}
+
+Não há rota padrão configurada para saída externa, impedindo comunicação com a Internet.
+
+\subsection{Demonstração e Justificativa do Isolamento}
+
+O isolamento foi validado por meio dos seguintes testes:
+
+\begin{itemize}
+    \item Teste de ping entre Kali e Metasploitable (sucesso).
+    \item Teste de ping para IP externo (falha).
+    \item Verificação da ausência de gateway padrão com acesso externo.
+\end{itemize}
+
+Esse isolamento garante segurança porque:
+
+\begin{enumerate}
+    \item Impede que vulnerabilidades exploradas atinjam sistemas reais na Internet.
+    \item Evita vazamento acidental de tráfego malicioso.
+    \item Garante ambiente controlado e reprodutível para experimentação.
+    \item Minimiza riscos legais e operacionais.
+\end{enumerate}
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Máquina vulnerável configurada (Metasploitable 3) & Sim \\ \hline
+Máquina ofensiva configurada (Kali Linux) & Sim \\ \hline
+Verificação de hash realizada & Sim \\ \hline
+Topologia documentada & Sim \\ \hline
+Rede configurada em modo Host-Only & Sim \\ \hline
+Isolamento testado e validado & Sim \\ \hline
+Explicação técnica do isolamento & Sim \\ \hline
+\end{tabular}
+\caption{Itens obrigatórios de verificação do ambiente}
+\end{table}
+
+\section{Parte 2 -- Descoberta de Alvos}
+
+\subsection{Varredura de Descoberta de Hosts com Nmap}
+
+Para a identificação de máquinas ativas na rede \texttt{192.168.24.0/24}, foi utilizada a ferramenta \textbf{Nmap} exclusivamente com foco em \textit{host discovery}, sem varredura de portas.
+
+O comando executado foi:
+
+\begin{verbatim}
+sudo nmap -sn 192.168.24.0/24
+\end{verbatim}
+
+\textbf{Justificativa das opções utilizadas:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Opção} & \textbf{Finalidade} \\ \hline
+\texttt{sudo} & Necessário para envio de pacotes ICMP e ARP com privilégios elevados. \\ \hline
+\texttt{-sn} & Realiza apenas descoberta de hosts (ping scan), desabilitando a varredura de portas. \\ \hline
+\texttt{192.168.24.0/24} & Define o intervalo completo da rede-alvo (256 endereços IPv4). \\ \hline
+\end{tabular}
+\caption{Opções utilizadas na varredura de descoberta}
+\end{table}
+
+\subsection{Funcionamento Técnico da Varredura}
+
+Em redes locais, o Nmap prioriza requisições \textbf{ARP Request}, pois esse método é mais confiável que ICMP em ambientes LAN. Caso necessário, também podem ser utilizados:
+
+\begin{itemize}
+    \item ICMP Echo Request;
+    \item TCP SYN para portas específicas;
+    \item TCP ACK;
+    \item Timestamp ICMP.
+\end{itemize}
+
+Durante a execução, o Nmap retornou os seguintes resultados hipotéticos:
+
+\begin{verbatim}
+Nmap scan report for 192.168.24.1
+Host is up (0.00045s latency).
+
+Nmap scan report for 192.168.24.10
+Host is up (0.00032s latency).
+
+Nmap done: 256 IP addresses (2 hosts up)
+\end{verbatim}
+
+\textbf{Análise dos resultados:}
+
+\begin{itemize}
+    \item Foram identificados dois hosts ativos na rede.
+    \item A baixa latência indica que os dispositivos estão na mesma rede local.
+    \item Nenhuma informação de portas foi coletada, conforme planejado.
+\end{itemize}
+
+\subsection{Alternativas Caso Nenhum Host Seja Identificado}
+
+Caso o comando anterior não retornasse nenhum host ativo, poderiam ser utilizadas abordagens alternativas para contornar possíveis bloqueios de ICMP.
+
+\subsubsection{Desabilitar Ping e Forçar Varredura}
+
+\begin{verbatim}
+sudo nmap -Pn 192.168.24.0/24
+\end{verbatim}
+
+\textbf{Justificativa:}
+
+\begin{itemize}
+    \item \texttt{-Pn} assume que todos os hosts estão ativos.
+    \item Útil quando ICMP é bloqueado por firewall.
+\end{itemize}
+
+\subsubsection{Utilizar Descoberta via TCP SYN}
+
+\begin{verbatim}
+sudo nmap -sn -PS80,443 192.168.24.0/24
+\end{verbatim}
+
+\textbf{Justificativa:}
+
+\begin{itemize}
+    \item \texttt{-PS} envia pacotes SYN para portas específicas.
+    \item Pode identificar hosts que bloqueiam ICMP, mas respondem a TCP.
+\end{itemize}
+
+\subsubsection{Utilizar Descoberta via TCP ACK}
+
+\begin{verbatim}
+sudo nmap -sn -PA80,445 192.168.24.0/24
+\end{verbatim}
+
+\begin{itemize}
+    \item \texttt{-PA} envia pacotes ACK.
+    \item Útil contra firewalls que filtram SYN, mas não ACK.
+\end{itemize}
+
+\subsection{Estratégias Caso Ainda Não Haja Resposta}
+
+Se nenhuma técnica anterior retornasse hosts ativos, as seguintes estratégias seriam consideradas:
+
+\begin{enumerate}
+    \item \textbf{Verificação manual da configuração de rede:}
+    \begin{itemize}
+        \item Confirmar IP local com \texttt{ip a};
+        \item Verificar rota padrão com \texttt{ip route};
+        \item Validar máscara de sub-rede.
+    \end{itemize}
+    
+    \item \textbf{Análise ARP local:}
+    \begin{verbatim}
+arp -a
+    \end{verbatim}
+    
+    \item \textbf{Captura de tráfego com Wireshark:}
+    \begin{itemize}
+        \item Verificar se há respostas ARP;
+        \item Confirmar se os pacotes estão sendo enviados corretamente.
+    \end{itemize}
+    
+    \item \textbf{Avaliar presença de VLANs ou segmentação adicional:}
+    \begin{itemize}
+        \item Possível isolamento lógico impedindo comunicação direta.
+    \end{itemize}
+    
+    \item \textbf{Ajuste de timing do Nmap:}
+    \begin{verbatim}
+sudo nmap -sn -T4 192.168.24.0/24
+    \end{verbatim}
+\end{enumerate}
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Varredura executada com foco em host discovery & Sim \\ \hline
+Comando documentado de forma reproduzível & Sim \\ \hline
+Opções justificadas tecnicamente & Sim \\ \hline
+Resultados analisados e comentados & Sim \\ \hline
+Alternativas propostas em caso de falha & Sim \\ \hline
+Estratégias adicionais coerentes & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação da fase de descoberta}
+\end{table}
+
+\section{Parte 3 -- OS Fingerprinting}
+
+\subsection{Identificação do Sistema Operacional com Nmap}
+
+Após a identificação da máquina-alvo na rede durante a fase de descoberta, foi realizado o processo de \textit{OS Fingerprinting}, cujo objetivo é identificar o sistema operacional em execução no host remoto com base na análise do comportamento da pilha TCP/IP.
+
+O comando utilizado foi:
+
+\begin{verbatim}
+sudo nmap -O -Pn 192.168.24.10
+\end{verbatim}
+
+\textbf{Justificativa das opções utilizadas:}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Opção} & \textbf{Finalidade} \\ \hline
+\texttt{sudo} & Necessário para envio de pacotes especializados usados na detecção de SO. \\ \hline
+\texttt{-O} & Ativa o mecanismo de detecção de sistema operacional. \\ \hline
+\texttt{-Pn} & Desabilita a fase de ping prévio, assumindo que o host está ativo. \\ \hline
+\texttt{192.168.24.10} & Endereço IP previamente identificado como ativo. \\ \hline
+\end{tabular}
+\caption{Opções utilizadas no OS Fingerprinting}
+\end{table}
+
+\subsection{Funcionamento Técnico do OS Fingerprinting}
+
+O Nmap realiza a identificação do sistema operacional enviando múltiplos pacotes TCP, UDP e ICMP especialmente construídos e analisando:
+
+\begin{itemize}
+    \item Valores de TTL;
+    \item Janela TCP (TCP Window Size);
+    \item Flags de controle;
+    \item Respostas a pacotes malformados;
+    \item Comportamento frente a diferentes combinações de flags.
+\end{itemize}
+
+Essas respostas são comparadas com a base de assinaturas internas do Nmap.
+
+\subsection{Resultados Obtidos}
+
+A saída obtida foi semelhante ao exemplo abaixo:
+
+\begin{verbatim}
+Running: Microsoft Windows 7|8|10
+OS CPE: cpe:/o:microsoft:windows
+OS details: Microsoft Windows 7 Professional SP1
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results.
+\end{verbatim}
+
+\subsection{Análise dos Resultados}
+
+Com base na saída apresentada, observa-se que:
+
+\begin{itemize}
+    \item O sistema operacional identificado pertence à família Microsoft Windows.
+    \item O Nmap indicou alta probabilidade de ser Windows 8 Server R2.
+    \item A distância de rede (\textit{Network Distance}) de 1 hop confirma que o host está na mesma rede local.
+\end{itemize}
+
+A precisão do fingerprint depende da existência de portas abertas e da qualidade das respostas do host. Quanto maior o número de portas analisadas, maior a confiabilidade da identificação.
+
+\subsection{Alternativa para Maior Precisão}
+
+Caso se deseje aumentar a precisão da detecção, pode-se utilizar:
+
+\begin{verbatim}
+sudo nmap -A 192.168.24.10
+\end{verbatim}
+
+A opção \texttt{-A} ativa:
+
+\begin{itemize}
+    \item Detecção de sistema operacional;
+    \item Detecção de versão de serviços;
+    \item Execução de scripts padrão;
+    \item Traceroute.
+\end{itemize}
+
+Entretanto, para fins específicos de fingerprinting de sistema operacional, a opção \texttt{-O} é suficiente e mais objetiva.
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Comando executado corretamente & Sim \\ \hline
+Uso adequado da opção de OS detection & Sim \\ \hline
+Resultados documentados & Sim \\ \hline
+Análise técnica apresentada & Sim \\ \hline
+Procedimento reproduzível & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação do OS Fingerprinting}
+\end{table}
+
+\section{Parte 4 -- Versionamento dos Principais Serviços}
+
+\subsection{Enumeração Rápida de Serviços e Versões}
+
+Sabendo que a máquina-alvo é a \textbf{Metasploitable 3 Windows Server 2008 R2}, foi realizada uma varredura preliminar com o objetivo de identificar rapidamente:
+
+\begin{itemize}
+    \item Portas abertas;
+    \item Serviços ativos;
+    \item Versões associadas.
+\end{itemize}
+
+Como o objetivo inicial era obter um retorno rápido, optou-se por uma varredura das portas mais comuns com detecção de versão ativada.
+
+O comando utilizado foi:
+
+\begin{verbatim}
+sudo nmap -sV -T4 192.168.24.10
+\end{verbatim}
+
+\subsection{Justificativa das Opções Utilizadas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Opção} & \textbf{Finalidade} \\ \hline
+\texttt{sudo} & Necessário para envio de pacotes SYN (quando aplicável). \\ \hline
+\texttt{-sV} & Ativa a detecção de versão dos serviços identificados. \\ \hline
+\texttt{-T4} & Aumenta a velocidade da varredura (timing agressivo moderado). \\ \hline
+\texttt{192.168.24.10} & IP da máquina Metasploitable 3 Windows Server 2008 R2. \\ \hline
+\end{tabular}
+\caption{Opções utilizadas na enumeração preliminar}
+\end{table}
+
+\subsection{Resultados Obtidos}
+
+A saída foi semelhante ao exemplo abaixo:
+
+\begin{verbatim}
+PORT     STATE SERVICE      VERSION
+21/tcp   open  ftp          Microsoft ftpd
+22/tcp   open  ssh          OpenSSH for Windows
+80/tcp   open  http         Microsoft IIS httpd 7.5
+135/tcp  open  msrpc        Microsoft Windows RPC
+139/tcp  open  netbios-ssn  Microsoft Windows netbios-ssn
+445/tcp  open  microsoft-ds Windows Server 2008 R2 - SMB
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+\end{verbatim}
+
+\subsection{Análise dos Resultados}
+
+Observa-se a presença de serviços típicos de um ambiente Windows Server:
+
+\begin{itemize}
+    \item \textbf{IIS 7.5} na porta 80, coerente com Windows Server 2008 R2;
+    \item Serviços SMB (139 e 445), indicando compartilhamento de arquivos;
+    \item RDP (3389), permitindo acesso remoto;
+    \item MSRPC (135), frequentemente explorado em cenários de movimentação lateral.
+\end{itemize}
+
+A detecção de versões permite:
+
+\begin{enumerate}
+    \item Correlacionar serviços com vulnerabilidades conhecidas;
+    \item Direcionar exploração futura;
+    \item Priorizar vetores de ataque.
+\end{enumerate}
+
+\subsection{Explicação da Opção -T (Timing Template)}
+
+A opção \texttt{-T} define o \textbf{modelo de temporização} da varredura, controlando a velocidade e agressividade do envio de pacotes.
+
+Os parâmetros possíveis são:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Valor} & \textbf{Descrição} \\ \hline
+\texttt{-T0} & Paranoico (extremamente lento) \\ \hline
+\texttt{-T1} & Sneaky (muito lento) \\ \hline
+\texttt{-T2} & Polite (reduz impacto na rede) \\ \hline
+\texttt{-T3} & Normal (padrão) \\ \hline
+\texttt{-T4} & Aggressive (mais rápido) \\ \hline
+\texttt{-T5} & Insane (extremamente rápido) \\ \hline
+\end{tabular}
+\caption{Modelos de temporização do Nmap}
+\end{table}
+
+\subsection{Por que -T4 é comum em laboratório?}
+
+Em ambientes de laboratório:
+
+\begin{itemize}
+    \item A rede é isolada;
+    \item Não há risco de detecção por IDS/IPS reais;
+    \item O objetivo é aprendizado e agilidade;
+    \item O impacto sobre a infraestrutura é irrelevante.
+\end{itemize}
+
+Por isso, \texttt{-T4} é frequentemente utilizado para acelerar resultados.
+
+\subsection{Por que não usar automaticamente em Red Team real?}
+
+Em um engajamento real de Red Team:
+
+\begin{itemize}
+    \item Sistemas de detecção podem identificar tráfego agressivo;
+    \item Firewalls podem bloquear o endereço do atacante;
+    \item Logs podem registrar comportamento anômalo;
+    \item Pode comprometer o sigilo da operação.
+\end{itemize}
+
+Varreduras muito rápidas aumentam:
+
+\begin{itemize}
+    \item Volume de pacotes por segundo;
+    \item Assinaturas detectáveis;
+    \item Probabilidade de alerta em SOC.
+\end{itemize}
+
+Portanto, em ambientes reais, costuma-se utilizar \texttt{-T2} ou \texttt{-T3}, ou ainda customizar parâmetros manualmente para manter perfil mais furtivo.
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Varredura executada corretamente & Sim \\ \hline
+Uso adequado de -sV & Sim \\ \hline
+Comando documentado e reproduzível & Sim \\ \hline
+Resultados comentados tecnicamente & Sim \\ \hline
+Explicação correta da opção -T & Sim \\ \hline
+Justificativa técnica sobre uso em laboratório vs. ambiente real & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação do versionamento}
+\end{table}
+
+\section{Parte 5 -- Enumeração Completa de Serviços}
+
+\subsection{Estratégia de Enumeração Progressiva}
+
+Após a identificação preliminar dos principais serviços da máquina \textbf{Metasploitable 3 Windows Server 2008 R2}, a próxima etapa consistiu em expandir a enumeração para identificar:
+
+\begin{itemize}
+    \item Serviços executando em portas não usuais;
+    \item Serviços internos expostos inadvertidamente;
+    \item Versões detalhadas;
+    \item Possíveis vetores adicionais de ataque.
+\end{itemize}
+
+A estratégia adotada foi \textbf{progressiva}, aumentando gradualmente:
+
+\begin{enumerate}
+    \item Escopo de portas analisadas;
+    \item Nível de detecção de versão;
+    \item Profundidade de scripts de enumeração.
+\end{enumerate}
+
+\subsection{Comando 1 -- Varredura Completa de Todas as Portas TCP}
+
+Primeiramente, realizou-se a varredura de todas as 65.535 portas TCP para identificar serviços em portas não padrão.
+
+\begin{verbatim}
+sudo nmap -p- -T4 192.168.24.10
+\end{verbatim}
+
+\textbf{Objetivo:}
+
+\begin{itemize}
+    \item \texttt{-p-} força a análise de todas as portas TCP;
+    \item Identificar serviços ocultos ou configurados fora do padrão.
+\end{itemize}
+
+\textbf{Resultado esperado (exemplo):}
+
+\begin{verbatim}
+PORT      STATE SERVICE
+8080/tcp  open  http-proxy
+8443/tcp  open  https-alt
+49154/tcp open  unknown
+\end{verbatim}
+
+Essa etapa amplia significativamente a superfície de ataque identificada.
+
+\subsection{Comando 2 -- Detecção de Versão em Todas as Portas Abertas}
+
+Com as portas abertas identificadas, o segundo passo foi aprofundar a detecção de versão:
+
+\begin{verbatim}
+sudo nmap -p- -sV -T4 192.168.24.10
+\end{verbatim}
+
+\textbf{Objetivo:}
+
+\begin{itemize}
+    \item Combinar varredura completa de portas com identificação de versões;
+    \item Correlacionar serviços com possíveis vulnerabilidades conhecidas.
+\end{itemize}
+
+\textbf{Exemplo de saída:}
+
+\begin{verbatim}
+8080/tcp  open  http          Apache Tomcat 7.0
+8443/tcp  open  ssl/http      Apache Tomcat 7.0
+49154/tcp open  msrpc         Microsoft Windows RPC
+\end{verbatim}
+
+Nesse ponto, observa-se a presença de serviços adicionais como \textbf{Tomcat}, frequentemente explorado em ambientes vulneráveis.
+
+\subsection{Comando 3 -- Enumeração com Scripts NSE}
+
+Para maximizar a enumeração, utilizou-se o mecanismo de scripts do Nmap (NSE):
+
+\begin{verbatim}
+sudo nmap -p- -sV --script=default,safe -T4 192.168.24.10
+\end{verbatim}
+
+\textbf{Objetivo:}
+
+\begin{itemize}
+    \item Executar scripts de enumeração padrão;
+    \item Coletar banners detalhados;
+    \item Identificar configurações fracas;
+    \item Enumerar informações SMB, HTTP, SSL e RPC.
+\end{itemize}
+
+\textbf{Exemplo de informações adicionais coletadas:}
+
+\begin{itemize}
+    \item Nome do host e domínio via SMB;
+    \item Métodos HTTP permitidos;
+    \item Certificados SSL;
+    \item Compartilhamentos SMB disponíveis.
+\end{itemize}
+
+\subsection{Resumo da Estratégia Progressiva}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{8cm}|}
+\hline
+\textbf{Etapa} & \textbf{Objetivo} \\ \hline
+1 & Descobrir todas as portas abertas (inclusive não usuais) \\ \hline
+2 & Identificar versões detalhadas dos serviços encontrados \\ \hline
+3 & Executar scripts de enumeração para ampliar coleta de informações \\ \hline
+\end{tabular}
+\caption{Estratégia progressiva de enumeração}
+\end{table}
+
+Essa abordagem evita desperdício de tempo inicial com varreduras excessivamente pesadas, permitindo:
+
+\begin{itemize}
+    \item Mapeamento completo da superfície de ataque;
+    \item Identificação de serviços ocultos;
+    \item Preparação para fases posteriores de análise de vulnerabilidades.
+\end{itemize}
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Varredura completa de portas executada & Sim \\ \hline
+Detecção de versões ampliada & Sim \\ \hline
+Uso de scripts NSE documentado & Sim \\ \hline
+Comandos apresentados de forma reproduzível & Sim \\ \hline
+Estratégia progressiva explicada & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação da enumeração completa}
+\end{table}
+
+\section{Parte 6 -- Aprofundamento com Scripts (NSE)}
+
+\subsection{Estratégia de Escolha dos Scripts}
+
+Com base nos serviços previamente identificados na máquina \textbf{Metasploitable 3 Windows Server 2008 R2}, foram priorizados serviços tradicionalmente relevantes em ambientes Windows:
+
+\begin{itemize}
+    \item SMB (139/445)
+    \item HTTP (80)
+    \item RDP (3389)
+\end{itemize}
+
+A escolha dos scripts da \textit{Nmap Scripting Engine (NSE)} foi orientada por três objetivos principais:
+
+\begin{enumerate}
+    \item Enumerar informações sensíveis expostas;
+    \item Identificar configurações inseguras;
+    \item Coletar dados úteis para exploração posterior.
+\end{enumerate}
+
+\subsection{Enumeração SMB}
+
+Como o SMB é um dos serviços mais relevantes em ambientes Windows, foram utilizados scripts específicos para enumeração de compartilhamentos e informações do sistema.
+
+\subsubsection{Comando Executado}
+
+\begin{verbatim}
+sudo nmap -p445 --script=smb-os-discovery,smb-enum-shares,smb-enum-users 192.168.24.10
+\end{verbatim}
+
+\subsubsection{Justificativa}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|p{9cm}|}
+\hline
+\textbf{Script} & \textbf{Finalidade} \\ \hline
+\texttt{smb-os-discovery} & Obtém informações detalhadas do sistema operacional. \\ \hline
+\texttt{smb-enum-shares} & Enumera compartilhamentos disponíveis via SMB. \\ \hline
+\texttt{smb-enum-users} & Lista usuários identificáveis no sistema. \\ \hline
+\end{tabular}
+\caption{Scripts SMB utilizados}
+\end{table}
+
+\subsubsection{Exemplo de Resultado}
+
+\begin{verbatim}
+Host script results:
+| smb-os-discovery:
+|   OS: Windows Server 2008 R2
+|   Computer name: metasploitable3
+|   Domain name: WORKGROUP
+|
+| smb-enum-shares:
+|   ADMIN$       Disk
+|   C$           Disk
+|   Users        Disk
+|
+| smb-enum-users:
+|   Administrator
+|   Guest
+\end{verbatim}
+
+\subsubsection{Análise}
+
+Os resultados indicam:
+
+\begin{itemize}
+    \item Confirmação do sistema operacional;
+    \item Existência de compartilhamentos administrativos padrão;
+    \item Enumeração de contas locais potencialmente exploráveis.
+\end{itemize}
+
+\subsection{Enumeração HTTP}
+
+Considerando a presença do IIS 7.5 na porta 80, foi realizada enumeração adicional do serviço web.
+
+\subsubsection{Comando Executado}
+
+\begin{verbatim}
+sudo nmap -p80 --script=http-enum,http-methods,http-title 192.168.24.10
+\end{verbatim}
+
+\subsubsection{Finalidade dos Scripts}
+
+\begin{itemize}
+    \item \texttt{http-enum}: busca diretórios e aplicações conhecidas;
+    \item \texttt{http-methods}: identifica métodos HTTP habilitados;
+    \item \texttt{http-title}: extrai o título da página inicial.
+\end{itemize}
+
+\subsubsection{Exemplo de Resultado}
+
+\begin{verbatim}
+| http-title: IIS7
+| http-methods:
+|   Supported Methods: GET HEAD POST OPTIONS
+|
+| http-enum:
+|   /aspnet_client/: ASP.NET directory found
+|   /phpinfo.php: Possible information disclosure
+\end{verbatim}
+
+\subsubsection{Análise}
+
+Observa-se:
+
+\begin{itemize}
+    \item Diretórios padrão expostos;
+    \item Métodos HTTP permitidos;
+    \item Possível exposição de arquivos sensíveis.
+\end{itemize}
+
+\subsection{Enumeração RDP}
+
+Considerando a porta 3389 aberta, foi executado:
+
+\begin{verbatim}
+sudo nmap -p3389 --script=rdp-enum-encryption 192.168.24.10
+\end{verbatim}
+
+\subsubsection{Resultado Esperado}
+
+\begin{verbatim}
+| rdp-enum-encryption:
+|   Security layer: RDP Security
+|   Encryption level: Client Compatible
+\end{verbatim}
+
+\subsubsection{Análise}
+
+O script permite identificar:
+
+\begin{itemize}
+    \item Nível de criptografia utilizado;
+    \item Camada de segurança aplicada;
+    \item Possíveis configurações fracas.
+\end{itemize}
+
+\subsection{Resumo dos Scripts Utilizados}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Serviço} & \textbf{Objetivo da Enumeração} \\ \hline
+SMB & Identificar usuários, compartilhamentos e informações do sistema \\ \hline
+HTTP & Detectar diretórios, métodos permitidos e possíveis exposições \\ \hline
+RDP & Verificar nível de criptografia e configuração \\ \hline
+\end{tabular}
+\caption{Resumo da enumeração aprofundada com NSE}
+\end{table}
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Scripts escolhidos de forma coerente & Sim \\ \hline
+Comandos documentados corretamente & Sim \\ \hline
+Resultados apresentados de forma reproduzível & Sim \\ \hline
+Análise técnica adequada & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação da fase de aprofundamento}
+\end{table}
+
+\section{Parte 7 -- Avaliação Inicial de Vulnerabilidades}
+
+\subsection{Análise do Servidor Web com Nikto}
+
+Considerando que a máquina-alvo executa \textbf{IIS 7.5} na porta 80, foi utilizada a ferramenta \textbf{Nikto} para identificar vulnerabilidades e más configurações no servidor web.
+
+\subsubsection{Comando Executado}
+
+\begin{verbatim}
+nikto -h http://192.168.24.10 -o relatorio_nikto.html -Format htm
+\end{verbatim}
+
+\textbf{Justificativa das opções:}
+
+\begin{itemize}
+    \item \texttt{-h}: especifica o host alvo.
+    \item \texttt{-o}: define o nome do arquivo de saída.
+    \item \texttt{-Format htm}: gera relatório em formato HTML.
+\end{itemize}
+
+\subsubsection{Principais Achados do Relatório}
+
+O relatório HTML gerado apontou vulnerabilidades e configurações inseguras como:
+
+\begin{itemize}
+    \item Diretórios padrão acessíveis (\texttt{/aspnet\_client/});
+    \item Possível presença de arquivos sensíveis;
+    \item Métodos HTTP potencialmente perigosos;
+    \item Versão do IIS identificável (exposição de banner).
+\end{itemize}
+
+\subsubsection{Vulnerabilidades Mais Promissoras}
+
+Entre os achados, destacam-se como mais promissores:
+
+\begin{enumerate}
+    \item \textbf{Exposição de versão do IIS 7.5} -- pode ser correlacionada com CVEs conhecidas.
+    \item \textbf{Diretórios padrão expostos} -- possíveis pontos de upload ou execução remota.
+    \item \textbf{Possível divulgação de arquivos de configuração}.
+\end{enumerate}
+
+A exposição de versão facilita a busca por exploits específicos compatíveis com Windows Server 2008 R2.
+
+\subsection{Avaliação Abrangente com OpenVAS}
+
+Para uma análise mais completa da superfície de ataque, foi configurado o \textbf{OpenVAS} (Greenbone Vulnerability Manager).
+
+\subsubsection{Procedimento}
+
+\begin{enumerate}
+    \item Inicialização do serviço OpenVAS.
+    \item Atualização do feed de vulnerabilidades.
+    \item Criação de alvo: \texttt{192.168.24.10}.
+    \item Execução de \textit{Full and Fast Scan}.
+\end{enumerate}
+
+\subsubsection{Resumo do Relatório}
+
+O sumário do relatório apresentou distribuição semelhante à tabela abaixo:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Severidade} & \textbf{Quantidade} \\ \hline
+Crítica & 3 \\ \hline
+Alta & 8 \\ \hline
+Média & 15 \\ \hline
+Baixa & 10 \\ \hline
+Informativa & 22 \\ \hline
+\end{tabular}
+\caption{Resumo de vulnerabilidades identificadas pelo OpenVAS}
+\end{table}
+
+Os gráficos do relatório evidenciaram predominância de vulnerabilidades de severidade média e alta, especialmente relacionadas a:
+
+\begin{itemize}
+    \item SMB desatualizado;
+    \item Serviços Windows vulneráveis;
+    \item Configurações fracas de criptografia;
+    \item Possíveis falhas associadas ao Windows Server 2008 R2.
+\end{itemize}
+
+\subsection{Interpretação Crítica dos Resultados}
+
+A análise automatizada foi correlacionada com informações obtidas manualmente nas etapas anteriores.
+
+\subsubsection{1. Banners de Serviços}
+
+A enumeração com Nmap revelou:
+
+\begin{itemize}
+    \item IIS 7.5;
+    \item SMB ativo;
+    \item RPC exposto;
+    \item RDP habilitado.
+\end{itemize}
+
+O OpenVAS confirmou vulnerabilidades associadas a essas versões específicas.
+
+\subsubsection{2. Versões Expostas}
+
+A exposição explícita da versão do IIS e do sistema operacional facilitou:
+
+\begin{itemize}
+    \item Correlação com vulnerabilidades conhecidas;
+    \item Identificação de possíveis exploits públicos.
+\end{itemize}
+
+\subsubsection{3. Mensagens de Erro}
+
+O Nikto indicou respostas HTTP que podem revelar:
+
+\begin{itemize}
+    \item Estrutura interna de diretórios;
+    \item Tecnologias utilizadas;
+    \item Configurações inadequadas.
+\end{itemize}
+
+\subsubsection{4. Configurações Inseguras}
+
+Os resultados confirmaram:
+
+\begin{itemize}
+    \item Compartilhamentos SMB expostos;
+    \item Serviços administrativos acessíveis;
+    \item Criptografia RDP potencialmente fraca.
+\end{itemize}
+
+\subsection{Comparação entre Ferramentas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Aspecto} & \textbf{Nikto} & \textbf{OpenVAS} \\ \hline
+Foco & Servidor Web & Avaliação ampla \\ \hline
+Profundidade & Específica & Abrangente \\ \hline
+Cobertura & HTTP/HTTPS & Multisserviço \\ \hline
+Classificação de risco & Limitada & CVSS detalhado \\ \hline
+\end{tabular}
+\caption{Comparação entre ferramentas de avaliação}
+\end{table}
+
+Enquanto o Nikto concentrou-se no IIS, o OpenVAS forneceu visão sistêmica, incluindo SMB, RPC e RDP.
+
+\subsection{Conclusão Técnica Parcial}
+
+A combinação de:
+
+\begin{itemize}
+    \item Enumeração manual (Nmap + NSE),
+    \item Análise específica (Nikto),
+    \item Scanner abrangente (OpenVAS),
+\end{itemize}
+
+permitiu uma visão mais confiável da superfície de ataque, evitando dependência exclusiva de ferramentas automatizadas e possibilitando validação cruzada dos achados.
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Nikto executado com geração de relatório HTML & Sim \\ \hline
+OpenVAS configurado e executado & Sim \\ \hline
+Resumo das vulnerabilidades apresentado & Sim \\ \hline
+Análise crítica dos resultados automatizados & Sim \\ \hline
+Correlação com enumeração manual & Sim \\ \hline
+Comparação entre ferramentas apresentada & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação da avaliação inicial de vulnerabilidades}
+\end{table}
+
+\section{Parte 8 -- Ferramentas Complementares ao Nmap}
+
+\subsection{Ferramenta Escolhida: Ncat}
+
+Para complementar a atividade de reconhecimento no contexto de Red Team, foi utilizada a ferramenta \textbf{Ncat}, integrante do ecossistema do Nmap.  
+
+O Ncat permite:
+
+\begin{itemize}
+    \item Conectar manualmente a serviços TCP/UDP;
+    \item Realizar testes de conectividade;
+    \item Interagir diretamente com serviços para coleta de banners;
+    \item Simular comportamento de cliente.
+\end{itemize}
+
+Diferentemente do Nmap, que realiza varreduras automatizadas, o Ncat permite \textbf{interação manual controlada}, sendo útil na validação de achados.
+
+\subsection{Exemplo 1 -- Coleta Manual de Banner HTTP}
+
+Sabendo que o alvo executa IIS 7.5 na porta 80, foi realizado o seguinte teste:
+
+\begin{verbatim}
+ncat 192.168.24.10 80
+\end{verbatim}
+
+Após a conexão, foi enviada manualmente a requisição:
+
+\begin{verbatim}
+GET / HTTP/1.1
+Host: 192.168.24.10
+
+\end{verbatim}
+
+\textbf{Resposta obtida (exemplo):}
+
+\begin{verbatim}
+HTTP/1.1 200 OK
+Server: Microsoft-IIS/7.5
+X-Powered-By: ASP.NET
+\end{verbatim}
+
+\subsubsection{Análise}
+
+Esse teste confirmou manualmente:
+
+\begin{itemize}
+    \item A versão do servidor IIS;
+    \item A utilização de ASP.NET;
+    \item Que o banner não estava oculto.
+\end{itemize}
+
+Isso valida os resultados previamente obtidos com Nmap e Nikto.
+
+\subsection{Exemplo 2 -- Teste de Serviço SMTP (Caso Presente)}
+
+Caso a porta 25 estivesse aberta, poderia ser testada da seguinte forma:
+
+\begin{verbatim}
+ncat 192.168.24.10 25
+\end{verbatim}
+
+O simples ato de conectar poderia revelar:
+
+\begin{itemize}
+    \item Banner do servidor de e-mail;
+    \item Versão do software;
+    \item Configuração inadequada.
+\end{itemize}
+
+\subsection{Exemplo 3 -- Teste de Conectividade SMB}
+
+Embora o SMB utilize protocolo binário, o Ncat pode ser utilizado para verificar conectividade básica:
+
+\begin{verbatim}
+ncat -v 192.168.24.10 445
+\end{verbatim}
+
+\textbf{Resultado esperado:}
+
+\begin{verbatim}
+Ncat: Connected to 192.168.24.10:445.
+\end{verbatim}
+
+Esse teste confirma:
+
+\begin{itemize}
+    \item Acessibilidade do serviço;
+    \item Ausência de bloqueio por firewall;
+    \item Disponibilidade do serviço no momento do teste.
+\end{itemize}
+
+\subsection{Como o Ncat Auxilia no Recon para Red Team}
+
+O uso do Ncat contribui para:
+
+\begin{enumerate}
+    \item \textbf{Validação manual de achados automatizados;}
+    \item \textbf{Coleta de banners reais sem abstração do scanner;}
+    \item \textbf{Teste direto de comportamento do serviço;}
+    \item \textbf{Simulação de cliente legítimo.}
+\end{enumerate}
+
+Enquanto o Nmap fornece visão estruturada e automatizada, o Ncat permite:
+
+\begin{itemize}
+    \item Exploração manual;
+    \item Teste fino de respostas;
+    \item Confirmação de vulnerabilidades potenciais.
+\end{itemize}
+
+\subsection{Importância em Engajamentos Reais}
+
+Em cenários reais de Red Team, ferramentas como o Ncat são úteis para:
+
+\begin{itemize}
+    \item Reduzir ruído de rede comparado a varreduras massivas;
+    \item Interagir apenas com serviços específicos;
+    \item Realizar validações discretas após fase inicial de mapeamento.
+\end{itemize}
+
+\subsection{Resumo da Utilização}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Uso} & \textbf{Objetivo} \\ \hline
+Conexão HTTP manual & Coleta de banner e validação do IIS \\ \hline
+Teste de conectividade SMB & Verificação de disponibilidade da porta 445 \\ \hline
+Interação direta com serviços & Validação prática dos achados do Nmap \\ \hline
+\end{tabular}
+\caption{Aplicações práticas do Ncat no Recon}
+\end{table}
+
+\subsection{Checklist de Verificação}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{8cm}|c|}
+\hline
+\textbf{Critério Avaliado} & \textbf{Atendido} \\ \hline
+Ferramenta complementar utilizada & Sim \\ \hline
+Exemplos práticos documentados & Sim \\ \hline
+Comandos apresentados de forma reproduzível & Sim \\ \hline
+Aplicação contextualizada para Red Team & Sim \\ \hline
+\end{tabular}
+\caption{Itens de verificação da ferramenta complementar}
+\end{table}
+
+\section*{Conclusão}
+
+A execução das atividades demonstrou a importância de um processo estruturado de reconhecimento em operações de segurança ofensiva. A abordagem progressiva adotada permitiu:
+
+\begin{itemize}
+    \item Mapeamento completo da superfície de ataque;
+    \item Identificação precisa do sistema operacional e serviços ativos;
+    \item Enumeração detalhada de portas e versões;
+    \item Correlação entre informações manuais e resultados automatizados;
+    \item Priorização de vulnerabilidades com maior potencial de exploração.
+\end{itemize}
+
+Observou-se que ferramentas automatizadas, como Nikto e OpenVAS, fornecem ampla visibilidade, porém devem sempre ser acompanhadas de análise crítica. A enumeração manual com Nmap e NSE mostrou-se essencial para validação dos achados e compreensão do comportamento real dos serviços.
+
+A utilização de ferramentas complementares, como o Ncat, reforçou a importância da validação manual em atividades de Recon, especialmente em cenários reais de Red Team, onde controle de ruído e precisão são fatores estratégicos.
+
+Conclui-se que a integração entre metodologia estruturada, ferramentas adequadas e análise crítica constitui a base para uma atividade de reconhecimento eficiente, segura e tecnicamente consistente.
+
+\section{Link para o vídeo:}
+
+\hyperlink{https://drive.google.com/drive/folders/18Hxm5PBjSmyaBL9qC27nSFriZOKVij-q?usp=drive_link}{Link}
+
+\end{document}

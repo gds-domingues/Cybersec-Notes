@@ -1,0 +1,66 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - origem == "gds-labs"
+        - origem == "gds-biblioteca"
+properties:
+  file.name:
+    displayName: Arquivo
+  laboratorio:
+    displayName: Laboratório
+  versao_caso:
+    displayName: Cenário
+  concluido_em:
+    displayName: Conclusão
+  pontos:
+    displayName: Pontos de 6
+  competencias:
+    displayName: Competências
+  praticas_para_revisar:
+    displayName: IDs para revisar
+  atividade:
+    displayName: Prática
+  ficha_pratica:
+    displayName: ID da ficha
+  autoavaliacao:
+    displayName: Critérios marcados
+views:
+  - type: table
+    name: Investigações
+    filters:
+      and:
+        - origem == "gds-labs"
+    order:
+      - file.name
+      - laboratorio
+      - versao_caso
+      - pontos
+      - concluido_em
+      - competencias
+    sort:
+      - property: concluido_em
+        direction: DESC
+  - type: table
+    name: Decisões a revisar
+    filters:
+      and:
+        - origem == "gds-labs"
+        - pontos < 6
+    order:
+      - file.name
+      - laboratorio
+      - pontos
+      - praticas_para_revisar
+      - concluido_em
+  - type: table
+    name: Exercícios da biblioteca
+    filters:
+      and:
+        - origem == "gds-biblioteca"
+    order:
+      - file.name
+      - atividade
+      - ficha_pratica
+      - competencias
+      - autoavaliacao

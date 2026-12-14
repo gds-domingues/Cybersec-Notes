@@ -1,0 +1,11 @@
+﻿Nome,Página,Tags
+Log Poisoning,8,Remote Code Execution
+PHP Filters,4,File Disclosure
+Automated Scanning,9,Automation
+File Inclusion Prevention,10,Prevention
+Remote File Inclusion (RFI),6,Remote Code Execution
+Basic Bypasses,3,File Disclosure
+LFI and File Uploads,7,Remote Code Execution
+Introduction to File Inclusion,1,Introduction
+Local File Inclusion (LFI),2,File Disclosure
+PHP Wrappers,5,Remote Code Execution

@@ -1,0 +1,223 @@
+TP2 — CASO DFIR-001
+Arquivo: dfir_fases.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+dfir_fases.txt
+
+1. Fundamentação do framework DFIR
+
+O Digital Forensics and Incident Response combina metodologias de investigação digital e procedimentos de resposta a incidentes.
+
+A resposta a incidentes concentra-se na identificação, contenção e recuperação dos sistemas afetados.
+
+A investigação forense concentra-se na preservação e análise de evidências que permitam compreender o incidente.
+
+Essas atividades são complementares e devem ser coordenadas para evitar a destruição de informações relevantes.
+
+O NIST SP 800-61 Rev. 3 integra a resposta a incidentes às funções do Cybersecurity Framework 2.0.
+
+Para fins operacionais, o processo pode ser organizado nas seguintes etapas:
+
+1.  Preparação;
+
+2.  Identificação;
+
+3.  Contenção;
+
+4.  Erradicação;
+
+5.  Recuperação;
+
+6.  Lições aprendidas.
+
+Essas etapas representam uma organização operacional do processo de resposta e não necessariamente uma sequência estritamente linear.
+
+Determinadas atividades podem ocorrer simultaneamente, conforme a gravidade e as características do incidente.
+
+2. Preparação
+
+A preparação compreende as medidas adotadas antes da ocorrência ou identificação de um incidente.
+
+Entre seus objetivos, destacam-se a definição de responsabilidades, a disponibilidade de ferramentas e o estabelecimento de procedimentos para preservação de evidências.
+
+No ambiente de referência, a preparação contempla:
+
+-   Estação Kali Linux 2026.3;
+
+-   Ferramentas The Sleuth Kit;
+
+-   Repositório de evidências identificado;
+
+-   Diretórios separados por investigação;
+
+-   Procedimentos de cálculo de hashes;
+
+-   Formulários de cadeia de custódia;
+
+-   Registro de comandos e resultados;
+
+-   Critérios de priorização de evidências.
+
+A estrutura de trabalho pode ser organizada por:
+
+    mkdir -p ~/tp2-forense/casos/DFIR-001
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/evidencias
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/analises
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/relatorios
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/hashes
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/logs
+
+A separação dos diretórios reduz o risco de mistura entre evidências, arquivos de trabalho e relatórios.
+
+3. Identificação
+
+A identificação consiste no reconhecimento de eventos que possam representar um incidente de segurança.
+
+No cenário analisado, o evento inicial corresponde à comunicação de ausência de arquivos armazenados em uma estação institucional.
+
+A identificação deve considerar:
+
+-   Relato do usuário;
+
+-   Histórico de alterações;
+
+-   Registros de autenticação;
+
+-   Logs de acesso;
+
+-   Metadados dos arquivos;
+
+-   Registros de exclusão;
+
+-   Possíveis indicadores de comprometimento.
+
+A existência de arquivos excluídos não comprova, isoladamente, a ocorrência de atividade maliciosa.
+
+A investigação deve determinar se a exclusão decorreu de operação legítima, erro operacional ou ação não autorizada.
+
+As imagens do repositório permitem examinar os artefatos remanescentes após operações de exclusão, mas não permitem atribuir autoria ou intenção sem evidências adicionais.
+
+4. Contenção
+
+A contenção tem como objetivo reduzir a continuidade e o impacto do incidente.
+
+As medidas devem considerar a preservação das evidências e a necessidade de manter serviços essenciais disponíveis.
+
+Entre as medidas possíveis, destacam-se:
+
+1.  Restringir acessos suspeitos;
+
+2.  Isolar sistemas comprometidos;
+
+3.  Preservar registros voláteis;
+
+4.  Suspender credenciais comprometidas;
+
+5.  Impedir alterações nas evidências;
+
+6.  Registrar todas as intervenções.
+
+O isolamento de um equipamento deve considerar os riscos de perda de evidências voláteis.
+
+Em determinados incidentes, o desligamento imediato pode eliminar informações presentes exclusivamente na memória RAM.
+
+Consequentemente, a estratégia de contenção deve ser definida conforme o tipo de ameaça e as condições do ambiente.
+
+5. Erradicação
+
+A erradicação compreende a remoção das causas que permitiram a ocorrência do incidente.
+
+Entre as atividades possíveis, destacam-se:
+
+-   Remoção de software malicioso;
+
+-   Correção de vulnerabilidades;
+
+-   Revogação de credenciais;
+
+-   Remoção de mecanismos de persistência;
+
+-   Atualização de sistemas;
+
+-   Correção de permissões;
+
+-   Revisão de configurações inseguras.
+
+No cenário de exclusão de arquivos, a erradicação depende da identificação da causa do evento.
+
+Caso a exclusão tenha ocorrido por erro operacional, as medidas corretivas podem envolver revisão de permissões e procedimentos.
+
+Caso seja identificado comprometimento de credenciais, a resposta deverá contemplar a revogação de sessões, a alteração de credenciais e a investigação de acessos.
+
+6. Recuperação
+
+A recuperação busca restabelecer a operação normal dos sistemas, garantindo que as causas do incidente tenham sido tratadas.
+
+Entre as medidas possíveis, destacam-se:
+
+-   Restauração de arquivos;
+
+-   Recuperação de backups;
+
+-   Validação de integridade;
+
+-   Testes funcionais;
+
+-   Monitoramento reforçado;
+
+-   Confirmação da eliminação das causas do incidente.
+
+A recuperação de arquivos excluídos pode utilizar ferramentas forenses, desde que os dados permaneçam recuperáveis.
+
+Entretanto, a recuperação operacional e a preservação forense possuem finalidades distintas.
+
+Os arquivos recuperados para restabelecimento do serviço não devem substituir as evidências originais preservadas.
+
+7. Lições aprendidas
+
+A etapa de lições aprendidas consiste na avaliação das causas, consequências e respostas adotadas.
+
+Seu objetivo é identificar oportunidades de melhoria nos processos organizacionais.
+
+Entre os elementos avaliados, destacam-se:
+
+-   Tempo de identificação;
+
+-   Tempo de contenção;
+
+-   Qualidade das evidências;
+
+-   Efetividade das ferramentas;
+
+-   Comunicação entre equipes;
+
+-   Adequação dos controles;
+
+-   Necessidade de treinamento;
+
+-   Melhorias em backup e recuperação.
+
+A documentação produzida deve contribuir para a atualização dos procedimentos de resposta a incidentes.
+
+8. Matriz das fases DFIR
+
+  Fase                Objetivo                                Evidência documental
+  ------------------- --------------------------------------- -----------------------------------
+  Preparação          Estabelecer recursos e procedimentos.   Inventário e plano de resposta.
+  Identificação       Reconhecer eventos suspeitos.           Alertas, logs e registros.
+  Contenção           Reduzir o impacto do incidente.         Registro das ações de isolamento.
+  Erradicação         Remover a causa do incidente.           Relatório de correções.
+  Recuperação         Restabelecer os serviços.               Testes e validações.
+  Lições aprendidas   Aprimorar os controles.                 Relatório pós-incidente.
+
+  : Fases operacionais do processo DFIR

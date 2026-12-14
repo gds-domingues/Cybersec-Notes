@@ -1,0 +1,214 @@
+TP2 — CASO DFIR-001
+Arquivo: aquisicao_dd.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+aquisicao_dd.txt
+
+1. Fundamentação da ferramenta
+
+O GNU dd é um utilitário de linha de comando destinado à cópia e conversão de dados.
+
+Sua utilização em investigações forenses permite produzir cópias de dispositivos ou arquivos de imagem em nível de bytes.
+
+Quando configurado adequadamente, o programa realiza a leitura sequencial da fonte e grava os dados no destino, sem interpretar o sistema de arquivos.
+
+Consequentemente, a aquisição pode preservar estruturas que não seriam reproduzidas por uma simples cópia lógica de arquivos.
+
+Entretanto, o dd não constitui, isoladamente, uma solução completa de aquisição forense.
+
+A confiabilidade do procedimento depende da preservação da fonte, da identificação correta dos dispositivos, do registro dos parâmetros utilizados e da verificação posterior de integridade.
+
+2. Preparação do ambiente
+
+O ambiente de análise utiliza o Kali Linux e o conjunto de imagens obtido do repositório:
+
+    https://github.com/eribertomota/forensics-samples
+
+A estrutura de trabalho mantém o identificador DFIR-001.
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/aquisicoes/dd
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/aquisicoes/dcfldd
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/aquisicoes/ftk
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/hashes
+
+    mkdir -p \
+    ~/tp2-forense/casos/DFIR-001/logs
+
+Os diretórios de aquisição devem ser mantidos separados dos arquivos de referência.
+
+Essa separação reduz o risco de sobrescrita acidental e facilita a identificação das cópias produzidas.
+
+3. Identificação das fontes
+
+As fontes selecionadas correspondem a:
+
+    fs.ntfs
+    fs.vfat
+    fs.ext4
+
+A identificação inicial utiliza:
+
+    file fs.ntfs
+    file fs.vfat
+    file fs.ext4
+
+O tamanho dos arquivos pode ser consultado por:
+
+    stat -c '%n %s bytes' \
+        fs.ntfs fs.vfat fs.ext4
+
+O comando stat apresenta o tamanho exato em bytes, permitindo estabelecer um valor de referência para a aquisição.
+
+4. Identificação da versão
+
+A versão do GNU dd pode ser consultada utilizando:
+
+    dd --version
+
+A versão do pacote instalado também pode ser registrada por:
+
+    dpkg-query -W coreutils
+
+O registro da versão permite identificar a implementação utilizada no procedimento.
+
+5. Preservação da fonte
+
+Antes da aquisição, deve ser calculado o hash SHA-256 da imagem original.
+
+    sha256sum fs.ntfs
+
+O resultado deve ser preservado em arquivo específico:
+
+    sha256sum fs.ntfs \
+      > ../casos/DFIR-001/hashes/ntfs_origem.sha256
+
+A imagem original deve permanecer sem modificações durante todo o procedimento.
+
+Como a fonte corresponde a um arquivo de imagem, a operação não exige acesso direto a um dispositivo físico de armazenamento.
+
+6. Aquisição bit a bit com dd
+
+A aquisição da imagem NTFS pode ser realizada por:
+
+    dd \
+      if=fs.ntfs \
+      of=../casos/DFIR-001/aquisicoes/dd/ntfs_dd.raw \
+      bs=4M \
+      iflag=fullblock \
+      status=progress
+
+Os parâmetros utilizados possuem as seguintes funções:
+
+  Parâmetro         Finalidade
+  ----------------- ---------------------------------------------------------------------------
+  if                Define o arquivo de entrada.
+  of                Define o arquivo de saída.
+  bs=4M             Estabelece blocos de transferência de 4 MiB.
+  iflag=fullblock   Solicita o preenchimento dos blocos de entrada, exceto no final da fonte.
+  status=progress   Apresenta informações de progresso.
+
+  : Parâmetros utilizados na aquisição com dd
+
+A utilização de blocos de 4 MiB reduz a quantidade de operações de leitura e escrita em comparação com blocos muito pequenos.
+
+O tamanho do bloco não modifica o conteúdo lógico da imagem, desde que todos os bytes sejam copiados corretamente.
+
+7. Registro da aquisição
+
+Para preservar a saída operacional, o procedimento pode utilizar redirecionamento de erros e mensagens de progresso.
+
+    dd \
+      if=fs.ntfs \
+      of=../casos/DFIR-001/aquisicoes/dd/ntfs_dd.raw \
+      bs=4M \
+      iflag=fullblock \
+      status=progress \
+      2> ../casos/DFIR-001/logs/dd_ntfs.log
+
+O arquivo de log permite registrar as mensagens emitidas pela ferramenta.
+
+O código de saída do comando também deve ser documentado.
+
+A conclusão sem mensagens de erro não substitui a verificação criptográfica da cópia.
+
+8. Verificação do tamanho
+
+Após a aquisição, o tamanho da fonte e da cópia deve ser comparado.
+
+    stat -c '%n %s bytes' \
+        fs.ntfs \
+        ../casos/DFIR-001/aquisicoes/dd/ntfs_dd.raw
+
+O resultado esperado para uma aquisição integral é a igualdade entre os tamanhos dos arquivos.
+
+A relação pode ser expressa por:
+
+T_(origem) = T_(copia)
+
+Em que:
+
+-   T_(origem): tamanho da fonte em bytes;
+
+-   T_(copia): tamanho da imagem adquirida em bytes.
+
+A igualdade de tamanho constitui uma verificação inicial, mas não comprova isoladamente a igualdade do conteúdo.
+
+9. Verificação criptográfica
+
+A validação utiliza SHA-256.
+
+    sha256sum fs.ntfs
+
+    sha256sum \
+    ../casos/DFIR-001/aquisicoes/dd/ntfs_dd.raw
+
+Para uma cópia integral correta:
+
+H_(SHA256)(O) = H_(SHA256)(C)
+
+Em que:
+
+-   O: imagem original;
+
+-   C: cópia adquirida;
+
+-   H: função de hash criptográfico.
+
+A igualdade dos hashes fornece evidência robusta de integridade da cópia.
+
+10. Aquisição das demais imagens
+
+O mesmo procedimento pode ser aplicado às imagens FAT32 e ext4.
+
+    dd if=fs.vfat \
+       of=../casos/DFIR-001/aquisicoes/dd/fat32_dd.raw \
+       bs=4M iflag=fullblock status=progress
+
+    dd if=fs.ext4 \
+       of=../casos/DFIR-001/aquisicoes/dd/ext4_dd.raw \
+       bs=4M iflag=fullblock status=progress
+
+As três aquisições devem ser identificadas separadamente no inventário de evidências.
+
+11. Análise da imagem adquirida
+
+A imagem produzida pode ser examinada com The Sleuth Kit.
+
+    mmls ntfs_dd.raw
+
+A inspeção do sistema de arquivos utiliza:
+
+    fsstat -o 2048 ntfs_dd.raw
+
+A listagem de arquivos pode ser realizada por:
+
+    fls -r -p -o 2048 ntfs_dd.raw
+
+A preservação da estrutura de partições e dos metadados permite verificar a utilidade forense da cópia produzida.

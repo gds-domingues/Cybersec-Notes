@@ -1,0 +1,17 @@
+RED TEAM — SEGURANÇA OFENSIVA
+
+Definição: equipe responsável por emular, mediante autorização formal, técnicas e procedimentos de adversários para avaliar a eficácia dos controles de segurança de uma organização.
+
+Objetivos: identificar caminhos de ataque, testar hipóteses de comprometimento, avaliar a capacidade de detecção e gerar recomendações técnicas verificáveis.
+
+Atividades típicas:
+1. Definição do escopo, autorização, regras de engajamento e critérios de interrupção.
+2. Reconhecimento e mapeamento de ativos dentro do escopo.
+3. Identificação e validação controlada de vulnerabilidades.
+4. Simulação de movimentação lateral e escalonamento de privilégios, quando expressamente autorizados.
+5. Registro cronológico das ações, indicadores gerados e evidências obtidas.
+6. Relatório técnico com impacto, condições de reprodução e recomendações.
+
+Entregáveis: plano de engajamento, cronologia, evidências, achados priorizados e relatório executivo/técnico.
+
+Restrições: não executar ações fora do escopo, não causar indisponibilidade deliberada e não acessar dados além do necessário. A avaliação ofensiva não equivale a uma investigação forense judicial.

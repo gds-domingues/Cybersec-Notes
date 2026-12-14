@@ -1,0 +1,46 @@
+filters:
+  and:
+    - file.ext == "md"
+    - trilha == "investigacao-de-alertas"
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  cobertura_conteudo:
+    displayName: Cobertura do conteúdo
+  revisao_tecnica:
+    displayName: Revisão técnica
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Competências / áreas
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega esperada
+  arquivo_origem:
+    displayName: Fonte / pacote
+views:
+  - type: table
+    name: Cobertura da trilha
+    order:
+      - file.name
+      - tipo
+      - cobertura_conteudo
+      - revisao_tecnica
+      - pendencias
+      - file.folder
+  - type: table
+    name: Pendências da trilha
+    filters: tipo == "pendencia"
+    order:
+      - file.name
+      - responsavel
+      - estado_pendencia
+      - pendencias
+      - file.folder

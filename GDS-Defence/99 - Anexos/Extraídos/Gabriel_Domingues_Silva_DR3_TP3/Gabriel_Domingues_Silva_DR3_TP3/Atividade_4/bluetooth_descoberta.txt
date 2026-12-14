@@ -1,0 +1,292 @@
+Bluetooth descoberta
+====================
+
+Fundamentos da descoberta Bluetooth
+
+A descoberta de dispositivos constitui uma das etapas iniciais do estabelecimento de comunicações Bluetooth.
+
+Os mecanismos empregados dependem da modalidade de comunicação utilizada, apresentando diferenças entre Bluetooth Classic e Bluetooth Low Energy.
+
+No Bluetooth Classic, a descoberta utiliza procedimentos denominados Inquiry e Inquiry Scan.
+
+No Bluetooth Low Energy, a identificação ocorre principalmente mediante a transmissão de mensagens Advertising e sua recepção por dispositivos que executam operações de Scanning.
+
+  Característica               Bluetooth Classic                            Bluetooth Low Energy
+  ---------------------------- -------------------------------------------- -------------------------------------------
+  Descoberta                   Inquiry                                      Advertising e Scanning
+  Estabelecimento de conexão   Page                                         Procedimentos de iniciação LE
+  Identificação                Endereço Bluetooth e classe de dispositivo   Endereço, tipo de endereço e advertising
+  Serviços                     Service Discovery Protocol                   Serviços anunciados e descoberta GATT
+  Visibilidade                 Modo discoverable                            Transmissão de advertising
+  Privacidade                  Dependente da implementação                  Suporte a endereços privados e aleatórios
+
+  : Comparação dos mecanismos de descoberta Bluetooth.
+
+A descoberta não implica necessariamente o estabelecimento de uma conexão.
+
+Um dispositivo pode ser identificado durante o monitoramento sem que exista qualquer procedimento de pareamento ou transferência de informações.
+
+Ambiente utilizado
+
+O ambiente de referência mantém a estrutura definida na atividade anterior.
+
+  Componente                 Especificação
+  -------------------------- -----------------------
+  Sistema operacional        Ubuntu 24.04 LTS
+  Pilha Bluetooth            BlueZ
+  Gerenciamento              bluetoothctl e btmgmt
+  Monitoramento HCI          btmon
+  Análise de protocolos      Wireshark e TShark
+  Análise isolada            Docker
+  Ferramenta especializada   Ubertooth One
+  Automatização              Python 3 e Bash
+  Integridade                SHA-256
+
+  : Ambiente de referência para diagnóstico Bluetooth.
+
+A análise offline será realizada utilizando a imagem Docker desenvolvida na Atividade 3.
+
+As operações que dependem de radiofrequência deverão ser realizadas diretamente no sistema operacional responsável pelo controlador físico.
+
+Verificação inicial do ambiente
+
+Antes do início da descoberta, deverão ser verificados os componentes responsáveis pela comunicação Bluetooth.
+
+    uname -a
+
+    lsusb
+
+    rfkill list bluetooth
+
+    systemctl status bluetooth
+
+    bluetoothctl list
+
+    sudo btmgmt info
+
+Cada comando permite investigar uma camada específica do ambiente.
+
+  Comando             Finalidade diagnóstica
+  ------------------- -----------------------------------------------
+  uname -a            Identificação do kernel e arquitetura
+  lsusb               Identificação de controladores USB
+  rfkill              Identificação de bloqueios de radiofrequência
+  systemctl           Verificação do serviço Bluetooth
+  bluetoothctl list   Identificação dos controladores disponíveis
+  btmgmt info         Consulta às capacidades e configurações
+
+  : Comandos utilizados na verificação inicial.
+
+A investigação deverá iniciar por operações de consulta, evitando alterações desnecessárias no estado do equipamento.
+
+Investigação de bloqueios de radiofrequência
+
+O subsistema rfkill permite controlar a disponibilidade de interfaces de comunicação sem fio.
+
+Dois tipos de bloqueio podem ser identificados:
+
+-   Soft Block: bloqueio realizado por software;
+
+-   Hard Block: bloqueio associado a mecanismos físicos ou condições reportadas pelo hardware.
+
+Uma representação sintética de um controlador bloqueado por software é apresentada a seguir.
+
+    0: hci0: Bluetooth
+
+        Soft blocked: yes
+        Hard blocked: no
+
+Em um equipamento experimental autorizado, a remoção do bloqueio poderá ocorrer mediante:
+
+    sudo rfkill unblock bluetooth
+
+Posteriormente, deverá ser realizada nova consulta:
+
+    rfkill list bluetooth
+
+O estado esperado corresponde a:
+
+    0: hci0: Bluetooth
+
+        Soft blocked: no
+        Hard blocked: no
+
+Caso exista um bloqueio físico, a execução do comando de desbloqueio por software poderá não solucionar o problema.
+
+Inicialização do monitoramento HCI
+
+Antes da execução das operações de descoberta, deverá ser iniciado o monitoramento do controlador.
+
+    mkdir -p Evidencias/Descoberta
+
+    sudo btmon \
+      -i hci0 \
+      -w Evidencias/Descoberta/descoberta.btsnoop
+
+A aquisição deverá permanecer ativa durante as operações de descoberta, permitindo correlacionar os comandos administrativos com os eventos produzidos pelo controlador.
+
+Descoberta mediante bluetoothctl
+
+A ferramenta bluetoothctl constitui a interface principal de gerenciamento Bluetooth utilizada nesta atividade.
+
+Sua execução ocorre mediante:
+
+    bluetoothctl
+
+Inicialmente, deverão ser consultadas as informações do controlador.
+
+    list
+
+    show
+
+    devices
+
+Caso o controlador esteja administrativamente desativado, poderá ser habilitado no ambiente experimental.
+
+    power on
+
+A descoberta poderá ser iniciada mediante:
+
+    scan on
+
+Após o período autorizado de monitoramento:
+
+    scan off
+
+    devices
+
+Em versões compatíveis do BlueZ, a descoberta também poderá ser direcionada para um transporte específico.
+
+    scan le
+
+Para Bluetooth Classic:
+
+    scan bredr
+
+A disponibilidade dessas opções deverá ser confirmada mediante o comando help.
+
+Comparação com a ferramenta hcitool
+
+Historicamente, a ferramenta hcitool foi amplamente utilizada para gerenciamento e descoberta de dispositivos Bluetooth.
+
+Entre seus comandos tradicionais encontram-se:
+
+    hcitool dev
+
+    hcitool scan
+
+    sudo hcitool lescan
+
+Entretanto, determinadas ferramentas tradicionais do BlueZ encontram-se descontinuadas ou podem não estar disponíveis nas distribuições atuais.
+
+Por esse motivo, a metodologia prioriza bluetoothctl e btmgmt.
+
+  Operação                      Ferramenta tradicional   Alternativa atual
+  ----------------------------- ------------------------ -------------------------
+  Listagem de controladores     hcitool dev              bluetoothctl list
+  Descoberta Classic            hcitool scan             bluetoothctl scan bredr
+  Descoberta BLE                hcitool lescan           bluetoothctl scan le
+  Configuração do controlador   hciconfig                btmgmt e bluetoothctl
+  Monitoramento HCI             hcidump                  btmon
+
+  : Comparação entre ferramentas tradicionais e atuais.
+
+Inventário experimental de dispositivos
+
+Para contextualização dos procedimentos, foi definido um conjunto sintético de dispositivos autorizados.
+
+  Identificação    Endereço ilustrativo   Tecnologia     RSSI
+  ---------------- ---------------------- ------------ ---------
+  BT-AUDIO-01      02:00:00:00:40:01      BR/EDR        -42 dBm
+  BT-HEADSET-01    02:00:00:00:40:02      BR/EDR        -57 dBm
+  BT-SENSOR-01     02:00:00:00:40:03      BLE           -68 dBm
+  BT-TRANSFER-01   02:00:00:00:40:04      BR/EDR        -49 dBm
+  BT-IOT-01        02:00:00:00:40:05      BLE           -82 dBm
+
+  : Inventário sintético dos dispositivos experimentais.
+
+Os endereços, identificadores e valores de RSSI apresentados foram definidos para representação do cenário de diagnóstico.
+
+Não correspondem a dispositivos identificados durante uma descoberta física efetivamente executada.
+
+Análise da intensidade do sinal
+
+O Received Signal Strength Indicator (RSSI) constitui um indicador relacionado à intensidade do sinal recebido.
+
+Em condições comparáveis, valores menos negativos normalmente representam sinais recebidos com maior intensidade.
+
+  RSSI aproximado      Interpretação indicativa
+  -------------------- ---------------------------------------
+  -30 a -50 dBm        Sinal relativamente intenso
+  -50 a -70 dBm        Sinal intermediário
+  -70 a -85 dBm        Sinal relativamente fraco
+  Inferior a -85 dBm   Possibilidade de comunicação instável
+
+  : Faixas ilustrativas de interpretação do RSSI.
+
+Essas faixas não constituem limites normativos universais.
+
+A interpretação depende da potência de transmissão, sensibilidade do receptor, antenas, obstáculos, interferência e características do ambiente.
+
+O modelo logarítmico de propagação pode ser representado por:
+
+RSSI(d) = RSSI(d_0) - 10nlog_10 ((d) / (d_0)) + X_σ
+
+Em que:
+
+-   d representa a distância;
+
+-   d₀ representa a distância de referência;
+
+-   n representa o expoente de perda de percurso;
+
+-   X_(σ) representa variações do ambiente.
+
+O modelo permite compreender a relação entre propagação e intensidade do sinal, mas não permite determinar com precisão a localização de um dispositivo utilizando isoladamente uma leitura RSSI.
+
+Análise dos eventos de descoberta
+
+As capturas públicas selecionadas na Atividade 3 serão reutilizadas como fontes complementares.
+
+    bthci_cmd.opcode == 0x0401
+
+O filtro identifica comandos Inquiry do Bluetooth Classic.
+
+Para identificação dos resultados:
+
+    bthci_evt.code == 0x02 ||
+    bthci_evt.code == 0x22 ||
+    bthci_evt.code == 0x2f
+
+Os eventos relacionados à tecnologia Bluetooth Low Energy poderão ser investigados inicialmente mediante:
+
+    bthci_evt.code == 0x3e
+
+Para capturas realizadas diretamente na interface de radiofrequência BLE:
+
+    btle
+
+A análise deverá considerar o encapsulamento original da captura.
+
+Filtros associados a eventos HCI não necessariamente apresentarão resultados em capturas aéreas.
+
+Fluxo de diagnóstico da descoberta
+
+Início da investigação
+↓
+Controlador identificado pelo sistema?
+Não: investigar hardware, driver e firmware.
+Sim ↓
+Controlador bloqueado pelo rfkill?
+Sim: investigar o mecanismo de bloqueio.
+Não ↓
+Serviço Bluetooth operacional?
+Não: investigar registros do serviço.
+Sim ↓
+Descoberta iniciada corretamente?
+Não: investigar comandos e eventos HCI.
+Sim ↓
+Dispositivo remoto visível?
+Não: avaliar modo de descoberta, sinal e transporte.
+Sim ↓
+Registrar dispositivo e prosseguir

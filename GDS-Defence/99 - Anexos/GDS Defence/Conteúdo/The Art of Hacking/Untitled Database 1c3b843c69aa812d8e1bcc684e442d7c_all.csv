@@ -1,0 +1,50 @@
+﻿Name,Descrição,Tags
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/exploit_development,"Guias e exemplos para desenvolvimento de exploits, abordando técnicas avançadas de exploração de vulnerabilidades.",desenvolvimento de exploits
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/buffer_overflow_example,Exemplos práticos de vulnerabilidades de overflow de buffer e técnicas de exploração.,buffer overflow
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/social_engineering,"Técnicas e estudos de caso sobre engenharia social, explorando como os atacantes podem manipular pessoas para obter informações confidenciais.",engenharia social
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/methodology,Documentos que descrevem metodologias estruturadas para testes de penetração e avaliações de segurança.,metodologias
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/capture_the_flag,"Desafios e exercícios práticos para aprimorar habilidades em segurança cibernética por meio de competições ""Capture a Bandeira"".",CTF
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/linux-hardening,"Orientações para fortalecer a segurança em sistemas operacionais Linux, abrangendo configurações e práticas recomendadas.",segurança linux
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/pen_testing_reports,"Exemplos de relatórios de testes de penetração, demonstrando achados e recomendações em avaliações de segurança.",relatórios de testes de penetração
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/fuzzing_resources,"Recursos sobre testes de fuzzing, uma técnica para identificar vulnerabilidades em software através da inserção de dados aleatórios.",fuzzing
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/build_your_own_lab,"Orientações para criar seu próprio ambiente de testes de hacking, incluindo configuração de laboratórios e ferramentas necessárias.",construção de laboratório
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/oreilly_resources,Materiais complementares aos livros e cursos de Omar Santos publicados pela O'Reilly Media.,recursos oreilly
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/web_application_testing,"Técnicas e ferramentas para testes de penetração em aplicações web, incluindo análise de segurança e identificação de vulnerabilidades.",testes de aplicações web
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/who-and-what-to-follow,Listas e recomendações de profissionais e recursos influentes na área de cibersegurança para acompanhamento.,recursos de segurança
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/programming_and_scripting_for_cybersecurity,Recursos de programação e scripts úteis para profissionais de cibersegurança.,programação
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/python_ruby_and_bash,"Scripts e exemplos de código em Python, Ruby e Bash para diversas aplicações em segurança cibernética.",scripting
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/post_exploitation,"Técnicas e ferramentas para ações após a exploração inicial, incluindo manutenção de acesso e exfiltração de dados.",pós-exploitação
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/regulations,"Informações sobre regulamentos e legislações relacionadas à cibersegurança, como GDPR e ISO 27001.",regulamentação
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/certifications," Informações sobre certificações profissionais em cibersegurança, como CEH, OSCP e outras.",certificações
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/cloud_resources,Recursos e ferramentas para avaliação e melhoria da segurança em ambientes de computação em nuvem.,segurança em nuvem
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/metasploit_resources,Guias e scripts para o uso eficaz do Metasploit Framework em testes de penetração.,metasploit
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/honeypots_honeynets,Recursos sobre a criação e utilização de honeypots e honeynets para detectar e analisar atividades maliciosas.,honeypots
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/car_hacking,Recursos relacionados à segurança de veículos conectados e sistemas automotivos.,segurança automotiva
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/devsecops,Práticas e ferramentas que integram segurança ao ciclo de vida de desenvolvimento de software.,devsecops
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/sbom,"Recursos relacionados a Software Bill of Materials (SBOM), incluindo ferramentas e práticas para a gestão de vulnerabilidades em componentes de software.",lista de material de software
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/pcaps,Arquivos de captura de pacotes de rede (PCAPs) para análise e estudo de tráfego de rede.,captura de pacotes
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/darkweb_research,Informações e guias para pesquisa e navegação na dark web de forma segura e ética.,pesquisa dark web
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/cracking_passwords,"Técnicas e ferramentas para quebra de senhas, incluindo ataques de força bruta e análise de hashes.",quebra de senhas
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/networking,"Recursos relacionados à segurança de redes, incluindo protocolos, configuração de firewalls e detecção de intrusões.",segurança de rede
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/vulnerability_scanners,Recursos e ferramentas para realização de varreduras em busca de vulnerabilidades em sistemas e redes.,escaneamento de vulnerabilidades
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/osint,Técnicas e ferramentas para coleta de informações de fontes abertas (Open Source Intelligence).,inteligência de fontes abertas
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/cheat_sheets,Tabelas de referência rápida para diversas ferramentas e técnicas de hacking.,resumos
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/bug-bounties," Informações e estratégias sobre programas de recompensa por bugs, incentivando a descoberta responsável de vulnerabilidades.",bug bounty
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/wireless_resources,"Informações e ferramentas para avaliação e segurança de redes sem fio, abrangendo protocolos Wi-Fi e técnicas de criptografia.",segurança iot
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/vulnerable_servers,Exemplos e configurações de servidores com vulnerabilidades intencionais para fins de teste e aprendizado.,servidores vulneráveis
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/iot_hacking,"Recursos focados na segurança de dispositivos de Internet das Coisas (IoT), incluindo técnicas de avaliação e mitigação de riscos.",segurança iot
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/crypto,"Recursos sobre criptografia, incluindo algoritmos, implementações e vulnerabilidades.",criptografia
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/reverse_engineering,"Recursos para engenharia reversa, permitindo a análise de software e hardware para identificar vulnerabilidades ou entender seu funcionamento.",engenharia reversa
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/recon,Técnicas e ferramentas para reconhecimento e coleta de informações sobre alvos em testes de penetração.,reconhecimento
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/foundational_cybersecurity_concepts,"Conceitos fundamentais de cibersegurança, fornecendo uma base teórica para profissionais da área.",conceitos fundamentais
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/game_hacking,"Informações sobre a segurança em jogos eletrônicos, incluindo análise de vulnerabilidades e desenvolvimento de cheats.",segurança em jogos
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/dfir,"Recursos para Forense Digital e Resposta a Incidentes, incluindo técnicas de investigação e ferramentas especializadas.",forense digital
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/more_payloads,"Coleção de payloads adicionais para diversas ferramentas de exploração, ampliando as opções disponíveis para testes.",payloads
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/threat_hunting,Recursos para identificação e mitigação proativa de ameaças em sistemas e redes.,caça a ameaças
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/windows,"Recursos específicos para a segurança do sistema operacional Windows, incluindo guias de configuração e scripts de hardening.",segurança windows
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/adversarial_emulation,"Recursos para emulação de ataques adversários, permitindo testes de segurança em ambientes controlados.",emulação de adversários
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/mobile_security,"Recursos sobre segurança em dispositivos móveis, incluindo análise de vulnerabilidades e proteção de dados.",segurança móvel
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/ai_research,Pesquisas e ferramentas focadas na interseção entre inteligência artificial e cibersegurança.,inteligência artificial
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/docker-and-k8s-security,Orientações para garantir a segurança em ambientes de contêineres Docker e orquestradores como Kubernetes.,segurança de contêineres
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/SCOR,"Dedicado ao exame Implementing and Operating Cisco Security Core Technologies (SCOR 350-701). Este exame é pré-requisito para as certificações CCNP Security e CCIE Security. O diretório contém materiais suplementares para o guia oficial e o curso em vídeo completos, auxiliando na preparação para o exame.",Cisco Scor
+https://github.com/The-Art-of-Hacking/h4cker/tree/master/virl_topologies,Configurações de topologias de rede usando o Virtual Internet Routing Lab (VIRL) para simulação e testes.,topologias de rede

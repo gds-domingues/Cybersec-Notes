@@ -1,0 +1,270 @@
+TP2 — CASO DFIR-001
+Arquivo: analise_filesystem_ferramenta.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+analise_filesystem_ferramenta.txt
+
+1. Ferramenta selecionada
+
+Para a análise dos sistemas de arquivos foi selecionado o The Sleuth Kit, um conjunto de ferramentas de código aberto destinado à investigação de volumes e sistemas de arquivos.
+
+O conjunto permite examinar imagens de disco sem depender da montagem convencional das partições.
+
+Entre suas ferramentas, destacam-se:
+
+-   mmls;
+
+-   fsstat;
+
+-   fls;
+
+-   istat;
+
+-   icat;
+
+-   ils;
+
+-   blkls;
+
+-   mactime.
+
+Cada ferramenta atua sobre uma camada específica da estrutura de armazenamento.
+
+2. Instalação
+
+A instalação pode ser realizada utilizando o APT.
+
+    sudo apt update
+
+    sudo apt install -y \
+        sleuthkit \
+        xz-utils \
+        coreutils
+
+A versão instalada pode ser consultada por:
+
+    mmls -V
+    fsstat -V
+    fls -V
+
+A documentação da versão utilizada é importante para a reprodutibilidade dos procedimentos.
+
+3. Metodologia de análise
+
+O procedimento foi organizado em cinco camadas.
+
+  Camada                Ferramenta   Finalidade
+  --------------------- ------------ -------------------------------------------
+  Volume                mmls         Identificação das partições.
+  Sistema de arquivos   fsstat       Interpretação das estruturas.
+  Nomes                 fls          Listagem de arquivos e diretórios.
+  Metadados             istat        Exame de inodes e registros MFT.
+  Conteúdo              icat         Extração de dados associados a registros.
+
+  : Camadas de análise com The Sleuth Kit
+
+4. Identificação das partições
+
+A primeira etapa consiste em identificar as partições das imagens.
+
+    mmls fs.vfat
+
+    mmls fs.ntfs
+
+    mmls fs.ext4
+
+O repositório documenta o início das partições no setor 2048.
+
+Esse valor deve ser confirmado antes da análise das estruturas internas.
+
+5. Identificação dos sistemas de arquivos
+
+A segunda etapa consiste em examinar os sistemas de arquivos.
+
+    fsstat -o 2048 fs.vfat
+
+    fsstat -o 2048 fs.ntfs
+
+    fsstat -o 2048 fs.ext4
+
+Os resultados permitem comparar as estruturas de armazenamento.
+
+A Tabela 2 apresenta os elementos de interesse.
+
+  Sistema   Elementos analisados
+  --------- ----------------------------------------------------------
+  FAT32     Setor de boot, tabelas FAT, clusters e diretórios.
+  NTFS      Setor de boot, MFT, atributos, clusters e metadados.
+  ext4      Superbloco, grupos de blocos, inodes, extents e journal.
+
+  : Elementos analisados por sistema de arquivos
+
+6. Listagem de arquivos
+
+A terceira etapa consiste em listar os arquivos presentes nas imagens.
+
+    fls -r -p -o 2048 fs.vfat
+
+    fls -r -p -o 2048 fs.ntfs
+
+    fls -r -p -o 2048 fs.ext4
+
+A listagem recursiva permite identificar diretórios e arquivos reconhecidos pelas ferramentas.
+
+7. Identificação de arquivos excluídos
+
+A quarta etapa consiste em localizar entradas excluídas.
+
+    fls -r -d -p -o 2048 fs.vfat
+
+    fls -r -d -p -o 2048 fs.ntfs
+
+    fls -r -d -p -o 2048 fs.ext4
+
+Os resultados devem ser comparados com os diretórios documentados no repositório.
+
+A análise deve identificar os registros remanescentes e avaliar a possibilidade de recuperação.
+
+8. Análise de metadados
+
+Após a identificação de um arquivo relevante, seu registro pode ser examinado por:
+
+    istat -o 2048 fs.vfat <ID>
+
+    istat -o 2048 fs.ntfs <ID>
+
+    istat -o 2048 fs.ext4 <ID>
+
+O identificador deve ser obtido a partir do resultado do comando fls.
+
+A interpretação dos metadados depende do sistema de arquivos examinado.
+
+9. Extração de arquivos
+
+A extração de conteúdo pode ser realizada por meio do comando icat.
+
+Exemplo de sintaxe:
+
+    icat -o 2048 fs.ntfs <ID> \
+      > recuperado.bin
+
+A operação deve utilizar um identificador efetivamente localizado na imagem.
+
+O arquivo de saída deve ser armazenado em diretório separado das evidências originais.
+
+10. Verificação do arquivo recuperado
+
+Após a extração, o conteúdo pode ser identificado por:
+
+    file recuperado.bin
+
+    stat -c '%s bytes' recuperado.bin
+
+    sha256sum recuperado.bin
+
+A identificação do formato pode auxiliar na avaliação da recuperação.
+
+Entretanto, o reconhecimento de uma assinatura não garante que o arquivo esteja completo.
+
+11. Análise de espaço não alocado
+
+O The Sleuth Kit também permite extrair regiões não alocadas.
+
+O comando utilizado é:
+
+    blkls -o 2048 fs.ntfs \
+      > espaco_nao_alocado.raw
+
+O arquivo produzido pode ser utilizado em procedimentos de file carving.
+
+A operação deve ser realizada em ambiente com armazenamento suficiente para receber os dados extraídos.
+
+12. Construção de linha do tempo
+
+O The Sleuth Kit permite gerar registros temporais a partir dos metadados dos sistemas de arquivos.
+
+A geração de um bodyfile pode ser realizada por:
+
+    fls -r -m "/" -o 2048 fs.ntfs \
+      > ntfs_bodyfile.txt
+
+O arquivo produzido pode ser processado por mactime.
+
+    mactime -b ntfs_bodyfile.txt \
+      > ntfs_timeline.txt
+
+A linha do tempo permite organizar eventos associados aos arquivos.
+
+Sua interpretação deve considerar as diferenças entre os timestamps e as configurações temporais utilizadas.
+
+13. Registro automatizado das análises
+
+Para padronizar a documentação, pode ser utilizado um procedimento Bash que execute os comandos principais para cada imagem.
+
+    #!/usr/bin/env bash
+
+    set -Eeuo pipefail
+    umask 077
+
+    BASE="$HOME/tp2-forense"
+    IMAGENS="$BASE/forensics-samples"
+    SAIDA="$BASE/relatorios/atividade2"
+
+    mkdir -p "$SAIDA"
+
+    for SISTEMA in vfat ntfs ext4; do
+
+        IMG="$IMAGENS/fs.$SISTEMA"
+
+        echo "Analisando: $IMG"
+
+        sha256sum "$IMG" \
+            > "$SAIDA/$SISTEMA.sha256"
+
+        mmls "$IMG" \
+            > "$SAIDA/$SISTEMA.mmls.txt"
+
+        fsstat -o 2048 "$IMG" \
+            > "$SAIDA/$SISTEMA.fsstat.txt"
+
+        fls -r -p -o 2048 "$IMG" \
+            > "$SAIDA/$SISTEMA.fls.txt"
+
+        fls -r -d -p -o 2048 "$IMG" \
+            > "$SAIDA/$SISTEMA.deleted.txt"
+
+    done
+
+    echo "Analises finalizadas."
+
+O procedimento gera registros separados para cada sistema de arquivos.
+
+A utilização de comandos padronizados facilita a comparação dos resultados.
+
+14. Critérios de validação
+
+A confiabilidade da análise depende da verificação dos resultados e da preservação das evidências.
+
+Os critérios estabelecidos incluem:
+
+1.  Identificação da origem das imagens.
+
+2.  Registro do commit do repositório.
+
+3.  Cálculo de hashes SHA-256.
+
+4.  Confirmação dos offsets das partições.
+
+5.  Identificação dos sistemas de arquivos.
+
+6.  Análise de metadados.
+
+7.  Identificação de entradas excluídas.
+
+8.  Recuperação de conteúdo quando possível.
+
+9.  Verificação dos arquivos recuperados.
+
+10. Preservação dos registros produzidos.
+
+Esses critérios permitem documentar a sequência de análise e reproduzir os procedimentos em futuras investigações.

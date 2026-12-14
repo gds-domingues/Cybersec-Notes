@@ -1,0 +1,23 @@
+ATIVIDADE 2 — ESTRUTURAS DE REDE RECUPERADAS DA MEMÓRIA
+
+Imagem: /home/perito/evidencias/ws-log04-memoria.raw
+Arquivo consultado: /home/perito/relatorios/conexoes_rede.txt
+Filtro registrado: grep ESTABLISHED /home/perito/relatorios/conexoes_rede.txt
+Ferramenta: Volatility 3 | horários em UTC.
+
+ENTRADAS ESTABLISHED TRANSCRITAS
+192.168.66.131:49689 -> 172.172.255.216:443 | TCPv4 | PID 1036 | svchost.exe | 2026-10-25 09:12:06
+192.168.66.131:49743 -> 150.171.28.12:443 | TCPv4 | PID 5480 | msedgewebview2 | 2026-10-25 09:18:29
+192.168.66.131:49746 -> 198.51.100.23:4444 | TCPv4 | PID 4236 | svc_update.exe | 2026-10-25 09:18:35
+192.168.66.131:49675 -> 172.172.255.216:443 | TCPv4 | PID 1036 | svchost.exe | 2026-10-25 09:11:05
+192.168.66.131:49736 -> 20.190.173.128:443 | TCPv4 | PID 1036 | svchost.exe | 2026-10-25 09:18:11
+192.168.66.131:49739 -> 150.171.27.10:443 | TCPv4 | PID 5480 | msedgewebview2 | 2026-10-25 09:18:29
+192.168.66.131:49725 -> 23.201.217.247:443 | TCPv4 | PID 3260 | svchost.exe | 2026-10-25 09:17:13
+192.168.66.131:49745 -> 150.171.27.10:443 | TCPv4 | PID 5480 | msedgewebview2 | 2026-10-25 09:18:31
+192.168.66.131:49728 -> 2.18.127.231:443 | TCPv4 | PID 5616 | SearchApp.exe | 2026-10-25 09:17:29
+192.168.66.131:49744 -> 3.174.83.79:443 | TCPv4 | PID 5480 | msedgewebview2 | 2026-10-25 09:18:29
+
+O filtro indica associação de svc_update.exe (PID 4236) a 198.51.100.23:4444, com estado ESTABLISHED na estrutura recuperada. 198.51.100.0/24 é reservado para documentação; no cenário, o endereço representa indicador simulado, não um destino externo real.
+
+ESCOPO
+As dez linhas são as entradas ESTABLISHED transcritas do filtro. A saída integral de netscan não está disponível, portanto não se afirma que sejam todas as estruturas de rede da imagem. Uma estrutura em memória não demonstra o conteúdo transmitido nem o sucesso da comunicação no host remoto.

@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Automação e Exploração em Segurança Ofensiva com Kali Linux \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E1_1}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP1} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Introdução}
+
+A segurança ofensiva constitui uma das áreas mais relevantes da cibersegurança moderna, pois permite identificar vulnerabilidades antes que agentes maliciosos as explorem. O uso de ambientes controlados, ferramentas especializadas e técnicas automatizadas é fundamental para garantir que os testes sejam conduzidos de maneira ética, estruturada e segura.
+
+Este relatório apresenta a configuração inicial de um ambiente baseado em Kali Linux, a manipulação de arquivos de log utilizando ferramentas nativas do sistema, a montagem de um laboratório vulnerável com Docker e a instalação de ferramentas adicionais de reconhecimento e varredura. Todas as etapas foram documentadas de forma didática, com validações técnicas e registros de verificação.
+
+O objetivo principal é demonstrar a preparação adequada de um ambiente de testes ofensivos, garantindo isolamento, organização e rastreabilidade das atividades executadas.
+
+\newpage
+\section{Parte 1 - Configuração Inicial do Kali Linux}
+
+\subsection{Atualização do Sistema}
+
+Inicialmente, realizou-se a atualização completa do sistema operacional utilizando os seguintes comandos:
+
+\begin{verbatim}
+sudo apt update && sudo apt full-upgrade -y
+lsb_release -a
+\end{verbatim}
+
+Essa etapa garante que o ambiente esteja com os pacotes atualizados, reduzindo vulnerabilidades conhecidas.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{10cm}{Inserir captura da atualização do sistema}}
+\caption{Atualização do sistema Kali Linux}
+\end{figure}
+
+\subsection{Criação de Usuário Ofensivo}
+
+Foi criado um usuário específico para práticas ofensivas:
+
+\begin{verbatim}
+sudo adduser ofensivo
+sudo usermod -aG sudo ofensivo
+\end{verbatim}
+
+Esse procedimento separa atividades administrativas das atividades de teste.
+
+\subsection{Diretório de Trabalho Isolado}
+
+Foi criado um diretório isolado:
+
+\begin{verbatim}
+mkdir /home/ofensivo/lab_ofensivo
+chmod 700 /home/ofensivo/lab_ofensivo
+\end{verbatim}
+
+\subsection{Itens de Verificação}
+
+\begin{tabularx}{\textwidth}{|X|c|}
+\hline
+\textbf{Critério} & \textbf{Status} \\
+\hline
+Sistema atualizado & OK \\
+Usuário criado e funcional & OK \\
+Diretório isolado configurado & OK \\
+\hline
+\end{tabularx}
+
+\newpage
+\section{Parte 2 - Manipulação de Arquivos com grep e sed}
+
+\subsection{Criação de Log Simulado}
+
+Foi criado um arquivo \texttt{log\_simulado.txt} contendo registros de login.
+
+\begin{verbatim}
+echo "Failed password for root from 192.168.1.10" >> log_simulado.txt
+\end{verbatim}
+
+\subsection{Uso do grep}
+
+Para localizar tentativas de login falho:
+
+\begin{verbatim}
+grep "Failed password" log_simulado.txt > falhas.txt
+\end{verbatim}
+
+\subsection{Uso do sed}
+
+Para extrair apenas os IPs:
+
+\begin{verbatim}
+sed -E 's/.*from ([0-9.]+)/\1/' falhas.txt > ips.txt
+\end{verbatim}
+
+\subsection{Itens de Verificação}
+
+\begin{itemize}
+\item \textbf{grep} retorna corretamente as linhas com falhas.
+\item \textbf{sed} extrai os IPs corretamente.
+\item Arquivos derivados foram criados.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{10cm}{Inserir captura da execução do grep e sed}}
+\caption{Manipulação de logs}
+\end{figure}
+
+\newpage
+\section{Parte 3 - Montagem do Laboratório com Docker}
+
+\subsection{Clonagem do Repositório}
+
+\begin{verbatim}
+git clone https://github.com/blackhatbash/blackhatbash.git
+cd blackhatbash
+make deploy
+\end{verbatim}
+
+\subsection{Validação dos Containers}
+
+\begin{verbatim}
+docker ps
+ip addr
+\end{verbatim}
+
+\subsection{Containers Identificados}
+
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Container} & \textbf{Função} \\
+\hline
+p-web-01 & Servidor Web Público \\
+c-db-01 & Banco de Dados Corporativo \\
+\hline
+\end{tabular}
+
+\subsection{Topologia do Ambiente}
+
+O ambiente é composto por duas redes principais:
+
+\begin{itemize}
+\item \textbf{br\_public} – ambiente exposto.
+\item \textbf{br\_corporate} – rede interna corporativa.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{10cm}{Inserir diagrama da topologia do laboratório}}
+\caption{Topologia do laboratório Black Hat Bash}
+\end{figure}
+
+\subsection{Itens de Verificação}
+
+\begin{itemize}
+\item Containers ativos.
+\item Interfaces configuradas.
+\item Topologia documentada.
+\end{itemize}
+
+\newpage
+\section{Parte 4 - Instalação e Teste de Ferramentas}
+
+\subsection{Instalação do WhatWeb}
+
+\begin{verbatim}
+sudo apt install whatweb -y
+whatweb -h
+\end{verbatim}
+
+\textbf{Função:} Identificação de tecnologias utilizadas em aplicações web.
+
+\subsection{Execução do RustScan}
+
+\begin{verbatim}
+docker run rustscan/rustscan:latest --help
+\end{verbatim}
+
+\textbf{Função:} Scanner de portas extremamente rápido.
+
+\subsection{Registro das Ferramentas}
+
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ferramenta} & \textbf{Objetivo} & \textbf{Status} \\
+\hline
+WhatWeb & Fingerprinting Web & Operacional \\
+RustScan & Port Scanning & Operacional \\
+\hline
+\end{tabular}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{10cm}{Inserir captura dos testes das ferramentas}}
+\caption{Testes das ferramentas adicionais}
+\end{figure}
+
+\section*{Conclusão}
+
+Conclui-se que o ambiente foi corretamente configurado, isolado e preparado para práticas ofensivas controladas. As ferramentas testadas encontram-se operacionais e o laboratório Docker encontra-se funcional, permitindo a continuidade das atividades práticas de segurança ofensiva.
+
+\end{document}
+
+\end{document}

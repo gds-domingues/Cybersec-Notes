@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Reconhecimento e Cracking: OSINT, Nmap, Nessus e Hashcat \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E1_2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP1} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+\newpage
+
+\section{Introdução}
+
+O reconhecimento constitui a primeira fase de qualquer metodologia estruturada de testes de segurança. Antes da execução de qualquer interação ativa com um alvo, torna-se fundamental compreender quais informações já se encontram publicamente disponíveis. Esse processo reduz ruído, aumenta a precisão das análises e orienta decisões estratégicas posteriores.
+
+O presente relatório apresenta os fundamentos do reconhecimento passivo, a construção de um laboratório seguro para investigação e a aplicação prática de técnicas de OSINT na sala OhSINT da plataforma TryHackMe. Além disso, desenvolve-se uma análise crítica sobre como dados públicos podem revelar fragilidades relevantes em cenários reais de segurança.
+
+\newpage
+\section{Parte 1 – Fundamentos do Reconhecimento}
+
+\subsection{O que é Reconhecimento Passivo}
+
+Reconhecimento passivo é o processo de coleta de informações sobre um alvo sem interação direta com seus sistemas. Não há envio de pacotes, varreduras ou tentativas de conexão ativa. As informações são obtidas por meio de fontes públicas, como:
+
+\begin{itemize}
+\item Motores de busca
+\item Redes sociais
+\item Registros WHOIS
+\item Vazamentos públicos
+\item Metadados de arquivos
+\end{itemize}
+
+Essa abordagem reduz a probabilidade de detecção e permite mapear o cenário inicial com discrição.
+
+\subsection{Por que explorar dados públicos primeiro}
+
+A exploração inicial de dados públicos oferece diversas vantagens estratégicas:
+
+\begin{itemize}
+\item Redução da superfície de erro em fases ativas
+\item Identificação de tecnologias utilizadas
+\item Descoberta de e-mails e padrões organizacionais
+\item Mapeamento preliminar da infraestrutura
+\end{itemize}
+
+Ao iniciar pelo reconhecimento passivo, o profissional orienta ataques autorizados com base em evidências concretas, aumentando eficiência e precisão.
+
+\subsection{OSINT e Metodologias do EC-Council}
+
+O OSINT (Open Source Intelligence) está alinhado com metodologias estruturadas como as apresentadas pelo EC-Council no CEH. Nessas abordagens, a fase de footprinting antecede qualquer exploração ativa.
+
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Etapa Metodológica} & \textbf{Relação com OSINT} \\
+\hline
+Footprinting & Coleta passiva de informações públicas \\
+Enumeração & Transição para técnicas semi-ativas \\
+Exploração & Uso estratégico dos dados coletados \\
+\hline
+\end{tabularx}
+
+\newpage
+\section{Parte 2 – Criação do Laboratório Seguro}
+
+\subsection{Configuração da Máquina Kali}
+
+Foi configurada uma máquina Kali Linux em ambiente virtual utilizando VirtualBox ou VMware.
+
+Configurações aplicadas:
+
+\begin{itemize}
+\item Rede em modo Host-Only
+\item Alternativamente, NAT isolado
+\item Sem bridge direta com rede externa
+\end{itemize}
+
+Essa configuração garante isolamento durante investigações.
+
+\subsection{Topologia do Ambiente}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{10cm}{Inserir diagrama da topologia Host-Only/NAT}}
+\caption{Topologia da estação de investigação}
+\end{figure}
+
+\subsection{Validação da Rede}
+
+\begin{verbatim}
+ip addr
+route -n
+\end{verbatim}
+
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Elemento} & \textbf{Função} \\
+\hline
+Kali Linux & Estação de investigação \\
+Host-Only Adapter & Rede isolada local \\
+\hline
+\end{tabular}
+
+\newpage
+\section{Parte 3 – Técnicas de OSINT na Sala OhSINT}
+
+\subsection{Acesso à Plataforma}
+
+Foi criada conta gratuita na plataforma TryHackMe e acessada a sala OhSINT.
+
+\subsection{Processo Investigativo}
+
+O processo investigativo foi conduzido sem exposição das respostas finais, focando na metodologia aplicada.
+
+\subsubsection{Ferramentas Utilizadas}
+
+\begin{itemize}
+\item Motores de busca avançada
+\item Pesquisa reversa de imagens
+\item Análise de metadados
+\item Whois lookup
+\item Ferramentas de enumeração passiva
+\end{itemize}
+
+\subsubsection{Lógica de Raciocínio}
+
+A investigação seguiu as seguintes etapas:
+
+\begin{enumerate}
+\item Identificação inicial de artefatos disponíveis.
+\item Extração de metadados.
+\item Correlação com redes sociais.
+\item Verificação cruzada de domínios.
+\item Consolidação das evidências.
+\end{enumerate}
+
+\subsection{Anonimização}
+
+Quando necessário, foram utilizados:
+
+\begin{itemize}
+\item VPN
+\item Navegação privada
+\item Tor Browser
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{10cm}{Inserir evidências da investigação sem revelar respostas}}
+\caption{Registro do processo investigativo}
+\end{figure}
+
+\newpage
+\section{Parte 4 – Análise e Conexão dos Achados}
+
+\subsection{Principais Descobertas}
+
+Os dados coletados revelaram:
+
+\begin{itemize}
+\item Informações pessoais associadas a perfis públicos
+\item Metadados contendo localizações
+\item Infraestrutura digital correlacionada
+\item Possíveis exposições involuntárias
+\end{itemize}
+
+\subsection{Correlação das Informações}
+
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Fonte} & \textbf{Impacto Potencial} \\
+\hline
+Metadados & Vazamento de localização \\
+Redes sociais & Engenharia social direcionada \\
+Domínios públicos & Mapeamento de infraestrutura \\
+\hline
+\end{tabularx}
+
+\subsection{Riscos em Cenário Real}
+
+Em um cenário real, tais exposições poderiam permitir:
+
+\begin{itemize}
+\item Ataques de engenharia social
+\item Phishing direcionado
+\item Enumeração de credenciais
+\item Escalonamento para ataques ativos autorizados
+\end{itemize}
+
+\subsection{Possível Evolução para Fase Ativa}
+
+Caso autorizado, um atacante poderia:
+
+\begin{enumerate}
+\item Realizar varredura direcionada aos domínios identificados.
+\item Explorar serviços expostos.
+\item Testar credenciais baseadas em padrões encontrados.
+\item Realizar spear phishing personalizado.
+\end{enumerate}
+
+\subsection{Questão Central}
+
+As informações públicas revelam que pequenas exposições, quando correlacionadas, podem gerar um mapa detalhado da superfície de ataque. O reconhecimento passivo demonstra que fragilidades muitas vezes não estão em falhas técnicas complexas, mas na exposição excessiva de dados aparentemente inofensivos.
+
+\section{Itens de Verificação}
+
+\begin{itemize}
+\item Articulação lógica das evidências.
+\item Correlação entre dados públicos e riscos futuros.
+\item Análise crítica.
+\item Reflexão ética sobre uso das informações.
+\end{itemize}
+
+\section{Conclusão}
+
+Conclui-se que o reconhecimento passivo representa uma etapa estratégica essencial na segurança ofensiva ética. A prática realizada na sala OhSINT evidencia como dados abertos podem ser correlacionados para revelar fragilidades significativas. O uso responsável dessas técnicas reforça a importância da ética profissional e da autorização formal antes de qualquer evolução para fases ativas.
+
+\end{document}
+
+
+\end{document}

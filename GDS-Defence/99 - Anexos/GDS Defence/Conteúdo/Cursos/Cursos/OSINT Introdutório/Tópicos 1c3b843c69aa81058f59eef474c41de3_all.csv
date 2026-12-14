@@ -1,0 +1,11 @@
+﻿Name,Capítulo,Descrição
+Monitoramento Contínuo e Alertas,7,"Explica como configurar alertas para monitorar mudanças em dispositivos ou redes específicas, uso de APIs para integração com outras ferramentas de segurança e exemplos de implementação de monitoramento contínuo."
+Introdução ao OSINT,1,"Apresenta a definição e a importância da Inteligência de Fontes Abertas, destacando suas aplicações práticas em segurança cibernética, investigações e análise de ameaças."
+Pesquisas Avançadas e Uso de Filtros,5,"Explora a aplicação de operadores booleanos para refinar buscas, uso de filtros por geolocalização, portas, serviços e vulnerabilidades, com exemplos de consultas avançadas."
+Ética e Legalidade no Uso de Ferramentas OSINT,8,"Discute as implicações legais e éticas da coleta de informações públicas, boas práticas para garantir conformidade com leis e regulamentos, e apresenta cenários que podem levar a questões legais."
+Visão Geral do ZoomEye,2,"Introduz o ZoomEye como um mecanismo de busca especializado em dispositivos conectados à internet, comparando-o com ferramentas similares e detalhando suas principais funcionalidades."
+Realizando Pesquisas Básicas,4,"Ensina a utilizar filtros simples para localizar dispositivos específicos, interpretar os resultados das pesquisas e fornece exemplos práticos de consultas básicas."
+Registro e Configuração Inicial no ZoomEye,3,"Orienta sobre o processo de criação de uma conta gratuita no ZoomEye, navegação pela interface do usuário e ajustes iniciais de preferências."
+Estudos de Caso e Aplicações Práticas,10,"Analisa casos reais onde o ZoomEye foi utilizado com sucesso, propõe exercícios práticos para reforçar o aprendizado e discute desafios comuns e soluções práticas."
+Análise de Vulnerabilidades,6,"Aborda a identificação de dispositivos vulneráveis utilizando o ZoomEye, compreensão dos riscos associados e apresenta casos reais de exploração de vulnerabilidades."
+Integração do ZoomEye com Outras Ferramentas,9,"Explora a combinação do ZoomEye com outras ferramentas OSINT para análises mais abrangentes, exemplos de fluxos de trabalho integrados e os benefícios dessa integração para investigações mais eficazes."

@@ -1,0 +1,237 @@
+TP2 — CASO DFIR-001
+Arquivo: cadeia_custodia_aquisicao.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+cadeia_custodia_aquisicao.txt
+
+1. Fundamentação da cadeia de custódia
+
+A cadeia de custódia consiste no conjunto de procedimentos destinados a documentar a identificação, coleta, preservação, armazenamento, transferência e análise das evidências.
+
+Seu objetivo é permitir a rastreabilidade dos materiais e das operações realizadas durante a investigação.
+
+A documentação deve identificar os responsáveis, os horários, os locais e as finalidades de cada intervenção.
+
+No contexto brasileiro, os artigos 158-A e seguintes do Código de Processo Penal estabelecem regras relacionadas à cadeia de custódia dos vestígios.
+
+Em investigações corporativas, esses princípios também podem orientar a documentação e a preservação das evidências, observadas as particularidades do procedimento.
+
+2. Identificação do caso
+
+O identificador do caso permanece:
+
+DFIR-001
+
+A investigação está relacionada à análise de arquivos excluídos em sistemas de arquivos FAT32, NTFS e ext4.
+
+As fontes são provenientes do repositório:
+
+    https://github.com/eribertomota/forensics-samples
+
+3. Inventário das fontes
+
+  ID       Arquivo   Descrição
+  -------- --------- --------------------------------------
+  EV-001   fs.ntfs   Imagem de sistema de arquivos NTFS.
+  EV-002   fs.vfat   Imagem de sistema de arquivos FAT32.
+  EV-003   fs.ext4   Imagem de sistema de arquivos ext4.
+
+  : Inventário das fontes de evidência
+
+4. Identificação das cópias adquiridas
+
+Cada cópia deve receber um identificador distinto.
+
+  ID           Ferramenta   Arquivo
+  ------------ ------------ ------------------
+  EV-001-DD    dd           ntfs_dd.raw
+  EV-001-DCF   dcfldd       ntfs_dcfldd.raw
+  EV-001-FTK   FTK Imager   ntfs_ftk.raw
+  EV-002-DD    dd           fat32_dd.raw
+  EV-002-DCF   dcfldd       fat32_dcfldd.raw
+  EV-003-DD    dd           ext4_dd.raw
+  EV-003-DCF   dcfldd       ext4_dcfldd.raw
+
+  : Identificação das imagens adquiridas
+
+5. Registro da aquisição
+
+Cada aquisição deve possuir um registro individual.
+
+O formulário deve contemplar:
+
+-   Identificador da evidência;
+
+-   Identificador da fonte;
+
+-   Ferramenta utilizada;
+
+-   Versão da ferramenta;
+
+-   Comando ou procedimento;
+
+-   Data e horário de início;
+
+-   Data e horário de término;
+
+-   Responsável;
+
+-   Tamanho da fonte;
+
+-   Tamanho da cópia;
+
+-   Hash SHA-256;
+
+-   Hash MD5 complementar;
+
+-   Local de armazenamento;
+
+-   Ocorrências e erros.
+
+6. Formulário de aquisição
+
+  Campo                   Registro
+  ----------------------- ----------------------
+  Caso                    DFIR-001
+  Evidência de origem     EV-001
+  Evidência adquirida     EV-001-DD
+  Fonte                   fs.ntfs
+  Ferramenta              GNU dd
+  Formato de saída        RAW
+  Arquivo de destino      ntfs_dd.raw
+  Responsável             Analista responsável
+  Data de aquisição       A registrar
+  Horário de início       A registrar
+  Horário de término      A registrar
+  Tamanho da fonte        A registrar
+  Tamanho da cópia        A registrar
+  SHA-256                 A registrar
+  MD5                     A registrar
+  Status de integridade   A verificar
+
+  : Formulário de aquisição forense
+
+7. Registro de movimentações
+
+A cadeia de custódia deve registrar as operações realizadas sobre cada evidência.
+
+  Evidência    Data/hora     Operação                            Responsável
+  ------------ ------------- ----------------------------------- -------------
+  EV-001       A registrar   Obtenção da imagem de referência.   Analista
+  EV-001       A registrar   Cálculo de hash da origem.          Analista
+  EV-001-DD    A registrar   Aquisição com dd.                   Analista
+  EV-001-DCF   A registrar   Aquisição com dcfldd.               Analista
+  EV-001-FTK   A registrar   Aquisição com FTK Imager.           Analista
+  EV-001       A registrar   Validação das cópias.               Analista
+
+  : Histórico de custódia da evidência EV-001
+
+O histórico deve ser atualizado sempre que uma evidência for acessada, transferida ou submetida a procedimento relevante.
+
+8. Controle de acesso
+
+As evidências devem ser armazenadas em diretórios com permissões restritas.
+
+Em ambiente GNU/Linux, pode ser utilizada a configuração:
+
+    chmod 700 \
+    ~/tp2-forense/casos/DFIR-001
+
+Os arquivos de evidência podem receber permissões de leitura para o responsável.
+
+    chmod 400 fs.ntfs
+    chmod 400 fs.vfat
+    chmod 400 fs.ext4
+
+Essas permissões constituem uma medida de proteção em nível de sistema operacional.
+
+Elas não substituem controles de acesso administrativos, armazenamento seguro ou mecanismos de proteção contra alterações privilegiadas.
+
+9. Preservação dos hashes
+
+Os hashes devem ser mantidos em arquivos separados das imagens adquiridas.
+
+A estrutura pode seguir o padrão:
+
+    DFIR-001/
+    |
+    +-- evidencias/
+    |
+    +-- aquisicoes/
+    |   +-- dd/
+    |   +-- dcfldd/
+    |   +-- ftk/
+    |
+    +-- hashes/
+    |
+    +-- logs/
+    |
+    +-- analises/
+    |
+    +-- relatorios/
+
+A organização facilita a rastreabilidade dos procedimentos e a localização dos registros.
+
+10. Verificação após transferência
+
+Sempre que uma evidência for transferida para outro local de armazenamento, seu hash deve ser novamente calculado.
+
+O procedimento pode utilizar:
+
+    sha256sum ntfs_dd.raw
+
+O valor deve ser comparado com o registro original da aquisição.
+
+A correspondência dos hashes permite verificar a integridade da evidência após a transferência.
+
+11. Registro de ocorrências
+
+Qualquer anormalidade durante a aquisição deve ser documentada.
+
+Entre as ocorrências possíveis, destacam-se:
+
+-   Erros de leitura;
+
+-   Interrupções;
+
+-   Falhas de gravação;
+
+-   Divergências de tamanho;
+
+-   Divergências de hash;
+
+-   Problemas de armazenamento;
+
+-   Incompatibilidades de software;
+
+-   Alterações de configuração.
+
+A documentação deve apresentar a natureza da ocorrência, seu impacto e as medidas adotadas.
+
+Falhas não devem ser omitidas do relatório de aquisição.
+
+12. Critérios de preservação
+
+A preservação das evidências deve observar:
+
+1.  Identificação inequívoca da fonte.
+
+2.  Registro da procedência.
+
+3.  Proteção contra alterações.
+
+4.  Aquisição documentada.
+
+5.  Verificação de integridade.
+
+6.  Controle de acesso.
+
+7.  Registro de movimentações.
+
+8.  Armazenamento seguro.
+
+9.  Separação entre originais e cópias de trabalho.
+
+10. Retenção conforme os requisitos aplicáveis.
+
+A observância desses critérios contribui para a confiabilidade da investigação e para a rastreabilidade dos procedimentos.

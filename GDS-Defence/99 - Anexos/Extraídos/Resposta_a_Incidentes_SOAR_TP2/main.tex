@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Respostas a Incidentes com SOAR \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Parte 1 -- Explorando os Serviços de um SOC Maduro}
+
+\subsection{Visão geral da interface do TheHive}
+
+A interface do TheHive apresenta uma organização orientada à gestão do ciclo completo de incidentes de segurança. Seus menus e seções permitem a visualização, criação e acompanhamento de casos, tarefas, alertas, observáveis e integrações externas, refletindo práticas consolidadas de um SOC maduro.
+
+Ao explorar o ambiente, observa-se que a ferramenta atua como núcleo operacional para coordenação de atividades de resposta a incidentes, centralizando informações técnicas, decisões analíticas e registros históricos.
+
+\subsection{Mapeamento das funcionalidades aos serviços de um SOC}
+
+As funcionalidades do TheHive podem ser associadas aos principais serviços de um SOC da seguinte forma:
+
+\begin{itemize}
+    \item \textbf{Monitoramento e detecção}: integração com fontes externas de alertas, como SIEMs, EDRs e feeds de Threat Intelligence, permitindo a ingestão de eventos que originam casos.
+    \item \textbf{Resposta a incidentes}: criação de casos, definição de severidade, atribuição de tarefas, acompanhamento de status e registro de ações tomadas.
+    \item \textbf{Análise forense}: suporte ao registro de observáveis, anexação de evidências, comentários analíticos e integração com ferramentas de análise via Cortex.
+    \item \textbf{Gestão de casos e relatórios}: histórico completo dos incidentes, linha do tempo de ações, categorização e possibilidade de geração de relatórios.
+    \item \textbf{Integração com fontes externas}: conectores com plataformas como MISP, Cortex e serviços de enriquecimento, ampliando o contexto analítico.
+\end{itemize}
+
+\subsection{Reflexão sobre maturidade do ambiente}
+
+Embora o TheHive disponibilize essas funcionalidades, sua efetividade depende de configurações adicionais, como integração com fontes reais de alertas, definição clara de fluxos de resposta, automações configuradas e uso consistente de taxonomias e classificações. Sem esses elementos, a ferramenta tende a operar apenas como um repositório manual de casos, limitando seu valor operacional.
+
+\section{Parte 2 -- Infraestrutura do TheHive: Conectores e Suporte}
+
+\subsection{Serviços de banco de dados e indexação}
+
+O TheHive depende de serviços de persistência e indexação para operar de forma confiável e escalável. Foram configurados conectores com banco de dados relacional e serviço de indexação, como PostgreSQL e Elasticsearch, responsáveis pelo armazenamento estruturado e pela busca eficiente de casos, alertas e observáveis.
+
+Esses serviços garantem desempenho adequado, integridade dos dados e capacidade de crescimento do ambiente.
+
+\subsection{Serviços auxiliares}
+
+Além dos serviços principais, foram configurados componentes auxiliares, incluindo:
+
+\begin{itemize}
+    \item Notificações por e-mail para alertas e atualizações de casos;
+    \item Exportação ou encaminhamento de logs para sistemas externos;
+    \item Rotinas de backup automáticas ou manuais da base de dados.
+\end{itemize}
+
+Os arquivos de configuração ajustados foram devidamente registrados, e cada serviço contribui para a resiliência do SOC ao reduzir riscos de indisponibilidade, perda de dados ou falhas operacionais.
+
+\section{Parte 3 -- Infraestrutura do TheHive: Segurança e Operação}
+
+\subsection{Boas práticas de segurança aplicadas}
+
+Foram aplicadas boas práticas essenciais para a segurança operacional do TheHive, incluindo:
+
+\begin{itemize}
+    \item Criação e separação de usuários com papéis distintos, como analistas e gestores;
+    \item Configuração de autenticação com credenciais fortes e políticas adequadas;
+    \item Restrição de acesso à interface do TheHive por critérios de rede, quando aplicável.
+\end{itemize}
+
+\subsection{Riscos mitigados}
+
+Essas medidas contribuem para mitigar riscos como acesso não autorizado, abuso de privilégios, vazamento de informações sensíveis e comprometimento da integridade dos casos. A proteção do próprio ambiente do SOC é fundamental para garantir confiança nos dados analisados e nas decisões tomadas.
+
+\subsection{Proteção dos dados e operações do SOC}
+
+A proteção dos dados do SOC envolve controle de acesso rigoroso, segmentação de funções, auditoria de ações dos usuários, backups regulares e monitoramento contínuo da própria infraestrutura de segurança.
+
+\section{Parte 4 -- Processo de Resposta e Automação}
+
+\subsection{Criação de um caso simulado}
+
+Foi criado um caso simulado no TheHive representando um incidente fictício, como uma campanha de phishing. O caso incluiu definição de título, gravidade, tipo de incidente e status inicial, refletindo práticas recomendadas de classificação.
+
+\subsection{Fluxo básico de resposta}
+
+O fluxo de resposta definido contemplou:
+
+\begin{itemize}
+    \item Criação e atribuição de tarefas a analistas responsáveis;
+    \item Estabelecimento de um cronograma de resposta;
+    \item Registro das ações realizadas e decisões tomadas ao longo do incidente.
+\end{itemize}
+
+\subsection{Relação com automação}
+
+O fluxo definido demonstra como a automação pode apoiar a resposta a incidentes, especialmente em tarefas repetitivas, enriquecimento de dados e notificações. No entanto, decisões analíticas, validação de contexto e ações estratégicas continuam dependendo da intervenção humana, evidenciando a necessidade de equilíbrio entre automação e análise especializada.
+
+\section{Considerações sobre Maturidade do SOC}
+
+Cada etapa apresentada contribui diretamente para a maturidade do SOC, reforçando a importância de processos bem definidos, infraestrutura resiliente, segurança operacional e uso adequado de automação. O TheHive, quando corretamente configurado e integrado, atua como um elemento central para a eficiência, rastreabilidade e melhoria contínua das operações de segurança.
+
+
+\end{document}

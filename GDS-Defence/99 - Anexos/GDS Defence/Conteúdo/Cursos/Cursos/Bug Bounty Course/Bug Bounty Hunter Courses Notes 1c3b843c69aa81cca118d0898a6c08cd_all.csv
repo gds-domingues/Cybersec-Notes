@@ -1,0 +1,22 @@
+﻿Name,Number,Status,Tags
+Bug Bounty Hunting Process,20,Started,Enumeration
+Nmap Enumeration,0,Done,Enumeration
+Cross-Site Scripting (XSS),7,Done,XSS
+Command Injections,10,Done,Injection
+Server-side Attacks,12,Done,Server Attacks
+Introduction to Web Applications,2,Done,Web Applications
+Hacking WordPress,19,Not Started,Authentication
+JavaScript Deobfuscation,6,Done,JavaScript
+File Upload Attacks,11,Done,Injection
+Session Security,17,Started,Authentication
+Using Web Proxies,3,Done,Proxy
+Broken Authentication,14,Done,Authentication
+Information Gathering - Web Edition,4,Done,Enumeration
+Web Service & API Attacks,18,Not Started,Web Applications
+SQL Injection Fundamentals,8,Done,SQL
+SQLMap Essentials,9,Done,SQL
+File Inclusion,16,Done,Injection
+Web Attacks,15,Done,Server Attacks
+Attacking Web Applications with Ffuf,5,Done,Fuzzing
+"Web Requests ",1,Done,Web Applications
+Login Brute Forcing,13,Done,Authentication

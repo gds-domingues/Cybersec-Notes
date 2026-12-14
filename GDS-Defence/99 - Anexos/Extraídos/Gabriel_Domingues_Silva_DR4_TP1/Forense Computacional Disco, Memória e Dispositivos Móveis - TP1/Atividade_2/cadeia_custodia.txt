@@ -1,0 +1,30 @@
+CADEIA DE CUSTÓDIA DE EVIDÊNCIAS DIGITAIS
+
+Conceito: conjunto de procedimentos que documentam a história cronológica de um vestígio, incluindo identificação, reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e destinação, conforme o contexto legal.
+
+Base jurídica brasileira: Código de Processo Penal, arts. 158-A e seguintes, incluídos pela Lei nº 13.964/2019.
+
+Campos mínimos de registro:
+- Identificador único do caso e da evidência.
+- Descrição, fabricante, modelo, número de série e localização da origem.
+- Data, horário, fuso e responsável pela coleta.
+- Autorização e método utilizado.
+- Identificação do suporte e embalagem/lacre quando aplicável.
+- Hash SHA-256 da imagem ou arquivo adquirido.
+- Histórico de transferências: origem, destino, motivo, horário e assinaturas.
+- Condições de armazenamento e registro de acesso.
+- Ferramentas, versões e parâmetros de exame.
+
+MODELO DE REGISTRO (CAMPOS EXEMPLIFICATIVOS, NÃO PREENCHIDOS COM DADOS REAIS)
+Caso: CASO-001
+Evidência: EVD-001
+Descrição: imagem forense de dispositivo de armazenamento
+Origem: [identificação a preencher na coleta]
+Responsável: [nome e função]
+Data/hora/fuso: [AAAA-MM-DD HH:MM:SS ±HH:MM]
+Método: [ferramenta, versão, parâmetros e bloqueio de escrita]
+SHA-256: [valor calculado sobre o arquivo efetivamente adquirido]
+Local de armazenamento: [repositório protegido]
+Transferências: [data, remetente, destinatário, finalidade e confirmação]
+
+O uso de hash não substitui a documentação da origem e do trânsito da evidência. Um arquivo alterado deve ser preservado como novo artefato, com registro específico.

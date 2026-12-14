@@ -1,0 +1,25 @@
+RETESTE DE CAPTURA E FILTRAGEM — TCPDUMP
+Data do registro: 05/12/2026
+
+Arquivo examinado: captura_tcpdump.pcap
+Origem rastreável: cópia da captura at2_http.pcap produzida durante a Atividade 2 no enlace isolado entre 10.77.0.10 e 10.77.0.20.
+Tamanho: 20.045 bytes.
+SHA-256: 528A240A2BC6A1B5E76ED6BE5EE9899507C42C101F9C06881466E57A50F0ACD3.
+
+Dados preservados do registro de aquisição no convidado Linux
+- Interface observada: eth0, tipo de enlace EN10MB (Ethernet), snapshot length 262144 bytes.
+- Escopo aplicado: tráfego TCP associado ao serviço de teste na porta 8080.
+- O registro de captura informou 15 pacotes capturados, 15 recebidos pelo filtro e 0 descartados pelo kernel.
+- O cliente 10.77.0.10:39804 recebeu GET /a-text.pdf do servidor 10.77.0.20:8080 após a varredura de rede.
+- O corpo reconstruído tinha 18.505 bytes e SHA-256 f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c; esse hash coincide com o objeto 79 do Autopsy, examinado também na sessão anterior sob o objeto 175.
+
+Leitura de PCAP com tcpdump
+  tcpdump -nn -tttt -r captura_tcpdump.pcap
+  tcpdump -nn -r captura_tcpdump.pcap 'tcp port 8080'
+  tcpdump -nn -r captura_tcpdump.pcap 'host 10.77.0.20 and tcp port 8080'
+  tcpdump -nn -r captura_tcpdump.pcap 'tcp[tcpflags] & (tcp-syn|tcp-fin|tcp-rst) != 0'
+
+Os comandos acima registram filtros de leitura aplicáveis ao artefato preservado; não alteram a captura. A expressão tcp port 8080 é um filtro BPF por porta de origem ou destino. A expressão host limita endereços. O teste de flags seleciona estabelecimento, encerramento e reset TCP, úteis para ver estado de conexão, mas insuficientes isoladamente para atestar êxito da aplicação. A opção -nn evita resolução de nomes e serviços; -tttt exibe timestamps em formato legível; -r lê arquivo, em vez de iniciar captura ao vivo.
+
+Limites
+O contador “0 descartados pelo kernel” refere-se às estatísticas do processo de captura naquele ambiente e intervalo, não a perdas anteriores ao ponto de coleta. O filtro focado em TCP/8080 exclui deliberadamente outros protocolos e serviços. O PCAP da Atividade 2 é distinto do PCAP público SBT-PCAP2 usado para testar NetworkMiner e Wireshark; seus relógios, IPs e eventos não devem ser fundidos como se fossem um único incidente.

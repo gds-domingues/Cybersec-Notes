@@ -1,0 +1,23 @@
+ATIVIDADE 3 — ANÁLISE ESTÁTICA DA AMOSTRA
+
+Material: /home/perito/evidencias/amostra_svc_update.zip
+Diretório de extração: /home/perito/casos/analise
+Comando: unzip -P infected /home/perito/evidencias/amostra_svc_update.zip
+Arquivos extraídos: svc_update, svc_update.exe e LEIA-ME.txt.
+
+HASHES REGISTRADOS
+SHA-256 ZIP: d0c2c28a7cef5886d2c839c7b36013932d160c30dc637a3e9e054656d5bf974d
+SHA-256 ELF: 205e4ce07fe8dd8dc67e705c3701327fb87a4bf19c6f46acac25987858040cf7
+SHA-256 PE: 6b64e6a1d1f446ca0a2e73daab651ba90a93c0e3a3b3029e417d63afce022e26
+MD5 PE: fd4374ceae1025362ff768786fa82d14
+
+IDENTIFICAÇÃO
+file identificou svc_update como ELF 64-bit LSB PIE, x86-64, dinamicamente vinculado e sem símbolos removidos. svc_update.exe foi identificado como PE32+ para Windows 5.02, console, x86-64, com 18 seções.
+
+STRINGS E ESTRUTURA
+Comando: strings -n 6 svc_update.exe | grep -iE "vlock|recuperar|4444|operacao"
+Strings relevantes: COMO_RECUPERAR.txt; .vlock; OPERACAO MARE ALTA; “extensao usada: .vlock”; “nota de resgate: COMO_RECUPERAR.txt”; “canal de retorno: 127.0.0.1:4444”.
+objdump -f indicou pei-x86-64, arquitetura i386:x86-64 e entry point 0x0000000140001440. As DLLs listadas por objdump -p foram ADVAPI32.dll, KERNEL32.dll, msvcrt.dll e WS2_32.dll. Strings adicionais: autorun_simulado.txt, HKCU\Software\Microsoft\Windows\CurrentVersion\Run e “SIMULACAO DE PERSISTENCIA - amostra inerte da aula 11”.
+
+INTERPRETAÇÃO
+As importações são compatíveis com uso de APIs do Windows e de rede, mas não comprovam que tenham sido chamadas. As strings indicam temas simulados de renomeação, nota de resgate, comunicação e persistência. Segundo o LEIA-ME fornecido pelo professor, o artefato é didático e não implementa criptografia destrutiva. Esta seção descreve análise estática; não se infere execução a partir de strings ou importações.

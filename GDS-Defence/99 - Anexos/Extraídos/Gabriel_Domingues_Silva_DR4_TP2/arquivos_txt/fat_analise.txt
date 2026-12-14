@@ -1,0 +1,268 @@
+TP2 — CASO DFIR-001
+Arquivo: fat_analise.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+fat_analise.txt
+
+1. Fundamentação do FAT32
+
+O FAT32, sigla para File Allocation Table de 32 bits, é um sistema de arquivos amplamente utilizado em dispositivos removíveis, cartões de memória e equipamentos que exigem compatibilidade entre diferentes sistemas operacionais.
+
+Sua organização utiliza uma tabela de alocação responsável por representar a sequência de clusters associados aos arquivos.
+
+Cada arquivo possui uma entrada de diretório que armazena informações como nome, atributos, tamanho e cluster inicial.
+
+A tabela FAT permite identificar os clusters subsequentes que compõem o conteúdo do arquivo.
+
+Dessa forma, a leitura de um arquivo pode envolver a consulta de sua entrada de diretório e o acompanhamento da cadeia de clusters registrada na tabela de alocação.
+
+2. Identificação da imagem FAT32
+
+A imagem selecionada corresponde ao arquivo:
+
+    fs.vfat
+
+O arquivo integra o repositório:
+
+    https://github.com/eribertomota/forensics-samples
+
+A imagem é distribuída em formato compactado:
+
+    fs.vfat.xz
+
+A preparação pode ser realizada por:
+
+    cd ~/tp2-forense/forensics-samples
+
+    xz -dk fs.vfat.xz
+
+A opção -k preserva o arquivo compactado original.
+
+A identificação do formato da imagem pode ser realizada por:
+
+    file fs.vfat
+
+    img_stat fs.vfat
+
+    stat -c '%n %s bytes' fs.vfat
+
+O comando img_stat permite examinar informações relacionadas ao formato da imagem utilizada.
+
+3. Registro de integridade
+
+Antes da análise, deve ser calculado o hash SHA-256 da imagem.
+
+    sha256sum fs.vfat
+
+O resultado deve ser preservado em:
+
+    sha256sum fs.vfat \
+      > ../hashes_fat32.sha256
+
+O registro do hash permite verificar posteriormente se o conteúdo da imagem permaneceu inalterado.
+
+O valor SHA-256 é específico dos bytes da imagem obtida e deve ser extraído diretamente do arquivo.
+
+4. Identificação das partições
+
+A estrutura de particionamento é examinada utilizando:
+
+    mmls fs.vfat
+
+Conforme a documentação do repositório, as imagens individuais possuem uma partição iniciada no setor 2048.
+
+Considerando setores de 512 bytes:
+
+O = S × B
+
+Em que:
+
+-   O: deslocamento em bytes;
+
+-   S: setor inicial;
+
+-   B: tamanho do setor.
+
+Portanto:
+
+O = 2048 × 512
+
+$$\boxed{O = 1.048.576\ \text{bytes}}$$
+
+Esse deslocamento corresponde ao início do volume FAT32 dentro da imagem de disco.
+
+A confirmação deve ser realizada pela coluna Start apresentada pelo mmls.
+
+5. Análise do setor de inicialização
+
+O setor de inicialização do FAT32 contém informações utilizadas para interpretar a organização do volume.
+
+Entre os principais campos, destacam-se:
+
+-   Bytes por setor;
+
+-   Setores por cluster;
+
+-   Setores reservados;
+
+-   Quantidade de tabelas FAT;
+
+-   Tamanho de cada FAT;
+
+-   Cluster inicial do diretório raiz;
+
+-   Identificação do volume;
+
+-   Assinatura do setor.
+
+A leitura hexadecimal do setor inicial do volume pode ser realizada por:
+
+    xxd -s 1048576 -l 512 fs.vfat
+
+O comando posiciona a leitura no deslocamento de 1.048.576 bytes e apresenta os 512 bytes seguintes.
+
+A Tabela 1 apresenta campos relevantes da estrutura FAT32.
+
+  Offset   Tamanho   Descrição
+  -------- --------- ------------------------------------------
+  0x0B     2 bytes   Quantidade de bytes por setor.
+  0x0D     1 byte    Quantidade de setores por cluster.
+  0x0E     2 bytes   Quantidade de setores reservados.
+  0x10     1 byte    Quantidade de tabelas FAT.
+  0x24     4 bytes   Tamanho de cada tabela FAT32 em setores.
+  0x2C     4 bytes   Cluster inicial do diretório raiz.
+  0x1FE    2 bytes   Assinatura convencional 55 AA.
+
+  : Campos relevantes do setor de boot FAT32
+
+Os campos multibyte devem ser interpretados considerando a representação little-endian.
+
+A leitura incorreta dessa representação pode produzir valores incompatíveis com a geometria do volume.
+
+6. Organização das regiões FAT32
+
+O FAT32 apresenta três regiões lógicas principais:
+
+1.  Região reservada: contém o setor de inicialização e estruturas auxiliares.
+
+2.  Região das tabelas FAT: armazena os registros de alocação dos clusters.
+
+3.  Região de dados: contém os clusters associados aos arquivos e diretórios.
+
+A localização da região de dados pode ser calculada por:
+
+D = R + (N × F)
+
+Em que:
+
+-   D: setor inicial da região de dados;
+
+-   R: quantidade de setores reservados;
+
+-   N: número de tabelas FAT;
+
+-   F: tamanho de cada tabela FAT.
+
+O resultado representa um deslocamento relativo ao início do volume.
+
+Para obter o setor absoluto na imagem de disco, deve-se adicionar o setor inicial da partição.
+
+7. Análise com fsstat
+
+A ferramenta fsstat permite interpretar as estruturas internas do sistema de arquivos.
+
+O comando utilizado é:
+
+    fsstat -o 2048 fs.vfat
+
+O parâmetro -o 2048 informa o deslocamento da partição em setores.
+
+O resultado permite identificar informações como:
+
+-   Tipo de sistema de arquivos;
+
+-   Tamanho do setor;
+
+-   Tamanho do cluster;
+
+-   Região reservada;
+
+-   Localização das tabelas FAT;
+
+-   Intervalos de setores;
+
+-   Região de dados.
+
+O relatório produzido pela ferramenta pode ser armazenado utilizando:
+
+    fsstat -o 2048 fs.vfat \
+      > ../relatorios/atividade2/fat_fsstat.txt
+
+8. Análise das entradas de diretório
+
+No FAT32, as entradas de diretório possuem estrutura convencional de 32 bytes para registros curtos.
+
+Entre os campos presentes, destacam-se:
+
+-   Nome curto do arquivo;
+
+-   Extensão;
+
+-   Atributos;
+
+-   Datas e horários;
+
+-   Cluster inicial;
+
+-   Tamanho do arquivo.
+
+A listagem de arquivos pode ser realizada utilizando:
+
+    fls -o 2048 fs.vfat
+
+Para realizar uma listagem recursiva:
+
+    fls -r -p -o 2048 fs.vfat
+
+O parâmetro -r permite percorrer subdiretórios.
+
+O parâmetro -p apresenta os caminhos dos arquivos identificados.
+
+9. Identificação de arquivos excluídos
+
+O repositório utilizado foi preparado com diretórios removidos após a cópia dos arquivos de referência.
+
+Entre os diretórios removidos durante a preparação, destacam-se:
+
+    audio2/
+    movie2/
+    pic2/
+    text2/
+
+A listagem de entradas excluídas pode ser realizada por:
+
+    fls -r -d -p -o 2048 fs.vfat
+
+O parâmetro -d restringe a listagem às entradas classificadas como excluídas.
+
+No FAT32, a exclusão convencional pode modificar o primeiro byte da entrada de diretório para o valor:
+
+    E5
+
+Esse marcador indica que a entrada foi liberada para reutilização.
+
+A exclusão também pode liberar a cadeia de clusters anteriormente associada ao arquivo.
+
+Entretanto, os bytes do conteúdo podem permanecer fisicamente presentes até serem sobrescritos.
+
+10. Interpretação forense
+
+A recuperação de dados FAT32 depende da preservação das entradas de diretório, dos clusters e da ausência de sobrescrita.
+
+Arquivos contíguos podem apresentar maior facilidade de recuperação quando a posição inicial e o tamanho permanecem identificáveis.
+
+Arquivos fragmentados podem exigir procedimentos mais complexos, especialmente quando a cadeia de clusters foi removida da FAT.
+
+A existência de uma entrada excluída não garante que o conteúdo correspondente permaneça integralmente recuperável.
+
+A análise deve distinguir entre identificação de metadados remanescentes e recuperação efetiva do conteúdo.

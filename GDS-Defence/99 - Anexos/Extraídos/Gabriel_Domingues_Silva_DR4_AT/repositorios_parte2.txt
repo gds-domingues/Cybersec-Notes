@@ -1,0 +1,40 @@
+Parte 2 | Fontes locais em repos/
+Atividade 1 — autopsy, sleuthkit, volatility3
+Atividade 2 — nmap, netdiscover, shodan-python
+Atividade 3 — xplico, wireshark (inclui TShark)
+Atividade 4 — wireshark, tcpdump, libpcap (biblioteca de captura)
+NetworkMiner via Netresec — https://www.netresec.com/?page=NetworkMiner
+forensics-samples contém imagens de treino do TP2.
+
+Origem e commit local de cada clone. Registrar separadamente a versão dos programas executados.
+
+https://github.com/sleuthkit/autopsy.git
+cb3dacdcad67abe7cf863c74f10dcdb8e25a5c21
+https://github.com/eribertomota/forensics-samples.git
+b938bbea0d8bec5c1795433cf6227bedd9623532
+https://github.com/netdiscover-scanner/netdiscover.git
+42648f9572060484698be852126ecb3b347adeee
+https://github.com/nmap/nmap.git
+d9965ad9db62968ff7ae4c932d29376b8af4e4b4
+https://github.com/achillean/shodan-python.git
+87a0688d1e5b7e4bb13ae4f5fd7cb937a671cba8
+https://github.com/sleuthkit/sleuthkit.git
+38df5e7cb1e66d8ae663780f22b4026a051a8a4b
+https://github.com/the-tcpdump-group/tcpdump.git
+10721b6c6e3f5e99347e87fccea845675a375bc3
+https://github.com/volatilityfoundation/volatility3.git
+39f3fd6774446f8ec22beee2d0c60c440e35ca6b
+https://github.com/wireshark/wireshark.git
+368ea0b6cecd56947d12120432086daf2b60ec22
+https://github.com/xplico/xplico.git
+155e9d0c36bac0f7aeb137dc6c5afc09fbba4578
+https://github.com/the-tcpdump-group/libpcap.git
+b97a2f29a9551d6cda3d7126536bc2ea692d5a2a
+
+Fontes adicionais e imagem NTFS de treinamento (Atividade 1)
+https://github.com/eribertomota/forensics-samples.git b938bbea0d8bec5c1795433cf6227bedd9623532
+https://github.com/fox-it/dissect.ntfs.git e042f1321127dcbbc5ca358cb2c7df1d43d12b32
+https://github.com/kbandla/dpkt.git 4f8958eb4b375b38d0ab6ffadf2da9b24395394d
+repos/forensics-samples/fs.ntfs.xz | 30296000 bytes | SHA-256 9080b9a91c340273956fff234d95bb0a91f6da77e50dc3d94658c18fa16461d3
+Parte_2/fs_ntfs.img | 52428800 bytes | SHA-256 9c5b6fa95b6abe76e6df6898b6d929ecd92bc301fb650baeac48947a8249a8a9
+repos/forensics-samples/original-files/text1/a-text.pdf | 18505 bytes | SHA-256 f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c

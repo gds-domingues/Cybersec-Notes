@@ -1,0 +1,750 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\usepackage{tabularx} % Tabelas com largura ajustável
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Engenharia Social \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Fabio Campos Chaves}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Questões Discursivas}
+
+\section{Explique o conceito de OSINT passivo e OSINT ativo. Dê exemplos práticos do uso de cada abordagem e discuta os riscos éticos e legais associados a elas.}
+
+\textbf{OSINT} (Open Source Intelligence) é o processo de coleta e análise de informações disponíveis publicamente para gerar inteligência útil. Essas informações podem ser obtidas de fontes como redes sociais, sites, fóruns, bancos de dados públicos, entre outros.
+
+\subsection{OSINT Passivo}
+
+\textbf{Definição:}  
+O OSINT passivo consiste na coleta de dados \textbf{sem interação direta} com o alvo. Isso significa que as atividades realizadas não geram logs nos servidores do alvo e, portanto, são mais discretas.
+
+\textbf{Exemplos práticos:}
+\begin{itemize}
+  \item Consultar o \textbf{Wayback Machine} (web.archive.org) para acessar versões antigas de sites.
+  \item Utilizar \textbf{Google Dorks} para encontrar arquivos públicos em servidores mal configurados.
+  \item Buscar informações de domínios usando o \textbf{crt.sh} para identificar certificados SSL registrados.
+  \item Explorar perfis em redes sociais de forma anônima (sem login ou com contas falsas).
+\end{itemize}
+
+\textbf{Vantagens:}
+\begin{itemize}
+  \item Baixo risco de detecção.
+  \item Legalidade geralmente preservada.
+  \item Útil para investigação preliminar ou reconhecimento silencioso.
+\end{itemize}
+
+\subsection{OSINT Ativo}
+
+\textbf{Definição:}  
+O OSINT ativo envolve ações que interagem com o alvo, podendo gerar logs e alertas. Embora ainda se baseie em fontes abertas, a coleta ativa pode levantar suspeitas ou ser rastreada.
+
+\textbf{Exemplos práticos:}
+\begin{itemize}
+  \item Realizar consultas \textbf{WHOIS} diretamente em servidores de registro para obter dados de domínio.
+  \item Usar ferramentas como \textbf{theHarvester} para extrair e-mails e metadados diretamente de servidores.
+  \item Enviar requisições a APIs públicas de serviços para obter informações detalhadas (como Shodan ou Hunter.io).
+  \item Interagir com perfis ou páginas para induzir uma resposta (ex: engenharia social indireta).
+\end{itemize}
+
+\textbf{Vantagens:}
+\begin{itemize}
+  \item Pode revelar informações não acessíveis via OSINT passivo.
+  \item Aproxima o analista de um mapeamento mais completo da superfície de ataque.
+\end{itemize}
+
+\subsection{Riscos Éticos e Legais}
+
+\textbf{Riscos Éticos:}
+\begin{itemize}
+  \item Violação da \textbf{privacidade} de indivíduos ou empresas, mesmo com uso de fontes públicas.
+  \item Manipulação de pessoas ou dados com finalidades questionáveis (engenharia social maliciosa).
+  \item Coleta excessiva de informações que não têm relevância ou proporcionalidade com o objetivo da análise.
+\end{itemize}
+
+\textbf{Riscos Legais:}
+\begin{itemize}
+  \item Dependendo da jurisdição, acessar dados públicos com finalidades específicas (como stalking ou extorsão) pode ser crime.
+  \item Realizar OSINT ativo sem autorização prévia pode ser interpretado como \textbf{atividade suspeita ou intrusiva}, violando termos de uso de serviços.
+  \item Compartilhamento indevido de dados sensíveis pode infringir legislações como a \textbf{LGPD} (Brasil) ou \textbf{GDPR} (Europa).
+\end{itemize}
+
+\section{Qual é o papel da modelagem de comunicação na engenharia social? Descreva um exemplo em que adaptar seu estilo de comunicação foi essencial para a construção de rapport com o alvo.}
+
+\textbf{Modelagem de comunicação} refere-se à prática de adaptar conscientemente o estilo, o tom, a linguagem corporal e os padrões linguísticos para refletir ou complementar os do interlocutor. Na engenharia social, essa técnica é crucial para estabelecer \textbf{rapport}, ou seja, uma relação de empatia e confiança — com o alvo, aumentando significativamente as chances de sucesso na manipulação ou extração de informações.
+
+\subsection{Importância da Modelagem de Comunicação}
+
+A modelagem é baseada em princípios da \textbf{Programação Neurolinguística (PNL)} e envolve diversas dimensões:
+
+\begin{itemize}
+  \item \textbf{Tom de voz:} adaptar o volume, ritmo e entonação ao estilo do alvo.
+  \item \textbf{Vocabulário:} utilizar termos, gírias ou expressões semelhantes às que o alvo costuma usar.
+  \item \textbf{Postura corporal:} espelhar a linguagem corporal do interlocutor para criar familiaridade subconsciente.
+  \item \textbf{Formato da comunicação:} se o alvo prefere mensagens diretas, objetivas ou conversas mais informais e abertas.
+\end{itemize}
+
+\textbf{Benefícios da modelagem na engenharia social:}
+\begin{itemize}
+  \item Aumenta a percepção de similaridade entre atacante e alvo.
+  \item Reduz resistências e desconfianças iniciais.
+  \item Cria um ambiente mais propício à revelação de informações confidenciais.
+\end{itemize}
+
+\subsection{Exemplo Prático: Construção de Rapport em um Ataque de Pretexting}
+
+\textbf{Contexto:}  
+Um engenheiro social precisava obter informações sobre a estrutura de TI de uma empresa. O alvo era um funcionário do setor de help desk, conhecido por ser direto, técnico e com pouco tempo disponível para conversas longas.
+
+\textbf{Adaptação do estilo de comunicação:}
+\begin{itemize}
+  \item O atacante utilizou um \textbf{pretexto corporativo} (se passando por um técnico da matriz).
+  \item Utilizou \textbf{jargões técnicos e linguagem objetiva}, demonstrando familiaridade com os sistemas da empresa.
+  \item Manteve a comunicação \textbf{rápida e assertiva}, respeitando o estilo do alvo.
+  \item Demonstrou urgência de forma realista: “Estamos tentando mitigar uma falha na replicação da Active Directory, e precisamos confirmar as permissões do grupo de suporte local.”
+\end{itemize}
+
+\textbf{Resultado:}
+\begin{itemize}
+  \item O alvo confiou na comunicação devido à familiaridade do vocabulário.
+  \item Compartilhou informações sensíveis sem questionar a legitimidade do interlocutor.
+  \item A operação foi bem-sucedida, graças à adaptação do estilo de comunicação ao perfil técnico do funcionário.
+\end{itemize}
+
+\section{Descreva o ciclo OSINT (Coleta, Processamento, Análise, Disseminação) e explique a importância de cada etapa para o sucesso da coleta de dados em engenharia social.}
+
+O ciclo OSINT é uma metodologia estruturada utilizada para transformar dados públicos em inteligência acionável. Ele é composto por quatro fases principais:
+
+\begin{center}
+\textbf{Coleta $\rightarrow$ Processamento $\rightarrow$ Análise $\rightarrow$ Disseminação}
+\end{center}
+
+\subsection{Coleta}
+
+\textbf{Objetivo:} Obter informações a partir de \textbf{fontes abertas e acessíveis ao público}.
+
+\textbf{Fontes típicas:}
+\begin{itemize}
+  \item Redes sociais (Facebook, LinkedIn, Twitter, etc.)
+  \item Sites institucionais e blogs
+  \item Repositórios de código (GitHub, GitLab)
+  \item Bancos de dados públicos (WHOIS, registros DNS, pastebins)
+  \item Ferramentas automatizadas (Maltego, SpiderFoot, theHarvester, etc.)
+\end{itemize}
+
+\textbf{Importância:}
+\begin{itemize}
+  \item É a base de todo o processo. Sem uma coleta eficaz e focada, as etapas seguintes se tornam frágeis ou improdutivas.
+  \item Um erro comum é coletar dados demais e irrelevantes, o que dificulta as próximas fases.
+\end{itemize}
+
+\subsection{Processamento}
+
+\textbf{Objetivo:} Transformar dados brutos em informações utilizáveis e organizadas.
+
+\textbf{Ações comuns:}
+\begin{itemize}
+  \item Filtrar duplicatas ou dados irrelevantes.
+  \item Classificar e categorizar informações.
+  \item Identificar correlações ou cruzamentos de dados (ex: vincular um e-mail a um perfil de rede social).
+  \item Normalizar diferentes formatos (JSON, HTML, texto puro, etc.).
+\end{itemize}
+
+\textbf{Importância:}
+\begin{itemize}
+  \item Garante que apenas dados relevantes e precisos avancem para a fase de análise.
+  \item Evita desperdício de tempo com informações redundantes ou desorganizadas.
+\end{itemize}
+
+\subsection{Análise}
+
+\textbf{Objetivo:} Interpretar as informações processadas para gerar inteligência útil.
+
+\textbf{Ações típicas:}
+\begin{itemize}
+  \item Descobrir padrões, comportamentos e relações ocultas.
+  \item Avaliar o valor e a confiabilidade da informação.
+  \item Criar perfis de alvos, identificar vulnerabilidades humanas ou técnicas.
+\end{itemize}
+
+\textbf{Importância:}
+\begin{itemize}
+  \item Permite gerar insights estratégicos que podem ser usados para ataques de engenharia social altamente direcionados.
+  \item Uma boa análise transforma dados desconexos em narrativas coerentes que facilitam a tomada de decisão.
+\end{itemize}
+
+\subsection{Disseminação}
+
+\textbf{Objetivo:} Compartilhar os resultados da análise com as partes interessadas (seja um cliente, equipe interna ou outro operador).
+
+\textbf{Formatos comuns:}
+\begin{itemize}
+  \item Relatórios técnicos ou executivos.
+  \item Gráficos, mapas mentais ou infográficos de conexões.
+  \item Dashboards interativos.
+\end{itemize}
+
+\textbf{Importância:}
+\begin{itemize}
+  \item Garante que a inteligência produzida seja compreensível e acionável.
+  \item Uma disseminação mal feita compromete toda a operação, mesmo com excelente coleta e análise.
+\end{itemize}
+
+\section{Compare as ferramentas Recon-ng, theHarvester e Maltego. Em quais contextos cada uma delas é mais eficiente na coleta de informações? Cite pelo menos dois exemplos de uso.}
+
+\subsection{Comparação entre as ferramentas}
+
+As ferramentas \textbf{Recon-ng}, \textbf{theHarvester} e \textbf{Maltego} são amplamente utilizadas em operações de OSINT, cada uma com suas características, forças e casos de uso ideais. Abaixo, apresentamos uma tabela comparativa detalhada entre elas:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3.2cm}|p{3.8cm}|p{3.8cm}|p{3.8cm}|}
+\hline
+\textbf{Característica} & \textbf{Recon-ng} & \textbf{theHarvester} & \textbf{Maltego} \\
+\hline
+\textbf{Tipo de interface} & Linha de comando com estrutura modular & Linha de comando simples e direta & Interface gráfica interativa (drag and drop) \\
+\hline
+\textbf{Facilidade de uso} & Médio: requer familiaridade com linha de comando e módulos & Alto: simples e fácil de executar & Alto: muito visual, ideal para análise de conexões \\
+\hline
+\textbf{Foco principal} & Coleta modular de dados de domínio, IP, e-mails, etc. & Coleta rápida de e-mails e subdomínios & Mapeamento visual de redes sociais, infraestrutura e conexões entre entidades \\
+\hline
+\textbf{Fontes de dados} & APIs externas (Shodan, WhoisXML, etc.), DNS, registros públicos & Motores de busca, DNS, LinkedIn, PGP, Shodan & Integrações com diversas fontes (Transformações Paterva, APIs externas, bancos de dados OSINT) \\
+\hline
+\textbf{Contextos ideais} & Investigações técnicas automatizadas em escala, como enumeração de subdomínios & Coletas rápidas em fases iniciais de um pentest ou investigação & Análise de conexões entre pessoas, empresas, domínios e IPs de forma visual \\
+\hline
+\textbf{Exemplo de uso 1} & Enumerar subdomínios e e-mails de uma organização usando APIs e salvar em banco de dados interno & Buscar e-mails públicos associados a um domínio (ex: @empresa.com) & Investigar relações entre pessoas em redes sociais e identificar alvos secundários \\
+\hline
+\textbf{Exemplo de uso 2} & Automatizar a coleta de WHOIS, DNS reverso, certificados SSL de um domínio-alvo & Identificar possíveis pontos de entrada em campanhas de spear phishing & Mapear infraestrutura digital de uma empresa com visualização gráfica de ativos \\
+\hline
+\end{tabular}
+\caption{Comparação entre Recon-ng, theHarvester e Maltego}
+\end{table}
+
+\subsection{Conclusão}
+
+\begin{itemize}
+  \item \textbf{Recon-ng} é ideal para automação e investigações técnicas profundas com base em domínio/IP.
+  \item \textbf{theHarvester} destaca-se pela simplicidade e velocidade, útil para coletas iniciais.
+  \item \textbf{Maltego} é poderoso para investigações visuais complexas, especialmente quando é necessário entender redes de relacionamentos.
+  \item A escolha da ferramenta depende do \textbf{objetivo da investigação}, do \textbf{tempo disponível} e da \textbf{profundidade exigida}.
+\end{itemize}
+
+\section{Discuta os dilemas éticos envolvidos na análise de redes sociais em investigações OSINT. Como garantir o equilíbrio entre segurança e privacidade?}
+
+A análise de redes sociais é uma etapa poderosa e sensível nas investigações OSINT, pois permite acessar uma quantidade imensa de dados pessoais — muitas vezes fornecidos voluntariamente pelos próprios usuários. No entanto, o uso dessas informações levanta diversos \textbf{dilemas éticos} que precisam ser considerados, especialmente quando se busca equilibrar \textbf{segurança} e \textbf{privacidade}.
+
+\subsection{Principais dilemas éticos}
+
+\begin{itemize}
+  \item \textbf{Consentimento implícito vs. explícito:} Embora os dados estejam disponíveis publicamente, os usuários nem sempre têm consciência de que essas informações podem ser usadas em investigações. A fronteira entre o que é “público” e o que é “ético” nem sempre é clara.
+  
+  \item \textbf{Exposição de terceiros:} Em muitos casos, ao investigar um alvo, expõe-se também seus contatos, amigos, familiares e colegas, que não estão envolvidos diretamente no caso.
+  
+  \item \textbf{Viés na interpretação:} Postagens e interações em redes sociais podem ser mal interpretadas fora de contexto, levando a conclusões equivocadas sobre a intenção, comportamento ou ideologia de um indivíduo.
+  
+  \item \textbf{Uso indevido da informação:} Informações coletadas eticamente podem ser reutilizadas em contextos maliciosos, como campanhas de desinformação, engenharia social ou extorsão.
+\end{itemize}
+
+\subsection{Como garantir o equilíbrio entre segurança e privacidade}
+
+\begin{itemize}
+  \item \textbf{Definir escopos claros de investigação:} Antes de iniciar qualquer coleta, delimite o objetivo e os limites do trabalho. Investigações sem foco tendem a violar a privacidade desnecessariamente.
+  
+  \item \textbf{Respeitar a finalidade da coleta:} Use os dados apenas para o propósito definido inicialmente, evitando reutilização para outros fins não autorizados.
+  
+  \item \textbf{Aplicar princípios de minimização de dados:} Colete apenas as informações necessárias. Evite armazenar ou divulgar dados sensíveis que não estejam diretamente relacionados ao objetivo da investigação.
+  
+  \item \textbf{Avaliar o risco de dano:} Considere se a divulgação ou uso da informação pode gerar prejuízo à reputação, segurança ou dignidade das pessoas envolvidas.
+  
+  \item \textbf{Buscar anonimização sempre que possível:} Em relatórios e disseminações, remova identificadores pessoais que não sejam essenciais para a análise.
+  
+  \item \textbf{Estar em conformidade com leis e diretrizes:} Respeite legislações de proteção de dados, como a \textbf{LGPD (Brasil)} ou o \textbf{GDPR (Europa)}, e normas internas de conduta.
+\end{itemize}
+
+\subsection{Conclusão}
+
+A ética na análise de redes sociais com OSINT é tão importante quanto a técnica. Um investigador responsável deve sempre ponderar:
+\begin{quote}
+  \textit{“Tenho o direito de acessar isso? Tenho o dever de usar isso?”}
+\end{quote}
+
+Ao aplicar princípios éticos e boas práticas, é possível alcançar um equilíbrio saudável entre \textbf{a necessidade de segurança} e \textbf{o respeito à privacidade individual}, promovendo investigações eficazes e socialmente responsáveis.
+
+\section*{Estudos de Caso (Relatórios)}
+
+\section{Estudo de Caso: Investigação de E-mail Suspeito com Anexo PDF}
+
+Neste estudo de caso, aplicaremos o ciclo OSINT (Coleta, Processamento, Análise, Disseminação) para investigar a origem de um e-mail suspeito com anexo em PDF, recebido por uma empresa. O objetivo é identificar possíveis sinais de ataque, tais como phishing, malware ou engenharia social.
+
+\subsection{Coleta de Informações}
+
+\textbf{Etapas da coleta:}
+
+\begin{itemize}
+  \item \textbf{Cabeçalho do e-mail:} Extração do cabeçalho completo (\textit{email header}) para obter informações como:
+  \begin{itemize}
+    \item IP do remetente
+    \item Servidores de e-mail utilizados
+    \item SPF, DKIM, DMARC (autenticações do domínio)
+    \item Data, hora e ID da mensagem
+  \end{itemize}
+  
+  \item \textbf{Anexo em PDF:}
+  \begin{itemize}
+    \item Hash do arquivo (MD5, SHA-1, SHA-256)
+    \item Extração de metadados do PDF (autor, software utilizado, data de criação)
+    \item Extração de URLs, scripts embutidos ou links maliciosos
+  \end{itemize}
+  
+  \item \textbf{Domínio e e-mail do remetente:}
+  \begin{itemize}
+    \item Whois do domínio
+    \item Reputação do domínio (via VirusTotal, AbuseIPDB, etc.)
+    \item Presença em bancos de dados de phishing
+  \end{itemize}
+\end{itemize}
+
+\subsection{Processamento}
+
+\textbf{Organização dos dados coletados:}
+\begin{itemize}
+  \item Normalização do IP e localização geográfica do servidor.
+  \item Cruzamento de dados do domínio com histórico de abusos e criação recente.
+  \item Isolamento do anexo PDF em ambiente seguro (sandbox) para análise estática e dinâmica.
+  \item Extração dos artefatos relevantes do PDF e do conteúdo textual do e-mail.
+\end{itemize}
+
+\subsection{Análise}
+
+\textbf{Possíveis indicadores de ataque identificados:}
+
+\begin{itemize}
+  \item \textbf{IP suspeito:} IP de envio com má reputação ou listado em blacklists.
+  \item \textbf{Domínio novo ou recém-registrado:} Domínios criados há poucos dias são comuns em campanhas de phishing.
+  \item \textbf{Falsificação de identidade (spoofing):} Falhas em SPF ou DKIM podem indicar que o e-mail foi enviado em nome de outro domínio.
+  \item \textbf{Anexo malicioso:} PDF contendo \textit{JavaScript} ou links para páginas de phishing.
+  \item \textbf{Engenharia social no conteúdo:} Linguagem urgente ou alarmante, tentando induzir o clique no anexo.
+\end{itemize}
+
+\subsection{Disseminação}
+
+\textbf{Elaboração de relatório técnico com:}
+\begin{itemize}
+  \item Cronologia da investigação
+  \item Capturas de tela e logs das ferramentas utilizadas
+  \item Indicadores de comprometimento (IOCs)
+  \item Recomendação de bloqueio do domínio/IP e alerta à equipe de segurança
+  \item Sugestões para conscientização interna e revisão de filtros de e-mail
+\end{itemize}
+
+\subsection{Ferramentas recomendadas}
+
+\begin{itemize}
+  \item \texttt{VirusTotal, URLscan.io, Hybrid Analysis} (para análise do PDF)
+  \item \texttt{MXToolbox, Mail Header Analyzer} (para análise do cabeçalho do e-mail)
+  \item \texttt{Whois, DNSDumpster, theHarvester} (para análise do domínio)
+  \item \texttt{Maltego} (para visualizar conexões entre remetente, domínio, IP, arquivos)
+\end{itemize}
+
+\section{Estudo de Caso: Vazamento de Informação Confidencial por Foto em Rede Social}
+
+Neste estudo de caso, um colaborador publicou fotos do escritório no Instagram e, inadvertidamente, revelou um documento confidencial visível no fundo da imagem. Esse incidente é um exemplo clássico de \textbf{vazamento de dados por engenharia social visual} (Visual Hacking), e exige ações imediatas de mitigação e conscientização.
+
+\subsection{Plano de Mitigação}
+
+\textbf{Ações imediatas:}
+
+\begin{itemize}
+  \item \textbf{Identificação da publicação:} Captura da imagem e verificação da presença de documentos, telas de computador, quadros brancos ou outras informações sensíveis.
+  
+  \item \textbf{Solicitação de remoção:} Contato com o colaborador solicitando a exclusão imediata da publicação, incluindo fotos em Stories, Reels ou qualquer outro formato visível.
+
+  \item \textbf{Análise de impacto:} Avaliação do tipo de documento exposto (projetos, contratos, dados de clientes) e determinação dos riscos associados.
+
+  \item \textbf{Notificação ao setor jurídico e DPO:} Caso o documento contenha dados pessoais, o encarregado pelo tratamento de dados deve ser notificado, conforme obrigações da LGPD.
+
+  \item \textbf{Revisão das políticas internas:} Verificação das políticas de uso de redes sociais e privacidade física no ambiente de trabalho.
+\end{itemize}
+
+\textbf{Ações de contenção e prevenção:}
+
+\begin{itemize}
+  \item \textbf{Estabelecer zonas seguras:} Designação de áreas do escritório onde fotos são permitidas, com sinalização visível.
+
+  \item \textbf{Implantação de \textit{privacy screens} e bloqueio de monitores:} Redução da exposição de dados visuais em ambientes abertos.
+
+  \item \textbf{Auditoria de postagens anteriores:} Verificação retroativa de outras publicações de colaboradores que possam conter exposições semelhantes.
+\end{itemize}
+
+\subsection{Proposta de Treinamento de Conscientização em Segurança}
+
+\textbf{Objetivo:} Capacitar os colaboradores a identificar riscos relacionados à divulgação de informações visuais e promover uma cultura de proteção da informação.
+
+\textbf{Formato sugerido:} Sessão presencial ou online, com duração de 1 hora, com reforços periódicos por e-mail e materiais visuais.
+
+\subsubsection{Conteúdo programático:}
+
+\begin{enumerate}
+  \item \textbf{O que é engenharia social visual (Visual Hacking)?}
+  \begin{itemize}
+    \item Exemplos reais de vazamentos por fotos, vídeos e chamadas de vídeo
+    \item Estudos de caso (Snapchat, Zoom, redes sociais corporativas)
+  \end{itemize}
+
+  \item \textbf{Boas práticas no ambiente de trabalho:}
+  \begin{itemize}
+    \item Não fotografar áreas com papéis, quadros ou monitores visíveis
+    \item Cuidado ao compartilhar imagens internas nas redes sociais
+    \item Uso de filtros de privacidade e bloqueio automático de tela
+  \end{itemize}
+
+  \item \textbf{Política de segurança da informação:}
+  \begin{itemize}
+    \item Normas internas sobre compartilhamento de conteúdo
+    \item Consequências para violações (advertências, sanções)
+  \end{itemize}
+
+  \item \textbf{Atividade prática:} 
+  \begin{itemize}
+    \item Simulação com fotos contendo riscos ocultos (gamificação)
+    \item Identificação de elementos sensíveis em imagens
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{Materiais de apoio:}
+
+\begin{itemize}
+  \item Cartilhas visuais com exemplos de boas e más práticas
+  \item Cartazes de alerta para áreas comuns do escritório
+  \item Política de uso de redes sociais revisada e distribuída digitalmente
+\end{itemize}
+
+\section{Estudo de Caso: Construção de Perfil Digital de um Executivo com Fontes Abertas}
+
+A criação de um perfil digital detalhado a partir de fontes abertas (OSINT) é uma prática comum em auditorias de segurança e também uma técnica poderosa em ataques de engenharia social. O objetivo neste caso é levantar informações públicas sobre um executivo para identificar hábitos, rotinas e vulnerabilidades exploráveis.
+
+\subsection{Preparação e Definição de Objetivos}
+
+Antes de iniciar a coleta, é importante delimitar:
+
+\begin{itemize}
+  \item \textbf{Quem é o alvo:} Nome completo, cargo, empresa onde trabalha.
+  \item \textbf{O que será buscado:} Informações pessoais, profissionais, tecnológicas e comportamentais.
+  \item \textbf{Qual a finalidade:} Avaliar riscos de segurança, riscos de engenharia social ou proteção de imagem.
+\end{itemize}
+
+\subsection{Etapas da Investigação com Fontes Abertas}
+
+\subsubsection{Coleta de dados pessoais e profissionais}
+
+\begin{itemize}
+  \item \textbf{Ferramentas:}
+  \begin{itemize}
+    \item \texttt{Google Dorks} (\texttt{site:linkedin.com "Nome Completo"})
+    \item \texttt{Hunter.io, Emailrep.io} (descoberta e reputação de e-mails)
+    \item \texttt{Have I Been Pwned} (vazamentos associados ao e-mail)
+    \item \texttt{LinkedIn, ZoomInfo, RocketReach} (carreira e histórico profissional)
+  \end{itemize}
+  \item \textbf{Informações buscadas:}
+  \begin{itemize}
+    \item Cargo atual e passados
+    \item Local de trabalho e cidade
+    \item Equipes lideradas, áreas de atuação
+    \item Contatos públicos, e-mails corporativos
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Mapeamento de presença digital e redes sociais}
+
+\begin{itemize}
+  \item \textbf{Ferramentas:}
+  \begin{itemize}
+    \item \texttt{Username Search, Namechk, WhatsMyName} (para encontrar perfis em diversas redes)
+    \item \texttt{Pipl, Spokeo, Social Searcher} (busca por pessoas)
+    \item \texttt{ExifTool, FotoForensics} (metadados de fotos)
+  \end{itemize}
+  \item \textbf{Informações levantadas:}
+  \begin{itemize}
+    \item Perfis em Instagram, Facebook, Twitter, YouTube, TikTok, Medium
+    \item Fotos pessoais e familiares
+    \item Localizações frequentes (check-ins, paisagens repetidas, placas)
+    \item Hobbies, gostos, hábitos (esportes, restaurantes, viagens)
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Rotinas e hábitos}
+
+\begin{itemize}
+  \item \textbf{Fontes de dados:}
+  \begin{itemize}
+    \item Postagens com timestamps
+    \item Stories com locais identificáveis
+    \item Padrões de publicações (ex: sempre na academia às 7h)
+  \end{itemize}
+  \item \textbf{Ferramentas:}
+  \begin{itemize}
+    \item \texttt{Creepy, GeoSpy, Google Maps + imagens públicas} (geolocalização)
+    \item \texttt{InVID, YouTube Metadata} (para análise de vídeos)
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Dispositivos e aspectos técnicos}
+
+\begin{itemize}
+  \item \textbf{O que pode ser extraído:}
+  \begin{itemize}
+    \item Modelo de celular ou computador (através de fotos ou comentários)
+    \item Sistemas e apps utilizados
+    \item E-mails e domínios associados
+  \end{itemize}
+  \item \textbf{Ferramentas:}
+  \begin{itemize}
+    \item \texttt{theHarvester, Recon-ng, Maltego}
+    \item \texttt{Shodan} (caso o executivo utilize IoT ou serviços expostos)
+  \end{itemize}
+\end{itemize}
+
+\subsection{Análise e Identificação de Vulnerabilidades}
+
+\textbf{Pontos de atenção:}
+
+\begin{itemize}
+  \item \textbf{Exposição excessiva:} Publicações que revelam rotina, local de moradia, família.
+  \item \textbf{Informações sensíveis em fotos:} Crachás, telas de notebook, documentos, placas de carro.
+  \item \textbf{Relacionamentos:} Nome e perfis de cônjuges ou filhos (que podem ser vetores indiretos de engenharia social).
+  \item \textbf{Vazamentos passados:} Contas com senhas vazadas que ainda podem estar ativas.
+  \item \textbf{Possível uso de senhas fracas:} A partir de hobbies ou nomes de filhos/pets divulgados.
+\end{itemize}
+
+\subsection{Considerações Éticas}
+
+\textbf{Importante:} Todo o processo deve respeitar os princípios éticos e legais do uso de fontes abertas, evitando qualquer forma de invasão, acesso indevido ou coleta de dados protegidos por sigilo.
+
+\section{Estudo de Caso: Exposição Técnica em Anúncios de Emprego Antigos}
+
+Durante uma auditoria OSINT, foi identificado que uma organização divulgava publicamente, em anúncios de emprego antigos, informações detalhadas sobre seu ambiente tecnológico. Esse tipo de exposição, muitas vezes negligenciado, representa uma importante superfície de ataque que pode ser explorada por agentes maliciosos.
+
+\subsection{Análise da Exposição Técnica}
+
+\subsubsection{Exemplos comuns de informações expostas em anúncios}
+
+\begin{itemize}
+  \item \textbf{Tecnologias e stacks utilizados:} 
+    \begin{itemize}
+      \item Linguagens de programação (ex: Python, Java, C\#)
+      \item Frameworks (ex: Django, Spring, Laravel)
+      \item Bancos de dados (ex: PostgreSQL, MongoDB, Oracle)
+      \item Ferramentas DevOps (ex: Jenkins, Docker, Kubernetes)
+      \item Sistemas operacionais (ex: Linux, Windows Server)
+    \end{itemize}
+  
+  \item \textbf{Modelos de infraestrutura:} 
+    \begin{itemize}
+      \item Uso de cloud computing (ex: AWS, Azure, GCP)
+      \item Ambientes híbridos ou on-premises
+      \item Políticas de backup, pipelines e versionamento
+    \end{itemize}
+
+  \item \textbf{Ferramentas de segurança e monitoramento:} 
+    \begin{itemize}
+      \item SIEMs, firewalls, antivírus, ferramentas de pentest
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Fontes utilizadas na auditoria}
+
+\begin{itemize}
+  \item \textbf{Sites de emprego:} LinkedIn, Glassdoor, Indeed, InfoJobs
+  \item \textbf{Portais de tecnologia:} Vagas.com, GitHub (em repositórios da empresa), Stack Overflow Jobs
+  \item \textbf{Arquivos em cache:} Wayback Machine, Google Cache
+\end{itemize}
+
+\subsection{Riscos Associados à Exposição}
+
+\subsubsection{Mapeamento de superfície de ataque facilitado}
+
+\begin{itemize}
+  \item Um atacante pode adaptar seus vetores com base em tecnologias conhecidas — por exemplo:
+    \begin{itemize}
+      \item Procurar exploits recentes para frameworks específicos
+      \item Direcionar campanhas de phishing com base em ferramentas utilizadas internamente
+      \item Explorar configurações padrão ou portas abertas em aplicações conhecidas
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Engenharia social mais eficaz}
+
+\begin{itemize}
+  \item Com conhecimento do stack, o atacante pode se passar por um fornecedor, prestador de serviço ou técnico do sistema — aumentando a credibilidade de um ataque.
+
+  \item Também é possível produzir e-mails altamente personalizados, citando tecnologias reais da empresa (ex: “Atualização urgente do Jenkins”).
+\end{itemize}
+
+\subsubsection{Reconhecimento técnico automatizado}
+
+\begin{itemize}
+  \item Ferramentas como o \texttt{Recon-ng}, \texttt{theHarvester} e scripts de \texttt{Google Dorking} podem ser usadas para identificar domínios e subdomínios que usam essas tecnologias, cruzando com outras informações públicas da empresa.
+\end{itemize}
+
+\subsection{Medidas de Mitigação}
+
+\subsubsection{Redação cuidadosa de vagas}
+
+\begin{itemize}
+  \item Utilizar descrições genéricas em vez de citar tecnologias específicas (ex: “frameworks modernos em Python”).
+  \item Informar stacks apenas em entrevistas ou em ambientes controlados.
+\end{itemize}
+
+\subsubsection{Revisão periódica de exposições passadas}
+
+\begin{itemize}
+  \item Auditorias retroativas em vagas antigas em caches e Wayback Machine.
+  \item Solicitar exclusão de conteúdos antigos ou desatualizados de sites de terceiros.
+\end{itemize}
+
+\subsubsection{Treinamento e sensibilização do RH e marketing}
+
+\begin{itemize}
+  \item Departamentos responsáveis por comunicação devem estar cientes dos riscos de exposição técnica involuntária.
+  \item Conscientizar recrutadores sobre como suas descrições podem ser usadas para engenharia reversa do ambiente da empresa.
+\end{itemize}
+
+\section{Estudo de caso: empresaXYZ.com}
+Este relatório apresenta uma análise detalhada do domínio \textbf{empresaXYZ.com} utilizando técnicas de coleta de informações públicas (OSINT) e identifica possíveis vetores para ataques de \textbf{engenharia social}. As fontes analisadas foram WHOIS, Shodan, Hunter.io e LinkedIn.
+
+\section*{Dados Coletados}
+
+\subsection{WHOIS}
+\begin{itemize}
+    \item \textbf{Registrante:} João da Silva (possivelmente um executivo da empresa)
+    \item \textbf{Organização:} Empresa XYZ Ltda.
+    \item \textbf{Endereço:} Rua Exemplo, 123 – São Paulo, SP, Brasil
+    \item \textbf{Telefone:} +55 11 4002-8922
+    \item \textbf{E-mail administrativo:} \texttt{admin@empresaXYZ.com}
+    \item \textbf{Data de criação:} 15/03/2015
+    \item \textbf{Última atualização:} 01/02/2024
+    \item \textbf{Servidor DNS:} ns1.empresaXYZ.com, ns2.empresaXYZ.com
+\end{itemize}
+
+\subsection{Shodan}
+\begin{itemize}
+    \item \textbf{Serviços Expostos:}
+    \begin{itemize}
+        \item \texttt{HTTP/HTTPS}: Servidor web rodando Apache 2.4.52
+        \item \texttt{FTP}: Porta 21 aberta (potencial risco de login anônimo)
+        \item \texttt{RDP}: Porta 3389 identificada com banner do Windows Server
+    \end{itemize}
+    \item \textbf{Localização do IP}: São Paulo, Brasil
+    \item \textbf{Sistema Operacional}: Windows Server 2019
+    \item \textbf{Certificados SSL}: Válidos até 30/11/2025 – em nome de \texttt{empresaXYZ.com}
+\end{itemize}
+
+\subsection{Hunter.io}
+\begin{itemize}
+    \item \textbf{E-mails corporativos encontrados:}
+    \begin{itemize}
+        \item \texttt{joao.silva@empresaXYZ.com} -- CEO
+        \item \texttt{maria.lima@empresaXYZ.com} -- RH
+        \item \texttt{carlos.ti@empresaXYZ.com} -- Suporte Técnico
+    \end{itemize}
+    \item \textbf{Formato dos e-mails:} \texttt{nome.sobrenome@empresaXYZ.com}
+    \item \textbf{Verificados}: Sim, e-mails válidos
+\end{itemize}
+
+\subsection{LinkedIn}
+\begin{itemize}
+    \item \textbf{Colaboradores Identificados:}
+    \begin{itemize}
+        \item João Silva – CEO
+        \item Maria Lima – Gerente de Recursos Humanos
+        \item Carlos Oliveira – Analista de TI
+        \item Renata Souza – Analista de Marketing
+    \end{itemize}
+    \item \textbf{Tecnologias mencionadas:}
+    \begin{itemize}
+        \item Microsoft 365, Teams, SharePoint
+        \item Fortinet, AWS, SAP
+    \end{itemize}
+    \item \textbf{Possíveis horários de atividade:} 08h às 18h (baseado em postagens e atualizações)
+\end{itemize}
+
+\section*{Análise de Vetores de Engenharia Social}
+
+\subsection{Spear Phishing}
+\begin{itemize}
+    \item Utilização de nomes reais obtidos no LinkedIn e e-mails confirmados via Hunter.io.
+    \item Alvos: \textbf{Maria Lima} (RH) e \textbf{Carlos Oliveira} (TI).
+    \item Temas eficazes:
+    \begin{itemize}
+        \item Atualização de currículo interno (RH)
+        \item Solicitação de suporte técnico falso (TI)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Pretexting (Pretexto)}
+\begin{itemize}
+    \item Disfarçar-se como fornecedor de tecnologia ou parceiro comercial.
+    \item Criar cenários com base em tecnologias citadas (ex: suporte falso da Fortinet).
+\end{itemize}
+
+\subsection{3. Vishing (Phishing por telefone)}
+\begin{itemize}
+    \item Usar o telefone do WHOIS para contatar o setor de TI fingindo ser do suporte da Microsoft.
+    \item Induzir ao fornecimento de credenciais ou acesso remoto.
+\end{itemize}
+
+\subsection{Baiting}
+\begin{itemize}
+    \item Envio de “currículos” ou “ofertas” contendo malware via e-mail.
+    \item Explorar a rotina do RH e da área de marketing.
+\end{itemize}
+
+\subsection{Watering Hole}
+\begin{itemize}
+    \item Identificar sites frequentemente acessados pela empresa (ex: blogs de marketing ou tecnologia).
+    \item Injetar código malicioso nesses sites ou clonar páginas similares.
+\end{itemize}
+
+\section*{Conclusão}
+O domínio \textbf{empresaXYZ.com} possui várias exposições que podem ser exploradas em ataques de engenharia social. A coleta via OSINT revelou alvos específicos, estruturas de e-mail previsíveis, serviços expostos e uma cultura corporativa que pode ser imitada.
+
+\textbf{Recomendações:}
+\begin{itemize}
+    \item Utilizar WHOIS com privacidade.
+    \item Minimizar serviços expostos sem autenticação forte.
+    \item Treinamento contínuo em engenharia social para funcionários.
+    \item Monitorar menções públicas da empresa e colaboradores.
+\end{itemize}
+
+\end{document}

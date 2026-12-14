@@ -1,0 +1,289 @@
+{
+  "collapse-filter": false,
+  "search": "tag:#estudo/inicio",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "file:\"HOME.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 16763500
+      }
+    },
+    {
+      "query": "file:\"Mapa geral.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 4969963
+      }
+    },
+    {
+      "query": "file:\"Faculdade.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 7003831
+      }
+    },
+    {
+      "query": "file:\"Cursos.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 11506170
+      }
+    },
+    {
+      "query": "file:\"Biblioteca.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 15967352
+      }
+    },
+    {
+      "query": "file:\"Projetos.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 8170495
+      }
+    },
+    {
+      "query": "file:\"Trilhas de estudo.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 15566511
+      }
+    },
+    {
+      "query": "path:\"00 - Início e mapas\" OR file:\"HOME.md\"",
+      "color": {
+        "a": 1,
+        "rgb": 16041835
+      }
+    },
+    {
+      "query": "path:\"01 - Fundamentos de segurança\"",
+      "color": {
+        "a": 1,
+        "rgb": 7789007
+      }
+    },
+    {
+      "query": "path:\"02 - Redes e telecomunicações\"",
+      "color": {
+        "a": 1,
+        "rgb": 3325141
+      }
+    },
+    {
+      "query": "path:\"03 - Sistemas e endpoints\"",
+      "color": {
+        "a": 1,
+        "rgb": 6346482
+      }
+    },
+    {
+      "query": "path:\"04 - Programação e automação\"",
+      "color": {
+        "a": 1,
+        "rgb": 7648511
+      }
+    },
+    {
+      "query": "path:\"05 - Arquitetura e engenharia de segurança\"",
+      "color": {
+        "a": 1,
+        "rgb": 5089175
+      }
+    },
+    {
+      "query": "path:\"06 - Identidade e acesso\"",
+      "color": {
+        "a": 1,
+        "rgb": 6474152
+      }
+    },
+    {
+      "query": "path:\"07 - Criptografia e confiança digital\"",
+      "color": {
+        "a": 1,
+        "rgb": 10017195
+      }
+    },
+    {
+      "query": "path:\"08 - Segurança de aplicações e produtos\"",
+      "color": {
+        "a": 1,
+        "rgb": 9280255
+      }
+    },
+    {
+      "query": "path:\"09 - Nuvem e plataformas\"",
+      "color": {
+        "a": 1,
+        "rgb": 10860287
+      }
+    },
+    {
+      "query": "path:\"10 - DevSecOps e cadeia de software\"",
+      "color": {
+        "a": 1,
+        "rgb": 9402075
+      }
+    },
+    {
+      "query": "path:\"11 - Segurança de dados e privacidade\"",
+      "color": {
+        "a": 1,
+        "rgb": 12950266
+      }
+    },
+    {
+      "query": "path:\"12 - Gestão de vulnerabilidades e exposição\"",
+      "color": {
+        "a": 1,
+        "rgb": 16035436
+      }
+    },
+    {
+      "query": "path:\"13 - Inteligência de vulnerabilidades\"",
+      "color": {
+        "a": 1,
+        "rgb": 16748389
+      }
+    },
+    {
+      "query": "path:\"14 - Red Team e avaliação de segurança\"",
+      "color": {
+        "a": 1,
+        "rgb": 15949426
+      }
+    },
+    {
+      "query": "path:\"15 - Blue Team e operações de segurança\"",
+      "color": {
+        "a": 1,
+        "rgb": 5410047
+      }
+    },
+    {
+      "query": "path:\"16 - Engenharia de detecção e threat hunting\"",
+      "color": {
+        "a": 1,
+        "rgb": 3579638
+      }
+    },
+    {
+      "query": "path:\"17 - Purple Team e validação de controles\"",
+      "color": {
+        "a": 1,
+        "rgb": 12286969
+      }
+    },
+    {
+      "query": "path:\"18 - Inteligência de ameaças e OSINT\"",
+      "color": {
+        "a": 1,
+        "rgb": 4704741
+      }
+    },
+    {
+      "query": "path:\"19 - Resposta a incidentes\"",
+      "color": {
+        "a": 1,
+        "rgb": 5562820
+      }
+    },
+    {
+      "query": "path:\"20 - Forense digital\"",
+      "color": {
+        "a": 1,
+        "rgb": 4764568
+      }
+    },
+    {
+      "query": "path:\"21 - Análise de malware e engenharia reversa\"",
+      "color": {
+        "a": 1,
+        "rgb": 7837163
+      }
+    },
+    {
+      "query": "path:\"22 - Governança, riscos e conformidade\"",
+      "color": {
+        "a": 1,
+        "rgb": 11982199
+      }
+    },
+    {
+      "query": "path:\"23 - Continuidade e resiliência\"",
+      "color": {
+        "a": 1,
+        "rgb": 7392904
+      }
+    },
+    {
+      "query": "path:\"24 - Fatores humanos, fraude e abuso\"",
+      "color": {
+        "a": 1,
+        "rgb": 14400370
+      }
+    },
+    {
+      "query": "path:\"25 - Hardware, firmware e sistemas embarcados\"",
+      "color": {
+        "a": 1,
+        "rgb": 15633322
+      }
+    },
+    {
+      "query": "path:\"26 - OT, ICS e sistemas ciberfísicos\"",
+      "color": {
+        "a": 1,
+        "rgb": 14451092
+      }
+    },
+    {
+      "query": "path:\"27 - Segurança de IA e aprendizado de máquina\"",
+      "color": {
+        "a": 1,
+        "rgb": 13340384
+      }
+    },
+    {
+      "query": "path:\"28 - Segurança física e ambiental\"",
+      "color": {
+        "a": 1,
+        "rgb": 15178617
+      }
+    },
+    {
+      "query": "path:\"90 - Manutenção\"",
+      "color": {
+        "a": 1,
+        "rgb": 9806261
+      }
+    },
+    {
+      "query": "path:\"99 - Anexos\"",
+      "color": {
+        "a": 1,
+        "rgb": 6648190
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0.5,
+  "nodeSizeMultiplier": 1.12,
+  "lineSizeMultiplier": 0.8,
+  "collapse-forces": true,
+  "centerStrength": 0.46,
+  "repelStrength": 8,
+  "linkStrength": 0.67,
+  "linkDistance": 140,
+  "scale": 1.05,
+  "close": true
+}

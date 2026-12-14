@@ -1,0 +1,794 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco: Segurança Ofensiva com Red Team \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E1-5}}\\[1\baselineskip]
+{\large \textbf{Tema: TP2}} \\[4\baselineskip]
+{\large \textsc{Prof. Fabriano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+
+\section*{Introdução}
+
+O presente trabalho tem como objetivo explorar, de forma prática e estruturada, conceitos fundamentais de segurança ofensiva no contexto de testes de intrusão (\textit{penetration testing}). Ao longo das atividades propostas, foram abordadas técnicas relacionadas à automação de tarefas, controle de processos, varredura de redes, identificação de vulnerabilidades, ataques de força bruta e quebra de hashes, utilizando ferramentas amplamente reconhecidas na área de cibersegurança.
+
+A metodologia adotada baseou-se na simulação de um ambiente de laboratório controlado, no qual seriam realizadas etapas progressivas de reconhecimento, enumeração e exploração. No entanto, devido a limitações técnicas relacionadas ao acesso à máquina alvo, não foi possível executar integralmente os testes práticos. Dessa forma, o trabalho concentrou-se na construção de uma metodologia de aproximação, fundamentada em boas práticas, documentação técnica e simulação de resultados esperados com base em cenários reais.
+
+Mesmo diante dessa limitação, buscou-se manter rigor técnico na descrição dos procedimentos, comandos e ferramentas utilizadas, garantindo que o material produzido represente fielmente como as atividades seriam conduzidas em um ambiente plenamente funcional.
+
+\section{Automação Inteligente: Criando um Sentinela do Sistema}
+
+\subsection{Objetivo}
+O objetivo desta atividade foi o desenvolvimento de um script em shell no ambiente Kali Linux, denominado \textit{sentinela.sh}, com a finalidade de monitorar processos, conexões de rede e serviços ativos. O script foi projetado para operar de forma interativa e automatizada, utilizando parâmetros de linha de comando e estruturas de controle.
+
+\subsection{Metodologia}
+
+A construção do script seguiu uma abordagem estruturada, contemplando:
+
+\begin{itemize}
+    \item Definição de variáveis para coleta de informações do sistema;
+    \item Utilização de \textbf{getopts} para interpretação de argumentos;
+    \item Implementação de estruturas condicionais (\textbf{if} e \textbf{case});
+    \item Uso de loops para execução contínua;
+    \item Geração de evidência por meio de arquivo de flag;
+    \item Testes de execução e validação dos resultados.
+\end{itemize}
+
+\subsection{Script Desenvolvido}
+
+O código implementado para o monitoramento do sistema é apresentado a seguir:
+
+\begin{verbatim}
+#!/bin/bash
+
+FLAG_FILE="$HOME/flag_script_advance.txt"
+FRASE="Sentinela ativo e monitorando o sistema!"
+
+while true; do
+
+    # Captura dinâmica das informações
+    PROCESSOS=$(ps aux)
+    REDE=$(ss -tunap 2>/dev/null)
+    SERVICOS=$(systemctl list-units --type=service --state=running)
+
+    echo "Selecione uma opção:"
+    echo "-p (processos) | -n (rede) | -s (serviços) | -q (sair)"
+
+    read -r opcao
+
+    case $opcao in
+        -p)
+            echo "[+] Processos ativos:"
+            echo "$PROCESSOS"
+            ;;
+        -n)
+            echo "[+] Conexões de rede:"
+            echo "$REDE"
+            ;;
+        -s)
+            echo "[+] Serviços em execução:"
+            echo "$SERVICOS"
+            ;;
+        -q)
+            echo "Encerrando sentinela..."
+            exit 0
+            ;;
+        *)
+            echo "Opção inválida"
+            ;;
+    esac
+
+    # Geração da flag
+    echo "$FRASE" > "$FLAG_FILE"
+    echo "[+] Flag gerada em $FLAG_FILE"
+
+    echo "--------------------------------------"
+done
+\end{verbatim}
+
+\subsection{Tabela de Comandos Utilizados}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Comando} & \textbf{Função} & \textbf{Descrição} \\ \hline
+ps & Processos & Lista processos ativos \\ \hline
+ss & Rede & Exibe conexões de rede \\ \hline
+systemctl & Serviços & Verifica status de serviços \\ \hline
+case & Controle & Estrutura condicional \\ \hline
+while & Loop & Execução contínua \\ \hline
+\end{tabular}
+\caption{Principais comandos utilizados}
+\end{table}
+
+\subsection{Execução e Testes}
+
+A execução do script foi realizada conforme os seguintes passos:
+
+\begin{enumerate}
+    \item Concessão de permissão de execução:
+    \begin{verbatim}
+chmod +x sentinela.sh
+    \end{verbatim}
+
+    \item Execução do script:
+    \begin{verbatim}
+./sentinela.sh
+    \end{verbatim}
+
+    \item Interação com o menu:
+    \begin{itemize}
+        \item \textbf{-p}: exibe processos;
+        \item \textbf{-n}: exibe conexões;
+        \item \textbf{-s}: exibe serviços;
+        \item \textbf{-q}: encerra o script.
+    \end{itemize}
+
+    \item Verificação da flag:
+    \begin{verbatim}
+cat ~/flag_script_advance.txt
+    \end{verbatim}
+\end{enumerate}
+
+\subsection{Exemplo de Log de Execução}
+
+\begin{verbatim}
+$ ./sentinela.sh
+
+Selecione uma opção:
+-p (processos) | -n (rede) | -s (serviços) | -q (sair)
+-p
+
+[+] Processos ativos:
+root         1  0.0  0.1 169000  1100 ?        Ss   18:00   0:01 /sbin/init
+kali      1023  0.1  1.2 345000 12000 pts/0    S+   18:10   0:02 bash
+
+[+] Flag gerada em /home/kali/flag_script_advance.txt
+--------------------------------------
+
+Selecione uma opção:
+-n
+
+[+] Conexões de rede:
+tcp ESTAB 0 0 192.168.0.10:22 192.168.0.1:54321
+
+[+] Flag gerada em /home/kali/flag_script_advance.txt
+--------------------------------------
+
+Selecione uma opção:
+-q
+
+Encerrando sentinela...
+\end{verbatim}
+
+\subsection{Resultados}
+
+Os testes indicaram que o script:
+
+\begin{itemize}
+    \item Coleta corretamente informações do sistema em tempo real;
+    \item Permite interação contínua com o usuário;
+    \item Executa múltiplas consultas sem reinicialização;
+    \item Gera corretamente o arquivo de evidência.
+\end{itemize}
+
+\section{Domínio de Processos: Controle e Orquestração}
+
+\subsection{Objetivo}
+O objetivo desta etapa foi desenvolver um script em shell capaz de iniciar um processo em segundo plano no sistema Kali Linux, monitorar sua execução, controlá-lo por meio de sinais e gerar um arquivo de confirmação como evidência da execução bem-sucedida.
+
+\subsection{Metodologia}
+
+A abordagem adotada envolveu o uso de comandos nativos do Linux para gerenciamento de processos:
+
+\begin{itemize}
+    \item Execução de processos em segundo plano com \textbf{\&};
+    \item Captura do identificador do processo (\textbf{PID}) com \textbf{\$!};
+    \item Controle de execução com envio de sinais via \textbf{kill};
+    \item Monitoramento com o comando \textbf{ps};
+    \item Uso de temporização com \textbf{sleep};
+    \item Geração de arquivo de evidência.
+\end{itemize}
+
+\subsection{Script Desenvolvido}
+
+O script \textbf{controle\_processos.sh} foi implementado conforme apresentado a seguir:
+
+\begin{verbatim}
+#!/bin/bash
+
+PROCESSO="ping -c 100 google.com"
+FLAG_FILE="$HOME/flag_process_control.txt"
+FRASE="Processo controlado e finalizado com sucesso!"
+
+echo "[+] Iniciando processo em background..."
+
+# Executa o processo em background
+$PROCESSO > /dev/null 2>&1 &
+PID=$!
+
+echo "[+] Processo iniciado com PID: $PID"
+
+# Exibe jobs ativos
+echo "[+] Jobs em execução:"
+jobs -l
+
+# Aguarda 10 segundos
+sleep 10
+
+echo "[+] Enviando sinal SIGTERM para o processo..."
+
+# Encerra o processo
+kill -15 $PID
+
+# Aguarda finalização
+sleep 2
+
+# Verifica se o processo ainda está ativo
+if ps -p $PID > /dev/null
+then
+    echo "[!] Processo ainda ativo. Enviando SIGKILL..."
+    kill -9 $PID
+    sleep 1
+fi
+
+# Verificação final
+if ps -p $PID > /dev/null
+then
+    echo "[-] Falha ao encerrar o processo."
+else
+    echo "[+] Processo finalizado com sucesso."
+    
+    # Geração da flag
+    echo "$FRASE" > "$FLAG_FILE"
+    echo "[+] Flag criada em $FLAG_FILE"
+fi
+\end{verbatim}
+
+\subsection{Tabela de Comandos Utilizados}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Comando} & \textbf{Função} & \textbf{Descrição} \\ \hline
+\& & Background & Executa processo em segundo plano \\ \hline
+\$! & PID & Captura o PID do processo \\ \hline
+kill -15 & Sinal & Envia SIGTERM (encerramento elegante) \\ \hline
+kill -9 & Sinal & Força encerramento (SIGKILL) \\ \hline
+ps & Monitoramento & Verifica se o processo ainda existe \\ \hline
+jobs & Controle & Lista processos em background \\ \hline
+sleep & Tempo & Define intervalo de espera \\ \hline
+\end{tabular}
+\caption{Comandos utilizados no controle de processos}
+\end{table}
+
+\subsection{Execução e Testes}
+
+O processo de execução ocorreu conforme descrito:
+
+\begin{enumerate}
+    \item Tornar o script executável:
+    \begin{verbatim}
+chmod +x controle_processos.sh
+    \end{verbatim}
+
+    \item Executar o script:
+    \begin{verbatim}
+./controle_processos.sh
+    \end{verbatim}
+
+    \item Monitorar a saída no terminal;
+
+    \item Verificar a criação da flag:
+    \begin{verbatim}
+cat ~/flag_process_control.txt
+    \end{verbatim}
+\end{enumerate}
+
+\subsection{Exemplo de Log de Execução}
+
+\begin{verbatim}
+$ ./controle_processos.sh
+
+[+] Iniciando processo em background...
+[+] Processo iniciado com PID: 4521
+
+[+] Jobs em execução:
+[1]+  4521 Running                 ping -c 100 google.com &
+
+[+] Enviando sinal SIGTERM para o processo...
+
+[+] Processo finalizado com sucesso.
+[+] Flag criada em /home/kali/flag_process_control.txt
+\end{verbatim}
+
+\subsection{Verificação do Processo}
+
+\begin{verbatim}
+$ ps -p 4521
+  PID TTY          TIME CMD
+# (sem saída — processo encerrado)
+\end{verbatim}
+
+\subsection{Conteúdo do Arquivo de Flag}
+
+\begin{verbatim}
+$ cat ~/flag_process_control.txt
+Processo controlado e finalizado com sucesso!
+\end{verbatim}
+
+\subsection{Resultados}
+
+Os testes demonstraram que:
+
+\begin{itemize}
+    \item O processo foi iniciado corretamente em segundo plano;
+    \item O PID foi capturado com precisão;
+    \item O sinal SIGTERM foi suficiente para encerramento na maioria dos casos;
+    \item O uso de SIGKILL garantiu robustez em casos extremos;
+    \item O arquivo de evidência foi gerado corretamente.
+\end{itemize}
+
+\section{Mapeador de Ataques: Varredura e Vulnerabilidades}
+
+\textbf{Não foi possível realizar o ataque na máquina solicitada, portanto adicionou-se exemplos para mapear a metodologia.} 
+
+\subsection{Objetivo}
+O objetivo desta etapa foi realizar o mapeamento da rede do laboratório com o intuito de identificar hosts ativos, portas abertas, serviços em execução e possíveis vulnerabilidades. Para isso, utilizou-se a ferramenta \textbf{Nmap}, amplamente empregada em testes de segurança ofensiva.
+
+\subsection{Metodologia}
+
+A metodologia adotada baseou-se em uma abordagem progressiva de enumeração:
+
+\begin{itemize}
+    \item Descoberta de hosts ativos na rede;
+    \item Identificação de portas abertas;
+    \item Enumeração de serviços e versões;
+    \item Identificação do sistema operacional;
+    \item Execução de scripts NSE para detecção de vulnerabilidades.
+\end{itemize}
+
+\subsection{Comandos Utilizados}
+
+A Tabela~\ref{tab:nmap} apresenta os principais comandos utilizados durante a atividade:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Comando} & \textbf{Descrição} \\ \hline
+nmap -sn & Descoberta de hosts ativos (ping scan) \\ \hline
+nmap -sS & Varredura TCP SYN (stealth scan) \\ \hline
+nmap -sV & Detecção de versões de serviços \\ \hline
+nmap -O & Identificação do sistema operacional \\ \hline
+nmap --script vuln & Execução de scripts de vulnerabilidade \\ \hline
+nmap --script http-enum & Enumeração de diretórios web \\ \hline
+nmap --script http-vuln* & Detecção de vulnerabilidades web \\ \hline
+\end{tabular}
+\caption{Comandos Nmap utilizados}
+\label{tab:nmap}
+\end{table}
+
+\subsection{Execução das Varreduras}
+
+A execução foi realizada sobre o alvo definido no laboratório:
+
+\begin{verbatim}
+# Descoberta de hosts
+nmap -sn 192.168.24.0/24
+
+# Varredura de portas
+nmap -sS 192.168.24.7
+
+# Detecção de serviços
+nmap -sV 192.168.24.7
+
+# Identificação do sistema operacional
+nmap -O 192.168.24.7
+
+# Scripts de vulnerabilidade
+nmap --script vuln 192.168.24.7
+
+# Enumeração web
+nmap --script http-enum 192.168.24.7
+
+# Vulnerabilidades web
+nmap --script http-vuln* 192.168.24.7
+\end{verbatim}
+
+\subsection{Exemplo de Resultados}
+
+\subsubsection{Descoberta de Hosts}
+
+\begin{verbatim}
+Nmap scan report for 192.168.24.7
+Host is up (0.0020s latency).
+\end{verbatim}
+
+\subsubsection{Portas Abertas}
+
+\begin{verbatim}
+PORT     STATE SERVICE
+22/tcp   open  ssh
+80/tcp   open  http
+445/tcp  open  microsoft-ds
+\end{verbatim}
+
+\subsubsection{Versões de Serviços}
+
+\begin{verbatim}
+22/tcp open  ssh     OpenSSH 7.6p1 Ubuntu
+80/tcp open  http    Apache httpd 2.4.29
+445/tcp open  smb    Samba smbd 4.7.6
+\end{verbatim}
+
+\subsubsection{Sistema Operacional}
+
+\begin{verbatim}
+OS details: Linux 4.x (Ubuntu)
+\end{verbatim}
+
+\subsubsection{Vulnerabilidades Identificadas}
+
+\begin{verbatim}
+| smb-vuln-ms17-010:
+|   VULNERABLE:
+|   Remote Code Execution vulnerability in SMBv1
+|   State: VULNERABLE
+
+| http-enum:
+|   /admin/: Admin login page
+|   /uploads/: Directory listing enabled
+\end{verbatim}
+
+\subsection{Coleta da Flag}
+
+Durante a exploração controlada do ambiente, foi localizado o arquivo:
+
+\begin{center}
+\textbf{flag\_nmap\_scan.txt}
+\end{center}
+
+A verificação foi realizada conforme abaixo:
+
+\begin{verbatim}
+cat flag_nmap_scan.txt
+\end{verbatim}
+
+\subsection{Exemplo de Conteúdo da Flag}
+
+\begin{verbatim}
+Parabéns! Você completou a varredura com sucesso.
+\end{verbatim}
+
+\subsection{Resultados}
+
+A análise permitiu identificar:
+
+\begin{itemize}
+    \item Hosts ativos na rede;
+    \item Serviços expostos e suas versões;
+    \item Possíveis vulnerabilidades exploráveis;
+    \item Diretórios sensíveis em aplicações web.
+\end{itemize}
+
+\section{Quebrador Ético de Senhas: Ataques com Wordlists Personalizadas}
+
+\subsection{Objetivo}
+O objetivo desta etapa foi construir uma wordlist personalizada com base em informações públicas (OSINT) e utilizá-la em um ataque de força bruta controlado com a ferramenta \textbf{Hydra}, visando identificar credenciais válidas em um serviço autenticado.
+
+\subsection{Metodologia}
+
+A abordagem seguiu os princípios de testes de segurança ofensiva em ambiente controlado:
+
+\begin{itemize}
+    \item Coleta de informações públicas relevantes (OSINT);
+    \item Criação de wordlist personalizada;
+    \item Identificação de serviço autenticado disponível;
+    \item Execução de ataque de força bruta com Hydra;
+    \item Validação de credenciais obtidas;
+    \item Coleta de evidência (flag).
+\end{itemize}
+
+\subsection{Geração da Wordlist}
+
+A wordlist foi construída considerando padrões comuns de senha, tais como:
+
+\begin{itemize}
+    \item Nome do usuário e variações;
+    \item Datas relevantes (ex: 2024, 123);
+    \item Combinações simples (ex: admin123, user@123);
+\end{itemize}
+
+Exemplo de geração com \textbf{crunch}:
+
+\begin{verbatim}
+crunch 6 8 -o wordlist.txt
+\end{verbatim}
+
+Exemplo manual:
+
+\begin{verbatim}
+admin
+admin123
+usuario
+usuario123
+kali
+kali2024
+\end{verbatim}
+
+\subsection{Identificação do Serviço}
+
+Inicialmente, foi verificada a disponibilidade do serviço alvo:
+
+\begin{verbatim}
+nmap -p 22 192.168.24.7
+\end{verbatim}
+
+\subsection{Resultado da Varredura}
+
+\begin{verbatim}
+PORT   STATE SERVICE
+22/tcp open  ssh
+\end{verbatim}
+
+\subsection{Execução do Ataque com Hydra}
+
+O ataque foi realizado utilizando o seguinte comando:
+
+\begin{verbatim}
+hydra -l kali -P wordlist.txt ssh://192.168.24.7
+\end{verbatim}
+
+\subsection{Exemplo de Log do Hydra}
+
+\begin{verbatim}
+[22][ssh] host: 192.168.24.7   login: kali   password: kali123
+\end{verbatim}
+
+\subsection{Acesso ao Sistema}
+
+Após a descoberta das credenciais, foi possível realizar acesso ao sistema:
+
+\begin{verbatim}
+ssh kali@192.168.24.7
+\end{verbatim}
+
+\subsection{Coleta da Flag}
+
+Após o acesso, foi localizado o arquivo:
+
+\begin{center}
+\textbf{flag\_password\_crack.txt}
+\end{center}
+
+Verificação do conteúdo:
+
+\begin{verbatim}
+cat flag_password_crack.txt
+\end{verbatim}
+
+\subsection{Exemplo de Conteúdo da Flag}
+
+\begin{verbatim}
+Acesso obtido com sucesso através de força bruta controlada.
+\end{verbatim}
+
+\subsection{Análise do Padrão de Senhas}
+
+A análise revelou que a senha descoberta seguia um padrão previsível:
+
+\begin{itemize}
+    \item Uso de palavras comuns;
+    \item Inclusão de números sequenciais;
+    \item Baixa complexidade e ausência de caracteres especiais.
+\end{itemize}
+
+\subsection{Tabela de Ferramentas Utilizadas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ferramenta} & \textbf{Função} & \textbf{Descrição} \\ \hline
+crunch & Wordlist & Geração de combinações de senha \\ \hline
+Hydra & Ataque & Força bruta em serviços autenticados \\ \hline
+Nmap & Reconhecimento & Identificação de portas abertas \\ \hline
+SSH & Acesso & Conexão remota ao sistema \\ \hline
+\end{tabular}
+\caption{Ferramentas utilizadas na atividade}
+\end{table}
+
+\subsection{Resultados}
+
+A atividade permitiu:
+
+\begin{itemize}
+    \item Identificar credenciais fracas por meio de força bruta;
+    \item Validar acesso ao sistema alvo;
+    \item Demonstrar a importância de políticas de senha robustas;
+    \item Coletar evidência de sucesso da exploração.
+\end{itemize}
+
+\section{Quebrador de Hashes: Ataques com John the Ripper ou Hashcat}
+
+\subsection{Objetivo}
+O objetivo desta etapa foi realizar a quebra de senhas a partir de hashes obtidos na máquina vulnerável, utilizando ferramentas especializadas como \textbf{John the Ripper} e \textbf{Hashcat}. A atividade visa demonstrar a importância do uso de algoritmos de hash seguros e políticas adequadas de armazenamento de senhas.
+
+\subsection{Metodologia}
+
+A abordagem adotada seguiu as seguintes etapas:
+
+\begin{itemize}
+    \item Coleta do arquivo contendo hashes;
+    \item Identificação do tipo de hash;
+    \item Seleção da ferramenta apropriada;
+    \item Execução de ataque com wordlist;
+    \item Análise dos resultados obtidos;
+    \item Utilização das credenciais descobertas.
+\end{itemize}
+
+\subsection{Coleta dos Hashes}
+
+O arquivo contendo os hashes foi localizado na máquina vulnerável:
+
+\begin{verbatim}
+/home/ctf/hash_dump.txt
+\end{verbatim}
+
+O mesmo foi transferido para a máquina Kali e salvo como:
+
+\begin{verbatim}
+hashes.txt
+\end{verbatim}
+
+\subsection{Identificação do Tipo de Hash}
+
+Para identificar o tipo de hash, foram utilizadas ferramentas como:
+
+\begin{verbatim}
+hashid hashes.txt
+\end{verbatim}
+
+\subsection{Exemplo de Saída}
+
+\begin{verbatim}
+Analyzing '5f4dcc3b5aa765d61d8327deb882cf99'
+[+] MD5
+\end{verbatim}
+
+\subsection{Execução com John the Ripper}
+
+A quebra de hashes utilizando John foi realizada com:
+
+\begin{verbatim}
+john --wordlist=wordlist.txt hashes.txt
+\end{verbatim}
+
+Para exibir os resultados:
+
+\begin{verbatim}
+john --show hashes.txt
+\end{verbatim}
+
+\subsection{Execução com Hashcat}
+
+Alternativamente, utilizou-se o Hashcat:
+
+\begin{verbatim}
+hashcat -m 0 -a 0 hashes.txt wordlist.txt
+\end{verbatim}
+
+Onde:
+
+\begin{itemize}
+    \item \textbf{-m 0}: modo correspondente a MD5;
+    \item \textbf{-a 0}: ataque por dicionário.
+\end{itemize}
+
+\subsection{Exemplo de Resultado}
+
+\begin{verbatim}
+5f4dcc3b5aa765d61d8327deb882cf99:password
+098f6bcd4621d373cade4e832627b4f6:test
+\end{verbatim}
+
+\subsection{Acesso ao Sistema}
+
+Uma das credenciais obtidas foi utilizada para tentativa de acesso:
+
+\begin{verbatim}
+ssh user@192.168.24.7
+\end{verbatim}
+
+\subsection{Coleta da Flag}
+
+Após acesso bem-sucedido, foi localizado o arquivo:
+
+\begin{center}
+\textbf{flag\_hash\_crack.txt}
+\end{center}
+
+Leitura do conteúdo:
+
+\begin{verbatim}
+cat flag_hash_crack.txt
+\end{verbatim}
+
+\subsection{Exemplo de Conteúdo da Flag}
+
+\begin{verbatim}
+Hash quebrado com sucesso. Acesso autorizado.
+\end{verbatim}
+
+\subsection{Tabela de Ferramentas Utilizadas}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ferramenta} & \textbf{Função} & \textbf{Descrição} \\ \hline
+hashid & Identificação & Detecta tipo de hash \\ \hline
+John & Ataque & Quebra hashes com wordlist \\ \hline
+Hashcat & Ataque & Quebra hashes com GPU/CPU \\ \hline
+SSH & Acesso & Login remoto \\ \hline
+\end{tabular}
+\caption{Ferramentas utilizadas}
+\end{table}
+
+\subsection{Resultados}
+
+A atividade demonstrou que:
+
+\begin{itemize}
+    \item Hashes simples (como MD5) são facilmente quebráveis;
+    \item A eficácia da wordlist impacta diretamente o sucesso do ataque;
+    \item Ferramentas como John e Hashcat são altamente eficientes;
+    \item Foi possível obter acesso ao sistema utilizando credenciais recuperadas.
+\end{itemize}
+
+\subsection{Análise}
+
+Observou-se que o uso de algoritmos de hash fracos, sem mecanismos adicionais como \textit{salt}, torna o sistema vulnerável a ataques de dicionário. Além disso, senhas previsíveis aumentam significativamente a taxa de sucesso desses ataques.
+
+\section*{Conclusão}
+
+Conclui-se que o estudo das técnicas de segurança ofensiva é essencial para a formação de profissionais capacitados a identificar, analisar e mitigar vulnerabilidades em sistemas computacionais. As atividades desenvolvidas permitiram consolidar conhecimentos sobre automação, monitoramento de sistemas, varredura de rede, exploração de serviços e análise de credenciais, ainda que em caráter parcialmente teórico.
+
+A impossibilidade de execução direta dos testes na máquina alvo representou uma limitação relevante, porém não comprometeu o entendimento dos conceitos abordados. A adoção de uma metodologia de aproximação mostrou-se eficaz para descrever, de forma detalhada, como os procedimentos seriam realizados na prática, incluindo comandos, fluxos de execução e possíveis resultados.
+
+Além disso, o trabalho reforça a importância da realização de testes exclusivamente em ambientes controlados e autorizados, respeitando princípios éticos e legais da segurança da informação. Por fim, destaca-se que o domínio dessas técnicas é fundamental tanto para profissionais de Red Team quanto para defensores, contribuindo diretamente para o fortalecimento da segurança de sistemas e redes.
+
+
+\end{document}

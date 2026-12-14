@@ -1,0 +1,17 @@
+ATIVIDADE 1 — ARQUIVO DE INTERESSE FORENSE
+
+Fonte: /home/perito/evidencias/pendrive-logistica.dd
+Artefato: anotacoes.zip; nome atribuído pelo PhotoRec: f0002104_anotacoes.zip
+Tamanho: 324 bytes
+Diretório de recuperação informado: /home/perito/casos/recup_dir.1/
+
+CONTEÚDO ASSOCIADO
+O registro do Foremost atribui os trechos abaixo aos caminhos internos indicados:
+- anotacoes/observacoes.txt: “OPERACAO MARE ALTA - fase 3”.
+- anotacoes/contatos.txt: “cais 4 - galpao 7 - patio 2”.
+
+AVALIAÇÃO
+As referências a locais de logística podem orientar correlação com outros artefatos e horários do cenário. A recuperação do arquivo constitui uma pista técnica; isoladamente, não identifica responsáveis nem demonstra atividade ilícita. A interpretação depende da validação do conteúdo, da origem e da relação com evidências independentes.
+
+OUTROS OBJETOS
+Os registros também listam três JPG, um PNG e um PDF. São resultados de carving e não estão incorporados neste documento. A análise foi realizada sobre a imagem de disco indicada, sem alteração intencional da fonte original.

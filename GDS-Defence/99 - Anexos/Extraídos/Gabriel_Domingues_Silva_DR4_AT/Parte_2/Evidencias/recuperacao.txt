@@ -1,0 +1,5 @@
+Caso AT-NTFS-01 | fs_ntfs.img | SHA-256 9c5b6fa95b6abe76e6df6898b6d929ecd92bc301fb650baeac48947a8249a8a9
+Entradas não alocadas de tsk_files (dir_flags=2). Busca de intervalos contíguos alinhados a 512 bytes com tamanho e SHA-256 iguais aos do banco. Primeiro intervalo correspondente, sem atribuição exclusiva dos setores.
+84 deleted.mp3 offset 28909568 bytes, tamanho 28970, SHA-256 d069980970a2a054b5428b46c5acbbdbae6de8c951c83156d067c63029b19e9f
+86 deleted.ogg offset 45678592 bytes, tamanho 26282, SHA-256 b461ebbcc60946b0944689f2cc17b48ea34f922d4c46ae9b29d694c00b0ff6ba
+

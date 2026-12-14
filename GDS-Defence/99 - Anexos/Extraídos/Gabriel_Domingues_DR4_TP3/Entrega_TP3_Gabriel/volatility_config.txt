@@ -1,0 +1,21 @@
+ATIVIDADE 2 — CONFIGURAÇÃO E INTEGRIDADE DA IMAGEM DE MEMÓRIA
+
+Ambiente: Kali Linux | Usuário de laboratório: perito
+Ferramenta: Volatility 3 Framework 2.28.2
+
+FONTE
+Arquivo: /home/perito/evidencias/ws-log04-memoria.raw
+Formato: RAW
+SHA-256 do RAW: 38f44e7d7217b34d26077707a8b84be330c44d42c409e766d1d1eda21d40724e
+SHA-256 do arquivo compactado íntegro: b21244992c5c45d744fc8e4ac80e3bc2572fc9c86ab3081c4f388ca3c8c1e62e
+
+TENTATIVA DE DESCOMPRESSÃO
+A tentativa inicial utilizou um arquivo .gz incompleto:
+gunzip -k ws-log04-memoria.raw.gz
+Resultado: gzip: ws-log04-memoria.raw.gz: unexpected end of file. Após obter o arquivo compactado íntegro, a descompressão foi concluída e o hash do RAW foi registrado.
+
+COMANDO DE IDENTIFICAÇÃO
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.info
+
+NOTA TÉCNICA
+No Volatility 3, windows.info fornece informações do sistema e auxilia o carregamento dos símbolos; não se seleciona perfil pelo parâmetro --profile da versão antiga. Os hashes foram calculados no ambiente e não foram comparados a valores de referência fornecidos pelo docente.

@@ -1,0 +1,18 @@
+ETAPAS DE UMA INVESTIGAÇÃO FORENSE DIGITAL
+
+1. Preparação: autorização, escopo, equipe, ferramentas validadas, ambiente seguro e plano de coleta.
+2. Identificação: localização dos dispositivos, contas, registros e fontes potencialmente relevantes; avaliação de volatilidade.
+3. Preservação: isolamento adequado, controle de acesso, documentação do estado encontrado e proteção contra escrita.
+4. Aquisição: obtenção de imagem forense ou coleta lógica segundo o caso, registro de ferramentas, comandos e hashes.
+5. Verificação: comparação de hashes, avaliação de erros de leitura e documentação de eventuais diferenças.
+6. Exame: extração de arquivos, metadados, logs, registros de sistema e artefatos de memória.
+7. Análise: correlação temporal, formulação e teste de hipóteses, avaliação de explicações alternativas.
+8. Documentação e apresentação: relatório com método, fontes, limitações, evidências e conclusões sustentadas.
+9. Armazenamento e encerramento: retenção segura, controle de acesso e destinação conforme regras aplicáveis.
+
+Exemplos de comandos em cópias autorizadas:
+sha256sum imagem_forense.raw
+mmls imagem_forense.raw
+fls -r imagem_forense.raw
+
+Os parâmetros devem ser adaptados à imagem e ao sistema de arquivos. Os comandos listados são exemplos de procedimento, não resultados observados.

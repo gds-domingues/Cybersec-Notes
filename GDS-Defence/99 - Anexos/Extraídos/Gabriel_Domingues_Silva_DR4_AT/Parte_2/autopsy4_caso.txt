@@ -1,0 +1,4 @@
+AT-NTFS-01 | Autopsy 4.23.1 | Windows | Java 21 | UTC
+Caso local de usuário único. D1 (ID 1) é fs_ntfs.img, disco completo de treinamento de Eriberto Mota. Origem e revisão em repositorios_parte2.txt. SHA-256:
+9c5b6fa95b6abe76e6df6898b6d929ecd92bc301fb650baeac48947a8249a8a9
+R1 (ID 173) é um conjunto lógico com duas mensagens HTTP, sessao.json, http_pdu.pcap e corpo.pdf. A exportação preserva PDUs, sem segmentos TCP.

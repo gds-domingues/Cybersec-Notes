@@ -1,0 +1,39 @@
+CONFIGURAÇÃO INICIAL — KALI LINUX 2026.3
+
+Hostname: kali-forense
+Usuário: analista
+Fuso: America/Sao_Paulo
+Repositório: kali-rolling
+Rede: NAT temporário para atualizações; rede interna isolada nas análises
+Kernel de referência: 7.1.5+kali-amd64
+CPU: 4 vCPUs; RAM: 8 GB; disco: 80 GB EXT4
+
+CONFIGURAÇÃO APT DE REFERÊNCIA (Deb822)
+Arquivo: /etc/apt/sources.list.d/kali.sources
+Types: deb
+URIs: http://http.kali.org/kali/
+Suites: kali-rolling
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/kali-archive-keyring.gpg
+
+Antes de alterar os repositórios, verificar entradas existentes e evitar duplicidades.
+
+COMANDOS
+sudo apt update
+sudo apt full-upgrade
+sudo hostnamectl set-hostname kali-forense
+sudo timedatectl set-timezone America/Sao_Paulo
+sudo timedatectl set-ntp true
+hostnamectl
+timedatectl
+cat /etc/os-release
+uname -r
+free -h
+lscpu
+lsblk -f
+ip addr show
+ip route show
+
+A sincronização NTP depende de serviço compatível. Atualizações devem ser registradas e controladas para preservar reprodutibilidade. Após a preparação, criar snapshot e isolar a rede quando necessário.
+
+STATUS: parâmetros de referência documentados; a execução e as saídas reais dependem da estação instalada.

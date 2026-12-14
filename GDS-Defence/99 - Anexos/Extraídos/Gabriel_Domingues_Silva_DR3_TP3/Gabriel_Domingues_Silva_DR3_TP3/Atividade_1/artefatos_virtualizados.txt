@@ -1,0 +1,237 @@
+Artefatos virtualizados
+=======================
+
+Artefatos digitais correspondem a estruturas de dados capazes de preservar informações relevantes para a identificação, reconstrução e contextualização de acontecimentos.
+
+Em ambientes virtualizados, esses artefatos estão distribuídos entre o sistema convidado, o host, a infraestrutura de gerenciamento e os serviços de observabilidade.
+
+Snapshots de máquinas virtuais
+
+Snapshots representam estados preservados de determinados componentes de uma máquina virtual ou volume de armazenamento.
+
+Dependendo da tecnologia e configuração, podem incluir:
+
+-   Estado dos discos virtuais;
+
+-   Estado da memória RAM;
+
+-   Configuração dos dispositivos virtuais;
+
+-   Estado de execução da máquina virtual;
+
+-   Metadados temporais.
+
+Nem todos os mecanismos de snapshot incluem memória RAM.
+
+Por exemplo, um snapshot de volume Amazon EBS preserva informações relacionadas ao armazenamento em bloco, não correspondendo a uma imagem integral da memória da instância EC2.
+
+Criação de snapshot de volume EBS
+
+    aws ec2 create-snapshot \
+      --volume-id "$VOLUME_ID" \
+      --description "Aquisicao forense TP3" \
+      --tag-specifications \
+      'ResourceType=snapshot,Tags=[
+        {Key=Purpose,Value=Forensics},
+        {Key=Case,Value=TP3-ATV1}
+      ]'
+
+O procedimento registra uma descrição e identificadores associados à investigação.
+
+A criação de snapshots deve considerar a consistência do sistema de arquivos, a existência de operações de escrita e a necessidade de preservar o estado operacional do sistema.
+
+Em sistemas que permanecem ativos, a aquisição pode corresponder a um estado consistente em relação a falhas, sem necessariamente preservar a consistência lógica de todas as aplicações.
+
+Metadados do snapshot
+
+    aws ec2 describe-snapshots \
+      --snapshot-ids "$SNAPSHOT_ID" \
+      --output json > snapshot_metadata.json
+
+O arquivo resultante pode conter informações como:
+
+-   Identificador do snapshot;
+
+-   Identificador do volume original;
+
+-   Data e horário de criação;
+
+-   Estado da operação;
+
+-   Tamanho do volume;
+
+-   Informações relacionadas à criptografia;
+
+-   Identificação da conta proprietária.
+
+Logs do hypervisor
+
+Os registros produzidos pelo hypervisor podem auxiliar na reconstrução da cronologia dos eventos administrativos relacionados às máquinas virtuais.
+
+  Plataforma    Artefato                                Finalidade
+  ------------- --------------------------------------- ----------------------------------------------
+  VMware ESXi   vmkernel.log, hostd.log                 Eventos de infraestrutura e gerenciamento
+  KVM/libvirt   Journal do libvirt e logs QEMU          Execução e configuração de máquinas virtuais
+  VirtualBox    VBox.log                                Eventos de execução e configuração
+  Hyper-V       Windows Event Logs                      Eventos administrativos e operacionais
+  AWS EC2       CloudTrail e eventos disponibilizados   Auditoria das ações acessíveis ao cliente
+
+  : Principais registros de ambientes virtualizados.
+
+Em um ambiente KVM/libvirt, os registros podem ser consultados por meio do seguinte procedimento:
+
+    sudo journalctl -u libvirtd \
+      --since "2026-12-01 14:00:00 UTC" \
+      --until "2026-12-01 15:00:00 UTC" \
+      --utc --no-pager
+
+Em instalações que utilizam serviços modularizados do libvirt, a consulta também pode exigir a seleção de unidades como virtqemud.
+
+Metadados de instâncias EC2
+
+As instâncias EC2 possuem informações administrativas fundamentais para a atribuição de evidências.
+
+Entre os principais metadados encontram-se:
+
+-   Instance ID;
+
+-   Instance Type;
+
+-   Amazon Machine Image (AMI);
+
+-   Availability Zone;
+
+-   Região geográfica;
+
+-   Endereços IP;
+
+-   Interfaces ENI;
+
+-   Grupos de segurança;
+
+-   Identificadores de volumes;
+
+-   Tags administrativas.
+
+A consulta pode ser realizada mediante uma identidade IAM autorizada:
+
+    aws ec2 describe-instances \
+      --instance-ids "$INSTANCE_ID" \
+      --output json > ec2_metadata.json
+
+Também é possível consultar informações selecionadas a partir do próprio sistema convidado utilizando IMDSv2.
+
+    TOKEN=$(curl -fsS -X PUT \
+      "http://169.254.169.254/latest/api/token" \
+      -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+
+    curl -fsS \
+      -H "X-aws-ec2-metadata-token: $TOKEN" \
+      http://169.254.169.254/latest/dynamic/instance-identity/document
+
+    unset TOKEN
+
+O procedimento utiliza um token temporário para consultar o documento de identidade da instância.
+
+A aquisição deve evitar a coleta desnecessária de credenciais temporárias, tokens de sessão e outros segredos existentes nos serviços de metadados.
+
+Representação sintética dos metadados
+
+    {
+      "accountId": "000000000000",
+      "instanceId": "i-00000000000000001",
+      "instanceType": "m6i.large",
+      "privateIp": "10.10.0.10",
+      "region": "us-east-1",
+      "availabilityZone": "us-east-1a",
+      "architecture": "x86_64",
+      "pendingTime": "2026-12-01T14:00:00Z"
+    }
+
+Os identificadores apresentados são fictícios e representam a estrutura de um documento de identidade de instância.
+
+Registros administrativos do CloudTrail
+
+O AWS CloudTrail possibilita a investigação de determinadas ações executadas na infraestrutura AWS.
+
+Entre os eventos relevantes para o cenário investigado encontram-se:
+
+-   RunInstances;
+
+-   StopInstances;
+
+-   TerminateInstances;
+
+-   CreateSnapshot;
+
+-   DeleteSnapshot;
+
+-   CreateTrafficMirrorSession;
+
+-   DeleteTrafficMirrorSession;
+
+-   AuthorizeSecurityGroupIngress;
+
+-   RevokeSecurityGroupIngress.
+
+A análise desses registros permite correlacionar alterações administrativas com os eventos observados nas evidências de rede.
+
+    aws cloudtrail lookup-events \
+      --lookup-attributes \
+      AttributeKey=EventName,AttributeValue=CreateSnapshot \
+      --start-time 2026-12-01T14:00:00Z \
+      --end-time 2026-12-01T15:00:00Z \
+      --output json > cloudtrail_snapshots.json
+
+A consulta considera eventos de gerenciamento disponíveis na região selecionada e está sujeita às limitações de retenção e disponibilidade do serviço.
+
+Artefatos específicos de containers
+
+Complementarmente aos artefatos das máquinas virtuais, foram considerados os registros produzidos pelo Docker.
+
+    docker ps -a --no-trunc
+
+    docker inspect ec2-source
+
+    docker network inspect cloud-forense
+
+    docker image ls --digests
+
+    docker logs --timestamps ec2-source
+
+    docker diff ec2-source
+
+Os comandos permitem identificar:
+
+-   Containers ativos e finalizados;
+
+-   Configuração de execução;
+
+-   Endereços IP e interfaces;
+
+-   Imagens utilizadas;
+
+-   Identificadores de conteúdo;
+
+-   Logs de aplicação;
+
+-   Alterações na camada gravável do container.
+
+O comando docker diff não substitui uma aquisição integral do sistema de arquivos, mas pode auxiliar na identificação preliminar de arquivos adicionados, modificados ou removidos.
+
+Classificação das evidências
+
+  Artefato              Informações recuperáveis                     Volatilidade
+  --------------------- -------------------------------------------- ----------------------------
+  Memória RAM           Processos, conexões e estados de execução    Muito elevada
+  Interfaces virtuais   Comunicações ativas                          Elevada
+  PCAP                  Pacotes adquiridos durante o monitoramento   Persistente após aquisição
+  Logs de containers    Eventos de aplicação                         Dependente da retenção
+  Snapshots de disco    Conteúdo de armazenamento                    Persistente até exclusão
+  Flow Logs             Metadados de comunicação                     Dependente da retenção
+  CloudTrail            Eventos administrativos                      Dependente da configuração
+  Metadados EC2         Identidade e contexto da instância           Variável
+
+  : Classificação dos artefatos segundo sua volatilidade.
+
+A priorização da aquisição deve considerar a volatilidade, a relevância investigativa e o impacto operacional do procedimento aplicado.

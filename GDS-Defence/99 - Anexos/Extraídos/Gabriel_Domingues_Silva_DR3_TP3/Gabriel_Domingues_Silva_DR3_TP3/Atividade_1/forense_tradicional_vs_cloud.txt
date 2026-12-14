@@ -1,0 +1,145 @@
+Forense tradicional vs cloud
+============================
+
+Forense computacional em ambientes tradicionais
+
+A forense computacional tradicional caracteriza-se pela investigação de sistemas nos quais existe acesso físico ou administrativo direto aos dispositivos envolvidos em determinado incidente de segurança.
+
+Nesse modelo, a aquisição de evidências pode envolver a análise de discos rígidos, unidades SSD, memória RAM, interfaces de rede, sistemas operacionais e dispositivos de armazenamento removíveis.
+
+A investigação normalmente compreende as seguintes etapas:
+
+1.  Identificação dos dispositivos relevantes;
+
+2.  Isolamento do ambiente investigado;
+
+3.  Aquisição de dados voláteis;
+
+4.  Aquisição de imagens forenses de armazenamento;
+
+5.  Cálculo de hashes criptográficos;
+
+6.  Preservação das evidências originais;
+
+7.  Análise das cópias de trabalho;
+
+8.  Reconstrução cronológica dos acontecimentos;
+
+9.  Documentação dos resultados.
+
+A captura de tráfego pode ser realizada diretamente nas interfaces físicas ou mediante recursos externos de monitoramento, tais como:
+
+-   Portas SPAN configuradas em switches gerenciáveis;
+
+-   Network TAPs;
+
+-   Interfaces configuradas em modo promíscuo;
+
+-   Sensores IDS e IPS;
+
+-   Ferramentas como Wireshark, tcpdump e TShark.
+
+Uma das principais vantagens desse modelo consiste na possibilidade de controlar diretamente o processo de aquisição. Entretanto, intervenções inadequadas podem modificar o estado do equipamento e comprometer a integridade das evidências.
+
+Forense computacional em ambientes virtualizados
+
+Em ambientes virtualizados, os sistemas operacionais são executados sobre uma camada de abstração denominada hypervisor.
+
+Essa camada permite que diferentes máquinas virtuais compartilhem recursos físicos, mantendo ambientes computacionais logicamente isolados.
+
+A investigação forense passa a considerar não somente os artefatos existentes no interior de cada máquina virtual, mas também os artefatos produzidos pela própria infraestrutura de virtualização.
+
+Entre os principais elementos de interesse encontram-se:
+
+-   Discos virtuais VMDK, VHDX e QCOW2;
+
+-   Snapshots de máquinas virtuais;
+
+-   Arquivos de configuração;
+
+-   Logs do hypervisor;
+
+-   Interfaces de rede virtuais;
+
+-   Switches virtuais;
+
+-   Estados de memória;
+
+-   Registros de migração de máquinas virtuais;
+
+-   Registros de criação, suspensão e exclusão de instâncias.
+
+Uma característica relevante desses ambientes corresponde à possibilidade de existência de comunicações entre máquinas virtuais que não atravessam uma interface física de rede.
+
+Consequentemente, a captura realizada exclusivamente na interface física do servidor pode não visualizar determinados fluxos internos.
+
+Esse comportamento exige que a instrumentação forense seja posicionada em pontos estratégicos da infraestrutura virtual.
+
+Forense computacional em ambientes cloud
+
+A computação em nuvem acrescenta novas camadas de abstração, automação e gerenciamento à infraestrutura virtualizada.
+
+Em ambientes como AWS, Google Cloud Platform e Microsoft Azure, o acesso direto ao hardware físico normalmente não está disponível ao cliente.
+
+A investigação depende, portanto, dos mecanismos de observabilidade, interfaces de programação, serviços gerenciados e permissões disponibilizados pelo provedor.
+
+Na AWS, destacam-se os seguintes recursos:
+
+-   Amazon EC2;
+
+-   Amazon Elastic Block Store (EBS);
+
+-   Amazon Virtual Private Cloud (VPC);
+
+-   VPC Flow Logs;
+
+-   VPC Traffic Mirroring;
+
+-   Amazon CloudWatch;
+
+-   AWS CloudTrail;
+
+-   AWS Identity and Access Management (IAM);
+
+-   Amazon Simple Storage Service (S3).
+
+A utilização desses recursos permite investigar eventos relacionados à comunicação de rede, alterações de infraestrutura, autenticação, modificações de permissões e atividades realizadas por identidades humanas ou automatizadas.
+
+Entretanto, a aquisição depende das permissões concedidas, da configuração dos serviços de auditoria, das políticas de retenção e das limitações técnicas impostas pelo provedor.
+
+Comparação entre os ambientes
+
+  Característica            Tradicional                     Virtualizado                          Cloud
+  ------------------------- ------------------------------- ------------------------------------- ------------------------------------------------------------
+  Acesso físico             Disponível em muitos cenários   Disponível ao administrador do host   Normalmente restrito ao provedor
+  Aquisição de disco        Imagem física ou lógica         Cópia de disco virtual                Snapshots e exportações autorizadas
+  Aquisição de memória      Ferramentas locais              Guest ou hypervisor compatível        Dependente do sistema convidado e dos recursos disponíveis
+  Captura de rede           Interface física, TAP ou SPAN   Interfaces e switches virtuais        Mirroring, agentes e registros de fluxo
+  Registro administrativo   Logs locais                     Logs do hypervisor                    CloudTrail e serviços equivalentes
+  Isolamento                Físico ou lógico                Máquinas virtuais                     Contas, redes, identidades e instâncias
+  Volatilidade              Variável                        Elevada                               Elevada em recursos efêmeros
+  Cadeia de custódia        Controle direto                 Dependência da plataforma             Dependência de APIs, permissões e auditoria
+  Responsabilidade          Organização investigada         Organização e administrador           Responsabilidade compartilhada
+
+  : Comparação dos modelos de investigação forense.
+
+Modelo de responsabilidade compartilhada
+
+Nos ambientes em nuvem, a investigação também depende da divisão de responsabilidades entre o provedor e o consumidor do serviço.
+
+O provedor mantém a responsabilidade pela infraestrutura física, enquanto o cliente possui responsabilidades relacionadas aos recursos, dados e configurações sob seu controle.
+
+  Componente                      Provedor                       Cliente EC2
+  ------------------------------- ------------------------------ ------------------------------------
+  Segurança física                Responsável                    Sem controle direto
+  Hardware físico                 Responsável                    Sem controle direto
+  Hypervisor gerenciado           Responsável                    Acesso restrito
+  Sistema operacional convidado   Infraestrutura de suporte      Configuração e manutenção
+  Aplicações                      Infraestrutura de suporte      Responsável
+  Dados armazenados               Proteção da infraestrutura     Classificação e proteção dos dados
+  Permissões IAM                  Disponibilização do serviço    Gerenciamento das permissões
+  Logs e evidências               Disponibilização de recursos   Configuração, coleta e preservação
+
+  : Responsabilidade compartilhada em um cenário AWS EC2.
+
+Dessa forma, a investigação em nuvem exige conhecimentos adicionais relacionados à arquitetura do provedor, gerenciamento de identidades, automação, APIs e governança de dados.

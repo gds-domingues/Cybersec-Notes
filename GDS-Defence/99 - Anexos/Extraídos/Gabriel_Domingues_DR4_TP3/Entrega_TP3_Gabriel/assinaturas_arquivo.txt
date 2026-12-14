@@ -1,0 +1,19 @@
+ATIVIDADE 1 — ASSINATURAS DE ARQUIVO (MAGIC BYTES)
+
+Assinaturas são sequências de bytes que auxiliam na identificação de formato pelo conteúdo, independentemente do nome ou da extensão. O file carving pesquisa estruturas compatíveis na imagem de disco, inclusive quando metadados de diretório não estão disponíveis. A assinatura, isoladamente, não valida a integridade nem o conteúdo completo do objeto.
+
+ASSINATURAS DISCUTIDAS
+- JPEG: prefixo comum FF D8 FF; a estrutura completa depende dos marcadores do formato.
+- PNG: 89 50 4E 47 0D 0A 1A 0A.
+- ZIP: 50 4B 03 04, assinatura local comum; o formato também inclui estruturas de diretório.
+- PDF: 25 50 44 46, correspondente ao texto %PDF.
+
+VERIFICAÇÃO REGISTRADA
+Comando: xxd /home/perito/casos/saida_foremost/png/*.png | head -2
+A saída começa por 89 50 4e 47 0d 0a 1a 0a e inclui IHDR. Os bytes de dimensão indicam 500 × 300 pixels para o PNG consultado.
+
+COMPORTAMENTO OBSERVADO
+Foremost identificou seis objetos; Scalpel, quatro na configuração registrada; PhotoRec, seis. As contagens dependem das regras e dos parâmetros de cada execução e não estabelecem superioridade geral.
+
+LIMITES
+Fragmentação, sobrescrita, assinatura ausente ou delimitadores ambíguos podem produzir saídas parciais ou falsos positivos. Cada objeto precisa de validação estrutural e contextual independente.

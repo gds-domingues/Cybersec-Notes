@@ -1,0 +1,17 @@
+ATIVIDADE 3 — INDICADORES ASSOCIADOS A RANSOMWARE
+
+Amostra: svc_update.exe / svc_update, material didático da Aula 11.
+Método: análise estática de strings e leitura do LEIA-ME fornecido com a amostra.
+
+INDICADORES TEXTUAIS
+- Extensão referenciada: .vlock.
+- Nome de nota: COMO_RECUPERAR.txt.
+- Referência a OPERACAO MARE ALTA.
+- Arquivo associado a persistência simulada: autorun_simulado.txt.
+- Endpoint textual: 127.0.0.1:4444.
+
+AVALIAÇÃO
+O LEIA-ME descreve a amostra como inerte. O conteúdo simula renomeação, nota, persistência e comunicação, mas não realiza criptografia real nem apaga arquivos. Strings indicam temas presentes no artefato; não comprovam execução.
+
+CONCLUSÃO
+Os indicadores permitem discutir características que podem aparecer em um caso de ransomware, mas não demonstram cifragem verdadeira. Os resultados apresentados não documentam arquivos criptografados pela amostra.

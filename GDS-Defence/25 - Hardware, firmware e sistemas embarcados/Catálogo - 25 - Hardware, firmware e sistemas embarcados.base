@@ -1,0 +1,131 @@
+filters:
+  and:
+  - file.ext == "md"
+  - tipo != "mapa-mental"
+  - or:
+    - file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+    - '!areas_de_origem.isEmpty() && areas_de_origem.contains("25 - Hardware, firmware e sistemas embarcados")'
+  - tipo != "agente"
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  competencias:
+    displayName: Competências
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega
+  criterios_avaliacao:
+    displayName: Critérios de avaliação
+  arquivo_origem:
+    displayName: Arquivo original
+  papel_estudo:
+    displayName: Função
+  obra:
+    displayName: Livro
+  curso:
+    displayName: Curso
+  modulo:
+    displayName: Módulo
+  capitulo:
+    displayName: Capítulo
+  disciplina:
+    displayName: Disciplina
+  etapa:
+    displayName: Etapa
+  id_pratica:
+    displayName: Prática
+  paginas:
+    displayName: Páginas
+  capitulos_ausentes:
+    displayName: Capítulos ausentes
+  areas_de_origem:
+    displayName: Áreas de origem
+  tipo_mapa:
+    displayName: Tipo de mapa
+  origem_mapa:
+    displayName: Autoria
+  representa:
+    displayName: Representa
+views:
+- type: table
+  name: Notas por tipo
+  order: &id001
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+  groupBy:
+    property: tipo
+    direction: ASC
+  filters: file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+- type: table
+  name: Em outras coleções
+  filters: '!areas_de_origem.isEmpty() && areas_de_origem.contains("25 - Hardware, firmware e sistemas embarcados")'
+  order:
+  - file.name
+  - obra
+  - curso
+  - disciplina
+  - file.folder
+  groupBy:
+    property: tipo
+    direction: ASC
+- type: table
+  name: Revisão técnica pendente
+  order: *id001
+  filters:
+    and:
+    - file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+    - revisao_tecnica == "pendente"
+- type: table
+  name: Com pendências
+  order: *id001
+  filters:
+    and:
+    - file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+    - '!pendencias.isEmpty()'
+- type: table
+  name: Cobertura parcial
+  order: *id001
+  filters:
+    and:
+    - file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+    - cobertura_conteudo == "parcial"
+- type: table
+  name: Projetos
+  order: *id001
+  filters:
+    and:
+    - file.inFolder("25 - Hardware, firmware e sistemas embarcados")
+    - tipo == "projeto"

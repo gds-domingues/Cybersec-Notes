@@ -1,0 +1,16 @@
+RETESTE TP3 — INDICADOR DE COMPROMETIMENTO
+
+Amostra examinada: svc_update.exe, artefato inerte do laboratório.
+
+SHA-256 registrado da amostra:
+6b64e6a1d1f446ca0a2e73daab651ba90a93c0e3a3b3029e417d63afce022e26
+
+Indicadores observados:
+- Caminho associado ao processo: C:\Users\l.moreira\AppData\Roaming\svc_update\svc_update.exe.
+- Script referenciado na linha de comando: beacon.ps1.
+- Extensão presente na amostra: .vlock.
+- Nome de nota encontrado: COMO_RECUPERAR.txt.
+- Endpoint encontrado na estrutura de rede da memória: 198.51.100.23:4444.
+- String de rede presente na amostra: 127.0.0.1:4444.
+
+Interpretação: o hash identifica a sequência exata de bytes examinada. O caminho, a extensão e as strings servem como indicadores para correlação, mas não comprovam isoladamente execução maliciosa. 198.51.100.23 pertence à faixa TEST-NET-2 reservada para documentação; 127.0.0.1 é um endereço de loopback. A análise não atribui à amostra criptografia real, persistência efetiva ou comunicação externa bem-sucedida.

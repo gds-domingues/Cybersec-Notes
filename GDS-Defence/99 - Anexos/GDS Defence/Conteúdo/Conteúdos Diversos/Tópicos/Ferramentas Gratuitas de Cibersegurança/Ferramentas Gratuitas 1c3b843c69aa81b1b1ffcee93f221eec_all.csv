@@ -1,0 +1,100 @@
+﻿Name,Categoria,Descrição
+https://dehashed.com/,Cryptografia,"Uma ferramenta de verificação de credenciais que ajuda a encontrar e analisar dados de violações (ex.: emails e senhas vazados), usada para verificar a segurança de contas."
+https://portswigger.net/burp,Web,"Um conjunto de ferramentas para análise e testes de segurança de aplicativos web, especialmente útil para encontrar e explorar vulnerabilidades."
+https://ghidra-sre.org/,Eng. Reversa,"Uma ferramenta de engenharia reversa desenvolvida pela NSA que permite análise de código binário e depuração de software, usada para entender o funcionamento de programas."
+https://www.kali.org/,SO,"Um sistema operacional baseado em Linux amplamente utilizado para testes de penetração e análise de segurança, que vem pré-carregado com ferramentas de hacking."
+https://github.com/sullo/nikto,Web,Scanner de servidores web que realiza testes abrangentes em servidores web para detectar vulnerabilidades e configurações inseguras.
+https://www.snort.org/,IDS," Uma ferramenta que monitora o tráfego de rede em busca de atividades suspeitas, emitindo alertas em caso de possíveis ataques."
+https://www.zaproxy.org/,Web,Ferramenta integrada para encontrar vulnerabilidades de segurança em aplicativos web durante o desenvolvimento e teste.
+https://nmap.org/,Reccon,"Uma ferramenta de escaneamento de rede que identifica portas abertas e serviços em dispositivos conectados, essencial para mapeamento e reconhecimento de redes."
+https://gitleaks.io/,IDS,"Ferramenta de código aberto para detectar segredos e credenciais em repositórios Git, ajudando a prevenir vazamentos de informações sensíveis."
+https://www.pfsense.org/,Firewall,Um firewall de código aberto e software de roteamento que protege redes contra acessos não autorizados.
+https://gchq.github.io/CyberChef/,Cryptografia,"Uma ferramenta online para manipulação de dados (ex.: codificação, criptografia, conversões), que facilita o processamento e transformação de dados."
+https://www.wireshark.org/,IDS,"Analisador de protocolos de rede que permite capturar e interagir com o tráfego ao vivo ou de arquivos de captura, essencial para análise de redes."
+https://www.metasploit.com/,Exploitation,"Uma plataforma poderosa para desenvolvimento e execução de exploits, utilizada para testes de penetração e avaliação de segurança."
+https://www.aircrack-ng.org/,Redes,"Conjunto de ferramentas para avaliar a segurança de redes Wi-Fi, incluindo captura de pacotes e análise de chaves WEP e WPA."
+https://mitmproxy.org/,Web,Proxy para análise e manipulação de tráfego HTTP/HTTPS.
+https://github.com/haad/proxychains,Web,Encaminhamento de tráfego através de proxies
+https://www.parrotsec.org/,SO,"O Parrot OS é uma distribuição Linux baseada no Debian, projetada para especialistas em segurança, desenvolvedores e usuários preocupados com privacidade."
+https://github.com/trustedsec/social-engineer-toolkit,OSINT,Framework para ataques de engenharia social.
+https://github.com/hakluke/hakrawler,Web,Ferramenta de web crawling.
+https://kismetwireless.net/,IDS,Detector de redes sem fio e IDS.
+https://www.open-scap.org/,Framework,Framework de avaliação de segurança.
+https://www.owasp.org/index.php/Category,Enumeração,Ferramenta para brute-forcing de diretórios web.
+https://github.com/log2timeline/plaso,Forense,Ferramenta para análise de logs forenses.
+https://rclone.org/,Auditoria,Ferramenta para auditoria e gerenciamento de dados na nuvem.
+https://www.foxit.com/pdf-reader/,Forense,Visualizador de PDFs com recursos de segurança.
+https://exiftool.org/,OSINT,Ferramenta para extração de metadados de arquivos.
+https://github.com/danielmiessler/SecLists,Enumeração,Conjunto de listas úteis para testes de segurança
+https://www.ossec.net/,IDS,Ferramenta para análise e monitoramento de logs.
+https://faradaysec.com/,Exploitation,Plataforma colaborativa de gestão de pentests.
+https://www.tenable.com/products/nessus/nessus-essentials,Exploitation,Scanner de vulnerabilidades
+https://wpscan.com/,Web,Scanner de vulnerabilidades para WordPress.
+https://www.telerik.com/fiddler,Web,Depurador de proxy HTTP para análise de tráfego web.
+https://github.com/lanjelot/patator,Enumeração,Ferramenta de brute force multiuso.
+https://github.com/lgandx/Responder,Web,Ferramenta para captura de credenciais em redes.
+https://www.openvas.org/,Exploitation,Ferramenta de análise de vulnerabilidades
+https://ibotpeaches.github.io/Apktool/,Eng. Reversa,Ferramenta de engenharia reversa para aplicativos Android.
+https://github.com/byt3bl33d3r/CrackMapExec,Redes,Ferramenta para ataques em redes Windows.
+https://github.com/Hackplayers/evil-winrm,Exploitation,Cliente de PowerShell para ataques em sistemas Windows.
+https://github.com/laramies/theHarvester,OSINT,Ferramenta de coleta de informações
+https://github.com/FortyNorthSecurity/EyeWitness,Web,Testes de vulnerabilidades de Path Traversal.
+https://ironwasp.org/,Auditoria,Ferramenta para auditoria de segurança de aplicações web.
+https://www.tcpdump.org/,Redes,Captura e análise de pacotes de rede via linha de comando.
+https://github.com/wagiro/BurpBounty,Auditoria,Extensão do Burp para auditoria de vulnerabilidades.
+https://github.com/secforce/sparta,Exploitation,Ferramenta gráfica para pentest de redes.
+https://github.com/trustedsec/social-engineer-toolkit,OSINT,Ferramenta para engenharia social e phishing.
+https://beefproject.com/,Framework,Framework para testes de segurança focado em navegadores web.
+https://github.com/stamparm/maltrail,IDS,Sistema de detecção de tráfego malicioso.
+https://cuckoosandbox.org/,Forense,Ambiente de análise de malware.
+https://pentest-tools.com/,Exploitation,Ferramenta multifuncional para segurança.
+https://github.com/wireghoul/dotdotpwn,Web,Análise de pacotes Android.
+https://nc110.sourceforge.io/,Exploitation,Ferramenta de depuração de redes e backdoor.
+https://lcamtuf.coredump.cx/p0f3/,Reccon,Identificador passivo de sistemas operacionais
+https://github.com/s0md3v/XSStrike,Web,Scanner para detecção de vulnerabilidades de XSS.
+https://cain-and-abel.en.lo4d.com/windows,Redes,Ferramenta para recuperação de senhas em redes Windows.
+https://cli.shodan.io/,Reccon,Cliente CLI para busca no Shodan.
+https://www.exploit-db.com/searchsploit,Reccon,Ferramenta para busca de exploits no Exploit-DB.
+https://github.com/mschwager/fierce,Redes,Scanner de rede DNS
+https://github.com/lanmaster53/recon-ng,Framework,Framework para coleta de informações
+https://www.clamav.net/,Firewall,Antivírus open source
+https://tools.kali.org/wireless-attacks/bluemaho,Exploitation,Ferramenta para exploração de Bluetooth.
+https://github.com/blackploit/hash-identifier,Cryptografia,Identificador de hashes criptográficos.
+https://github.com/fwaeytens/dnsenum,Enumeração,Ferramenta de enumeração DNS
+https://github.com/vanhauser-thc/thc-hydra,Cryptografia,Ferramenta para ataques de força bruta em senhas.
+https://docs.metasploit.com/docs/using-metasploit/basics/msfvenom.html,Exploitation,Gerador de payloads para o Metasploit
+https://github.com/samratashok/nishang,Exploitation,Conjunto de scripts PowerShell para pentest.
+https://bloodhound.readthedocs.io/en/latest/,Auditoria,Ferramenta para auditoria de Active Directory.
+https://github.com/sherlock-project/sherlock,OSINT,Ferramenta para busca de usernames em plataformas sociais.
+https://virustotal.github.io/yara/,Firewall,Identificação de malware por regras.
+https://www.microfocus.com/en-us/products/fortify-software-security-center/overview,Eng. Reversa,Ferramenta para análise de código estático.
+Malice,Forense,Plataforma para análise de malware.
+https://github.com/federicodotta/Brida,Web,Ferramenta de integração do Burp Suite com o Frida.
+https://hashcat.net/hashcat/,Cryptografia,Ferramenta avançada de recuperação de senhas.
+https://www.volatilityfoundation.org/,Forense,Framework para análise de memória forense
+https://ss64.com/nt/certutil.html,Redes,Ferramenta de gerenciamento e análise de certificados SSL.
+https://github.com/byt3bl33d3r/pth-toolkit,Cryptografia,Ferramenta para ataques Pass-the-Hash.
+https://github.com/Maikroservice/Lycanthrope,Exploitation,Plataforma de honeypots.
+https://github.com/xmendez/wfuzz,Enumeração,Ferramenta para brute-forcing em aplicações web
+https://github.com/aquasecurity/cloudsploit,Exploitation,Análise de segurança para AWS.
+https://owasp.org/www-project-amass/,Exploitation,Ferramenta de enumeração de subdomínios.
+https://github.com/darkoperator/dnsrecon,Enumeração,Ferramenta para enumeração de DNS.
+https://rada.re/n/,Framework,Framework de engenharia reversa.
+https://github.com/CiscoCXSecurity/enum4linux,Enumeração,Ferramenta de enumeração SMB para sistemas Linux
+https://www.bettercap.org/,Framework,Framework para ataques em redes e dispositivos IoT.
+https://www.samba.org/samba/docs/current/man-html/smbclient.1.html,Enumeração,Cliente para interação com serviços SMB.
+https://www.openwall.com/john/,Cryptografia,Ferramenta de quebra de senhas.
+https://github.com/evyatarmeged/Raccoon,Web,Scanner de vulnerabilidades web.
+https://owasp.org/www-project-amass/,Web,Relatórios gráficos de ataques a aplicações web.
+https://github.com/fortra/impacket,Redes,Biblioteca para criação de ferramentas de rede.
+https://cisofy.com/lynis/,Auditoria,Ferramenta de auditoria de segurança em sistemas Unix/Linux.
+https://github.com/resurrecting-open-source-projects/sinfp3,Enumeração,Scanner de fingerprinting de sistemas operacionais.
+http://testssl.sh/,Redes,Ferramenta para análise de configurações SSL/TLS.
+https://github.com/ReFirmLabs/binwalk,Eng. Reversa,Ferramenta para análise de firmware e arquivos binários.
+https://scapy.net/,Redes,Ferramenta para manipulação de pacotes de rede.
+https://www.sleuthkit.org/autopsy/,Forense,Ferramenta de análise forense digital.
+https://github.com/activecm/rita,Redes,Ferramenta para análise de logs de rede.
+https://github.com/jpillora/chisel,Redes,Ferramenta de tunelamento TCP/UDP.
+https://github.com/aboul3la/Sublist3r,Enumeração,Ferramenta de enumeração de subdomínios
+https://www.ettercap-project.org/,IDS,Ferramenta para ataques de man-in-the-middle em redes locais.
+https://github.com/countercept/chainsaw,IDS,Ferramenta de análise de logs.

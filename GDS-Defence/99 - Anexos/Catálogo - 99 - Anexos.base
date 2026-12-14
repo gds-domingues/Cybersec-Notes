@@ -1,0 +1,44 @@
+filters:
+  and:
+  - file.inFolder("99 - Anexos")
+  - file.ext != "base"
+  - file.ext != "md"
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura do conteúdo
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Competências / áreas
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega esperada
+  arquivo_origem:
+    displayName: Fonte / pacote
+views:
+- type: table
+  name: Anexos locais
+  order:
+  - file.name
+  - file.ext
+  - file.size
+  - file.mtime

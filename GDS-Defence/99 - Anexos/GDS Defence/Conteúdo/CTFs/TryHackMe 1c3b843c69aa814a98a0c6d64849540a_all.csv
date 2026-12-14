@@ -1,0 +1,22 @@
+﻿Name,Descrição,Tags
+Alfred,"Explore o Jenkins para obter um shell inicial e, em seguida, escale seus privilégios explorando tokens de autenticação do Windows.",Exploitação Avançada
+Overpass 2 - Hacked,A Overpass foi hackeada! Você consegue analisar as ações do invasor e invadir de volta?,Exploitação Avançada
+Mr Robot CTF,"Baseado na série Mr. Robot, você consegue obter acesso root nesta máquina?",Bônus
+HackPark,"Force a entrada no login de um site com Hydra, identifique e use um exploit público e, em seguida, escale seus privilégios nesta máquina Windows!",Exploitação Avançada
+Retro,Novo Recorde!,Bônus
+Internal,Desafio Pentest (Difícil),Exploitação Avançada
+Game Zone,"Aprenda a invadir esta máquina. Entenda como usar o SQLMap, quebre algumas senhas, revele serviços usando um túnel SSH reverso e escale seus privilégios para root!",Exploitação Avançada
+Daily Bugle,"Comprometa uma conta do CMS Joomla via SQL Injection, pratique a quebra de hashes e escale seus privilégios aproveitando vulnerabilidades no yum.",Exploitação Avançada
+Corp,"Contorne o Windows Applocker e escale seus privilégios. Você aprenderá sobre kerberoasting, evasão de antivírus, bypass do Applocker e escalonamento de privilégios em um sistema Windows.",Bônus
+Brainpan 1,"Faça a engenharia reversa de um executável do Windows, encontre um buffer overflow e explore-o em uma máquina Linux.",Buffer Overflow
+Kenobi,"Tutorial sobre a exploração de uma máquina Linux. Enumere o Samba para descobrir compartilhamentos, explore uma versão vulnerável do ProFTPD e escale seus privilégios manipulando variáveis de caminho (path).",Introutório
+Vulnversity,"Aprenda sobre reconhecimento ativo, ataques a aplicativos web e escalonamento de privilégios.",Introutório
+Steel Mountain,"Invada uma máquina Windows temática de Mr. Robot. Use o Metasploit para obter acesso inicial, utilize o PowerShell para enumerar possíveis escalonamentos de privilégio no Windows e aprenda uma nova técnica para obter acesso como Administrador.",Exploitação Avançada
+Relevant,Desafio Pentest (Intermediário),Exploitação Avançada
+Skynet,Uma máquina Linux vulnerável com o tema Terminator.,Exploitação Avançada
+Buffer Overflow Prep,Pratique buffer overflows baseados em pilha!,Buffer Overflow
+Brainstorm,Faça a engenharia reversa de um programa de chat e escreva um script para explorar uma máquina Windows.,Buffer Overflow
+Tutorial,Aprenda a usar uma sala do TryHackMe para iniciar o desenvolvimento de suas habilidades em cibersegurança.,Introutório
+Blue,"Implemente e invada uma máquina Windows, aproveitando problemas comuns de configuração incorreta.",Introutório
+Gatekeeper,Você consegue passar pelo portão e atravessar o fogo?,Buffer Overflow
+Hacking with PowerShell,Aprenda os fundamentos do PowerShell e da criação de scripts em PowerShell.,Bônus

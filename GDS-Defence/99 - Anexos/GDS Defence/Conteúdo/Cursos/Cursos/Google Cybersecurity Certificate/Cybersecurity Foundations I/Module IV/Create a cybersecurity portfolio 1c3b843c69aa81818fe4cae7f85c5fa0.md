@@ -1,0 +1,42 @@
+# Create a cybersecurity portfolio
+
+**O que é um portfólio e por que é necessário?**
+
+Profissionais de cibersegurança usam portfólios para demonstrar sua educação, habilidades e conhecimento em segurança. Normalmente, os profissionais usam portfólios ao se candidatarem a empregos para mostrar aos potenciais empregadores que são apaixonados pelo trabalho e podem desempenhar as funções para as quais estão se candidatando. Portfólios são mais abrangentes do que um currículo, que normalmente é um resumo de uma ou duas páginas com informações relevantes sobre educação, experiência de trabalho e realizações. Você terá a oportunidade de desenvolver um currículo e finalizar seu portfólio no último curso deste programa.
+
+**Opções para criar seu portfólio**
+
+Existem várias maneiras de apresentar um portfólio, incluindo opções auto-hospedadas e online, como:
+
+1. **Pasta de documentos**
+    - **Descrição:** Uma pasta de documentos é uma pasta criada e salva no disco rígido do seu computador. Você gerencia a pasta, subpastas, documentos e imagens dentro dela.
+    - **Configuração:** As pastas de documentos podem ser criadas de várias maneiras, dependendo do tipo de computador que você está usando. Se você não souber como criar uma pasta em seu dispositivo, pode pesquisar na internet vídeos ou documentos de instruções relacionados ao tipo de computador que você usa.
+2. **Google Drive ou Dropbox**
+    - **Descrição:** O Google Drive e o Dropbox oferecem recursos semelhantes que permitem armazenar sua documentação profissional em uma plataforma de nuvem. Ambas as opções também têm recursos de compartilhamento de arquivos para que você possa compartilhar facilmente documentos de seu portfólio com potenciais empregadores.
+    - **Configuração:** Para aprender a fazer upload e compartilhar arquivos nessas aplicações, visite os sites do Google Drive e do Dropbox para obter mais informações.
+3. **Google Sites**
+    - **Descrição:** O Google Sites e opções de hospedagem de sites semelhantes oferecem várias características fáceis de usar para ajudá-lo a apresentar os itens do seu portfólio, incluindo layouts personalizáveis, páginas da web responsivas, capacidades de conteúdo incorporado e publicação na web.
+    - **Configuração:** Para aprender a criar um site no Google Sites, visite o site do Google Sites.
+4. **Repositório Git**
+    - **Descrição:** Um repositório Git é uma pasta dentro de um projeto. Neste caso, o projeto é o seu portfólio, e você pode usar seu repositório para armazenar os documentos, laboratórios e capturas de tela que você completa em cada curso do programa de certificação. Existem vários sites de repositórios Git que você pode usar, incluindo GitLab, Bitbucket e GitHub.
+    - **Configuração:** Para aprender como criar uma conta no GitHub e usar o Markdown, siga as etapas detalhadas no documento "Comece com o GitHub".
+
+**Projetos de portfólio**
+
+Como mencionado anteriormente, você terá várias oportunidades ao longo do programa de certificação para desenvolver itens a serem incluídos em seu portfólio. Essas oportunidades incluem:
+
+- Elaborar uma declaração profissional
+- Realizar uma auditoria de segurança
+- Analisar a estrutura e segurança de redes
+- Usar comandos do Linux para gerenciar permissões de arquivo
+- Aplicar filtros a consultas SQL
+- Identificar vulnerabilidades em uma pequena empresa
+- Documentar incidentes com um diário de manipulador de incidentes
+- Importar e analisar um arquivo de texto em um cenário relacionado à segurança
+- Criar ou revisar um currículo
+
+Observação: Não inclua documentos privados, protegidos por direitos autorais ou proprietários em seu portfólio. Além disso, se você usar um dos sites descritos nesta leitura, mantenha seu site configurado como "privado" até que esteja finalizado.
+
+**Principais conclusões**
+
+Agora que você está ciente de algumas opções para criar e hospedar um portfólio profissional, pode considerá-las ao desenvolver itens para seu portfólio ao longo do programa de certificação. Quanto mais proativo você for na criação de um portfólio polido, maiores serão suas chances de impressionar um potencial empregador e obter uma nova oportunidade de emprego na profissão de cibersegurança.

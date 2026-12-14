@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco Engenharia Social \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP3} \\[4\baselineskip]
+{\large \textsc{Prof. Christiana Couto}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Introdução}
+
+No atual cenário global, onde a transformação digital avança a passos largos, o mercado de ativos digitais, em especial o setor de consultoria em criptomoedas, tornou-se um dos mais visados por agentes maliciosos. A descentralização financeira, a irreversibilidade das transações em blockchain e o elevado valor agregado a dados e ativos digitais fazem deste ambiente um alvo privilegiado para crimes cibernéticos. Empresas que operam nesse mercado não apenas lidam com grandes volumes de informações sensíveis, como também carregam a responsabilidade de manter a confiança de seus clientes e parceiros em um ecossistema notoriamente suscetível a riscos.
+
+Nesse contexto, a proteção de dados, a resiliência operacional e a preparação para resposta a incidentes são pilares fundamentais para a sobrevivência e o sucesso contínuo dessas organizações. A crescente sofisticação dos ataques, que combinam vulnerabilidades técnicas e falhas humanas, exige uma abordagem de segurança da informação que vá além de ferramentas tecnológicas: é imprescindível considerar o ser humano como parte integrante e vulnerável do sistema de segurança.
+
+Entre as ameaças mais relevantes, destacam-se os ataques de \textbf{engenharia social}. Estes ataques exploram falhas comportamentais e psicológicas dos colaboradores para induzi-los a realizar ações que comprometem a segurança organizacional. Técnicas como \textit{phishing} (envio de e-mails fraudulentos para coleta de credenciais), \textit{pretexting} (criação de cenários falsos para obtenção de informações) e \textit{spear-phishing} (ataques personalizados e direcionados a indivíduos específicos) têm se mostrado extremamente eficazes, mesmo em organizações que implementam políticas rígidas de segurança tecnológica.
+
+A prática de engenharia social não se limita apenas a tentativas eletrônicas; envolve também o contato humano direto, telefonemas, redes sociais e técnicas de \textit{social engineering reconnaissance} para mapear alvos e construir perfis psicológicos detalhados. Estudos mostram que mais de 90\% dos ataques cibernéticos bem-sucedidos têm, em algum grau, a participação de técnicas de engenharia social, muitas vezes como vetor inicial para infecções mais graves, como ransomware, acesso não autorizado ou destruição de dados.
+
+Diante da elevada exposição a riscos e da necessidade de preservação da continuidade dos negócios, este projeto tem como objetivo desenvolver um \textbf{plano integrado de proteção e resiliência} para uma empresa fictícia de consultoria de criptomoedas, abordando de maneira estratégica os seguintes pontos:
+
+\begin{itemize}
+    \item \textbf{Identificação e análise de possíveis cenários de ataques de engenharia social}, incluindo a descrição de táticas psicológicas utilizadas por agentes maliciosos e o impacto potencial dessas ações sobre os ativos e a operação da empresa.
+    
+    \item \textbf{Elaboração de um Plano de Continuidade de Negócios (PCN)}, alinhado às melhores práticas globais (como as diretrizes da ISO 22301 e da NIST SP 800-34), visando garantir a capacidade da empresa de manter suas operações essenciais mesmo em casos de incidentes severos.
+    
+    \item \textbf{Implementação de um sistema robusto de classificação de dados}, baseado em critérios de criticidade e confidencialidade, com o objetivo de assegurar que apenas usuários autorizados tenham acesso às informações sensíveis, minimizando assim os riscos associados ao vazamento ou uso indevido de dados.
+    
+    \item \textbf{Estabelecimento de protocolos de resposta a incidentes}, que incluam fluxos de comunicação, equipes responsáveis (como CIRT – Computer Incident Response Team) e planos de mitigação de danos, com especial atenção para a gestão de crises de reputação e o reporte a autoridades competentes quando necessário.
+    
+    \item \textbf{Promoção de uma cultura organizacional voltada para a segurança da informação}, através da implementação de programas contínuos de capacitação e conscientização, simulados de ataques de phishing, treinamentos em boas práticas de segurança e campanhas de sensibilização.
+\end{itemize}
+
+A estratégia proposta neste projeto enfatiza uma abordagem integrada de segurança, combinando tecnologia, processos e pessoas. O objetivo é elevar a maturidade de segurança da organização, transformando potenciais vulnerabilidades humanas em pontos fortes e garantindo que a empresa possa resistir, responder e se recuperar rapidamente de eventos adversos.
+
+Com isso, a empresa de consultoria de criptomoedas estará não apenas protegendo seus ativos e os de seus clientes, mas também fortalecendo sua posição competitiva em um mercado cada vez mais exigente quanto à segurança e integridade das operações digitais.
+
+\section{Plano de Continuidade de Negócios e Plano de Recuperação de Desastres}
+
+Garantir a resiliência operacional de uma empresa de consultoria de criptomoedas exige a criação de planos sólidos de Continuidade de Negócios (PCN) e de Recuperação de Desastres (PRD). Ambos os planos devem ser orientados não apenas para desastres técnicos ou naturais, mas também para ameaças humanas, como ataques de engenharia social que podem comprometer a integridade dos sistemas e dados.
+
+\subsection{Objetivo}
+
+Desenvolver e implementar um \textbf{Plano de Continuidade de Negócios (PCN)} e um \textbf{Plano de Recuperação de Desastres (PRD)} que assegurem:
+\begin{itemize}
+    \item A preservação das operações críticas da empresa em caso de incidentes originados por ataques de engenharia social;
+    \item A recuperação rápida e segura de ativos e informações sensíveis após um ataque;
+    \item A mitigação do impacto operacional, financeiro e reputacional causado por eventos adversos;
+    \item A proteção contínua das informações confidenciais dos clientes e da própria empresa.
+\end{itemize}
+
+\subsection{Plano de Continuidade de Negócios (PCN)}
+
+O PCN é estruturado a partir da identificação e priorização dos processos críticos da organização, com definição de estratégias de manutenção das operações em caso de interrupções. No contexto deste projeto, o foco principal é lidar com cenários onde ataques de engenharia social levam a incidentes de segurança cibernética.
+
+\subsubsection{Análise de Impacto nos Negócios (BIA)}
+
+Uma Análise de Impacto nos Negócios (BIA) foi conduzida para determinar:
+\begin{itemize}
+    \item Processos críticos: gestão de carteiras de criptomoedas, consultoria financeira, suporte ao cliente e operações de compliance.
+    \item Dependências tecnológicas: sistemas de armazenamento de chaves privadas, servidores de CRM, servidores de e-mail, e plataformas de videoconferência.
+    \item Recursos humanos críticos: consultores financeiros, especialistas em segurança da informação, equipe de suporte técnico.
+    \item Impacto de interrupções: perda de confiança do cliente, prejuízo financeiro imediato, penalidades regulatórias e danos irreparáveis à reputação da empresa.
+\end{itemize}
+
+\subsubsection{Estratégias de Continuidade}
+
+As estratégias de continuidade incluem:
+\begin{itemize}
+    \item \textbf{Segmentação de rede}: isolar segmentos de rede que armazenam dados sensíveis, reduzindo o risco de propagação de ataques iniciados por engenharia social.
+    \item \textbf{Backups criptografados e frequentes}: assegurar a realização de backups de todos os dados críticos com periodicidade diária, armazenados em ambientes segregados e com cópias offline (\textit{air-gapped}).
+    \item \textbf{Capacitação contínua}: manter um programa de treinamento contínuo contra ameaças de engenharia social, reforçando o reconhecimento de tentativas de phishing, pretexting e spear-phishing.
+    \item \textbf{Planos de comunicação de crise}: estabelecer protocolos para comunicação interna e externa em situações de incidente, garantindo a transparência e a contenção de danos reputacionais.
+    \item \textbf{Procedimentos de resposta rápida}: estabelecer runbooks de ações emergenciais, priorizando a contenção do incidente, a proteção dos ativos de informação e a manutenção de serviços essenciais.
+\end{itemize}
+
+\subsubsection{Testes e Simulações}
+
+Para garantir a eficácia do PCN:
+\begin{itemize}
+    \item Realizar simulações semestrais de ataques de engenharia social e de incidentes cibernéticos críticos;
+    \item Avaliar a eficácia dos processos de resposta e identificar melhorias;
+    \item Atualizar os planos com base em novas ameaças, vulnerabilidades descobertas e lições aprendidas em testes e incidentes reais.
+\end{itemize}
+
+\subsection{Plano de Recuperação de Desastres (PRD)}
+
+O PRD detalha os procedimentos técnicos e organizacionais necessários para restaurar os serviços críticos após a ocorrência de um incidente que afete a operação normal da empresa.
+
+\subsubsection{Objetivos do PRD}
+
+\begin{itemize}
+    \item Reduzir o tempo de inatividade (\textit{downtime}) dos serviços críticos.
+    \item Minimizar a perda de dados sensíveis.
+    \item Restabelecer a confiança dos clientes e do mercado.
+    \item Garantir conformidade com normas de proteção de dados e continuidade de negócios.
+\end{itemize}
+
+\subsubsection{Elementos do PRD}
+
+\begin{itemize}
+    \item \textbf{Inventário de ativos}: manter um inventário atualizado de ativos críticos, incluindo sistemas, aplicativos, dados e hardware essenciais.
+    \item \textbf{Ambiente de recuperação}: manter uma infraestrutura de contingência (\textit{cold site} ou \textit{warm site}) para recuperação dos sistemas em caso de comprometimento da infraestrutura principal.
+    \item \textbf{Prioridades de restauração}: definir uma ordem de recuperação dos sistemas baseada na criticidade do processo de negócios afetado (por exemplo, restaurar primeiro o sistema de gestão de chaves privadas).
+    \item \textbf{Procedimentos de recuperação}: estabelecer rotinas detalhadas para restaurar sistemas a partir de backups íntegros e testados regularmente.
+    \item \textbf{Controle de incidentes de engenharia social}: incluir etapas específicas para investigação de origem do ataque, análise de comprometimento de credenciais e reforço de autenticação multifatorial (MFA) nos acessos administrativos.
+\end{itemize}
+
+\subsubsection{Treinamento e Atualizações do PRD}
+
+\begin{itemize}
+    \item Realizar treinamentos periódicos para os responsáveis pela execução dos planos de recuperação.
+    \item Revisar e atualizar o PRD anualmente ou após incidentes relevantes, incorporando as melhores práticas emergentes e novas ameaças identificadas.
+\end{itemize}
+
+\subsection{Integração entre PCN e PRD}
+
+A integração entre o Plano de Continuidade de Negócios e o Plano de Recuperação de Desastres é fundamental para garantir uma resposta coordenada, eficiente e rápida frente a ataques baseados em engenharia social. Ambos os planos devem ser dinâmicos, revisados periodicamente e integrados ao Sistema de Gestão de Segurança da Informação (SGSI) da empresa, alinhados com normas como ISO/IEC 27001, ISO 22301 e NIST SP 800-61.
+
+Esta abordagem integrada assegura que, mesmo diante de ataques sofisticados que explorem o fator humano, a empresa será capaz de manter sua operação crítica, proteger os ativos de informação e preservar sua reputação junto ao mercado e clientes.
+
+\section{Relatório de Análise de Riscos Cibernéticos}
+
+\subsection{Objetivo}
+
+O objetivo deste relatório é identificar, avaliar e priorizar os principais riscos cibernéticos que possam impactar a continuidade operacional da empresa de consultoria de criptomoedas, com ênfase em ataques de engenharia social e seus desdobramentos. Este relatório fundamentará a tomada de decisão estratégica para mitigação de riscos e fortalecimento da resiliência organizacional.
+
+\subsection{Metodologia de Análise de Riscos}
+
+A análise de riscos foi conduzida utilizando uma abordagem qualitativa, baseada no modelo ISO/IEC 27005:2018, composta pelas seguintes etapas:
+\begin{enumerate}
+    \item Identificação de ativos críticos.
+    \item Identificação de ameaças relevantes.
+    \item Identificação de vulnerabilidades exploráveis.
+    \item Avaliação de impactos (financeiros, operacionais, reputacionais e regulatórios).
+    \item Avaliação da probabilidade de ocorrência.
+    \item Classificação dos riscos em matriz de criticidade.
+\end{enumerate}
+
+\subsection{Identificação de Ativos Críticos}
+
+Os principais ativos de informação considerados na análise são:
+
+\begin{itemize}
+    \item \textbf{Bases de dados de clientes}: informações pessoais, financeiras e de carteiras de criptomoedas.
+    \item \textbf{Infraestrutura de TI}: servidores de aplicações, servidores de backup, sistemas de gestão de clientes (CRM).
+    \item \textbf{Chaves privadas de ativos digitais}: essenciais para operações financeiras dos clientes.
+    \item \textbf{Credenciais de acesso}: usuários administrativos e operacionais.
+    \item \textbf{Propriedade intelectual}: metodologias de consultoria e algoritmos de análise de mercado.
+    \item \textbf{Imagem e reputação da empresa}: confiança do mercado e compliance regulatório.
+\end{itemize}
+
+\subsection{Principais Ameaças Identificadas}
+
+As principais ameaças cibernéticas levantadas foram:
+
+\subsubsection{Engenharia Social}
+
+\begin{itemize}
+    \item \textbf{Phishing e Spear-phishing}: e-mails direcionados para capturar credenciais de funcionários.
+    \item \textbf{Pretexting}: criação de cenários falsos para enganar funcionários e obter informações sensíveis.
+    \item \textbf{Baiting}: indução de funcionários a inserir mídias maliciosas em sistemas corporativos.
+\end{itemize}
+
+\subsubsection{Malware}
+
+\begin{itemize}
+    \item \textbf{Ransomware}: criptografia de dados sensíveis para extorsão financeira.
+    \item \textbf{Keyloggers}: captura de credenciais através de softwares maliciosos instalados via phishing.
+\end{itemize}
+
+\subsubsection{Ataques Internos}
+
+\begin{itemize}
+    \item \textbf{Funcionário mal-intencionado ou negligente}: comprometimento intencional ou acidental de informações críticas.
+    \item \textbf{Abuso de privilégios}: exploração de acessos elevados para roubo ou vazamento de dados.
+\end{itemize}
+
+\subsubsection{Comprometimento de Terceiros}
+
+\begin{itemize}
+    \item \textbf{Fornecedores vulneráveis}: terceiros que possuem acesso aos sistemas ou dados da empresa e podem ser alvos fáceis de engenharia social.
+\end{itemize}
+
+\subsection{Impactos na Continuidade Operacional}
+
+Caso as ameaças se concretizem, os impactos estimados incluem:
+
+\begin{itemize}
+    \item \textbf{Interrupção de serviços}: paralisação de consultorias e movimentações financeiras em criptomoedas.
+    \item \textbf{Perda de dados sensíveis}: vazamento de informações de clientes e segredos comerciais.
+    \item \textbf{Prejuízos financeiros diretos}: pagamentos de resgates (em caso de ransomware), multas por descumprimento de regulamentos de proteção de dados.
+    \item \textbf{Danos reputacionais}: perda de confiança dos clientes, afetando a base de negócios da empresa.
+    \item \textbf{Responsabilidade legal}: processos judiciais de clientes afetados e sanções de órgãos reguladores.
+\end{itemize}
+
+\subsection{Avaliação de Probabilidade e Impacto}
+
+A tabela a seguir apresenta uma classificação qualitativa dos riscos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ameaça} & \textbf{Probabilidade} & \textbf{Impacto} & \textbf{Classificação do Risco} \\
+\hline
+Phishing/Spear-phishing & Alta & Alto & Crítico \\
+\hline
+Pretexting & Média & Alto & Alto \\
+\hline
+Baiting & Baixa & Médio & Médio \\
+\hline
+Ransomware & Média & Crítico & Crítico \\
+\hline
+Keylogger via phishing & Média & Alto & Alto \\
+\hline
+Ataque interno (negligência) & Alta & Alto & Crítico \\
+\hline
+Comprometimento de fornecedor & Média & Alto & Alto \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Recomendações Iniciais de Mitigação}
+
+Para reduzir os riscos identificados, recomenda-se:
+
+\begin{itemize}
+    \item \textbf{Treinamento e conscientização contínuos} focados em identificar tentativas de engenharia social.
+    \item \textbf{Implementação de autenticação multifator (MFA)} para todos os sistemas críticos.
+    \item \textbf{Políticas de acesso mínimo necessário (least privilege)}.
+    \item \textbf{Monitoramento contínuo de eventos de segurança} e análise comportamental.
+    \item \textbf{Auditoria de fornecedores} para avaliar as práticas de segurança de terceiros.
+    \item \textbf{Implementação de solução de Endpoint Detection and Response (EDR)} para detecção precoce de malwares.
+\end{itemize}
+
+A adoção dessas medidas, combinada com um processo dinâmico de gestão de riscos, permitirá que a empresa esteja melhor preparada para resistir e se recuperar de incidentes cibernéticos, preservando sua operação, integridade e reputação.
+
+\section{Plano de Classificação de Dados Sensíveis e Políticas de Governança de Dados}
+
+\subsection{Objetivo}
+
+O objetivo desta seção é estabelecer um plano sistemático para a classificação de dados sensíveis da empresa de consultoria de criptomoedas, além de definir políticas de governança de dados que assegurem a conformidade com regulamentações como GDPR, LGPD e outras normas aplicáveis, garantindo a proteção integral de informações críticas contra vazamentos, acessos não autorizados e violações de integridade.
+
+\subsection{Importância da Classificação e Governança de Dados}
+
+Em organizações que lidam com ativos digitais e informações financeiras de clientes, a correta classificação dos dados e a implementação de políticas rigorosas de governança são fundamentais para:
+\begin{itemize}
+    \item Reduzir a superfície de ataque.
+    \item Minimizar riscos de violações de dados.
+    \item Cumprir requisitos legais e regulatórios.
+    \item Manter a confiança de clientes e parceiros de negócios.
+    \item Aumentar a eficiência na resposta a incidentes.
+\end{itemize}
+
+\subsection{Modelo de Classificação de Dados}
+
+Será adotado um modelo de classificação baseado na confidencialidade e no impacto potencial associado à exposição ou alteração dos dados. As categorias propostas são:
+
+\begin{itemize}
+    \item \textbf{Dados Públicos}: Informações que podem ser divulgadas sem restrições (ex.: marketing institucional).
+    \item \textbf{Dados Internos}: Informações destinadas ao uso interno da empresa, sem necessidade de divulgação pública (ex.: políticas internas, instruções operacionais).
+    \item \textbf{Dados Confidenciais}: Informações sensíveis cujo acesso é restrito a determinados grupos (ex.: informações de clientes, planos de negócios, relatórios financeiros internos).
+    \item \textbf{Dados Críticos ou Restritos}: Dados cuja exposição pode causar danos severos à empresa ou seus clientes (ex.: chaves privadas de carteiras de criptomoedas, credenciais administrativas, dados pessoais sensíveis).
+\end{itemize}
+
+\subsection{Critérios de Classificação}
+
+Os dados serão classificados com base nos seguintes critérios:
+
+\begin{itemize}
+    \item \textbf{Valor da Informação}: Impacto financeiro, operacional e reputacional em caso de comprometimento.
+    \item \textbf{Requisitos Legais e Regulatórios}: Existência de obrigações legais específicas para a proteção da informação.
+    \item \textbf{Expectativas de Clientes e Parceiros}: Necessidade de proteger informações em função de cláusulas contratuais e expectativas de mercado.
+\end{itemize}
+
+\subsection{Políticas de Governança de Dados}
+
+Para garantir a adequada proteção e gerenciamento dos dados, serão implementadas as seguintes políticas:
+
+\subsubsection{Política de Controle de Acesso}
+
+\begin{itemize}
+    \item \textbf{Princípio do Menor Privilégio}: Cada usuário terá acesso apenas ao mínimo necessário para a execução de suas funções.
+    \item \textbf{Autenticação Forte}: Implementação de múltiplos fatores de autenticação (MFA) para acesso a dados classificados como confidenciais ou críticos.
+    \item \textbf{Segregação de Funções}: Separação de funções críticas para evitar conflitos de interesse e aumentar a segurança.
+\end{itemize}
+
+\subsubsection{Política de Ciclo de Vida de Dados}
+
+\begin{itemize}
+    \item \textbf{Criação}: Definição de classificações no momento da geração de novos dados.
+    \item \textbf{Armazenamento}: Garantia de armazenamento seguro (criptografia em repouso para dados críticos).
+    \item \textbf{Uso}: Definição de diretrizes claras sobre o acesso e manipulação de dados.
+    \item \textbf{Compartilhamento}: Implementação de controles sobre a transferência de dados internos e externos.
+    \item \textbf{Descarte}: Eliminação segura dos dados quando não forem mais necessários, seguindo métodos de destruição certificados.
+\end{itemize}
+
+\subsubsection{Política de Monitoramento e Auditoria}
+
+\begin{itemize}
+    \item \textbf{Registro de Acessos}: Logs de acesso a dados sensíveis deverão ser coletados, protegidos e monitorados continuamente.
+    \item \textbf{Auditorias Regulares}: Revisões periódicas para verificar a conformidade com as políticas estabelecidas e identificar possíveis desvios.
+    \item \textbf{Análise de Incidentes}: Todos os incidentes relacionados a dados sensíveis serão registrados e analisados para prevenção de futuras ocorrências.
+\end{itemize}
+
+\subsubsection{Política de Conscientização e Treinamento}
+
+\begin{itemize}
+    \item \textbf{Capacitação Contínua}: Programas periódicos de treinamento para todos os funcionários sobre boas práticas de proteção de dados e conformidade.
+    \item \textbf{Simulações de Engenharia Social}: Realização de testes simulados para avaliar a preparação dos colaboradores frente a tentativas de manipulação.
+\end{itemize}
+
+\subsection{Conformidade com Regulamentações}
+
+As políticas e práticas propostas visam garantir aderência às principais regulamentações de proteção de dados, incluindo:
+
+\begin{itemize}
+    \item \textbf{Lei Geral de Proteção de Dados (LGPD) - Brasil}.
+    \item \textbf{General Data Protection Regulation (GDPR) - União Europeia}.
+    \item \textbf{Requisitos específicos do mercado financeiro e de criptomoedas}, como orientações do Financial Action Task Force (FATF) e regulações locais sobre ativos virtuais.
+\end{itemize}
+
+\subsection{Conclusão}
+
+A implementação deste plano de classificação de dados e das políticas de governança propostas proporcionará à empresa uma estrutura robusta para a proteção de suas informações críticas, reduzindo riscos operacionais, melhorando a postura de segurança diante de ameaças cibernéticas e assegurando a conformidade com as regulamentações aplicáveis.
+
+
+\end{document}

@@ -1,0 +1,9 @@
+Captura: captura_referencia.pcapng
+Origem: github.com/tanupatwal/pcap-network-analysis, commit 17880efe209881e465709f2aa25bd6e3671b2bf3.
+SHA-256 PCAP: b66799ab79ada2069d3ee875ebbcf1b532b4208fc17de977f1fd3f3626723d45
+HTTP: 192.168.56.1:50492 requisitou /password.txt a 192.168.56.111:80. Resposta Apache 2.4.38, HTTP 200, 26 bytes. Corpo: WebAdmin Password: sbt123. O dado é credencial exposta em texto claro no material didático.
+FTP: 192.168.56.103:49183 conectou a 192.168.56.1:21. O transcript contém USER anonymous, PASS IEUser@IEWIN7, TYPE I, PORT 192,168,56,103,192,32, RETR malware.exe e QUIT. O canal de dados ativo usa TCP 49184.
+Arquivo reconstituído: malware.exe, 73802 bytes, SHA-256 496b681d9ace130f43633480f69c577f4bae180a5f273b1f610d888e55cf37eb. A extração não executou a amostra. O conteúdo deve ser tratado como potencialmente malicioso.
+Método: dpkt, agregação dos dados TCP por fluxo e ordenação por sequência. A captura possui 4.339 quadros TCP e 4.089 tuplas direcionais com tráfego no conjunto completo.
+
+HTTP e VoIP adicionais: captura_http_voip.pcap, ProfessorCam/forensics, commit 34cae8fbc5940041d2f5eb376e2cdc58a08f31de. SHA-256 afb1ed01394e396e3c8aa31ec9027f82272b2ba1232c702f47e1c983c516d60f. HTTP GET /index.html e /photos/whiteboard.jpg, ambos respondidos com 200 por 10.10.20.5:80. O objeto JPEG exportado possui 20.004 bytes e SHA-256 57201cfa79a2d2576caf3c1295a4ed2fb3f8d4c5584862197e08f1616c524506.

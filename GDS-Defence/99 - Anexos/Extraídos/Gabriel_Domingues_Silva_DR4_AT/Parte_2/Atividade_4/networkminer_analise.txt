@@ -1,0 +1,36 @@
+RETESTE DE REDE — NETWORKMINER 3.2
+Data do exame: 05/12/2026
+
+Fonte primária examinada
+- Captura: captura_integrada.pcap (formato PCAP clássico, exportado do PCAPNG público SBT-PCAP2.pcapng).
+- Repositório: https://github.com/tanupatwal/pcap-network-analysis
+- Commit do repositório: 17880efe209881e465709f2aa25bd6e3671b2bf3
+- SHA-256 do PCAPNG original: B66799AB79ADA2069D3EE875EBBCF1B532B4208FC17DE977F1FD3F3626723D45
+- SHA-256 da cópia PCAP usada pelo NetworkMiner/TShark: A0FCAF1F4D12249376B82FA65DD4A49ED89BDBA8595383FACC128B68DB5E7B4E
+- MD5 apresentado pelo painel de caso do NetworkMiner para a cópia analisada: bee0fb06ebfce6be4e85945359c4d311
+- NetworkMiner: versão 3.2.
+
+Procedimento
+O examinador abriu a cópia PCAP clássica no NetworkMiner 3.2 e conferiu a aba Hosts, Credentials e Files. A versão gratuita utilizada não abriu diretamente o PCAPNG; por isso, a fonte foi convertida para PCAP clássico com TShark, preservando-se o PCAPNG original. O NetworkMiner registrou 4.368 quadros e intervalo UTC de 2020-02-09 00:10:48 a 00:14:16.
+
+Hosts e contexto de rede observados
+- 192.168.56.1, identificado pelo NetworkMiner como MBP-S02917 (Other); atua como cliente HTTP e servidor FTP na captura.
+- 192.168.56.103, identificado como IEWIN7 / WORKGROUP (Windows); inicia a sessão FTP e recebe o objeto malware.exe pelo canal de dados.
+- 192.168.56.111, identificado como Linux; fornece as respostas HTTP.
+- 192.168.56.255, endereço de broadcast local.
+Os nomes e o sistema operacional são inferências de fingerprinting passivo da ferramenta. Não equivalem a inventário autenticado dos equipamentos, e o nome de host pode ser declarado pelo tráfego.
+
+Credencial e sessão FTP
+Uma entrada foi identificada para FTP entre o cliente 192.168.56.103 e o servidor 192.168.56.1. O nome de usuário observado é anonymous; o campo de senha contém IEUser@IEWIN7. O servidor respondeu “230 Login successful”, que demonstra aceitação do comando pela aplicação no fluxo observado. A ferramenta assinala a validade como Unknown; portanto, o resultado não comprova uma conta de usuário local ou acesso persistente. A senha aparece em texto claro porque FTP sem proteção criptográfica transmite comandos no canal de controle legíveis a quem captura o fluxo.
+
+Arquivos reconstruídos
+- index.html: 10.789 bytes, HTTP, servidor 192.168.56.111:80, quadro inicial 4100.
+- password.txt: 26 bytes, HTTP, servidor 192.168.56.111:80, quadro inicial 4121. A resposta contém “WebAdmin Password: sbt123”; a senha pertence à captura de treinamento e foi registrada apenas para demonstrar exposição em texto claro.
+- malware.exe: 73.802 bytes, FTP, comando RETR malware.exe, cliente 192.168.56.1 para 192.168.56.103, porta de dados TCP 49184, quadro inicial 4269.
+Os arquivos reconstruídos e seus hashes estão em artefatos_extraidos. O nome malware.exe, isoladamente, não prova execução, infecção ou intenção maliciosa. A extração prova a presença de bytes transferidos e recompostos pela ferramenta.
+
+Leitura técnica
+O NetworkMiner faz análise passiva de PCAP e organiza observações em entidades úteis à triagem: hosts, credenciais, sessões e arquivos reconstruídos. A associação de um arquivo ao fluxo depende da identificação do protocolo e da reconstrução do fluxo TCP. A ferramenta não observa processos finais nem confirma que o destinatário abriu o arquivo. A interpretação deve ser confrontada com os pacotes no Wireshark/TShark e com hashes dos objetos.
+
+Conclusão e limites
+A captura revela HTTP e FTP sem criptografia, leitura de conteúdo HTTP e transferência binária por FTP. Os artefatos descrevem exclusivamente SBT-PCAP2.pcapng, uma captura pública de treinamento. Não são atribuídos ao caso de disco Autopsy AT-NTFS-01 nem à captura local tcpdump da Atividade 2. O registro preserva origem, commit, versão, quadros, hashes e limites de inferência.

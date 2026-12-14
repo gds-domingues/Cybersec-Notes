@@ -1,0 +1,157 @@
+filters:
+  and:
+  - file.ext == "md"
+  - tipo != "mapa-mental"
+  - file.inFolder("99 - Anexos/Trabalhos acadêmicos")
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura do conteúdo
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  competencias:
+    displayName: Competências
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega esperada
+  criterios_avaliacao:
+    displayName: Critérios de avaliação
+  arquivo_origem:
+    displayName: Fonte / pacote
+views:
+- type: table
+  name: Notas por tipo
+  order: &id001
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+  groupBy:
+    property: tipo
+    direction: ASC
+- type: table
+  name: Importadas
+  order: *id001
+  filters: notion_id != null
+- type: table
+  name: Importação parcial
+  order: *id001
+  filters: estado_importacao == "parcial"
+- type: table
+  name: Revisão técnica pendente
+  order: *id001
+  filters: revisao_tecnica == "pendente"
+- type: table
+  name: Com pendências
+  order: *id001
+  filters: pendencias != null
+- type: table
+  name: Pendências abertas
+  order: *id001
+  filters: estado_pendencia == "aberta"
+- type: table
+  name: Em revisão
+  order: *id001
+  filters: estado_pendencia == "em_revisao"
+- type: table
+  name: Sem pendências identificadas
+  order: *id001
+  filters: estado_pendencia == "sem_pendencias_identificadas"
+- type: table
+  name: Cobertura a revisar
+  order: *id001
+  filters: cobertura_conteudo == "a_revisar"
+- type: table
+  name: Não aplicável
+  order: *id001
+  filters: cobertura_conteudo == "nao_aplicavel"
+- type: table
+  name: Cobertura parcial
+  order: *id001
+  filters: cobertura_conteudo == "parcial"
+- type: table
+  name: Cobertura completa
+  order: *id001
+  filters: cobertura_conteudo == "completa"
+- type: table
+  name: Trilha de alertas
+  order: *id001
+  filters: trilha == "investigacao-de-alertas"
+- type: table
+  name: Pendências como notas
+  order: *id001
+  filters: tipo == "pendencia"
+- type: table
+  name: Trabalhos acadêmicos
+  order: *id001
+  groupBy:
+    property: competencias
+    direction: ASC
+  filters: tipo == "trabalho-academico"
+- type: table
+  name: Projetos
+  order: *id001
+  filters: tipo == "projeto"
+- type: table
+  name: Certificações
+  order: *id001
+  filters: tipo == "certificação"
+- type: table
+  name: O que posso praticar?
+  order:
+  - file.name
+  - competencias
+  - pre_requisitos
+  - entrega_esperada
+  - arquivo_origem
+  - cobertura_conteudo
+  - responsavel
+  filters: tipo == "trabalho-academico"
+- type: table
+  name: Recuperar material
+  order: *id001
+  filters: estado_importacao == "parcial"
+- type: table
+  name: Validar conteúdo técnico
+  order: *id001
+  filters: revisao_tecnica == "pendente"
+- type: table
+  name: Decidir classificação
+  order: *id001
+  filters: cobertura_conteudo == "a_revisar"
+- type: table
+  name: Pré-requisitos a detalhar
+  order: *id001
+  filters: tipo == "trabalho-academico" && pre_requisitos == []
+- type: table
+  name: Entrega e avaliação a validar
+  order: *id001
+  filters: tipo == "trabalho-academico" && criterios_avaliacao != null

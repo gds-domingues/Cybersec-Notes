@@ -1,0 +1,15 @@
+﻿Nome,Página,Tags
+Burp Scanner,12,Web Scanner
+Encoding/Decoding,8,Web Proxy
+Intercepting Web Request,4,Web Proxy
+Intro to Web Proxies,1,Introduction
+Setting Up,2,Introduction
+Proxy Setup,3,Web Proxy
+Burp Intruder,10,Web Fuzzer
+Repeating Requests,7,Web Proxy
+Extensions,14,Web Scanner
+Proxying Tools,9,Web Proxy
+Automatic Modification,6,Web Proxy
+Intercepting Respones,5,Web Proxy
+ZAP Scanner,13,Web Scanner
+ZAP Fuzzer,11,Web Fuzzer

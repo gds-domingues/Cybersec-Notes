@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Gestão e Privacidade de Dados \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP2} \\[4\baselineskip]
+{\large \textsc{Prof. Heitor Mello}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Ponto de Partida}
+
+\section{Cite e descreva as principais técnicas de Anonimização e Ofuscação}
+
+A anonimização e a ofuscação de dados são técnicas fundamentais na \textbf{proteção da privacidade} de indivíduos, especialmente em contextos que envolvem o tratamento de grandes volumes de dados pessoais. A seguir, descrevemos as principais técnicas, dividindo-as em dois grupos: \textbf{anonimização} e \textbf{ofuscação}.
+
+\subsection{Técnicas de Anonimização}
+
+A \textbf{anonimização} tem como objetivo tornar os dados \textbf{irreversivelmente não identificáveis}, ou seja, mesmo que um atacante tenha acesso a outros conjuntos de dados, não conseguirá reidentificar o titular dos dados.
+
+\begin{itemize}
+  \item \textbf{Generalização:} substitui valores específicos por categorias mais amplas. Por exemplo, transformar ``28 anos'' em ``20-30 anos''.
+  \item \textbf{Supressão:} remove completamente determinados atributos ou registros para evitar a identificação. Exemplo: omitir o CEP ou CPF.
+  \item \textbf{Perturbação (Noise Addition):} adiciona pequenas variações aleatórias nos dados. Exemplo: alterar levemente a renda de uma pessoa para impedir a associação com um indivíduo real.
+  \item \textbf{Troca (Shuffling ou Permutação):} mistura valores de um atributo entre diferentes registros. Exemplo: embaralhar os nomes com os endereços.
+  \item \textbf{Agregação:} utiliza dados agrupados em vez de individuais. Exemplo: exibir a média de salários por departamento, em vez dos salários individuais.
+  \item \textbf{$k$-anonimato:} garante que cada registro é indistinguível de pelo menos $k-1$ outros. Quanto maior o valor de $k$, maior a anonimização.
+  \item \textbf{$l$-diversidade:} estende o $k$-anonimato ao garantir diversidade nos valores sensíveis, evitando inferência por homogeneidade.
+  \item \textbf{$t$-closeness:} busca garantir que a distribuição de um atributo sensível em um grupo seja semelhante à distribuição no conjunto total.
+\end{itemize}
+
+\subsection{Técnicas de Ofuscação}
+
+A \textbf{ofuscação} visa dificultar o entendimento dos dados por parte de terceiros não autorizados, mas \textbf{não garante anonimização completa}, pois pode ser reversível.
+
+\begin{itemize}
+  \item \textbf{Mascaramento de Dados (Data Masking):} substituição de dados reais por fictícios, com a mesma estrutura. Exemplo: trocar ``Maria Silva'' por ``Ana Souza''.
+  \item \textbf{Criptografia:} transforma os dados em um formato ilegível sem a chave de decriptação. Exemplo: uso de AES ou RSA para proteger dados sensíveis.
+  \item \textbf{Tokenização:} substitui um valor sensível por um identificador único (token), armazenando o dado original em um repositório seguro. Exemplo: substituir um número de cartão de crédito por um token.
+  \item \textbf{Hashing:} aplica uma função hash irreversível aos dados. Comum para senhas. Exemplo: uso de SHA-256.
+  \item \textbf{Codificação (Encoding):} altera a representação dos dados para dificultar a leitura, mas de forma reversível. Exemplo: Base64.
+\end{itemize}
+
+\subsection{Considerações Finais}
+
+\begin{itemize}
+  \item A escolha da técnica depende do \textbf{nível de risco}, \textbf{finalidade do tratamento} e do \textbf{tipo de dado}.
+  \item A \textbf{anonimização}, quando bem implementada, está alinhada com exigências legais como a \textbf{LGPD} e o \textbf{GDPR}.
+  \item A \textbf{ofuscação}, embora útil, deve ser utilizada com cautela, pois pode não atender requisitos legais de anonimização irreversível.
+\end{itemize}
+\newpage
+\section{Cite e descreva os benefícios e desafios da implantação de soluções de Anonimização e Ofuscação}
+
+A adoção de técnicas de \textbf{anonimização} e \textbf{ofuscação} representa uma importante estratégia para proteção de dados pessoais e sensíveis, especialmente em conformidade com legislações como a \textbf{LGPD} e o \textbf{GDPR}. Abaixo, apresentamos os principais \textbf{benefícios} e \textbf{desafios} relacionados à implantação dessas soluções:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{0.45\linewidth}|p{0.45\linewidth}|}
+\hline
+\textbf{Benefícios} & \textbf{Desafios} \\
+\hline
+
+\textbf{Conformidade com leis de proteção de dados} \newline Atende exigências legais sobre privacidade e segurança da informação. &
+\textbf{Complexidade técnica na implementação} \newline Exige conhecimento especializado e integração com sistemas existentes. \\
+
+\hline
+
+\textbf{Redução do risco de vazamento de dados} \newline Mesmo que dados sejam expostos, a identificação direta dos titulares é dificultada. &
+\textbf{Possível perda de utilidade dos dados} \newline Técnicas como generalização e supressão podem comprometer a qualidade das análises. \\
+
+\hline
+
+\textbf{Proteção da privacidade do titular dos dados} \newline Garante que os dados não possam ser atribuídos a indivíduos específicos. &
+\textbf{Risco de reidentificação} \newline Algumas técnicas podem ser vulneráveis a ataques de inferência, especialmente se mal aplicadas. \\
+
+\hline
+
+\textbf{Facilita a troca de dados entre organizações} \newline Permite compartilhamento com terceiros sem comprometer a privacidade. &
+\textbf{Necessidade de balanceamento entre anonimização e usabilidade} \newline Quanto mais anonimizado, menor a aplicabilidade prática. \\
+
+\hline
+
+\textbf{Aplicação em ambientes de teste e desenvolvimento} \newline Garante segurança de dados reais em contextos não produtivos. &
+\textbf{Custo operacional e de manutenção} \newline Soluções eficazes podem demandar investimento em ferramentas e pessoal qualificado. \\
+
+\hline
+\end{tabular}
+\caption{Benefícios e Desafios da Implantação de Soluções de Anonimização e Ofuscação}
+\end{table}
+\newpage
+\section{Preencha a tabela abaixo com as técnicas de Anonimização e Ofuscação utilizadas sobre os dados apresentados e descreva suas características:}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+\hline
+\textbf{Dado} & \textbf{Telefone} & \textbf{Idade} & \textbf{E-mail} & \textbf{Salário} \\
+\hline
+Antes & 506-230-6942 & 50 anos & Fernando@gmail.com & \$20.000,00 \\
+\hline
+Depois & XXX-XXX-6942 & 45-55 anos & FGT3062HZ & \$18.340,9938 \\
+\hline
+\textbf{Técnica utilizada} & \textbf{Mascaramento de dados} & \textbf{Generalização} & \textbf{Pseudonimização (Tokenização)} & \textbf{Perturbação (Noise Addition)} \\
+\hline
+\textbf{Características} & Oculta parcialmente os dígitos sensíveis mantendo parte do dado original. & Reduz a precisão do dado ao agrupá-lo em faixas etárias, dificultando a reidentificação. & Substitui o e-mail original por um identificador irreversível ou pseudônimo. & Adiciona variação aleatória aos valores salariais para dificultar a associação com a pessoa real. \\
+\hline
+\end{tabularx}
+\caption{Tabela com as técnicas de anonimização e suas características}
+\end{table}
+
+\section{Cite e descreva os principais aspectos que devem ser considerados em um processo para aplicação de Anonimização e Ofuscação de dados}
+
+A aplicação eficaz de técnicas de \textbf{Anonimização} e \textbf{Ofuscação de dados} exige uma abordagem estruturada e consciente dos riscos e objetivos envolvidos. Abaixo estão os principais aspectos que devem ser considerados nesse processo:
+
+\begin{itemize}
+  \item \textbf{1. Finalidade do Tratamento dos Dados:}  
+  É essencial compreender por que os dados estão sendo tratados. A anonimização e a ofuscação devem manter o valor analítico dos dados dentro do escopo pretendido, sem comprometer a privacidade.
+
+  \item \textbf{2. Avaliação do Risco de Reidentificação:}  
+  Mesmo após transformações, alguns dados podem ser correlacionados com fontes externas e permitir a reidentificação do titular. Avaliar esse risco é crucial para escolher a técnica mais adequada.
+
+  \item \textbf{3. Tipos de Dados Envolvidos:}  
+  Diferentes tipos de dados (nominais, numéricos, categóricos, sensíveis) requerem diferentes abordagens. Por exemplo, salários podem ser perturbados, enquanto nomes precisam ser pseudonimizados ou removidos.
+
+  \item \textbf{4. Técnicas de Anonimização e Ofuscação Adequadas:}  
+  Selecionar corretamente técnicas como:
+  \begin{itemize}
+    \item \textit{Generalização} (ex.: faixas etárias),
+    \item \textit{Mascaramento} (ex.: ocultar parte do CPF),
+    \item \textit{Perturbação} (ex.: adicionar ruído estatístico),
+    \item \textit{Pseudonimização} (ex.: uso de identificadores),
+    \item \textit{Supressão} (ex.: remoção total de atributos).
+  \end{itemize}
+
+  \item \textbf{5. Balanceamento entre Privacidade e Utilidade:}  
+  O processo deve garantir a proteção dos dados pessoais sem comprometer excessivamente a sua utilidade para fins estatísticos, analíticos ou operacionais.
+
+  \item \textbf{6. Conformidade com Regulamentações e Normas:}  
+  A anonimização deve estar alinhada com leis como a \textbf{LGPD}, \textbf{GDPR} ou outras normas específicas do setor. A conformidade assegura que os dados não sejam considerados pessoais após o processo.
+
+  \item \textbf{7. Documentação e Transparência:}  
+  O processo de anonimização precisa ser registrado, descrevendo quais técnicas foram utilizadas, os critérios de escolha e os resultados esperados, garantindo rastreabilidade e auditoria.
+
+  \item \textbf{8. Testes e Validação:}  
+  É necessário validar a efetividade da anonimização por meio de testes, como tentativas de reidentificação, análise de utilidade dos dados e revisões por especialistas em privacidade.
+
+  \item \textbf{9. Governança de Dados:}  
+  A anonimização deve estar inserida em uma estratégia mais ampla de governança, incluindo políticas, controles, papéis e responsabilidades bem definidos.
+
+  \item \textbf{10. Reavaliação Contínua:}  
+  O cenário de ameaças e as tecnologias evoluem. Assim, as soluções de anonimização devem ser periodicamente reavaliadas quanto à sua eficácia.
+\end{itemize}
+
+\section{Cite e descreva as principais técnicas de proteção para dados em trânsito e dados em repouso}
+
+A proteção de dados é um pilar fundamental da segurança da informação, especialmente quando se trata de \textbf{dados em trânsito} (dados que estão sendo transmitidos entre sistemas) e \textbf{dados em repouso} (dados armazenados em qualquer mídia persistente). A seguir, descrevemos as principais técnicas aplicáveis a cada um desses contextos:
+
+\subsection{Proteção de Dados em Trânsito}
+Os dados em trânsito são particularmente vulneráveis a ataques como interceptação, espionagem ou alteração. As principais técnicas para protegê-los incluem:
+
+\begin{itemize}
+  \item \textbf{Criptografia de Transporte (TLS/SSL):}  
+  Utiliza protocolos como TLS (Transport Layer Security) para proteger dados durante a comunicação. É comumente usado em conexões HTTPS e serviços de e-mail. Garante confidencialidade, integridade e autenticidade.
+
+  \item \textbf{VPN (Virtual Private Network):}  
+  Cria um túnel seguro entre dois pontos, criptografando todo o tráfego da rede. Muito usada para proteger conexões em redes públicas ou acessar redes corporativas remotamente.
+
+  \item \textbf{SSH (Secure Shell):}  
+  Protocolo seguro para acesso remoto e transferência de arquivos (ex.: SCP, SFTP). Usa criptografia assimétrica para garantir conexões seguras.
+
+  \item \textbf{IPSec (Internet Protocol Security):}  
+  Conjunto de protocolos que protege pacotes IP com autenticação e criptografia. Utilizado principalmente em redes privadas e implementações de VPNs corporativas.
+
+  \item \textbf{Email com Criptografia PGP/S-MIME:}  
+  Protege e-mails com criptografia de ponta a ponta. PGP (Pretty Good Privacy) e S/MIME (Secure/Multipurpose Internet Mail Extensions) são amplamente utilizados para garantir a confidencialidade e integridade das mensagens.
+
+  \item \textbf{Autenticação Forte e Assinaturas Digitais:}  
+  Complementam a criptografia garantindo que os dados não foram alterados e que o emissor é legítimo.
+\end{itemize}
+
+\subsection{Proteção de Dados em Repouso}
+Os dados armazenados também estão sujeitos a riscos, como acesso não autorizado, vazamentos ou roubo de dispositivos. Técnicas eficazes para proteção de dados em repouso incluem:
+
+\begin{itemize}
+  \item \textbf{Criptografia de Disco Completo (FDE):}  
+  Protege todos os dados de um dispositivo, inclusive arquivos temporários e de sistema. Exemplos incluem BitLocker (Windows) e FileVault (macOS).
+
+  \item \textbf{Criptografia de Arquivo ou Pasta:}  
+  Aplica criptografia seletiva em arquivos sensíveis. Ferramentas como VeraCrypt ou GnuPG são exemplos comuns.
+
+  \item \textbf{Gerenciamento de Chaves (KMS - Key Management System):}  
+  Garante que as chaves criptográficas sejam armazenadas e utilizadas de forma segura e controlada, essencial para ambientes corporativos.
+
+  \item \textbf{Controle de Acesso Baseado em Papéis (RBAC):}  
+  Define quem pode acessar o quê, com base na função do usuário, limitando o acesso apenas ao necessário.
+
+  \item \textbf{Tokenização:}  
+  Substitui dados sensíveis por tokens irreversíveis, que só podem ser revertidos por um sistema autorizado.
+
+  \item \textbf{Mascaramento de Dados:}  
+  Utilizado principalmente em ambientes de teste, onde os dados reais são substituídos por dados fictícios, mantendo o formato e a estrutura.
+
+  \item \textbf{Backup Criptografado e Armazenamento Seguro:}  
+  Os backups devem ser protegidos com criptografia e armazenados em locais fisicamente e logicamente seguros.
+\end{itemize}
+
+\section*{Estudo de Caso – Política de Segurança de Terceiros}
+
+\section{Política de Segurança da Informação para Terceiros – SuperStore}
+
+\subsection{Introdução}
+
+A presente Política de Segurança da Informação para Terceiros tem como objetivo estabelecer diretrizes para garantir a proteção de dados pessoais e informações sensíveis compartilhadas com parceiros, prestadores de serviços e fornecedores da empresa SuperStore, especialmente no contexto de serviços de logística. Esta política visa prevenir incidentes de segurança, como vazamentos e acessos não autorizados, assegurando a conformidade com normas legais aplicáveis, como a Lei Geral de Proteção de Dados (LGPD).
+
+\subsection{Objetivos da Política}
+
+\begin{itemize}
+  \item Assegurar a confidencialidade, integridade e disponibilidade das informações compartilhadas com terceiros.
+  \item Estabelecer controles que permitam avaliar, monitorar e auditar a atuação dos parceiros no tratamento de dados.
+  \item Promover a cultura de segurança da informação e privacidade entre os terceiros contratados.
+  \item Reduzir os riscos de vazamentos de dados e violações legais decorrentes de falhas por parte dos parceiros.
+\end{itemize}
+
+\subsection{Requisitos Gerais}
+
+Os terceiros contratados pela SuperStore deverão, obrigatoriamente:
+
+\begin{itemize}
+  \item Assinar Acordos de Confidencialidade (NDAs) antes de acessar qualquer dado da empresa ou de seus clientes.
+  \item Implementar controles técnicos adequados, como criptografia de dados em trânsito e em repouso, autenticação multifator, controle de acesso baseado em funções (RBAC) e políticas de backup seguro.
+  \item Aplicar técnicas de anonimização e ofuscação quando houver necessidade de compartilhamento de dados para fins secundários ou operacionais, garantindo que nenhuma identificação direta ou indireta possa ser feita.
+  \item Utilizar apenas canais seguros de comunicação (ex.: HTTPS, VPN, SFTP) para o tráfego de informações.
+  \item Manter registros auditáveis de todas as operações que envolvam dados da SuperStore.
+\end{itemize}
+
+\subsection{Responsabilidades dos Terceiros}
+
+Todos os terceiros deverão cumprir com os seguintes deveres:
+
+\begin{itemize}
+  \item Proteger adequadamente os dados pessoais dos clientes da SuperStore que estejam sob sua custódia.
+  \item Notificar imediatamente a SuperStore sobre qualquer incidente de segurança, acesso não autorizado, perda ou vazamento de dados.
+  \item Submeter-se a auditorias e avaliações de conformidade de segurança da informação conduzidas pela equipe da SuperStore ou consultores externos.
+  \item Garantir que seus colaboradores estejam treinados e sensibilizados sobre boas práticas de segurança da informação e privacidade.
+  \item Excluir ou anonimizar os dados da SuperStore ao final da prestação de serviços, salvo obrigação legal de retenção.
+\end{itemize}
+
+\subsection{Violações e Penalidades}
+
+As seguintes condutas serão consideradas violações da presente política:
+
+\begin{itemize}
+  \item Compartilhamento não autorizado de dados com terceiros ou entidades não envolvidas no contrato.
+  \item Falha em comunicar incidentes de segurança em tempo hábil.
+  \item Ausência de controles mínimos de proteção das informações.
+  \item Uso dos dados da SuperStore para finalidades distintas das contratualmente previstas.
+
+\end{itemize}
+
+Em caso de violação, as penalidades previstas incluem:
+
+\begin{itemize}
+  \item Rescisão imediata do contrato.
+  \item Aplicação de multas contratuais e sanções administrativas.
+  \item Responsabilização civil e criminal pelos danos causados.
+\end{itemize}
+
+\subsection{Considerações Finais}
+
+Esta política será revista anualmente ou sempre que houver alterações legais ou contratuais significativas. A adesão a este documento será obrigatória para todos os terceiros da SuperStore a partir da sua publicação.
+
+\vspace{0.5cm}
+\textbf{Documento submetido à validação da Alta Administração da SuperStore.}
+
+
+\end{document}

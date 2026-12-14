@@ -1,0 +1,25 @@
+ESTRUTURA PADRONIZADA DE DIRETÓRIOS
+
+/home/analista/
+├── casos/
+│   └── CASO-001/
+├── evidencias/
+│   └── CASO-001/
+│       ├── originais/
+│       ├── trabalho/
+│       └── hashes/
+└── relatorios/
+    └── CASO-001/
+
+casos/: documentação administrativa, escopo, autorizações, cronologia e cadeia de custódia.
+evidencias/CASO-001/originais/: cópias forenses preservadas e verificadas; não se confunde com o dispositivo físico original.
+evidencias/CASO-001/trabalho/: cópias para processamento e recuperação.
+evidencias/CASO-001/hashes/: manifestos e resultados de verificação criptográfica.
+relatorios/: saídas das ferramentas, capturas, tabelas e relatórios finais.
+
+COMANDOS
+sudo install -d -o analista -g analista -m 0700 /home/analista/casos /home/analista/evidencias /home/analista/relatorios
+sudo install -d -o analista -g analista -m 0700 /home/analista/casos/CASO-001 /home/analista/evidencias/CASO-001/{originais,trabalho,hashes} /home/analista/relatorios/CASO-001
+stat -c '%A %U:%G %n' /home/analista/{casos,evidencias,relatorios}
+
+Os nomes de casos são ilustrativos. Para evidências reais, usar identificadores únicos, armazenamento criptografado e procedimentos de backup e retenção.

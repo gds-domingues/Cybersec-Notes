@@ -1,0 +1,16 @@
+ATIVIDADE 4 — EVENTOS TEMPORAIS NO AUTOPSY
+
+Caso: ws-log04-valdoria-domingues | Fonte: ws-log04.dd
+Intervalo: 25/10/2026 00:00 a 27/10/2026 23:59
+Visualizações: Counts e List
+Fuso exibido: Local Time Zone; valores transcritos em BRT
+Eventos exibidos em List: 23
+
+EVENTOS TRANSCRITOS
+- 25/10/2026, 02:14 — svc_update.exe em Users/l.moreira/AppData/Roaming/svc_update: 1 entrada.
+- 25/10/2026, 02:16 — doc_01.docx.vlock a doc_18.docx.vlock em compartilhado/logistica: 18 entradas.
+- 25/10/2026, 02:17 — COMO_RECUPERAR.txt em Users/l.moreira/Documents e Users/l.moreira/Desktop: 2 entradas.
+- 26/10/2026, 08:02 — autorun_export.txt e logs/eventos.txt: 2 entradas.
+
+INTERPRETAÇÃO E LIMITES
+Counts indica concentração de registros por volta das 02h de 25/10 e das 08h de 26/10. Os horários são metadados apresentados pela ferramenta, não a data da análise. Isoladamente, não comprovam execução, autoria ou criptografia efetiva.

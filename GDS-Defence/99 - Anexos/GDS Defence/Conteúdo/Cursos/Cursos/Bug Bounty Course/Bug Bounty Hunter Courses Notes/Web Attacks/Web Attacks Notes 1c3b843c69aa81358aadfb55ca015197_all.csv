@@ -1,0 +1,18 @@
+﻿Nome,Página,Tags
+Verb Tampering Prevention,5,HTTP Verb Tampering
+Introduction to Web Attacks,1,Introduction
+Blind Data Exfiltration,16,XML External Entity (XXE) Injection
+Bypassing Encoded References,9,Insecure Direct Object References (IDOR)
+Advanced File Disclosure,15,XML External Entity (XXE) Injection
+Intro to HTTP Verb Tampering,2,HTTP Verb Tampering
+Identifying IDORs,7,Insecure Direct Object References (IDOR)
+Chaining IDOR Vulnerabilities,11,Insecure Direct Object References (IDOR)
+Intro to XXE,13,XML External Entity (XXE) Injection
+Bypassing Security Filters,4,HTTP Verb Tampering
+IDOR in Insecure APIs,10,Insecure Direct Object References (IDOR)
+IDOR Prevention,12,Insecure Direct Object References (IDOR)
+Bypassing Basic Authentication,3,HTTP Verb Tampering
+XXE Prevention,17,XML External Entity (XXE) Injection
+Local File Disclosure,14,XML External Entity (XXE) Injection
+Mass IDOR Enumeration,8,Insecure Direct Object References (IDOR)
+Intro to IDOR,6,Insecure Direct Object References (IDOR)

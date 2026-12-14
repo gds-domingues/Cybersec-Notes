@@ -1,0 +1,15 @@
+RETESTE TP3 — ANÁLISE DE MEMÓRIA COM VOLATILITY 3
+
+Imagem examinada: ws-log04-memoria.raw.
+Ferramenta: Volatility 3, versão 2.29.0.
+
+Plugin 1: windows.pslist
+Resultado relevante: processo svc_update.exe, PID 4236, PPID 3712.
+Interpretação: a estrutura do processo foi localizada na lista de processos presente na imagem. O PID e o PPID permitem correlacionar o processo com outros artefatos, mas não determinam, por si sós, intenção ou autoria.
+
+Plugin 2: windows.netscan
+Resultado relevante: 192.168.66.131:49746 -> 198.51.100.23:4444, estado ESTABLISHED.
+Horário associado: 2026-10-25 09:18:35 UTC.
+Interpretação: foi localizada uma estrutura de rede compatível com conexão estabelecida na captura. O resultado não revela o conteúdo transmitido nem comprova exfiltração.
+
+Correlação: o PID 4236 também aparece associado a uma linha de comando que referencia svc_update.exe e beacon.ps1 em AppData\Roaming. A correlação entre processo, caminho, linha de comando e estrutura de rede orienta a investigação. O endereço 198.51.100.23 pertence ao bloco TEST-NET-2 reservado para documentação e não representa um servidor público real neste caso.

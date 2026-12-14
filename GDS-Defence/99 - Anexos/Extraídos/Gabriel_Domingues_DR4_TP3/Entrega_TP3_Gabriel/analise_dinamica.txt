@@ -1,0 +1,18 @@
+ATIVIDADE 3 — ANÁLISE DINÂMICA EM AMBIENTE ISOLADO
+
+Amostra: svc_update.exe, material didático da Aula 11.
+Ambiente informado: máquina virtual isolada no VirtualBox.
+
+ESCOPO E PROCEDIMENTO
+O script 01-montar-cena.ps1 foi aberto no Windows PowerShell ISE da máquina virtual. Conforme o cabeçalho do script, a rotina verifica o hash da amostra, prepara sandbox-alvo, copia o executável e registra o estado anterior. O script não inicia a amostra automaticamente; a interação ocorre em etapa separada.
+
+RESULTADOS DOCUMENTADOS
+1. O arquivo COMO_RECUPERAR foi aberto no Bloco de Notas. O texto exibia “SEUS ARQUIVOS FORAM TRANCADOS”, a extensão .vlock, a campanha MARE-ALTA-2026-10-25, um identificador de vítima e um pedido de contato. A alegação “Arquivos atingidos: 21” consta no texto simulado e não foi verificada por contagem independente.
+2. O arquivo autorun_simulado foi aberto no Bloco de Notas. O conteúdo mencionava HKCU\Software\Microsoft\Windows\CurrentVersion\Run, o nome svc_update e um caminho sob AppData. O material esclarece que a amostra não grava a chave no Registro nem cria tarefa agendada.
+3. A amostra foi fornecida como artefato didático inerte. Os textos representam renomeação, nota de resgate e persistência simuladas; os registros não demonstram criptografia de dados.
+
+PROCESSOS E COMUNICAÇÕES
+Os registros preservados documentam a preparação da cena e os artefatos exibidos, mas não incluem uma tabela completa de processos iniciados ou conexões observadas durante a interação. Não são atribuídos PIDs ou conexões a esta etapa sem saída correspondente. Os resultados de Volatility da Atividade 2 provêm de outra imagem de memória e não representam telemetria desta máquina virtual.
+
+CONCLUSÃO E LIMITES
+A atividade permitiu examinar artefatos de uma simulação em ambiente isolado. Os registros não sustentam que tenha ocorrido criptografia real, gravação efetiva no Registro ou criação de tarefa agendada.

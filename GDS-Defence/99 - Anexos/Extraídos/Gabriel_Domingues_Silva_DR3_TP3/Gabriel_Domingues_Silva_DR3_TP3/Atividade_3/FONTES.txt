@@ -1,0 +1,4 @@
+Capturas originais não obtidas por limitação de acesso binário. Repositórios confirmados:
+https://github.com/Meshers/pyshark-analyser
+https://github.com/homewsn/bsniffhub
+Execute baixar_fontes.sh para obter os originais e converter o BTSnoop em PCAP. A captura sintética é independente e não substitui a fonte pública.

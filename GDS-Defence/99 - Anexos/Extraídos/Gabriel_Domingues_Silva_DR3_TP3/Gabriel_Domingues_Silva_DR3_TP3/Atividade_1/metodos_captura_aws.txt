@@ -1,0 +1,275 @@
+Metodos captura aws
+===================
+
+A Amazon Web Services disponibiliza diferentes mecanismos de observabilidade que podem ser empregados de forma complementar durante uma investigação forense.
+
+Esses mecanismos apresentam diferentes níveis de granularidade, permitindo desde a análise de metadados de comunicação até a inspeção de pacotes individuais.
+
+VPC Flow Logs
+
+O VPC Flow Logs permite registrar informações relacionadas aos fluxos de comunicação associados às interfaces de rede de uma VPC.
+
+A habilitação pode ocorrer em diferentes níveis:
+
+-   Virtual Private Cloud;
+
+-   Subnet;
+
+-   Elastic Network Interface (ENI).
+
+Os registros representam informações agregadas sobre os fluxos observados, não constituindo uma captura integral de pacotes.
+
+Entre os campos relevantes para a investigação encontram-se:
+
+  Campo          Descrição
+  -------------- ---------------------------------------
+  version        Versão do formato do registro
+  account-id     Identificador da conta AWS
+  interface-id   Identificador da interface de rede
+  srcaddr        Endereço IP de origem
+  dstaddr        Endereço IP de destino
+  srcport        Porta de origem
+  dstport        Porta de destino
+  protocol       Número do protocolo IP
+  packets        Quantidade de pacotes
+  bytes          Quantidade de bytes
+  start          Início do intervalo em Unix Timestamp
+  end            Final do intervalo em Unix Timestamp
+  action         Classificação ACCEPT ou REJECT
+  log-status     Estado do registro produzido
+
+  : Principais campos dos registros VPC Flow Logs.
+
+Os identificadores numéricos dos protocolos permitem determinar a natureza do tráfego registrado.
+
+   Identificador   Protocolo
+  --------------- -----------
+         1           ICMP
+         6            TCP
+        17            UDP
+        47            GRE
+        50            ESP
+        51            AH
+        58          ICMPv6
+
+  : Identificadores de protocolos IP.
+
+Configuração mediante AWS CLI
+
+A configuração de um Flow Log destinado ao CloudWatch Logs pode ser realizada por meio do seguinte comando:
+
+    aws ec2 create-flow-logs \
+      --resource-type VPC \
+      --resource-ids "$VPC_ID" \
+      --traffic-type ALL \
+      --log-destination-type cloud-watch-logs \
+      --log-group-name /forense/vpc-flow-logs \
+      --deliver-logs-permission-arn "$ROLE_ARN" \
+      --max-aggregation-interval 60
+
+O comando pressupõe a existência de uma VPC autorizada, um grupo de logs e uma função IAM com as permissões necessárias para publicação dos registros.
+
+Os parâmetros possuem as seguintes finalidades:
+
+-   resource-type: define o tipo de recurso;
+
+-   resource-ids: identifica a VPC monitorada;
+
+-   traffic-type ALL: inclui tráfego aceito e rejeitado;
+
+-   log-destination-type: define o destino dos logs;
+
+-   log-group-name: identifica o grupo de armazenamento;
+
+-   deliver-logs-permission-arn: especifica a função IAM;
+
+-   max-aggregation-interval: define o intervalo máximo configurado de agregação dos registros.
+
+Resultados simulados
+
+Para o cenário experimental, foram definidos três registros representativos de comunicação.
+
+  Origem       Destino       Porta   Proto.    Pacotes   Bytes   Ação
+  ------------ ------------ ------- -------- --------- ------- --------
+  10.10.0.10   10.10.0.20    8080     TCP            7     490  ACCEPT
+  10.10.0.20   10.10.0.10    49152    TCP            6     864  ACCEPT
+  10.10.0.10   10.10.0.20     22      TCP            3     180  REJECT
+
+  : Exemplo sintético de registros de fluxo.
+
+Os dois primeiros registros representam uma comunicação bidirecional com um servidor HTTP disponibilizado na porta 8080.
+
+O terceiro registro representa uma tentativa de comunicação com a porta TCP 22 rejeitada por um controle de rede hipotético.
+
+A rejeição isolada não constitui comprovação de comprometimento. Entretanto, a repetição de eventos semelhantes pode justificar investigação adicional.
+
+A principal limitação do VPC Flow Logs consiste na ausência do conteúdo integral dos pacotes.
+
+Consequentemente, não é possível reconstruir diretamente, somente a partir desses registros, o conteúdo de uma requisição HTTP, um arquivo transferido ou o conteúdo transportado por uma sessão de aplicação.
+
+Também existem categorias de tráfego que não são registradas, incluindo determinadas comunicações com serviços de infraestrutura da própria AWS.
+
+AWS Traffic Mirroring
+
+O Traffic Mirroring corresponde a um mecanismo de replicação de tráfego associado às interfaces de rede compatíveis da AWS.
+
+Seu funcionamento é semelhante, conceitualmente, ao espelhamento de portas realizado em switches físicos.
+
+A arquitetura é composta por quatro elementos fundamentais:
+
+1.  Traffic Mirror Source: interface de origem cujo tráfego será monitorado;
+
+2.  Traffic Mirror Target: recurso responsável pelo recebimento dos pacotes espelhados;
+
+3.  Traffic Mirror Filter: conjunto de regras que determina quais comunicações serão copiadas;
+
+4.  Traffic Mirror Session: associação entre origem, destino e filtro de monitoramento.
+
+Encapsulamento VXLAN
+
+O tráfego selecionado é transportado mediante encapsulamento VXLAN, permitindo o encaminhamento da cópia dos pacotes ao coletor forense.
+
+O transporte utiliza a porta UDP 4789.
+
+A estrutura lógica de encapsulamento pode ser representada da seguinte maneira:
+
+Ethernet externa
+↓
+Cabeçalho IP externo
+↓
+UDP – Porta 4789
+↓
+Cabeçalho VXLAN – VNI
+↓
+Quadro Ethernet interno
+↓
+IP e protocolo de transporte originais
+↓
+Dados da aplicação
+
+O cabeçalho externo permite o transporte da cópia até o destino configurado, enquanto a estrutura interna preserva as informações da comunicação original selecionada.
+
+O identificador VNI permite distinguir redes ou sessões lógicas, entretanto não deve ser utilizado isoladamente como mecanismo de autenticação ou atribuição de origem.
+
+Aplicações forenses
+
+O Traffic Mirroring possibilita:
+
+-   Reconstrução de sessões TCP;
+
+-   Inspeção de protocolos de aplicação;
+
+-   Identificação de comunicações anômalas;
+
+-   Alimentação de sistemas IDS;
+
+-   Análise de transferências não criptografadas;
+
+-   Investigação de movimentação lateral;
+
+-   Correlação de eventos com registros administrativos;
+
+-   Preservação de comunicações em arquivos PCAP.
+
+Entretanto, o espelhamento não elimina mecanismos criptográficos presentes nas comunicações originais.
+
+Quando uma sessão utiliza TLS, o conteúdo da aplicação permanece criptografado, salvo quando existem mecanismos adicionais e autorizados de obtenção das chaves ou registros de sessão.
+
+Amazon CloudWatch
+
+O Amazon CloudWatch corresponde a uma plataforma de monitoramento e observabilidade destinada à centralização de logs, métricas, alarmes e indicadores operacionais.
+
+Diferentemente do Traffic Mirroring, o CloudWatch não constitui, por si só, um mecanismo de captura integral de pacotes.
+
+Sua contribuição forense consiste principalmente na associação entre eventos de aplicação, comportamento operacional e registros de segurança.
+
+A investigação pode utilizar:
+
+-   CloudWatch Logs;
+
+-   CloudWatch Logs Insights;
+
+-   CloudWatch Metrics;
+
+-   CloudWatch Alarms;
+
+-   CloudWatch Agent.
+
+O agente unificado pode coletar registros produzidos pelo sistema operacional e pelas aplicações, desde que adequadamente configurado.
+
+Exemplo de configuração do agente
+
+    {
+      "agent": {
+        "metrics_collection_interval": 60
+      },
+      "logs": {
+        "logs_collected": {
+          "files": {
+            "collect_list": [
+              {
+                "file_path": "/var/log/auth.log",
+                "log_group_name": "/forense/auth",
+                "log_stream_name": "{instance_id}"
+              },
+              {
+                "file_path": "/var/log/nginx/access.log",
+                "log_group_name": "/forense/nginx",
+                "log_stream_name": "{instance_id}"
+              }
+            ]
+          }
+        }
+      }
+    }
+
+O exemplo considera uma distribuição Linux que utiliza o arquivo /var/log/auth.log e possui o servidor Nginx instalado.
+
+Diferentes distribuições podem utilizar arquivos alternativos ou armazenamento de eventos mediante o systemd-journald.
+
+A configuração associa os arquivos locais a grupos de logs distintos, facilitando a correlação temporal e a identificação da instância responsável por cada evento.
+
+Consulta mediante CloudWatch Logs Insights
+
+A seguinte consulta pode ser aplicada a registros de Flow Logs no formato padrão:
+
+    fields @timestamp, @message
+    | parse @message "* * * * * * * * * * * * * *"
+      as version, accountId, interfaceId,
+         srcAddr, dstAddr, srcPort, dstPort,
+         protocol, packets, bytes,
+         startTime, endTime, action, logStatus
+    | filter action = "REJECT"
+    | stats count(*) as registros by srcAddr, dstAddr, dstPort
+    | sort registros desc
+
+A consulta realiza as seguintes operações:
+
+1.  Seleciona os registros existentes;
+
+2.  Separa os campos conforme o formato padrão;
+
+3.  Filtra os eventos classificados como REJECT;
+
+4.  Agrupa os registros por origem, destino e porta;
+
+5.  Ordena os resultados pela quantidade de registros.
+
+A quantidade de registros agregados não deve ser confundida com a quantidade de pacotes individuais.
+
+Comparação dos mecanismos AWS
+
+  Característica               Flow Logs                     Traffic Mirroring                          CloudWatch
+  ---------------------------- ----------------------------- ------------------------------------------ -------------------------------
+  Dados coletados              Metadados de fluxo            Pacotes selecionados                       Logs e métricas
+  Payload                      Não                           Quando capturado, sujeito à criptografia   Dependente do log
+  Reconstrução TCP             Não diretamente               Possível                                   Não diretamente
+  Identificação de rejeições   Sim, nos fluxos registrados   Limitada pelos pontos de captura           Mediante registros associados
+  Geração de PCAP              Não                           Mediante coletor                           Não nativamente
+  Análise histórica            Sim                           Dependente da retenção                     Sim
+  Volume de armazenamento      Relativamente menor           Potencialmente elevado                     Variável
+  Aplicação principal          Mapeamento de fluxos          Inspeção de comunicações                   Correlação de eventos
+
+  : Comparação dos mecanismos de observabilidade da AWS.
+
+A utilização conjunta desses mecanismos proporciona maior visibilidade investigativa do que sua utilização isolada.

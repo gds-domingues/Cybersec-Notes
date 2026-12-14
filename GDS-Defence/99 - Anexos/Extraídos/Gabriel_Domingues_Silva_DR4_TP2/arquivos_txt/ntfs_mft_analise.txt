@@ -1,0 +1,285 @@
+TP2 — CASO DFIR-001
+Arquivo: ntfs_mft_analise.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+ntfs_mft_analise.txt
+
+1. Fundamentação do NTFS
+
+O New Technology File System, conhecido como NTFS, é um sistema de arquivos desenvolvido pela Microsoft e utilizado amplamente em instalações Windows.
+
+Sua organização utiliza uma estrutura central denominada Master File Table, ou MFT.
+
+A MFT armazena registros que descrevem arquivos e diretórios existentes no volume.
+
+Esses registros contêm atributos relacionados à identificação, à localização, ao conteúdo e aos metadados dos arquivos.
+
+O NTFS também disponibiliza recursos como:
+
+-   Permissões de acesso;
+
+-   Atributos de arquivos;
+
+-   Registro de alterações;
+
+-   Journaling;
+
+-   Alternate Data Streams;
+
+-   Arquivos de metadados;
+
+-   Recursos de compressão;
+
+-   Suporte a arquivos esparsos.
+
+A análise da MFT é particularmente relevante para reconstruir atividades e identificar registros associados a arquivos existentes ou excluídos.
+
+2. Preparação da imagem NTFS
+
+A imagem selecionada corresponde ao arquivo:
+
+    fs.ntfs
+
+A descompactação é realizada por:
+
+    xz -dk fs.ntfs.xz
+
+O hash SHA-256 deve ser calculado por:
+
+    sha256sum fs.ntfs
+
+O resultado deve ser preservado juntamente com a identificação do commit do repositório.
+
+3. Identificação da partição
+
+A estrutura da imagem pode ser examinada por:
+
+    mmls fs.ntfs
+
+O setor inicial documentado corresponde ao setor 2048.
+
+Assim:
+
+2048 × 512 = 1.048.576
+
+O setor de inicialização NTFS pode ser examinado utilizando:
+
+    xxd -s 1048576 -l 512 fs.ntfs
+
+A assinatura OEM convencional corresponde a:
+
+    NTFS
+
+Sua representação hexadecimal é:
+
+    4E 54 46 53 20 20 20 20
+
+4. Estrutura da Master File Table
+
+A Master File Table contém registros associados aos objetos do sistema de arquivos.
+
+Cada registro possui um cabeçalho e uma sequência de atributos.
+
+Em configurações comuns, os registros da MFT possuem 1024 bytes, embora esse valor deva ser confirmado na imagem examinada.
+
+Os registros ativos costumam apresentar a assinatura:
+
+    FILE
+
+Em representação hexadecimal:
+
+    46 49 4C 45
+
+A assinatura identifica a estrutura de um registro, mas não determina, isoladamente, que o registro esteja íntegro ou ativo.
+
+5. Atributos da MFT
+
+Os arquivos NTFS são representados por conjuntos de atributos.
+
+A Tabela 1 apresenta atributos relevantes à investigação.
+
+  Código   Atributo                Finalidade
+  -------- ----------------------- ------------------------------------------------
+  0x10     $STANDARD_INFORMATION   Armazena timestamps e outros metadados.
+  0x20     $ATTRIBUTE_LIST         Relaciona atributos distribuídos em registros.
+  0x30     $FILE_NAME              Armazena nomes, referências e timestamps.
+  0x80     $DATA                   Representa o conteúdo ou fluxos de dados.
+  0x90     $INDEX_ROOT             Estrutura de índices.
+  0xA0     $INDEX_ALLOCATION       Armazena índices não residentes.
+  0xB0     $BITMAP                 Representa informações de alocação.
+
+  : Atributos relevantes da MFT
+
+6. Identificação dos metadados NTFS
+
+A ferramenta fsstat permite identificar informações estruturais do volume NTFS.
+
+    fsstat -o 2048 fs.ntfs
+
+Entre as informações de interesse, destacam-se:
+
+-   Tamanho do setor;
+
+-   Tamanho do cluster;
+
+-   Número de série do volume;
+
+-   Intervalo de registros MFT;
+
+-   Localização da MFT;
+
+-   Localização da MFTMirr;
+
+-   Informações de alocação.
+
+O resultado pode ser preservado utilizando:
+
+    fsstat -o 2048 fs.ntfs \
+      > ../relatorios/atividade2/ntfs_fsstat.txt
+
+7. Listagem de arquivos e diretórios
+
+A listagem inicial do volume pode ser realizada por:
+
+    fls -o 2048 fs.ntfs
+
+Para percorrer os diretórios:
+
+    fls -r -p -o 2048 fs.ntfs
+
+A ferramenta apresenta identificadores associados aos registros de metadados.
+
+No NTFS, esses identificadores permitem relacionar as entradas de diretório aos registros correspondentes na MFT.
+
+8. Análise de registros da MFT
+
+O comando istat permite examinar um registro específico.
+
+Sua sintaxe é:
+
+    istat -o 2048 fs.ntfs <ID_MFT>
+
+O identificador ID_MFT deve ser obtido a partir da listagem realizada com fls.
+
+Entre as informações apresentadas, podem constar:
+
+-   Estado de alocação;
+
+-   Número do registro;
+
+-   Identificador de sequência;
+
+-   Referências a diretórios;
+
+-   Timestamps;
+
+-   Atributos residentes;
+
+-   Atributos não residentes;
+
+-   Endereços de clusters.
+
+A interpretação dos registros deve considerar que diferentes atributos podem armazenar informações temporais distintas.
+
+9. Análise de timestamps
+
+O NTFS utiliza diferentes campos temporais para registrar eventos associados aos arquivos.
+
+Entre os principais, destacam-se:
+
+-   Criação;
+
+-   Modificação do conteúdo;
+
+-   Alteração de metadados;
+
+-   Último acesso.
+
+Os atributos $STANDARD_INFORMATION e $FILE_NAME podem armazenar conjuntos distintos de timestamps.
+
+A comparação desses valores pode auxiliar na identificação de inconsistências, operações de movimentação e alterações de metadados.
+
+Entretanto, divergências entre timestamps não representam automaticamente evidência de manipulação.
+
+A interpretação deve considerar o comportamento do sistema operacional, as operações executadas e as características do sistema de arquivos.
+
+10. Alternate Data Streams
+
+O NTFS permite associar múltiplos fluxos de dados a um mesmo arquivo.
+
+Esse recurso é conhecido como Alternate Data Streams, ou ADS.
+
+O fluxo principal de um arquivo normalmente corresponde ao atributo de dados sem nome.
+
+Fluxos adicionais podem possuir identificadores específicos.
+
+Um exemplo de representação de fluxo alternativo é:
+
+    documento.txt:metadados
+
+Nesse exemplo, metadados representa um fluxo associado ao arquivo documento.txt.
+
+A existência de ADS não representa, isoladamente, atividade maliciosa.
+
+Entretanto, fluxos alternativos podem ser utilizados para armazenar informações que não aparecem na visualização convencional de determinados gerenciadores de arquivos.
+
+11. Identificação de fluxos NTFS
+
+A identificação de atributos e fluxos pode ser realizada por meio da análise dos registros MFT.
+
+O procedimento utiliza:
+
+    fls -r -p -o 2048 fs.ntfs
+
+Após identificar um registro relevante:
+
+    istat -o 2048 fs.ntfs <ID_MFT>
+
+A presença de atributos $DATA nomeados pode indicar fluxos alternativos.
+
+A imagem selecionada não deve ser considerada portadora de ADS adicionais sem que esses atributos sejam efetivamente identificados.
+
+A análise deve distinguir entre o suporte estrutural do NTFS a ADS e a presença concreta desses fluxos na evidência examinada.
+
+12. Análise de arquivos excluídos
+
+O repositório utilizado contém diretórios removidos durante a preparação das imagens.
+
+A listagem de entradas excluídas é realizada por:
+
+    fls -r -d -p -o 2048 fs.ntfs
+
+A operação permite identificar registros de arquivos e diretórios que permanecem reconhecíveis após a exclusão.
+
+A existência de registros remanescentes na MFT pode permitir a recuperação de:
+
+-   Nomes de arquivos;
+
+-   Referências a diretórios;
+
+-   Timestamps;
+
+-   Atributos;
+
+-   Localização de dados;
+
+-   Conteúdo não sobrescrito.
+
+A recuperação depende da preservação das estruturas e dos clusters associados.
+
+13. Recuperação por identificador
+
+Após identificar um registro recuperável, o conteúdo pode ser extraído utilizando:
+
+    icat -o 2048 fs.ntfs <ID_MFT> \
+      > arquivo_recuperado.bin
+
+O identificador deve corresponder ao registro efetivamente identificado durante a análise.
+
+O arquivo recuperado deve ser armazenado fora do diretório das evidências originais.
+
+Sua integridade pode ser registrada por:
+
+    sha256sum arquivo_recuperado.bin
+
+O resultado deve ser interpretado considerando o estado do registro e a possibilidade de sobrescrita dos clusters.

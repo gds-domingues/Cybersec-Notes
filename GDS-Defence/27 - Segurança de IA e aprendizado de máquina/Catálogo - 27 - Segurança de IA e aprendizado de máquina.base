@@ -1,0 +1,179 @@
+filters:
+  and:
+  - file.ext == "md"
+  - tipo != "mapa-mental"
+  - or:
+    - file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+    - '!areas_de_origem.isEmpty() && areas_de_origem.contains("27 - Segurança de IA e aprendizado de máquina")'
+  - tipo != "agente"
+properties:
+  file.name:
+    displayName: Nota
+  tipo:
+    displayName: Tipo
+  file.folder:
+    displayName: Pasta
+  estado_importacao:
+    displayName: Cobertura
+  revisao_tecnica:
+    displayName: Revisão técnica
+  revisado_em:
+    displayName: Revisado em
+  cobertura_conteudo:
+    displayName: Cobertura
+  trilha:
+    displayName: Trilha
+  responsavel:
+    displayName: Responsável
+  estado_pendencia:
+    displayName: Estado da pendência
+  pendencias:
+    displayName: Pendências
+  areas_relacionadas:
+    displayName: Áreas relacionadas
+  competencias:
+    displayName: Competências
+  pre_requisitos:
+    displayName: Pré-requisitos
+  entrega_esperada:
+    displayName: Entrega
+  criterios_avaliacao:
+    displayName: Critérios de avaliação
+  arquivo_origem:
+    displayName: Arquivo original
+  papel_estudo:
+    displayName: Função
+  obra:
+    displayName: Livro
+  curso:
+    displayName: Curso
+  modulo:
+    displayName: Módulo
+  capitulo:
+    displayName: Capítulo
+  disciplina:
+    displayName: Disciplina
+  etapa:
+    displayName: Etapa
+  id_pratica:
+    displayName: Prática
+  paginas:
+    displayName: Páginas
+  capitulos_ausentes:
+    displayName: Capítulos ausentes
+  areas_de_origem:
+    displayName: Áreas de origem
+  tipo_mapa:
+    displayName: Tipo de mapa
+  origem_mapa:
+    displayName: Autoria
+  representa:
+    displayName: Representa
+views:
+- type: table
+  name: Notas por tipo
+  groupBy:
+    property: tipo
+    direction: ASC
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+  filters: file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+- type: table
+  name: Em outras coleções
+  filters: '!areas_de_origem.isEmpty() && areas_de_origem.contains("27 - Segurança de IA e aprendizado de máquina")'
+  order:
+  - file.name
+  - obra
+  - curso
+  - disciplina
+  - file.folder
+  groupBy:
+    property: tipo
+    direction: ASC
+- type: table
+  name: Revisão técnica pendente
+  filters:
+    and:
+    - file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+    - revisao_tecnica == "pendente"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Com pendências
+  filters:
+    and:
+    - file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+    - '!pendencias.isEmpty()'
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Cobertura parcial
+  filters:
+    and:
+    - file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+    - cobertura_conteudo == "parcial"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags
+- type: table
+  name: Projetos
+  filters:
+    and:
+    - file.inFolder("27 - Segurança de IA e aprendizado de máquina")
+    - tipo == "projeto"
+  order:
+  - file.name
+  - tipo
+  - trilha
+  - estado_importacao
+  - cobertura_conteudo
+  - revisao_tecnica
+  - revisado_em
+  - responsavel
+  - estado_pendencia
+  - pendencias
+  - file.folder
+  - file.tags

@@ -1,0 +1,20 @@
+CORRELAÇÃO DE EVIDÊNCIAS DE REDE E DISCO
+Data: 05/12/2026
+
+Evidência de rede 1 — captura local da Atividade 2
+- Arquivo: Parte_2/Atividade_4/captura_tcpdump.pcap (cópia byte a byte de Parte_2/Atividade_2/at2_http.pcap).
+- SHA-256 da captura: 528A240A2BC6A1B5E76ED6BE5EE9899507C42C101F9C06881466E57A50F0ACD3.
+- Fluxo: 10.77.0.20:8080 para 10.77.0.10:39804, resposta à requisição /a-text.pdf.
+- Corpo reconstruído: 18.505 bytes; SHA-256 f8fedcd36b43ffa7b7b6d5d66bd3992c9bdab89f8e1025db41f77a9e3a7c629c.
+- O relatório Autopsy AT-NTFS-01 registra objeto 79 com os mesmos bytes/hash; a análise anterior também referenciou o objeto 175 da sessão correlata.
+
+Conclusão autorizada
+A coincidência de SHA-256 estabelece que o arquivo reconstruído da resposta HTTP e o objeto extraído do disco são byte a byte idênticos, dentro da segurança prática do algoritmo empregado. Ela permite afirmar que o mesmo conteúdo aparece nas duas fontes examinadas. Não demonstra, sozinha, que o arquivo foi enviado da imagem original, quem iniciou a sessão, quando os bytes entraram no disco, se houve exfiltração, ou se a captura e a imagem têm uma cadeia de custódia comum. A transferência documentada foi controlada no laboratório e não representa envio a terceiros.
+
+Fonte independente que não pode ser associada ao caso
+SBT-PCAP2.pcapng, obtido do repositório público tanupatwal/pcap-network-analysis, commit 17880efe209881e465709f2aa25bd6e3671b2bf3, SHA-256 B66799AB79ADA2069D3EE875EBBCF1B532B4208FC17DE977F1FD3F3626723D45. Seus endereços 192.168.56.0/24, timestamps de 2020 e os objetos HTTP/FTP não correspondem à evidência local 10.77.0.0/24. Não há hash compartilhado, identificador de endpoint, linha temporal ou metadado de proveniência que os conecte ao Autopsy AT-NTFS-01. Assim, os achados dessa captura permanecem análise de treinamento separada.
+
+Procedimentos recomendados para uma atribuição de incidente
+Preservar os originais sem modificações; registrar hash antes/depois da análise; coletar logs de endpoint, DHCP, firewall, servidor e hipervisor; normalizar zonas e deriva dos relógios; comparar hashes dos arquivos; documentar interfaces, filtros e perdas; identificar números de quadro e intervalo temporal; e demonstrar continuidade de custódia. Uma correlação temporal ou de nome de arquivo, sem identificador único e proveniência, é apenas hipótese.
+
+O discente criou com Scapy um exercício SMTP offline de 59 quadros, com horários e endereços de documentação. A mensagem de origem@example.org para destino@example.net contém o PDF do objeto 79. Em uma conexão ordenada sem retransmissões, o TShark exportou tcp.payload com o filtro tcp.dstport == 25. Após delimitar DATA e remover o terminador, o módulo email do Python decodificou o anexo MIME em Base64. Os 18.505 bytes coincidiram com o PDF original. O exercício representa uma possível saída de documento por e-mail. A correspondência foi introduzida no cenário e não comprova envio externo.

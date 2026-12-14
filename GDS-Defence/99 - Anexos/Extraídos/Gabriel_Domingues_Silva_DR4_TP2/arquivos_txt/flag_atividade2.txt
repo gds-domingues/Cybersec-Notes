@@ -1,0 +1,1 @@
+Sistemas de arquivos FAT NTFS e ext4 analisados

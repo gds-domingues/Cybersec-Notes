@@ -1,0 +1,25 @@
+ATIVIDADE 4 — INGESTÃO E BUSCA NO AUTOPSY
+
+Caso: ws-log04-valdoria-domingues | Fonte: ws-log04.dd
+Job de ingestão: 1 | Estado: COMPLETED
+
+MÓDULOS REGISTRADOS
+- Hash Lookup.
+- File Type Identification.
+- Keyword Search.
+
+CONSULTA DE PALAVRAS-CHAVE
+Tipo: Exact Match, com termos inseridos separadamente.
+Termos: vlock; RECUPERAR; svc_update; CORVO; MARE ALTA.
+
+RESULTADOS
+O painel Keyword Hits apresentou nove ocorrências:
+- vlock: quatro hits em COMO_RECUPERAR.txt (Desktop, Documents e compartilhado/logistica) e $MFT.
+- svc_update: dois hits em autorun_export.txt e $MFT.
+- MARE ALTA: três hits em manifesto_carga.pdf, $MFT e espaço não alocado.
+- RECUPERAR e CORVO: nenhuma correspondência exibida nos resultados fornecidos.
+
+As nove ocorrências são resultados de consulta, não necessariamente nove arquivos distintos. Referências em $MFT e em espaço não alocado foram contadas como hits, sem serem tratadas automaticamente como arquivos independentes.
+
+LIMITES
+O relatório confirma Hash Lookup e File Type Identification, mas os registros disponíveis não demonstram correspondências em bases de hashes. Páginas exportadas: content/summary.html e content/Keyword_Hits.html.

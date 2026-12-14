@@ -1,0 +1,1 @@
+Ambientes virtualizados e AWS avaliados para captura forense

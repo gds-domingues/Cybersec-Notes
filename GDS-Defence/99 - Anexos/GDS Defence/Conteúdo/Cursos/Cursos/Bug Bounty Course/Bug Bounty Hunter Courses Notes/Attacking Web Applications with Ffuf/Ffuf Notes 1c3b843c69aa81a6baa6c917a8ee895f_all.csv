@@ -1,0 +1,13 @@
+﻿Nome,Página,Tags
+Vhost Fuzzing,8,Domain Fuzzing
+Page Fuzzing,4,Basic Fuzzing
+Directory Fuzzing,3,Basic Fuzzing
+Parameter Fuzzing - POST,11,Parameter Fuzzing
+Sub-domain Fuzzing,7,Domain Fuzzing
+Filtering Results,9,Domain Fuzzing
+Value Fuzzing,12,Parameter Fuzzing
+Parameter Fuzzing - GET,10,Parameter Fuzzing
+Introduction,1,Introduction
+Web Fuzzing,2,Introduction
+DNS Records,6,Domain Fuzzing
+Recursive Fuzzing,5,Basic Fuzzing

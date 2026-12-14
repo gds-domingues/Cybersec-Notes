@@ -1,0 +1,15 @@
+REQUISITOS E DIMENSIONAMENTO DO AMBIENTE FORENSE
+
+Os valores abaixo são referências de planejamento do laboratório, não requisitos mínimos oficiais universais.
+
+Perfil básico: 2 vCPUs, 4 GB RAM, 40 GB para o sistema, SSD recomendado.
+Perfil intermediário (selecionado): 4 vCPUs, 8 GB RAM, 80 GB para o sistema, evidências em volume separado.
+Perfil intensivo: 8 ou mais núcleos/vCPUs, 16–32 GB RAM ou mais, 100 GB ou mais para o sistema, volumes de alta capacidade para evidências.
+
+Recursos adicionais: VT-x/AMD-V habilitado quando necessário, bloqueador de escrita físico, armazenamento protegido, backup, rede isolada, sincronização de tempo, logs e criptografia conforme os requisitos.
+
+Estimativa: espaço_total = espaço_sistema + espaço_evidências + espaço_trabalho + espaço_resultados + reserva.
+
+O disco de 80 GB refere-se ao sistema e a pequenos exercícios. Uma imagem forense de grande porte requer armazenamento dedicado adicional. Nunca gravar resultados de recuperação no dispositivo original.
+
+Comandos: lscpu; free -h; lsblk -f; df -h; lscpu | grep -i virtualization.

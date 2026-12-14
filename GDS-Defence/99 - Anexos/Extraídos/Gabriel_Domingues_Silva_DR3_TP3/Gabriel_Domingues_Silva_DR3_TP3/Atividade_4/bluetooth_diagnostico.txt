@@ -1,0 +1,924 @@
+Bluetooth diagnostico
+=====================
+
+Metodologia de diagnóstico
+
+O diagnóstico foi organizado mediante uma abordagem progressiva, iniciando pelos componentes físicos e avançando até os protocolos de aplicação.
+
+Camada 1 – Hardware
+Controlador, antena e interface física
+↓
+Camada 2 – Sistema operacional
+Driver, firmware, kernel e rfkill
+↓
+Camada 3 – Serviço Bluetooth
+BlueZ, bluetoothd e D-Bus
+↓
+Camada 4 – Controlador
+Comandos e eventos HCI
+↓
+Camada 5 – Segurança
+Pareamento, autenticação e criptografia
+↓
+Camada 6 – Protocolos
+L2CAP, RFCOMM, SDP e ATT
+↓
+Camada 7 – Aplicação
+A2DP, HFP, OBEX e serviços GATT
+↓
+Validação da comunicação
+
+A classificação por camadas permite reduzir o espaço de investigação e identificar o componente responsável pela falha.
+
+Classificação dos incidentes experimentais
+
+Foram definidos seis cenários sintéticos de falha para avaliação da metodologia.
+
+  ID         Anomalia                                        Camada principal
+  ---------- ----------------------------------------------- ---------------------
+  BT-INC01   Controlador Bluetooth indisponível              Sistema operacional
+  BT-INC02   Falhas consecutivas de autenticação             Segurança
+  BT-INC03   Desconexões recorrentes                         Enlace
+  BT-INC04   Dispositivo conectado sem reprodução de áudio   A2DP
+  BT-INC05   Microfone indisponível                          HFP
+  BT-INC06   Transferência de objeto recusada                OBEX
+
+  : Incidentes sintéticos utilizados na metodologia.
+
+Os incidentes representam condições controladas de referência.
+
+Sua presença nas capturas públicas não deverá ser presumida.
+
+BT-INC01 – Controlador indisponível
+
+Descrição da anomalia
+
+O sistema operacional reconhece a presença do adaptador Bluetooth, porém a interface administrativa não consegue iniciar a descoberta.
+
+Investigação
+
+    lsusb
+
+    rfkill list bluetooth
+
+    bluetoothctl list
+
+    sudo btmgmt info
+
+    journalctl -k -b | grep -i bluetooth
+
+No cenário sintético, foi definida a seguinte condição inicial:
+
+    Controller: hci0
+
+    Soft blocked: yes
+
+    Hard blocked: no
+
+    Powered: no
+
+A condição indica que o controlador está administrativamente bloqueado.
+
+Causa provável
+
+Bloqueio por software realizado mediante o subsistema rfkill.
+
+Medida corretiva
+
+Após preservação do estado inicial:
+
+    sudo rfkill unblock bluetooth
+
+    bluetoothctl power on
+
+Caso o serviço esteja indisponível, seu estado deverá ser investigado antes de eventual inicialização.
+
+    systemctl status bluetooth
+
+    sudo systemctl start bluetooth
+
+Validação
+
+    rfkill list bluetooth
+
+    bluetoothctl show
+
+    bluetoothctl scan on
+
+O resultado esperado corresponde à disponibilidade do controlador e à inicialização da descoberta.
+
+BT-INC02 – Falhas de autenticação
+
+Descrição da anomalia
+
+O dispositivo remoto é identificado durante a descoberta, porém apresenta falhas consecutivas durante a autenticação.
+
+Esse cenário reutiliza a sequência sintética definida na Atividade 3.
+
+Evidências investigadas
+
+    bthci_evt.code == 0x06 &&
+    bthci_evt.status == 0x05
+
+Complementarmente:
+
+    btsmp.opcode == 0x05
+
+Linha temporal inicial
+
+   Tempo  Evento                        Resultado
+  ------- ---------------------------- -----------
+    0 s   Estabelecimento da conexão     Sucesso
+    1 s   Autenticação                    0x05
+    2 s   Desconexão                    Encerrada
+    5 s   Nova conexão                   Sucesso
+    6 s   Autenticação                    0x05
+    7 s   Desconexão                    Encerrada
+   10 s   Terceira conexão               Sucesso
+   11 s   Autenticação                    0x05
+   12 s   Desconexão                    Encerrada
+
+  : Sequência sintética anterior à intervenção.
+
+Hipóteses investigadas
+
+-   Informações de pareamento inconsistentes;
+
+-   Chaves de enlace desatualizadas;
+
+-   Alteração de configuração do dispositivo remoto;
+
+-   Incompatibilidade de requisitos de segurança;
+
+-   Falha na confirmação do usuário.
+
+Preservação do estado anterior
+
+Antes da aplicação de qualquer medida corretiva, deverão ser preservados os registros disponíveis.
+
+    bluetoothctl info 02:00:00:00:40:02 \
+      > estado_antes.txt
+
+    journalctl -u bluetooth \
+      --output=short-iso-precise \
+      > bluetooth_antes.log
+
+A remoção de um dispositivo previamente associado altera informações potencialmente relevantes para investigação.
+
+Por esse motivo, deverá ocorrer somente após autorização e preservação das evidências.
+
+Medida corretiva proposta
+
+No cenário experimental, considera-se a hipótese de informações de pareamento inconsistentes.
+
+Após autorização, poderá ser realizado novo pareamento.
+
+    bluetoothctl
+
+    disconnect 02:00:00:00:40:02
+
+    remove 02:00:00:00:40:02
+
+    scan on
+
+O dispositivo remoto deverá ser colocado em modo de pareamento por seu responsável.
+
+    scan off
+
+    pair 02:00:00:00:40:02
+
+    connect 02:00:00:00:40:02
+
+    info 02:00:00:00:40:02
+
+Validação esperada
+
+   Tempo  Evento                          Resultado
+  ------- ------------------------------ -----------
+    0 s   Estabelecimento da conexão        0x00
+    1 s   Conclusão do pareamento           0x00
+    2 s   Conclusão da autenticação         0x00
+    3 s   Configuração de criptografia     Sucesso
+    4 s   Resolução dos serviços           Sucesso
+
+  : Sequência esperada após correção do pareamento.
+
+A sequência representa um resultado esperado, cuja confirmação depende da execução física do procedimento.
+
+BT-INC03 – Desconexões recorrentes
+
+Descrição da anomalia
+
+O dispositivo BLE apresenta conexões estabelecidas corretamente, seguidas de encerramentos recorrentes.
+
+Investigação
+
+A identificação de eventos de desconexão poderá utilizar:
+
+    bthci_evt.code == 0x05
+
+Para eventos associados à expiração do enlace:
+
+    bthci_evt.code == 0x05 &&
+    bthci_evt.reason == 0x08
+
+O código 0x08 representa uma condição de Connection Timeout.
+
+Esse código não permite determinar isoladamente a causa física da falha.
+
+Parâmetros de conexão BLE
+
+Entre os parâmetros relevantes encontram-se:
+
+-   Connection Interval;
+
+-   Peripheral Latency;
+
+-   Supervision Timeout.
+
+Para conexões LE convencionais, o intervalo de conexão é representado em unidades de 1,25 milissegundos.
+
+T_(intervalo) = N_(intervalo) × 1, 25 ms
+
+O supervision timeout é representado em unidades de 10 milissegundos.
+
+T_(supervisao) = N_(timeout) × 10 ms
+
+A relação entre os parâmetros deverá respeitar as restrições definidas pela especificação.
+
+Para o modelo convencional:
+
+T_(supervisao) > 2(1 + L)T_(intervalo, max)
+
+Em que L representa a latência configurada.
+
+Cenário experimental
+
+  Parâmetro                  Condição inicial   Condição de referência
+  -------------------------- ------------------ ------------------------
+  RSSI                       -82 dBm            -58 dBm
+  Intervalo de conexão       50 ms              50 ms
+  Latência                   4                  4
+  Supervision timeout        2000 ms            2000 ms
+  Desconexões em 5 minutos   8                  0 esperadas
+
+  : Cenário sintético de instabilidade do enlace.
+
+Os parâmetros apresentados foram definidos para contextualização do procedimento.
+
+Hipóteses investigadas
+
+-   Atenuação excessiva do sinal;
+
+-   Obstáculos físicos;
+
+-   Interferência na faixa de 2,4 GHz;
+
+-   Problemas de alimentação;
+
+-   Incompatibilidade de firmware;
+
+-   Parâmetros inadequados de conexão.
+
+Medidas corretivas
+
+As medidas propostas compreendem:
+
+1.  Redução da distância entre os dispositivos;
+
+2.  Remoção de obstáculos, quando possível;
+
+3.  Verificação da alimentação elétrica;
+
+4.  Avaliação de interferências;
+
+5.  Atualização autorizada de firmware;
+
+6.  Reavaliação dos parâmetros de conexão.
+
+A alteração de parâmetros deverá respeitar as capacidades do dispositivo e da aplicação.
+
+Validação
+
+O enlace deverá ser monitorado durante um intervalo controlado, mantendo condições comparáveis às da avaliação inicial.
+
+A ausência de desconexões durante o intervalo de teste constitui evidência de estabilidade naquele período, não garantia permanente de ausência de falhas.
+
+BT-INC04 – Falha de reprodução A2DP
+
+Descrição da anomalia
+
+O dispositivo de áudio apresenta estado Connected, porém não reproduz o fluxo multimídia.
+
+Investigação dos protocolos
+
+    bta2dp || btavdtp
+
+A análise deverá procurar a negociação de capacidades, configuração de codec e estabelecimento do transporte.
+
+Investigação do sistema de áudio
+
+Em sistemas que utilizam PipeWire e WirePlumber, poderão ser consultados os componentes responsáveis pelo roteamento.
+
+    wpctl status
+
+    pactl list cards
+
+    pactl list sinks
+
+    systemctl --user status pipewire
+
+    systemctl --user status wireplumber
+
+A presença de uma conexão Bluetooth não garante que o dispositivo tenha sido selecionado como destino do áudio.
+
+Sequência sintética da falha
+
+    AVDTP Discover
+
+    AVDTP Get Capabilities
+
+    AVDTP Set Configuration
+
+    AVDTP Reject
+
+    Media Transport: Not Established
+
+A sequência representa uma condição hipotética de incompatibilidade durante a configuração do fluxo.
+
+Causa provável
+
+Incompatibilidade entre os parâmetros de áudio solicitados e as capacidades do dispositivo remoto.
+
+Alternativamente, o problema pode estar associado à seleção incorreta do perfil no sistema operacional.
+
+Medida corretiva
+
+Inicialmente, deverão ser identificados os perfis disponibilizados.
+
+    pactl list cards
+
+A seleção de um perfil A2DP poderá ser realizada utilizando o nome exato apresentado pelo sistema.
+
+    pactl set-card-profile \
+      NOME_DA_PLACA \
+      PERFIL_A2DP_DISPONIVEL
+
+O destino do áudio poderá ser selecionado mediante:
+
+    wpctl status
+
+    wpctl set-default ID_DO_DESTINO
+
+Os identificadores deverão ser substituídos pelos valores efetivamente disponibilizados.
+
+Validação esperada
+
+    AVDTP Discover
+
+    AVDTP Get Capabilities
+
+    AVDTP Set Configuration: Accept
+
+    AVDTP Open: Accept
+
+    AVDTP Start: Accept
+
+    Media Transport: Active
+
+A confirmação deverá incluir a reprodução efetiva de um arquivo de áudio de teste autorizado.
+
+BT-INC05 – Microfone indisponível
+
+Descrição da anomalia
+
+O dispositivo Bluetooth reproduz áudio corretamente, porém o microfone não está disponível para aplicações de comunicação.
+
+Investigação
+
+    wpctl status
+
+    pactl list cards
+
+    pactl list sources
+
+A análise dos protocolos deverá considerar:
+
+    bthfp || btrfcomm || bthci_sco
+
+Causa provável
+
+O dispositivo encontra-se configurado em um perfil A2DP destinado à reprodução de áudio.
+
+Em configurações convencionais, o perfil A2DP não disponibiliza o canal bidirecional de voz esperado por aplicações de telefonia.
+
+A utilização do microfone pode exigir a seleção de um perfil HFP compatível.
+
+Medida corretiva
+
+Os perfis disponíveis deverão ser identificados mediante:
+
+    pactl list cards
+
+A seleção deverá utilizar o identificador correspondente ao perfil de telefonia.
+
+    pactl set-card-profile \
+      NOME_DA_PLACA \
+      PERFIL_HFP_DISPONIVEL
+
+Em seguida:
+
+    wpctl status
+
+    wpctl set-default ID_DO_MICROFONE
+
+A disponibilidade de perfis depende do dispositivo, do sistema de áudio e dos componentes instalados.
+
+Validação esperada
+
+-   Perfil de telefonia selecionado;
+
+-   Microfone identificado pelo sistema;
+
+-   Canal de áudio bidirecional disponível;
+
+-   Aplicação autorizada capaz de utilizar o dispositivo;
+
+-   Ausência de falhas durante o teste.
+
+A alteração para HFP pode reduzir a qualidade da reprodução em comparação com A2DP, dependendo dos codecs utilizados.
+
+Essa condição pode representar uma característica operacional esperada, não uma falha.
+
+BT-INC06 – Transferência OBEX recusada
+
+Descrição da anomalia
+
+Dois dispositivos autorizados estabelecem uma conexão Bluetooth, porém a transferência de um arquivo de teste é recusada.
+
+Investigação
+
+    obex
+
+A análise deverá identificar a solicitação de transferência e a resposta correspondente.
+
+Sequência sintética inicial
+
+    OBEX CONNECT
+
+    OBEX Success
+
+    OBEX PUT
+
+    Name: evidencia_teste.txt
+
+    OBEX Forbidden
+
+A resposta Forbidden indica que a operação solicitada foi proibida pelo serviço.
+
+Não demonstra necessariamente falha do protocolo.
+
+Hipóteses investigadas
+
+-   Transferência não autorizada;
+
+-   Serviço de recepção desativado;
+
+-   Política de segurança do dispositivo;
+
+-   Permissões insuficientes;
+
+-   Diretório de destino indisponível;
+
+-   Limitação do perfil implementado.
+
+Preparação do arquivo de teste
+
+Para evitar a utilização de informações pessoais, deverá ser criado um arquivo sintético.
+
+    mkdir -p Evidencias/OBEX
+
+    printf '%s\n' \
+      "Arquivo autorizado para teste Bluetooth." \
+      > Evidencias/OBEX/evidencia_teste.txt
+
+    sha256sum \
+      Evidencias/OBEX/evidencia_teste.txt
+
+Verificação do serviço
+
+Em ambientes Linux compatíveis, poderá ser investigada a disponibilidade do serviço OBEX.
+
+    systemctl --user status obex
+
+    journalctl --user -u obex
+
+A existência e o nome da unidade dependem da distribuição e da implementação instalada.
+
+Medida corretiva
+
+O responsável pelo dispositivo receptor deverá confirmar se a transferência é permitida pela política de segurança.
+
+Quando autorizada, deverá ser habilitado o serviço de recepção apropriado, mantendo a confirmação do destinatário.
+
+Não deverão ser desativados mecanismos de autorização apenas para obter uma resposta de sucesso.
+
+Validação esperada
+
+    OBEX CONNECT
+
+    OBEX Success
+
+    OBEX PUT
+
+    Name: evidencia_teste.txt
+
+    OBEX Continue
+
+    OBEX PUT Final
+
+    End of Body
+
+    OBEX Success
+
+    OBEX DISCONNECT
+
+Após o recebimento, deverá ser calculado o hash do arquivo no dispositivo de destino.
+
+H_(origem) = SHA256(E_(origem))
+
+H_(destino) = SHA256(E_(destino))
+
+A condição esperada para integridade binária corresponde a:
+
+H_(origem) = H_(destino)
+
+A igualdade entre os hashes permite confirmar que os arquivos comparados apresentam o mesmo conteúdo binário, dentro das propriedades da função utilizada.
+
+Automatização da identificação de anomalias
+
+Foi especificado um mecanismo de análise destinado à identificação de eventos de interesse presentes nas capturas Bluetooth.
+
+A classificação considera:
+
+-   Falhas de autenticação;
+
+-   Falhas de pareamento BLE;
+
+-   Desconexões por timeout;
+
+-   Respostas de erro ATT;
+
+-   Repetição temporal de falhas.
+
+diagnosticar_bluetooth.py
+
+    import json
+    import subprocess
+
+    from pathlib import Path
+    from decimal import Decimal
+
+
+    CAPTURE = Path(
+        "/trabalho/captura_bluetooth.pcap"
+    )
+
+    OUTPUT = Path(
+        "/analise/atividade4"
+    )
+
+    OUTPUT.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+
+    RULES = [
+
+        {
+            "id": "BT-RULE-01",
+
+            "name": "Authentication Failure",
+
+            "filter":
+                "bthci_evt.code == 0x06 && "
+                "bthci_evt.status == 0x05",
+
+            "priority": "medium"
+        },
+
+        {
+            "id": "BT-RULE-02",
+
+            "name": "Connection Timeout",
+
+            "filter":
+                "bthci_evt.code == 0x05 && "
+                "bthci_evt.reason == 0x08",
+
+            "priority": "medium"
+        },
+
+        {
+            "id": "BT-RULE-03",
+
+            "name": "SMP Pairing Failed",
+
+            "filter":
+                "btsmp.opcode == 0x05",
+
+            "priority": "medium"
+        },
+
+        {
+            "id": "BT-RULE-04",
+
+            "name": "ATT Error Response",
+
+            "filter":
+                "btatt.opcode == 0x01",
+
+            "priority": "low"
+        }
+
+    ]
+
+
+    def extract(display_filter):
+
+        command = [
+
+            "tshark",
+
+            "-r", str(CAPTURE),
+
+            "-Y", display_filter,
+
+            "-T", "fields",
+
+            "-E", "occurrence=f",
+
+            "-e", "frame.number",
+
+            "-e", "frame.time_epoch",
+
+            "-e", "_ws.col.Info"
+
+        ]
+
+        result = subprocess.run(
+
+            command,
+
+            capture_output=True,
+
+            text=True,
+
+            check=False
+
+        )
+
+        if result.returncode != 0:
+
+            return {
+
+                "status": "error",
+
+                "message": result.stderr,
+
+                "events": []
+
+            }
+
+        events = []
+
+        for line in result.stdout.splitlines():
+
+            fields = line.split("\t", 2)
+
+            if len(fields) < 2:
+
+                continue
+
+            events.append({
+
+                "frame": fields[0],
+
+                "timestamp": fields[1],
+
+                "description":
+                    fields[2]
+                    if len(fields) > 2
+                    else ""
+
+            })
+
+        return {
+
+            "status": "ok",
+
+            "events": events
+
+        }
+
+
+    def temporal_clusters(
+
+        events,
+
+        threshold=3,
+
+        window_seconds=30
+
+    ):
+
+        ordered = sorted(
+
+            events,
+
+            key=lambda item:
+                Decimal(item["timestamp"])
+
+        )
+
+        clusters = []
+
+        left = 0
+
+        for right in range(len(ordered)):
+
+            current = Decimal(
+                ordered[right]["timestamp"]
+            )
+
+            while left < right:
+
+                first = Decimal(
+                    ordered[left]["timestamp"]
+                )
+
+                if current - first <= window_seconds:
+
+                    break
+
+                left += 1
+
+            count = right - left + 1
+
+            if count >= threshold:
+
+                clusters.append({
+
+                    "first_frame":
+                        ordered[left]["frame"],
+
+                    "last_frame":
+                        ordered[right]["frame"],
+
+                    "event_count": count,
+
+                    "window_seconds":
+                        window_seconds,
+
+                    "requires_correlation": True
+
+                })
+
+        return clusters
+
+
+    report = {
+
+        "capture": CAPTURE.name,
+
+        "rules": [],
+
+        "findings": [],
+
+        "temporal_candidates": []
+
+    }
+
+
+    for rule in RULES:
+
+        result = extract(rule["filter"])
+
+        events = result["events"]
+
+        report["rules"].append({
+
+            "id": rule["id"],
+
+            "status": result["status"],
+
+            "matches":
+                len(events)
+                if result["status"] == "ok"
+                else None,
+
+            "error": result.get("message")
+
+        })
+
+        for event in events:
+
+            report["findings"].append({
+
+                "rule": rule["id"],
+
+                "name": rule["name"],
+
+                "priority": rule["priority"],
+
+                **event
+
+            })
+
+        if rule["id"] == "BT-RULE-01":
+
+            report["temporal_candidates"] = (
+                temporal_clusters(events)
+            )
+
+
+    destination = OUTPUT / (
+        "diagnostico_automatizado.json"
+    )
+
+    destination.write_text(
+
+        json.dumps(
+
+            report,
+
+            indent=2,
+
+            ensure_ascii=False
+
+        ),
+
+        encoding="utf-8"
+
+    )
+
+    print(
+        json.dumps(
+            report,
+            indent=2
+        )
+    )
+
+O mecanismo utiliza um limite experimental de três eventos em uma janela de 30 segundos.
+
+Esse limite não corresponde a uma definição normativa de ataque Bluetooth.
+
+Sua finalidade consiste em selecionar conjuntos de eventos que mereçam investigação adicional.
+
+A correlação temporal deverá ser complementada pela associação dos eventos aos dispositivos e handles de conexão correspondentes.
+
+Avaliação quantitativa das medidas corretivas
+
+Para contextualização da avaliação, foram definidos indicadores sintéticos anteriores e posteriores às intervenções propostas.
+
+  Incidente   Indicador                                Antes   Meta após correção
+  ----------- --------------------------------------- ------- --------------------
+  BT-INC01    Descobertas concluídas em 5 testes         0             5
+  BT-INC02    Falhas em 10 autenticações                10             0
+  BT-INC03    Desconexões em 5 minutos                   8             0
+  BT-INC04    Reproduções concluídas em 5 testes         0             5
+  BT-INC05    Testes de microfone concluídos             0             5
+  BT-INC06    Transferências concluídas em 5 testes      0             5
+
+  : Indicadores sintéticos e metas de validação.
+
+A redução percentual de falhas pode ser calculada mediante:
+
+R = (F_antes - F_depois) / (F_antes) × 100
+
+Considerando o cenário de autenticação:
+
+R = (10-0) / (10) × 100 = 100%
+
+Para o cenário de desconexões:
+
+R = (8-0) / (8) × 100 = 100%
+
+Esses valores representam as metas definidas para o cenário experimental, não resultados medidos em equipamentos físicos.
+
+Indicadores de sucesso operacional
+
+A taxa de sucesso poderá ser calculada mediante:
+
+T_sucesso = (N_operacoes bem sucedidas) / (N_operacoes realizadas) × 100
+
+A taxa de falha corresponde a:
+
+T_falha = (N_operacoes com falha) / (N_operacoes realizadas) × 100
+
+Considerando operações classificadas exclusivamente como sucesso ou falha:
+
+T_(sucesso) + T_(falha) = 100%
+
+Os indicadores deverão ser calculados separadamente para cada procedimento.

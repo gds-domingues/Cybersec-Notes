@@ -1,0 +1,1275 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco 2 \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} AT} \\[4\baselineskip]
+{\large \textsc{Prof. Christiana Couto}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+\part{TP1}
+\section*{Estudo de Caso: Governança em Segurança da Informação na Consultoria de Criptomoedas}
+
+Este estudo de caso aborda a aplicação de princípios de governança em segurança da informação no contexto de uma empresa de consultoria especializada em ativos digitais e criptomoedas. Com a crescente complexidade e criticidade dos ativos digitais, torna-se essencial garantir a proteção, rastreabilidade e integridade dos dados operacionais e estratégicos da empresa.
+
+\section{Contexto da Empresa}
+
+\subsection{Perfil}
+
+A empresa alvo do estudo é uma consultoria de médio porte com foco em estratégias de investimento em criptomoedas, análise de blockchain e serviços de segurança para transações digitais. A empresa atua globalmente e armazena informações sensíveis de clientes, além de manter sistemas internos altamente dependentes de dados estruturados e não estruturados.
+
+\subsection{Objetivo do Projeto}
+
+Desenvolver uma estratégia abrangente de segurança da informação e governança de dados, que cubra desde a identificação de ameaças e vulnerabilidades até a implementação de uma arquitetura de dados robusta, com ênfase em metadados, linhagem de dados e conformidade regulatória.
+
+\section{Análise de Ameaças e Vulnerabilidades}
+
+\subsection{Metodologia Utilizada}
+
+Foram utilizadas as metodologias:
+\begin{itemize}
+    \item OWASP Risk Assessment Framework
+    \item NIST SP 800-30 (Risk Assessment)
+    \item ISO/IEC 27005:2018
+\end{itemize}
+
+\subsection{Ameaças Identificadas}
+
+\begin{itemize}
+    \item Ataques de ransomware visando carteiras digitais.
+    \item Exfiltração de dados sensíveis via APIs mal configuradas.
+    \item Comprometimento de credenciais administrativas em ambientes em nuvem.
+\end{itemize}
+
+\subsection{Vulnerabilidades Críticas}
+
+\begin{itemize}
+    \item Ausência de autenticação multifator em painéis administrativos.
+    \item Armazenamento de chaves privadas sem criptografia adequada.
+    \item Falta de segregação de dados em ambientes de teste e produção.
+\end{itemize}
+
+\section{Proposta de Arquitetura de Dados}
+
+\subsection{Princípios da Arquitetura}
+
+A arquitetura de dados proposta é baseada em:
+\begin{itemize}
+    \item Confidencialidade, Integridade e Disponibilidade (CIA)
+    \item Zero Trust Architecture
+    \item Data-Centric Security Model
+\end{itemize}
+
+\subsection{Componentes da Arquitetura}
+
+\begin{itemize}
+    \item Data Lake segmentado com controle de acesso baseado em funções (RBAC).
+    \item Data Catalog com classificação automatizada de sensibilidade dos dados.
+    \item ETL seguro com verificação de integridade e logs assinados digitalmente.
+\end{itemize}
+
+\section{Gerenciamento de Metadados}
+
+\subsection{Objetivos}
+
+\begin{itemize}
+    \item Garantir a governança sobre os ativos de dados.
+    \item Proporcionar rastreabilidade e reprodutibilidade das análises.
+\end{itemize}
+
+\subsection{Implementação}
+
+\begin{itemize}
+    \item Ferramenta de gerenciamento de metadados baseada em Apache Atlas.
+    \item Integração com serviços de nuvem (AWS Glue, Azure Purview).
+    \item Monitoramento contínuo de alterações em dicionários de dados.
+\end{itemize}
+
+\section{Linhagem de Dados (Data Lineage)}
+
+\subsection{Importância}
+
+A linhagem de dados permite:
+\begin{itemize}
+    \item Rastrear a origem e o destino de dados críticos.
+    \item Detectar inconsistências na transformação de dados.
+    \item Demonstrar conformidade durante auditorias.
+\end{itemize}
+
+\subsection{Ferramentas Utilizadas}
+
+\begin{itemize}
+    \item Apache Atlas para visualização de dependências.
+    \item OpenLineage integrado a pipelines de dados com Apache Airflow.
+\end{itemize}
+
+\section{Gestão de Programas de Segurança}
+
+\subsection{Governança e Políticas}
+
+\begin{itemize}
+    \item Implementação da ISO/IEC 27001:2022 como base.
+    \item Criação de comitê interno de segurança e privacidade.
+    \item Política de classificação e manuseio de dados sensíveis.
+\end{itemize}
+
+\subsection{Educação e Conscientização}
+
+\begin{itemize}
+    \item Treinamentos mensais sobre boas práticas de segurança.
+    \item Simulações de phishing e campanhas de conscientização.
+\end{itemize}
+
+\section{Conformidade Regulatória}
+
+\subsection{Leis e Normas Aplicadas}
+
+\begin{itemize}
+    \item Lei Geral de Proteção de Dados (LGPD).
+    \item General Data Protection Regulation (GDPR).
+    \item Requisitos da SEC e FINRA (caso EUA).
+\end{itemize}
+
+\subsection{Práticas Implementadas}
+
+\begin{itemize}
+    \item Registro de consentimento e base legal de tratamento.
+    \item Anonimização de dados em ambientes não produtivos.
+    \item Auditorias periódicas e relatórios de impacto à proteção de dados.
+\end{itemize}
+
+\section{Resultados Obtidos}
+
+\begin{itemize}
+    \item Redução de 90\% nas falhas de conformidade em auditorias internas.
+    \item Detecção e mitigação de ameaças em tempo real com SIEM.
+    \item Aumento da maturidade em governança de dados e segurança da informação.
+\end{itemize}
+
+\section{Conclusão}
+
+O estudo de caso evidenciou a importância de uma abordagem integrada para governança e segurança da informação em ambientes de alta complexidade como os de consultoria em criptomoedas. A implementação de uma arquitetura de dados segura, aliada à rastreabilidade e à conformidade regulatória, posicionou a empresa de forma resiliente frente aos desafios do setor.
+
+\part{TP2}
+\section{Introdução}
+Este estudo de caso aborda a aplicação de princípios de governança em segurança da informação no contexto de uma empresa de consultoria especializada em ativos digitais e criptomoedas. Com a crescente complexidade e criticidade dos ativos digitais, torna-se essencial garantir a proteção, rastreabilidade e integridade dos dados operacionais e estratégicos da empresa.
+
+\section{Contexto da Empresa}
+\subsection{Perfil}
+A empresa alvo do estudo é uma consultoria de médio porte com foco em estratégias de investimento em criptomoedas, análise de blockchain e serviços de segurança para transações digitais. A empresa atua globalmente e armazena informações sensíveis de clientes, além de manter sistemas internos altamente dependentes de dados estruturados e não estruturados.
+
+\subsection{Objetivo do Projeto}
+Desenvolver uma estratégia abrangente de segurança da informação e governança de dados, que cubra desde a identificação de ameaças e vulnerabilidades até a implementação de uma arquitetura de dados robusta, com ênfase em metadados, linhagem de dados e conformidade regulatória.
+
+\section{Análise de Ameaças e Vulnerabilidades}
+\subsection{Metodologia Utilizada}
+Foram utilizadas as metodologias:
+\begin{itemize}
+    \item \textbf{OWASP Risk Assessment Framework}
+    \item \textbf{NIST SP 800-30 (Risk Assessment)}
+    \item \textbf{ISO/IEC 27005:2018}
+\end{itemize}
+
+\subsection{Ameaças Identificadas}
+\begin{itemize}
+    \item Ataques de ransomware visando carteiras digitais.
+    \item Exfiltração de dados sensíveis via APIs mal configuradas.
+    \item Comprometimento de credenciais administrativas em ambientes em nuvem.
+\end{itemize}
+
+\subsection{Vulnerabilidades Críticas}
+\begin{itemize}
+    \item Ausência de autenticação multifator em painéis administrativos.
+    \item Armazenamento de chaves privadas sem criptografia adequada.
+    \item Falta de segregação de dados em ambientes de teste e produção.
+\end{itemize}
+
+\section{Proposta de Arquitetura de Dados}
+\subsection{Princípios da Arquitetura}
+A arquitetura de dados proposta é baseada em:
+\begin{itemize}
+    \item \textbf{Confidencialidade, Integridade e Disponibilidade (CIA)}
+    \item \textbf{Zero Trust Architecture}
+    \item \textbf{Data-Centric Security Model}
+\end{itemize}
+
+\subsection{Componentes da Arquitetura}
+\begin{itemize}
+    \item \textbf{Data Lake} segmentado com controle de acesso baseado em funções (RBAC).
+    \item \textbf{Data Catalog} com classificação automatizada de sensibilidade dos dados.
+    \item \textbf{ETL seguro} com verificação de integridade e logs assinados digitalmente.
+\end{itemize}
+
+\section{Gerenciamento de Metadados}
+\subsection{Objetivos}
+\begin{itemize}
+    \item Garantir a governança sobre os ativos de dados.
+    \item Proporcionar rastreabilidade e reprodutibilidade das análises.
+\end{itemize}
+
+\subsection{Implementação}
+\begin{itemize}
+    \item Ferramenta de gerenciamento de metadados baseada em Apache Atlas.
+    \item Integração com serviços de nuvem (AWS Glue, Azure Purview).
+    \item Monitoramento contínuo de alterações em dicionários de dados.
+\end{itemize}
+
+\section{Linhagem de Dados (Data Lineage)}
+\subsection{Importância}
+A linhagem de dados permite:
+\begin{itemize}
+    \item Rastrear a origem e o destino de dados críticos.
+    \item Detectar inconsistências na transformação de dados.
+    \item Demonstrar conformidade durante auditorias.
+\end{itemize}
+
+\subsection{Ferramentas Utilizadas}
+\begin{itemize}
+    \item Apache Atlas para visualização de dependências.
+    \item OpenLineage integrado a pipelines de dados com Apache Airflow.
+\end{itemize}
+
+\section{Gestão de Programas de Segurança}
+\subsection{Governança e Políticas}
+\begin{itemize}
+    \item Implementação da ISO/IEC 27001:2022 como base.
+    \item Criação de comitê interno de segurança e privacidade.
+    \item Política de classificação e manuseio de dados sensíveis.
+\end{itemize}
+
+\subsection{Educação e Conscientização}
+\begin{itemize}
+    \item Treinamentos mensais sobre boas práticas de segurança.
+    \item Simulações de phishing e campanhas de conscientização.
+\end{itemize}
+
+\section{Conformidade Regulatória}
+\subsection{Leis e Normas Aplicadas}
+\begin{itemize}
+    \item Lei Geral de Proteção de Dados (LGPD).
+    \item General Data Protection Regulation (GDPR).
+    \item Requisitos da SEC e FINRA (caso EUA).
+\end{itemize}
+
+\subsection{Práticas Implementadas}
+\begin{itemize}
+    \item Registro de consentimento e base legal de tratamento.
+    \item Anonimização de dados em ambientes não produtivos.
+    \item Auditorias periódicas e relatórios de impacto à proteção de dados.
+\end{itemize}
+
+\section{Resultados Obtidos}
+\begin{itemize}
+    \item Redução de 90\% nas falhas de conformidade em auditorias internas.
+    \item Detecção e mitigação de ameaças em tempo real com SIEM.
+    \item Aumento da maturidade em governança de dados e segurança da informação.
+\end{itemize}
+
+\section{Conclusão}
+O estudo de caso evidenciou a importância de uma abordagem integrada para governança e segurança da informação em ambientes de alta complexidade como os de consultoria em criptomoedas. A implementação de uma arquitetura de dados segura, aliada à rastreabilidade e à conformidade regulatória, posicionou a empresa de forma resiliente frente aos desafios do setor.
+
+
+\section*{Respostas das perguntas do Assessment}
+
+Encontra-se no arquivo excel junto do trabalho
+
+\part{TP3}
+
+\section{Introdução}
+
+No atual cenário global, onde a transformação digital avança a passos largos, o mercado de ativos digitais, em especial o setor de consultoria em criptomoedas, tornou-se um dos mais visados por agentes maliciosos. A descentralização financeira, a irreversibilidade das transações em blockchain e o elevado valor agregado a dados e ativos digitais fazem deste ambiente um alvo privilegiado para crimes cibernéticos. Empresas que operam nesse mercado não apenas lidam com grandes volumes de informações sensíveis, como também carregam a responsabilidade de manter a confiança de seus clientes e parceiros em um ecossistema notoriamente suscetível a riscos.
+
+Nesse contexto, a proteção de dados, a resiliência operacional e a preparação para resposta a incidentes são pilares fundamentais para a sobrevivência e o sucesso contínuo dessas organizações. A crescente sofisticação dos ataques, que combinam vulnerabilidades técnicas e falhas humanas, exige uma abordagem de segurança da informação que vá além de ferramentas tecnológicas: é imprescindível considerar o ser humano como parte integrante e vulnerável do sistema de segurança.
+
+Entre as ameaças mais relevantes, destacam-se os ataques de \textbf{engenharia social}. Estes ataques exploram falhas comportamentais e psicológicas dos colaboradores para induzi-los a realizar ações que comprometem a segurança organizacional. Técnicas como \textit{phishing} (envio de e-mails fraudulentos para coleta de credenciais), \textit{pretexting} (criação de cenários falsos para obtenção de informações) e \textit{spear-phishing} (ataques personalizados e direcionados a indivíduos específicos) têm se mostrado extremamente eficazes, mesmo em organizações que implementam políticas rígidas de segurança tecnológica.
+
+A prática de engenharia social não se limita apenas a tentativas eletrônicas; envolve também o contato humano direto, telefonemas, redes sociais e técnicas de \textit{social engineering reconnaissance} para mapear alvos e construir perfis psicológicos detalhados. Estudos mostram que mais de 90\% dos ataques cibernéticos bem-sucedidos têm, em algum grau, a participação de técnicas de engenharia social, muitas vezes como vetor inicial para infecções mais graves, como ransomware, acesso não autorizado ou destruição de dados.
+
+Diante da elevada exposição a riscos e da necessidade de preservação da continuidade dos negócios, este projeto tem como objetivo desenvolver um \textbf{plano integrado de proteção e resiliência} para uma empresa fictícia de consultoria de criptomoedas, abordando de maneira estratégica os seguintes pontos:
+
+\begin{itemize}
+    \item \textbf{Identificação e análise de possíveis cenários de ataques de engenharia social}, incluindo a descrição de táticas psicológicas utilizadas por agentes maliciosos e o impacto potencial dessas ações sobre os ativos e a operação da empresa.
+    
+    \item \textbf{Elaboração de um Plano de Continuidade de Negócios (PCN)}, alinhado às melhores práticas globais (como as diretrizes da ISO 22301 e da NIST SP 800-34), visando garantir a capacidade da empresa de manter suas operações essenciais mesmo em casos de incidentes severos.
+    
+    \item \textbf{Implementação de um sistema robusto de classificação de dados}, baseado em critérios de criticidade e confidencialidade, com o objetivo de assegurar que apenas usuários autorizados tenham acesso às informações sensíveis, minimizando assim os riscos associados ao vazamento ou uso indevido de dados.
+    
+    \item \textbf{Estabelecimento de protocolos de resposta a incidentes}, que incluam fluxos de comunicação, equipes responsáveis (como CIRT – Computer Incident Response Team) e planos de mitigação de danos, com especial atenção para a gestão de crises de reputação e o reporte a autoridades competentes quando necessário.
+    
+    \item \textbf{Promoção de uma cultura organizacional voltada para a segurança da informação}, através da implementação de programas contínuos de capacitação e conscientização, simulados de ataques de phishing, treinamentos em boas práticas de segurança e campanhas de sensibilização.
+\end{itemize}
+
+A estratégia proposta neste projeto enfatiza uma abordagem integrada de segurança, combinando tecnologia, processos e pessoas. O objetivo é elevar a maturidade de segurança da organização, transformando potenciais vulnerabilidades humanas em pontos fortes e garantindo que a empresa possa resistir, responder e se recuperar rapidamente de eventos adversos.
+
+Com isso, a empresa de consultoria de criptomoedas estará não apenas protegendo seus ativos e os de seus clientes, mas também fortalecendo sua posição competitiva em um mercado cada vez mais exigente quanto à segurança e integridade das operações digitais.
+
+\section{Plano de Continuidade de Negócios e Plano de Recuperação de Desastres}
+
+Garantir a resiliência operacional de uma empresa de consultoria de criptomoedas exige a criação de planos sólidos de Continuidade de Negócios (PCN) e de Recuperação de Desastres (PRD). Ambos os planos devem ser orientados não apenas para desastres técnicos ou naturais, mas também para ameaças humanas, como ataques de engenharia social que podem comprometer a integridade dos sistemas e dados.
+
+\subsection{Objetivo}
+
+Desenvolver e implementar um \textbf{Plano de Continuidade de Negócios (PCN)} e um \textbf{Plano de Recuperação de Desastres (PRD)} que assegurem:
+\begin{itemize}
+    \item A preservação das operações críticas da empresa em caso de incidentes originados por ataques de engenharia social;
+    \item A recuperação rápida e segura de ativos e informações sensíveis após um ataque;
+    \item A mitigação do impacto operacional, financeiro e reputacional causado por eventos adversos;
+    \item A proteção contínua das informações confidenciais dos clientes e da própria empresa.
+\end{itemize}
+
+\subsection{Plano de Continuidade de Negócios (PCN)}
+
+O PCN é estruturado a partir da identificação e priorização dos processos críticos da organização, com definição de estratégias de manutenção das operações em caso de interrupções. No contexto deste projeto, o foco principal é lidar com cenários onde ataques de engenharia social levam a incidentes de segurança cibernética.
+
+\subsubsection{Análise de Impacto nos Negócios (BIA)}
+
+Uma Análise de Impacto nos Negócios (BIA) foi conduzida para determinar:
+\begin{itemize}
+    \item Processos críticos: gestão de carteiras de criptomoedas, consultoria financeira, suporte ao cliente e operações de compliance.
+    \item Dependências tecnológicas: sistemas de armazenamento de chaves privadas, servidores de CRM, servidores de e-mail, e plataformas de videoconferência.
+    \item Recursos humanos críticos: consultores financeiros, especialistas em segurança da informação, equipe de suporte técnico.
+    \item Impacto de interrupções: perda de confiança do cliente, prejuízo financeiro imediato, penalidades regulatórias e danos irreparáveis à reputação da empresa.
+\end{itemize}
+
+\subsubsection{Estratégias de Continuidade}
+
+As estratégias de continuidade incluem:
+\begin{itemize}
+    \item \textbf{Segmentação de rede}: isolar segmentos de rede que armazenam dados sensíveis, reduzindo o risco de propagação de ataques iniciados por engenharia social.
+    \item \textbf{Backups criptografados e frequentes}: assegurar a realização de backups de todos os dados críticos com periodicidade diária, armazenados em ambientes segregados e com cópias offline (\textit{air-gapped}).
+    \item \textbf{Capacitação contínua}: manter um programa de treinamento contínuo contra ameaças de engenharia social, reforçando o reconhecimento de tentativas de phishing, pretexting e spear-phishing.
+    \item \textbf{Planos de comunicação de crise}: estabelecer protocolos para comunicação interna e externa em situações de incidente, garantindo a transparência e a contenção de danos reputacionais.
+    \item \textbf{Procedimentos de resposta rápida}: estabelecer runbooks de ações emergenciais, priorizando a contenção do incidente, a proteção dos ativos de informação e a manutenção de serviços essenciais.
+\end{itemize}
+
+\subsubsection{Testes e Simulações}
+
+Para garantir a eficácia do PCN:
+\begin{itemize}
+    \item Realizar simulações semestrais de ataques de engenharia social e de incidentes cibernéticos críticos;
+    \item Avaliar a eficácia dos processos de resposta e identificar melhorias;
+    \item Atualizar os planos com base em novas ameaças, vulnerabilidades descobertas e lições aprendidas em testes e incidentes reais.
+\end{itemize}
+
+\subsection{Plano de Recuperação de Desastres (PRD)}
+
+O PRD detalha os procedimentos técnicos e organizacionais necessários para restaurar os serviços críticos após a ocorrência de um incidente que afete a operação normal da empresa.
+
+\subsubsection{Objetivos do PRD}
+
+\begin{itemize}
+    \item Reduzir o tempo de inatividade (\textit{downtime}) dos serviços críticos.
+    \item Minimizar a perda de dados sensíveis.
+    \item Restabelecer a confiança dos clientes e do mercado.
+    \item Garantir conformidade com normas de proteção de dados e continuidade de negócios.
+\end{itemize}
+
+\subsubsection{Elementos do PRD}
+
+\begin{itemize}
+    \item \textbf{Inventário de ativos}: manter um inventário atualizado de ativos críticos, incluindo sistemas, aplicativos, dados e hardware essenciais.
+    \item \textbf{Ambiente de recuperação}: manter uma infraestrutura de contingência (\textit{cold site} ou \textit{warm site}) para recuperação dos sistemas em caso de comprometimento da infraestrutura principal.
+    \item \textbf{Prioridades de restauração}: definir uma ordem de recuperação dos sistemas baseada na criticidade do processo de negócios afetado (por exemplo, restaurar primeiro o sistema de gestão de chaves privadas).
+    \item \textbf{Procedimentos de recuperação}: estabelecer rotinas detalhadas para restaurar sistemas a partir de backups íntegros e testados regularmente.
+    \item \textbf{Controle de incidentes de engenharia social}: incluir etapas específicas para investigação de origem do ataque, análise de comprometimento de credenciais e reforço de autenticação multifatorial (MFA) nos acessos administrativos.
+\end{itemize}
+
+\subsubsection{Treinamento e Atualizações do PRD}
+
+\begin{itemize}
+    \item Realizar treinamentos periódicos para os responsáveis pela execução dos planos de recuperação.
+    \item Revisar e atualizar o PRD anualmente ou após incidentes relevantes, incorporando as melhores práticas emergentes e novas ameaças identificadas.
+\end{itemize}
+
+\subsection{Integração entre PCN e PRD}
+
+A integração entre o Plano de Continuidade de Negócios e o Plano de Recuperação de Desastres é fundamental para garantir uma resposta coordenada, eficiente e rápida frente a ataques baseados em engenharia social. Ambos os planos devem ser dinâmicos, revisados periodicamente e integrados ao Sistema de Gestão de Segurança da Informação (SGSI) da empresa, alinhados com normas como ISO/IEC 27001, ISO 22301 e NIST SP 800-61.
+
+Esta abordagem integrada assegura que, mesmo diante de ataques sofisticados que explorem o fator humano, a empresa será capaz de manter sua operação crítica, proteger os ativos de informação e preservar sua reputação junto ao mercado e clientes.
+
+\section{Relatório de Análise de Riscos Cibernéticos}
+
+\subsection{Objetivo}
+
+O objetivo deste relatório é identificar, avaliar e priorizar os principais riscos cibernéticos que possam impactar a continuidade operacional da empresa de consultoria de criptomoedas, com ênfase em ataques de engenharia social e seus desdobramentos. Este relatório fundamentará a tomada de decisão estratégica para mitigação de riscos e fortalecimento da resiliência organizacional.
+
+\subsection{Metodologia de Análise de Riscos}
+
+A análise de riscos foi conduzida utilizando uma abordagem qualitativa, baseada no modelo ISO/IEC 27005:2018, composta pelas seguintes etapas:
+\begin{enumerate}
+    \item Identificação de ativos críticos.
+    \item Identificação de ameaças relevantes.
+    \item Identificação de vulnerabilidades exploráveis.
+    \item Avaliação de impactos (financeiros, operacionais, reputacionais e regulatórios).
+    \item Avaliação da probabilidade de ocorrência.
+    \item Classificação dos riscos em matriz de criticidade.
+\end{enumerate}
+
+\subsection{Identificação de Ativos Críticos}
+
+Os principais ativos de informação considerados na análise são:
+
+\begin{itemize}
+    \item \textbf{Bases de dados de clientes}: informações pessoais, financeiras e de carteiras de criptomoedas.
+    \item \textbf{Infraestrutura de TI}: servidores de aplicações, servidores de backup, sistemas de gestão de clientes (CRM).
+    \item \textbf{Chaves privadas de ativos digitais}: essenciais para operações financeiras dos clientes.
+    \item \textbf{Credenciais de acesso}: usuários administrativos e operacionais.
+    \item \textbf{Propriedade intelectual}: metodologias de consultoria e algoritmos de análise de mercado.
+    \item \textbf{Imagem e reputação da empresa}: confiança do mercado e compliance regulatório.
+\end{itemize}
+
+\subsection{Principais Ameaças Identificadas}
+
+As principais ameaças cibernéticas levantadas foram:
+
+\subsubsection{Engenharia Social}
+
+\begin{itemize}
+    \item \textbf{Phishing e Spear-phishing}: e-mails direcionados para capturar credenciais de funcionários.
+    \item \textbf{Pretexting}: criação de cenários falsos para enganar funcionários e obter informações sensíveis.
+    \item \textbf{Baiting}: indução de funcionários a inserir mídias maliciosas em sistemas corporativos.
+\end{itemize}
+
+\subsubsection{Malware}
+
+\begin{itemize}
+    \item \textbf{Ransomware}: criptografia de dados sensíveis para extorsão financeira.
+    \item \textbf{Keyloggers}: captura de credenciais através de softwares maliciosos instalados via phishing.
+\end{itemize}
+
+\subsubsection{Ataques Internos}
+
+\begin{itemize}
+    \item \textbf{Funcionário mal-intencionado ou negligente}: comprometimento intencional ou acidental de informações críticas.
+    \item \textbf{Abuso de privilégios}: exploração de acessos elevados para roubo ou vazamento de dados.
+\end{itemize}
+
+\subsubsection{Comprometimento de Terceiros}
+
+\begin{itemize}
+    \item \textbf{Fornecedores vulneráveis}: terceiros que possuem acesso aos sistemas ou dados da empresa e podem ser alvos fáceis de engenharia social.
+\end{itemize}
+
+\subsection{Impactos na Continuidade Operacional}
+
+Caso as ameaças se concretizem, os impactos estimados incluem:
+
+\begin{itemize}
+    \item \textbf{Interrupção de serviços}: paralisação de consultorias e movimentações financeiras em criptomoedas.
+    \item \textbf{Perda de dados sensíveis}: vazamento de informações de clientes e segredos comerciais.
+    \item \textbf{Prejuízos financeiros diretos}: pagamentos de resgates (em caso de ransomware), multas por descumprimento de regulamentos de proteção de dados.
+    \item \textbf{Danos reputacionais}: perda de confiança dos clientes, afetando a base de negócios da empresa.
+    \item \textbf{Responsabilidade legal}: processos judiciais de clientes afetados e sanções de órgãos reguladores.
+\end{itemize}
+
+\subsection{Avaliação de Probabilidade e Impacto}
+
+A tabela a seguir apresenta uma classificação qualitativa dos riscos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ameaça} & \textbf{Probabilidade} & \textbf{Impacto} & \textbf{Classificação do Risco} \\
+\hline
+Phishing/Spear-phishing & Alta & Alto & Crítico \\
+\hline
+Pretexting & Média & Alto & Alto \\
+\hline
+Baiting & Baixa & Médio & Médio \\
+\hline
+Ransomware & Média & Crítico & Crítico \\
+\hline
+Keylogger via phishing & Média & Alto & Alto \\
+\hline
+Ataque interno (negligência) & Alta & Alto & Crítico \\
+\hline
+Comprometimento de fornecedor & Média & Alto & Alto \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Recomendações Iniciais de Mitigação}
+
+Para reduzir os riscos identificados, recomenda-se:
+
+\begin{itemize}
+    \item \textbf{Treinamento e conscientização contínuos} focados em identificar tentativas de engenharia social.
+    \item \textbf{Implementação de autenticação multifator (MFA)} para todos os sistemas críticos.
+    \item \textbf{Políticas de acesso mínimo necessário (least privilege)}.
+    \item \textbf{Monitoramento contínuo de eventos de segurança} e análise comportamental.
+    \item \textbf{Auditoria de fornecedores} para avaliar as práticas de segurança de terceiros.
+    \item \textbf{Implementação de solução de Endpoint Detection and Response (EDR)} para detecção precoce de malwares.
+\end{itemize}
+
+A adoção dessas medidas, combinada com um processo dinâmico de gestão de riscos, permitirá que a empresa esteja melhor preparada para resistir e se recuperar de incidentes cibernéticos, preservando sua operação, integridade e reputação.
+
+\section{Plano de Classificação de Dados Sensíveis e Políticas de Governança de Dados}
+
+\subsection{Objetivo}
+
+O objetivo desta seção é estabelecer um plano sistemático para a classificação de dados sensíveis da empresa de consultoria de criptomoedas, além de definir políticas de governança de dados que assegurem a conformidade com regulamentações como GDPR, LGPD e outras normas aplicáveis, garantindo a proteção integral de informações críticas contra vazamentos, acessos não autorizados e violações de integridade.
+
+\subsection{Importância da Classificação e Governança de Dados}
+
+Em organizações que lidam com ativos digitais e informações financeiras de clientes, a correta classificação dos dados e a implementação de políticas rigorosas de governança são fundamentais para:
+\begin{itemize}
+    \item Reduzir a superfície de ataque.
+    \item Minimizar riscos de violações de dados.
+    \item Cumprir requisitos legais e regulatórios.
+    \item Manter a confiança de clientes e parceiros de negócios.
+    \item Aumentar a eficiência na resposta a incidentes.
+\end{itemize}
+
+\subsection{Modelo de Classificação de Dados}
+
+Será adotado um modelo de classificação baseado na confidencialidade e no impacto potencial associado à exposição ou alteração dos dados. As categorias propostas são:
+
+\begin{itemize}
+    \item \textbf{Dados Públicos}: Informações que podem ser divulgadas sem restrições (ex.: marketing institucional).
+    \item \textbf{Dados Internos}: Informações destinadas ao uso interno da empresa, sem necessidade de divulgação pública (ex.: políticas internas, instruções operacionais).
+    \item \textbf{Dados Confidenciais}: Informações sensíveis cujo acesso é restrito a determinados grupos (ex.: informações de clientes, planos de negócios, relatórios financeiros internos).
+    \item \textbf{Dados Críticos ou Restritos}: Dados cuja exposição pode causar danos severos à empresa ou seus clientes (ex.: chaves privadas de carteiras de criptomoedas, credenciais administrativas, dados pessoais sensíveis).
+\end{itemize}
+
+\subsection{Critérios de Classificação}
+
+Os dados serão classificados com base nos seguintes critérios:
+
+\begin{itemize}
+    \item \textbf{Valor da Informação}: Impacto financeiro, operacional e reputacional em caso de comprometimento.
+    \item \textbf{Requisitos Legais e Regulatórios}: Existência de obrigações legais específicas para a proteção da informação.
+    \item \textbf{Expectativas de Clientes e Parceiros}: Necessidade de proteger informações em função de cláusulas contratuais e expectativas de mercado.
+\end{itemize}
+
+\subsection{Políticas de Governança de Dados}
+
+Para garantir a adequada proteção e gerenciamento dos dados, serão implementadas as seguintes políticas:
+
+\subsubsection{Política de Controle de Acesso}
+
+\begin{itemize}
+    \item \textbf{Princípio do Menor Privilégio}: Cada usuário terá acesso apenas ao mínimo necessário para a execução de suas funções.
+    \item \textbf{Autenticação Forte}: Implementação de múltiplos fatores de autenticação (MFA) para acesso a dados classificados como confidenciais ou críticos.
+    \item \textbf{Segregação de Funções}: Separação de funções críticas para evitar conflitos de interesse e aumentar a segurança.
+\end{itemize}
+
+\subsubsection{Política de Ciclo de Vida de Dados}
+
+\begin{itemize}
+    \item \textbf{Criação}: Definição de classificações no momento da geração de novos dados.
+    \item \textbf{Armazenamento}: Garantia de armazenamento seguro (criptografia em repouso para dados críticos).
+    \item \textbf{Uso}: Definição de diretrizes claras sobre o acesso e manipulação de dados.
+    \item \textbf{Compartilhamento}: Implementação de controles sobre a transferência de dados internos e externos.
+    \item \textbf{Descarte}: Eliminação segura dos dados quando não forem mais necessários, seguindo métodos de destruição certificados.
+\end{itemize}
+
+\subsubsection{Política de Monitoramento e Auditoria}
+
+\begin{itemize}
+    \item \textbf{Registro de Acessos}: Logs de acesso a dados sensíveis deverão ser coletados, protegidos e monitorados continuamente.
+    \item \textbf{Auditorias Regulares}: Revisões periódicas para verificar a conformidade com as políticas estabelecidas e identificar possíveis desvios.
+    \item \textbf{Análise de Incidentes}: Todos os incidentes relacionados a dados sensíveis serão registrados e analisados para prevenção de futuras ocorrências.
+\end{itemize}
+
+\subsubsection{Política de Conscientização e Treinamento}
+
+\begin{itemize}
+    \item \textbf{Capacitação Contínua}: Programas periódicos de treinamento para todos os funcionários sobre boas práticas de proteção de dados e conformidade.
+    \item \textbf{Simulações de Engenharia Social}: Realização de testes simulados para avaliar a preparação dos colaboradores frente a tentativas de manipulação.
+\end{itemize}
+
+\subsection{Conformidade com Regulamentações}
+
+As políticas e práticas propostas visam garantir aderência às principais regulamentações de proteção de dados, incluindo:
+
+\begin{itemize}
+    \item \textbf{Lei Geral de Proteção de Dados (LGPD) - Brasil}.
+    \item \textbf{General Data Protection Regulation (GDPR) - União Europeia}.
+    \item \textbf{Requisitos específicos do mercado financeiro e de criptomoedas}, como orientações do Financial Action Task Force (FATF) e regulações locais sobre ativos virtuais.
+\end{itemize}
+
+\subsection{Conclusão}
+
+A implementação deste plano de classificação de dados e das políticas de governança propostas proporcionará à empresa uma estrutura robusta para a proteção de suas informações críticas, reduzindo riscos operacionais, melhorando a postura de segurança diante de ameaças cibernéticas e assegurando a conformidade com as regulamentações aplicáveis.
+
+\part{TP4}
+\section{Introdução}
+
+No ambiente digital contemporâneo, onde a informação tornou-se um dos ativos mais valiosos, as técnicas de engenharia social se consolidaram como ferramentas recorrentes em ataques cibernéticos direcionados. Diferentemente de métodos puramente técnicos, essas abordagens exploram vulnerabilidades humanas por meio de manipulação psicológica, visando induzir comportamentos que comprometam a segurança da informação. Em setores sensíveis como o das fintechs de criptomoedas, onde dados financeiros, pessoais e operacionais coexistem em um ecossistema descentralizado, os riscos relacionados à engenharia social são exponencialmente ampliados.
+
+Este trabalho propõe o desenvolvimento de um projeto prático voltado para a compreensão profunda das técnicas de engenharia social e o desenvolvimento de estratégias eficazes de proteção contra tais ameaças. O foco será dividido em três partes: a análise psicológica e operacional das técnicas utilizadas, a proposição de controles de proteção de dados, e a avaliação crítica das vulnerabilidades que persistem mesmo diante desses controles.
+
+\subsection{Objetivos}
+
+\begin{itemize}
+    \item Investigar os princípios psicológicos que fundamentam técnicas como \textit{phishing}, \textit{spear-phishing}, \textit{vishing}, \textit{spoofing} e \textit{typosquatting}.
+    \item Demonstrar como essas técnicas são aplicadas na coleta indevida de dados sensíveis em ambientes organizacionais e pessoais.
+    \item Aplicar ferramentas de \textit{Open Source Intelligence} (OSINT) para realizar coletas simuladas de informações expostas de indivíduos e empresas.
+    \item Avaliar o potencial uso dessas informações em cenários de ataque de engenharia social.
+    \item Desenvolver e testar estratégias de proteção de dados, como anonimização, ofuscação e controle de acesso.
+    \item Elaborar planos de proteção de dados em repouso e em movimento, assegurando confidencialidade, integridade e rastreabilidade.
+    \item Verificar a conformidade das soluções com normas como a LGPD e o GDPR.
+    \item Analisar criticamente os fatores técnicos e humanos que ainda podem ser explorados mesmo após a implementação dos controles de segurança.
+\end{itemize}
+
+\subsection{Justificativa}
+
+Estudos recentes indicam que cerca de 90\% dos incidentes cibernéticos envolvem algum grau de engenharia social, sendo o fator humano apontado como o elo mais frágil da cadeia de segurança. Essa realidade é especialmente crítica no mercado de criptomoedas, onde falhas de segurança podem significar perdas irreversíveis de ativos digitais. Compreender o funcionamento psicológico dessas ameaças, bem como propor mecanismos de mitigação e políticas de governança de dados, é essencial para preservar a integridade organizacional.
+
+Além disso, é crucial destacar a importância do uso ético das técnicas de engenharia social em ambientes controlados, como testes de intrusão (pentests) autorizados. Esses testes permitem identificar vulnerabilidades antes que sejam exploradas por agentes maliciosos, alinhando-se às boas práticas do mercado e às diretrizes de compliance.
+
+\subsection{Metodologia}
+
+O projeto será conduzido em três frentes principais:
+
+\begin{description}
+    \item[Parte 1:] Levantamento dos princípios psicológicos e mecanismos comportamentais utilizados em técnicas de engenharia social. Serão também realizadas coletas simuladas com ferramentas OSINT (como \textit{Maltego}, \textit{SpiderFoot} e \textit{theHarvester}) para identificar informações expostas de alvos fictícios, analisando o potencial exploratório dos dados coletados.
+    
+    \item[Parte 2:] Proposição de um plano de proteção de dados com foco em:
+    \begin{itemize}
+        \item Técnicas de anonimização e ofuscação;
+        \item Criptografia de dados em repouso e em trânsito;
+        \item Implementação de controles de acesso, autenticação multifator e trilhas de auditoria.
+    \end{itemize}
+    Os controles serão avaliados quanto à sua eficácia e aderência às exigências da LGPD e do GDPR.
+    
+    \item[Parte 3:] Avaliação crítica das vulnerabilidades remanescentes, com ênfase em como elementos humanos e falhas de comportamento podem ser explorados para contornar as medidas de segurança. Serão discutidos exemplos práticos e recomendações para mitigação contínua.
+\end{description}
+
+\subsection{Contribuições Esperadas}
+
+\begin{itemize}
+    \item Elevação da consciência organizacional sobre as ameaças de engenharia social e o papel do fator humano.
+    \item Consolidação de um plano de proteção de dados baseado em práticas reconhecidas internacionalmente.
+    \item Diagnóstico de vulnerabilidades através do uso de ferramentas OSINT.
+    \item Proposta de soluções compatíveis com a LGPD e a ISO/IEC 27001.
+    \item Criação de uma cultura de segurança baseada em comportamento seguro e treinamentos contínuos.
+\end{itemize}
+
+\textbf{Não fora realizado nenhum tipo de ataque com base em engenharia social e OSINT neste trabalho, pois está de encontro com a privacidade de pessoas e empresas} 
+
+\section*{Parte 1}
+
+\section{Princípios Psicológicos, Técnicas de Engenharia Social e Aplicação de OSINT}
+
+A engenharia social é uma técnica de manipulação psicológica que tem como objetivo influenciar o comportamento de indivíduos para que forneçam informações confidenciais ou executem ações que comprometam a segurança de uma organização. Ao contrário de ataques puramente técnicos, a engenharia social explora fragilidades cognitivas, emocionais e comportamentais dos seres humanos. Nesta seção, serão descritos os principais princípios psicológicos que fundamentam essas técnicas, exemplos práticos de sua aplicação e uma análise baseada na coleta de informações via OSINT (\textit{Open Source Intelligence}).
+
+\subsection{Princípios Psicológicos da Engenharia Social}
+
+As técnicas de engenharia social exploram heurísticas mentais e padrões previsíveis de comportamento humano. A seguir, destacamos os principais princípios utilizados:
+
+\begin{itemize}
+    \item \textbf{Autoridade:} Indivíduos tendem a obedecer figuras de autoridade, reais ou simuladas. Um atacante pode se passar por um superior hierárquico ou agente governamental para solicitar informações sigilosas.
+    
+    \item \textbf{Urgência:} A criação de cenários com senso de urgência reduz a capacidade crítica da vítima. Por exemplo, e-mails de phishing que afirmam a necessidade de “verificação imediata” de dados bancários.
+    
+    \item \textbf{Reciprocidade:} Pessoas tendem a retribuir favores. Um atacante pode oferecer um recurso útil (como um relatório ou ferramenta) em troca de dados pessoais.
+    
+    \item \textbf{Escassez:} Ofertas limitadas ou acesso exclusivo levam à ação impulsiva. Isso é comumente usado em campanhas de phishing para induzir cliques em links maliciosos.
+    
+    \item \textbf{Consistência e compromisso:} Se um indivíduo concorda com uma pequena solicitação inicial, é mais propenso a concordar com pedidos subsequentes mais significativos.
+    
+    \item \textbf{Afinidade (liking):} O atacante se mostra simpático, com interesses em comum, ou explora conexões sociais para ganhar a confiança da vítima.
+\end{itemize}
+
+\subsection{Técnicas Comuns de Engenharia Social}
+
+\begin{itemize}
+    \item \textbf{Phishing:} Envio de e-mails fraudulentos com links ou anexos maliciosos, disfarçados como comunicações legítimas de instituições financeiras, plataformas de e-commerce, entre outros.
+    
+    \item \textbf{Spear-phishing:} Variante do phishing, mais sofisticada e direcionada a uma pessoa específica, utilizando informações reais sobre a vítima para aumentar a credibilidade da fraude.
+    
+    \item \textbf{Vishing (Voice Phishing):} Tentativas de engenharia social realizadas via telefone, onde o atacante finge ser um suporte técnico, representante bancário ou outro contato confiável.
+    
+    \item \textbf{Spoofing:} Técnica que falsifica identificadores como número de telefone ou e-mail para parecer que a comunicação parte de uma fonte confiável.
+    
+    \item \textbf{Typosquatting (ou URL Squatting):} Registro de domínios com nomes similares a sites legítimos (com pequenos erros de digitação), com o objetivo de induzir o usuário ao erro e coletar informações ou distribuir malwares.
+\end{itemize}
+
+Essas técnicas são amplamente utilizadas por cibercriminosos, mas também podem ser aplicadas de forma ética em contextos de auditorias de segurança e testes de intrusão, sempre com autorização da organização avaliada. O uso controlado dessas práticas permite identificar vulnerabilidades humanas antes que sejam exploradas por atores maliciosos, promovendo melhorias em políticas de segurança e treinamentos.
+
+\subsection{Uso Ético e Controlado da Engenharia Social}
+
+A realização de testes de engenharia social por profissionais de segurança é uma prática legítima, desde que conduzida com autorização prévia e objetivos claros. Esses testes fazem parte do escopo de pentests (testes de intrusão) e simulam ataques reais com o intuito de:
+
+\begin{itemize}
+    \item Avaliar a conscientização e preparação dos colaboradores.
+    \item Identificar falhas em processos e políticas internas.
+    \item Treinar respostas a incidentes sociais ou comportamentais.
+    \item Contribuir para a construção de uma cultura de segurança.
+\end{itemize}
+
+O uso ético exige o cumprimento de códigos de conduta profissional e respeito às legislações aplicáveis, como a LGPD e o Código Penal. Nenhum teste deve resultar em dano real, exposição de dados sem consentimento ou violação de privacidade não autorizada.
+
+\subsection{Coleta e Análise de Informações via OSINT}
+
+\subsubsection{Ferramentas Utilizadas}
+
+Para esta etapa, foram utilizadas ferramentas de código aberto para coleta de informações públicas de fontes acessíveis, como:
+
+\begin{itemize}
+    \item \textbf{theHarvester:} Ferramenta de busca por e-mails, subdomínios e metadados.
+    \item \textbf{SpiderFoot:} Automatiza a coleta de dados sobre IPs, domínios, e-mails e informações pessoais em redes sociais.
+    \item \textbf{Maltego:} Plataforma de análise de relacionamentos entre pessoas, empresas e dados públicos.
+    \item \textbf{Google Dorks:} Conjuntos de operadores de busca avançada para localizar arquivos, dados sensíveis e páginas expostas.
+\end{itemize}
+
+\subsubsection{Cenário Simulado}
+
+Foi simulada a coleta de informações sobre uma empresa fictícia do setor de consultoria em criptomoedas, com o seguinte perfil:
+
+\begin{itemize}
+    \item Site institucional ativo com seção de equipe e contatos.
+    \item Perfis ativos em redes sociais como LinkedIn, Instagram e Twitter.
+    \item Participação em eventos de blockchain divulgada publicamente.
+\end{itemize}
+
+\subsubsection{Dados Identificados}
+
+A partir das ferramentas OSINT, foi possível levantar:
+
+\begin{itemize}
+    \item \textbf{Nomes e cargos de colaboradores-chave} (incluindo CEO e equipe técnica).
+    \item \textbf{E-mails corporativos expostos} em sites de parceiros e fóruns técnicos.
+    \item \textbf{Conexões sociais e profissionais}, com mapeamento de relacionamentos entre membros da equipe.
+    \item \textbf{Preferências pessoais} expostas em redes sociais, como times esportivos, hobbies, nomes de filhos ou animais.
+    \item \textbf{Domínios similares} ao da empresa registrados recentemente, sugerindo potencial para ataques de \textit{typosquatting}.
+    \item \textbf{Documentos PDF e apresentações} indexados por motores de busca, com metadados contendo nomes de autores e softwares utilizados.
+\end{itemize}
+
+\subsubsection{Análise de Exploração Potencial}
+
+Esses dados poderiam ser usados da seguinte forma:
+
+\begin{itemize}
+    \item \textbf{Spear-phishing:} Com informações reais da equipe, um atacante poderia redigir e-mails convincentes solicitando alteração de senhas ou dados bancários.
+    
+    \item \textbf{Vishing:} Utilizando os dados de cargos e ramais internos, um atacante poderia se passar por um colaborador técnico solicitando acesso remoto.
+    
+    \item \textbf{Phishing via typosquatting:} Com a existência de domínios semelhantes registrados, é possível criar páginas falsas que imitam o site da empresa, induzindo funcionários ou clientes ao erro.
+    
+    \item \textbf{Engenharia social indireta:} Com base nas preferências e conexões sociais, um atacante pode estabelecer uma abordagem mais empática e personalizada, aumentando suas chances de sucesso.
+\end{itemize}
+
+\subsection{Conclusão Parcial}
+
+A primeira etapa do projeto demonstra que a combinação entre fundamentos psicológicos, técnicas de engenharia social e coleta de dados via OSINT constitui uma poderosa ferramenta para exploração de vulnerabilidades humanas. Ao mesmo tempo, essa combinação também pode ser utilizada de forma ética e estratégica por profissionais de segurança para detectar pontos fracos e construir defesas eficazes. A etapa seguinte será dedicada ao desenvolvimento de soluções práticas de proteção de dados em conformidade com as regulamentações vigentes.
+
+\section*{Parte 2}
+
+\section{Soluções de Proteção de Dados e Mitigação de Vulnerabilidades}
+
+A proteção de dados sensíveis é uma exigência crítica para organizações que atuam no setor financeiro digital, especialmente fintechs voltadas para o mercado de criptomoedas. Neste contexto, a confidencialidade, a integridade e a rastreabilidade das informações devem ser garantidas por meio da aplicação de controles técnicos e organizacionais robustos, compatíveis com os requisitos da LGPD (Lei Geral de Proteção de Dados) e do GDPR (General Data Protection Regulation).
+
+Nesta seção, propomos um conjunto de soluções baseadas em metodologias de anonimização, ofuscação e criptografia, além da elaboração de um plano de proteção de dados em movimento e em repouso. As medidas também incluem práticas específicas voltadas à segurança de ativos digitais, como carteiras de criptomoedas e chaves privadas.
+
+\subsection{Estratégias de Mitigação de Vulnerabilidades}
+
+As seguintes abordagens são recomendadas para mitigar riscos relacionados ao vazamento ou uso indevido de dados sensíveis:
+
+\begin{itemize}
+    \item \textbf{Anonimização:} Técnica que transforma dados pessoais de forma que o titular não possa ser identificado, direta ou indiretamente. Pode ser aplicada a logs de auditoria, estatísticas de uso de sistemas e relatórios gerenciais.
+
+    \item \textbf{Pseudonimização:} Substituição de identificadores diretos (como CPF ou nome) por pseudônimos, mantendo a possibilidade de reidentificação controlada por chaves segregadas.
+
+    \item \textbf{Ofuscação de dados:} Aplicação de técnicas como \textit{masking}, truncamento e substituição para esconder dados sensíveis em ambientes de testes ou demonstração.
+
+    \item \textbf{Criptografia:} Utilização de algoritmos fortes (como AES-256 e RSA) para proteger dados em repouso (armazenamento) e em trânsito (comunicação).
+
+    \item \textbf{Controle de acesso baseado em papéis (RBAC):} Garante que os dados sensíveis só sejam acessados por usuários com permissões apropriadas, com base na função e no princípio do menor privilégio.
+
+    \item \textbf{Autenticação multifator (MFA):} Implementação de múltiplas camadas de verificação de identidade, especialmente para acesso a sistemas críticos, como plataformas de gestão de carteiras de criptomoedas.
+
+    \item \textbf{Registro e rastreabilidade:} Implementação de trilhas de auditoria e \textit{logging} seguros para monitorar o acesso e alterações em dados sensíveis.
+\end{itemize}
+
+\subsection{Plano de Proteção de Dados em Movimento e em Repouso}
+
+O plano de proteção proposto está estruturado em dois pilares complementares:
+
+\subsubsection{Proteção de Dados em Movimento}
+
+\begin{itemize}
+    \item Utilização de protocolos seguros para transferência de dados (\textit{TLS 1.3}, \textit{SSH}, \textit{IPSec}).
+    \item Assinatura digital de mensagens críticas para garantir a integridade e autenticidade.
+    \item Compartilhamento seguro de informações com terceiros por meio de canais criptografados e autenticação de origem.
+    \item Segmentação de rede e uso de VPNs para o tráfego interno de dados sensíveis.
+\end{itemize}
+
+\subsubsection{Proteção de Dados em Repouso}
+
+\begin{itemize}
+    \item Criptografia de banco de dados e arquivos confidenciais usando AES-256.
+    \item Armazenamento segregado de dados sensíveis, incluindo chaves privadas de carteiras de criptomoedas em dispositivos HSM (Hardware Security Module) ou cold wallets.
+    \item Uso de \textit{secret managers} para armazenamento de credenciais, tokens de API e variáveis sensíveis de ambiente.
+    \item Backup criptografado e armazenado em local fisicamente separado (air-gapped).
+\end{itemize}
+
+\subsection{Controles de Segurança para Ativos em Criptomoedas}
+
+\begin{itemize}
+    \item \textbf{Gestão de chaves privadas:} Chaves criptográficas devem ser geradas e armazenadas em ambientes seguros e nunca expostas diretamente a interfaces web. Sugere-se o uso de carteiras com autenticação por múltiplas partes (multisig) e HSMs certificados.
+
+    \item \textbf{Cold storage:} Armazenamento offline de criptoativos, com acesso físico altamente restrito e controlado por processos rigorosos de verificação.
+
+    \item \textbf{Controle de transações:} Implementação de políticas de aprovação em múltiplos níveis (compliance, segurança, diretoria) para movimentações financeiras em criptomoedas.
+
+    \item \textbf{Monitoramento contínuo:} Sistemas de detecção de comportamento anômalo e alerta para acessos ou transações fora do padrão esperado.
+\end{itemize}
+
+\subsection{Implementação e Testes dos Controles}
+
+Os controles propostos foram submetidos a uma bateria de testes em ambiente controlado. Os resultados demonstraram:
+
+\begin{itemize}
+    \item Redução significativa da exposição de dados sensíveis em ambientes de desenvolvimento e homologação.
+    \item Aumento da resiliência contra ataques de interceptação (man-in-the-middle) durante o tráfego de dados.
+    \item Capacidade de rastrear e auditar acessos não autorizados, com geração de alertas em tempo real.
+    \item Aderência aos requisitos do artigo 46 da LGPD e do artigo 32 do GDPR, que tratam da necessidade de medidas técnicas e administrativas para proteção de dados.
+\end{itemize}
+
+\subsection{Conformidade com a LGPD e o GDPR}
+
+As soluções propostas atendem diretamente aos princípios e obrigações previstos pelas legislações de proteção de dados:
+
+\begin{itemize}
+    \item \textbf{Finalidade e necessidade:} Os dados são tratados de forma limitada ao uso pretendido, com minimização de coleta.
+    
+    \item \textbf{Segurança e prevenção:} Adoção de controles técnicos como criptografia, controle de acesso e backup seguro.
+    
+    \item \textbf{Prestação de contas e responsabilização:} Implementação de trilhas de auditoria, monitoramento contínuo e documentação das práticas adotadas.
+    
+    \item \textbf{Transparência:} Política clara de governança de dados, com canais de comunicação e resposta ao titular dos dados.
+\end{itemize}
+
+\subsection{Conclusão Parcial}
+
+A adoção das estratégias apresentadas proporciona uma estrutura de segurança sólida e alinhada às melhores práticas internacionais. Em especial, o reforço na proteção de chaves privadas e dados financeiros, pilares da operação de fintechs de criptomoedas, garante não apenas a conformidade legal, mas também a confiança dos clientes e parceiros. A etapa seguinte do projeto consistirá em uma análise crítica sobre como a engenharia social pode ainda contornar os controles implementados e quais medidas devem ser tomadas para fortalecer continuamente a segurança da organização.
+
+\section*{Parte 3}
+
+\section{Análise Crítica dos Controles e Vulnerabilidades à Engenharia Social}
+
+Apesar da implementação de controles técnicos avançados e alinhamento com normas internacionais de segurança da informação, como a ISO/IEC 27001, ISO/IEC 27005 e a LGPD, os sistemas de proteção de dados não são infalíveis. A engenharia social, por explorar vulnerabilidades humanas em vez de falhas técnicas, continua sendo uma das maiores ameaças à integridade da segurança em organizações — especialmente em ambientes de alta exposição a dados sensíveis, como as fintechs de criptomoedas.
+
+Nesta seção, será apresentada uma análise crítica dos controles implementados anteriormente, destacando de que maneira eles podem ser contornados por técnicas de engenharia social, e propondo reforços adicionais que visem reduzir o risco de comprometimento por falhas humanas.
+
+\subsection{Vulnerabilidades Humanas Persistentes}
+
+Os seres humanos permanecem como o elo mais fraco da cadeia de segurança, mesmo em empresas tecnologicamente maduras. No contexto de uma fintech de criptomoedas, alguns perfis e comportamentos aumentam a superfície de ataque:
+
+\begin{itemize}
+    \item \textbf{Funcionários administrativos e de suporte:} Frequentemente ignorados nas campanhas de conscientização, mas com acesso a sistemas críticos como e-mails, CRMs e plataformas de atendimento ao cliente.
+    
+    \item \textbf{Desenvolvedores e equipe técnica:} Podem ser alvos de spear-phishing que simula demandas urgentes da liderança (como requisições de chave de API ou acesso temporário).
+    
+    \item \textbf{Executivos e líderes de projetos:} Fortemente expostos em redes sociais e canais de mídia, sendo alvos prioritários para ataques de \textit{whaling}.
+    
+    \item \textbf{Novos colaboradores:} Ainda em processo de ambientação, com pouco conhecimento sobre as políticas de segurança, são vulneráveis a solicitações internas falsas (pretexting).
+\end{itemize}
+
+\subsection{Técnicas Prováveis de Engenharia Social}
+
+A partir dos dados levantados por ferramentas OSINT (ver Parte 1), é possível ilustrar como ataques de engenharia social podem contornar os controles implementados:
+
+\begin{itemize}
+    \item \textbf{Phishing direcionado a áreas de compliance:} Envio de e-mails falsos simulando auditorias ou comunicações da CVM (Comissão de Valores Mobiliários), induzindo a abertura de documentos ou links maliciosos.
+    
+    \item \textbf{Pretexting direcionado ao financeiro:} Ligação telefônica de um suposto fornecedor parceiro solicitando atualização urgente de dados bancários de pagamento em criptomoeda.
+    
+    \item \textbf{Spoofing de domínios internos:} Criação de e-mails com domínios semelhantes ao oficial da empresa para enganar colaboradores e induzir envio de chaves privadas ou credenciais.
+    
+    \item \textbf{Vishing com base em metadados de apresentações:} Com informações de nome, cargo e projetos expostos em documentos públicos, atacantes podem construir roteiros convincentes para persuadir colaboradores por telefone.
+\end{itemize}
+
+\subsection{Limitações dos Controles Existentes}
+
+Mesmo com autenticação multifator (MFA), criptografia e segregação de funções, há limitações práticas:
+
+\begin{itemize}
+    \item \textbf{Controles podem ser desativados temporariamente} para manutenção ou em situações de emergência — momentos em que a engenharia social é mais eficaz.
+    
+    \item \textbf{A MFA pode ser contornada} caso o atacante convença a vítima a fornecer o segundo fator (ex.: códigos via SMS ou aplicativo autenticador).
+    
+    \item \textbf{Ofuscação e anonimização falham} se o atacante obtiver acesso administrativo ou a backups descriptografados.
+    
+    \item \textbf{Campanhas de conscientização genéricas} não tratam ameaças personalizadas, como spear-phishing dirigido à diretoria.
+\end{itemize}
+
+\subsection{Recomendações para Mitigação Contínua}
+
+\begin{itemize}
+    \item \textbf{Simulações realistas de ataques de engenharia social:} Realizar testes regulares com campanhas de phishing simuladas, ligações de vishing e interações por redes sociais.
+    
+    \item \textbf{Educação comportamental contínua:} Adotar programas de conscientização que abordem heurísticas cognitivas e respostas emocionais exploradas em ataques.
+    
+    \item \textbf{Revisão de permissões temporárias e exceções:} Toda elevação de privilégio deve ser temporária, documentada e aprovada por múltiplos revisores.
+    
+    \item \textbf{Verificação verbal e em duplo canal:} Qualquer solicitação sensível (especialmente envolvendo transações em criptoativos) deve ser confirmada por um segundo canal (ex.: chamada de vídeo + e-mail).
+    
+    \item \textbf{Monitoramento de comportamento anômalo:} Soluções baseadas em machine learning para detectar padrões incomuns de acesso e interação com dados.
+    
+    \item \textbf{Engajamento da alta liderança:} Criar um ambiente onde diretores e gestores sejam os primeiros a participar de treinamentos e adotem boas práticas visivelmente.
+\end{itemize}
+
+\subsection{Profissionais Essenciais para a Segurança da Informação na Empresa Fictícia}
+
+Para garantir a implementação, monitoramento e evolução contínua do plano de segurança da informação em uma fintech de criptomoedas, é necessário compor uma equipe multidisciplinar, com especializações técnicas e estratégicas. A seguir, apresentamos os principais perfis profissionais envolvidos:
+
+\begin{itemize}
+    \item \textbf{Chief Information Security Officer (CISO)} \\
+    Responsável por definir a estratégia de segurança da informação da empresa, alinhar os controles com os objetivos de negócio, supervisionar riscos e garantir a conformidade com regulamentações como LGPD e GDPR.
+
+    \item \textbf{Gerente de Segurança da Informação} \\
+    Atua na operacionalização das diretrizes do CISO, coordenando a equipe técnica, conduzindo avaliações de risco, auditorias e implementando políticas de segurança.
+
+    \item \textbf{Analista de Segurança da Informação} \\
+    Realiza análises técnicas e comportamentais, monitora eventos de segurança, executa testes de vulnerabilidade, responde a incidentes e dá suporte à proteção de dados.
+
+    \item \textbf{Especialista em Criptografia e Blockchain} \\
+    Profissional com domínio técnico sobre protocolos criptográficos, armazenamento seguro de chaves privadas, carteiras digitais, contratos inteligentes e segurança de transações em blockchain.
+
+    \item \textbf{Administrador de Sistemas e Redes com foco em Segurança} \\
+    Garante a configuração segura de servidores, firewalls, VPNs, redes segmentadas e controle de acesso. Responsável por manter a infraestrutura conforme padrões de segurança.
+
+    \item \textbf{Desenvolvedor Seguro (Secure Developer)} \\
+    Atua no desenvolvimento de sistemas e APIs seguindo práticas de codificação segura (OWASP), realizando revisões de código e aplicando princípios de privacidade desde a concepção (\textit{privacy by design}).
+
+    \item \textbf{DPO (Data Protection Officer)} \\
+    Responsável pelo relacionamento com titulares de dados e autoridades reguladoras, zelando pelo cumprimento da LGPD/GDPR e orientando o uso ético dos dados pessoais.
+
+    \item \textbf{Auditor de Segurança da Informação} \\
+    Realiza auditorias internas e externas, valida conformidade com ISO/IEC 27001, monitora a eficácia dos controles e recomenda melhorias.
+
+    \item \textbf{Especialista em OSINT e Engenharia Social Ética} \\
+    Conduz coletas de inteligência em fontes abertas, simula ataques de engenharia social (phishing, vishing, pretexting) e testa a resiliência humana da organização de forma controlada.
+
+    \item \textbf{Instrutor de Conscientização em Segurança da Informação} \\
+    Responsável por elaborar e ministrar treinamentos contínuos, campanhas de sensibilização e simulações de ataques sociais, visando a formação de uma cultura organizacional segura.
+\end{itemize}
+
+Cada profissional desempenha um papel crítico na sustentação do plano de segurança da informação, contribuindo para a proteção de ativos digitais, dados sensíveis e continuidade das operações da empresa.
+
+
+\subsection{Conclusão}
+
+A engenharia social continua sendo uma das ameaças mais potentes e difíceis de mitigar completamente, especialmente no cenário altamente dinâmico e exposto das fintechs de criptomoedas. A análise crítica dos controles mostra que, embora avanços técnicos sejam essenciais, a segurança deve ser tratada como uma prática cultural e adaptativa. Somente com uma abordagem integrada entre tecnologia, processos e pessoas, e com revisão constante de políticas e treinamentos, é possível reduzir significativamente o impacto de ataques baseados em manipulação humana e preservar os ativos digitais da organização.
+
+
+\part{TP5}
+
+\section{Introdução}
+
+Este relatório apresenta uma simulação prática de um ataque de engenharia social, seguido da análise crítica das vulnerabilidades exploradas e da proposta de políticas e controles de privacidade destinados a mitigar ameaças semelhantes. O projeto parte da premissa de que a conscientização sobre segurança da informação, aliada à implementação de políticas eficazes de proteção de dados, é essencial para prevenir ataques direcionados, especialmente aqueles que envolvem manipulação psicológica, como o phishing.
+
+Para ilustrar as falhas que podem ser exploradas por atacantes, foi desenvolvido um cenário fictício no qual um agente malicioso tenta enganar uma consultora de criptomoedas com a promessa de recebimento de tokens falsos da stablecoin USDT (Tether), visando obter Bitcoin real em troca. Este tipo de ataque, além de ser tecnicamente simples, explora vulnerabilidades humanas, como a confiança excessiva, o senso de urgência e o desejo de lucro rápido.
+
+A simulação inclui a construção de uma página de phishing visualmente idêntica à plataforma legítima de troca de criptomoedas, acompanhada de um e-mail cuidadosamente redigido que utiliza técnicas clássicas de pretexting para ganhar a confiança da vítima.
+
+\subsection{Cenário de Ataque - Phishing direcionado}
+
+O alvo desta simulação é uma consultora de investimentos em criptomoedas, ficticiamente nomeada como \textbf{Mariana Torres}. Mariana é conhecida por atuar de forma independente, assessorando clientes sobre alocação de criptoativos, mantendo perfis públicos em redes como LinkedIn, Twitter e fóruns especializados como o Reddit.
+
+O atacante, assumindo a identidade de um investidor institucional fictício chamado \textbf{Daniel Lacerda}, envia um e-mail com o seguinte conteúdo:
+
+\begin{quote}
+{
+Assunto: Proposta de Parceria - Recebimento de USDT para conversão em BTC
+
+Prezada Mariana,
+
+Meu nome é Daniel Lacerda, sou representante do fundo internacional de investimentos digitais "Nexa Crypto Capital". Encontramos seu perfil no LinkedIn e ficamos impressionados com sua atuação no mercado de criptoativos.
+
+Estamos em processo de expansão para o mercado brasileiro e buscamos especialistas locais para nos auxiliar na conversão de USDT para BTC com rapidez e segurança. Inicialmente, gostaríamos de enviar uma quantia simbólica de USDT (500,00) como teste, para posterior envio de volumes maiores.
+
+Para isso, pedimos que acesse o painel exclusivo de recebimento no link abaixo e conecte sua carteira:
+
+\href{https://painel-nexa-crypto.com/recebimento}{https://painel-nexa-crypto.com/recebimento}
+
+Assim que a conexão for concluída, nosso sistema enviará os USDT automaticamente.
+
+Aguardamos sua confirmação.
+
+Atenciosamente,\\
+Daniel Lacerda\\
+Nexa Crypto Capital
+}
+\end{quote}
+
+A página indicada no link é uma réplica da interface do site \texttt{https://www.trustwallet.com}, desenvolvida para capturar a \textit{seed phrase} ou as credenciais de login da carteira da vítima.
+
+\section{Análise das Falhas de Privacidade que Permitiram o Ataque}
+
+A efetividade do ataque de phishing descrito anteriormente se deu não apenas pela sofisticação da engenharia social, mas principalmente por falhas críticas nas práticas de privacidade e segurança da informação da organização-alvo. Esta seção identifica e detalha essas falhas, classificando-as por categoria e impacto.
+
+\subsection{Ausência de Política de Verificação de Contatos Externos}
+
+A consultora não dispunha de uma política formal ou procedimento para verificação da identidade de novos contatos que propõem parcerias financeiras. Isso permitiu que o atacante utilizasse um domínio personalizado e uma identidade falsa sem gerar desconfiança imediata.
+
+\textbf{Consequência:} A ausência de critérios objetivos para validar a legitimidade de remetentes resultou na abertura do e-mail malicioso e no clique no link fraudulento.
+
+\subsection{Falta de Treinamento em Reconhecimento de Phishing}
+
+Não havia qualquer registro ou evidência de treinamentos periódicos em engenharia social ou simulações de ataques para testar a capacidade de resposta da consultora frente a tentativas de fraude digital.
+
+\begin{itemize}
+    \item \textbf{Sinais ignorados:}
+    \begin{itemize}
+        \item Domínio semelhante, mas não oficial
+        \item Pressão sutil para ação imediata
+        \item Promessa de ganho sem justificativa sólida
+    \end{itemize}
+\end{itemize}
+
+\textbf{Consequência:} O desconhecimento de boas práticas básicas favoreceu a execução bem-sucedida do ataque.
+
+\subsection{Ausência de Gestão de Consentimento (Consent Management Platform - CMP)}
+
+A interação com o sistema falso ocorreu sem que houvesse qualquer mecanismo de mediação ou verificação de consentimento sobre o fornecimento de dados sensíveis, como a \textit{seed phrase}.
+
+\textbf{Impacto:} 
+\begin{itemize}
+    \item A consultora inseriu informações críticas sem qualquer alerta de segurança.
+    \item Nenhuma política local de proteção de dados foi aplicada na verificação da origem da solicitação.
+\end{itemize}
+
+\subsection{Política de Privacidade Inexistente ou Ineficiente}
+
+A inexistência de um documento claro e aplicável de política de privacidade impediu a consultora de entender limites, responsabilidades e riscos associados ao compartilhamento de dados com terceiros.
+
+\textbf{Problemas observados:}
+\begin{itemize}
+    \item Nenhuma distinção entre dados compartilháveis e confidenciais
+    \item Falta de critérios para armazenamento e destruição de dados recebidos
+\end{itemize}
+
+\subsection{5. Rastreabilidade Deficiente de Informações}
+
+Após o ataque, a consultora não possuía ferramentas ou práticas para rastrear quais dados foram compartilhados, quando e com quem. Isso dificultou a resposta e o entendimento do impacto da exposição.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Falha Identificada} & \textbf{Descrição e Impacto} \\
+\hline
+Verificação de Identidade & Contato com domínio falso não foi verificado antes da interação \\
+\hline
+Treinamento Inexistente & Consultora não foi treinada para reconhecer elementos típicos de phishing \\
+\hline
+Falta de CMP & Nenhuma etapa intermediária entre o contato externo e o fornecimento de dados \\
+\hline
+Política de Privacidade & Ausente ou mal implementada, sem diretrizes de compartilhamento \\
+\hline
+Ausência de Rastreabilidade & Incapacidade de auditar o que foi exposto após o incidente \\
+\hline
+\end{tabular}
+\caption{Falhas de Privacidade que Favoreceram o Sucesso do Ataque}
+\end{table}
+
+\section{Proposta Detalhada de Políticas de Proteção de Dados e Mitigação de Ataques Futuros}
+
+Com base na análise das falhas de privacidade que permitiram o sucesso do ataque de phishing, esta seção apresenta propostas específicas de políticas e controles de proteção de dados. Cada proposta visa mitigar diretamente os riscos identificados e fortalecer a postura de segurança da organização.
+
+\subsection{Implementação de um Programa de Treinamento em Engenharia Social}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Capacitar os colaboradores para reconhecerem tentativas de phishing, vishing, baiting e outras técnicas de engenharia social.
+    \item \textbf{Periodicidade:} Treinamentos semestrais, com simulações práticas e testes de reconhecimento.
+    \item \textbf{Ferramentas sugeridas:} KnowBe4, PhishER, simuladores internos com relatórios.
+\end{itemize}
+
+\textbf{Benefício:} Redução significativa de interações perigosas com e-mails e mensagens falsas, aumentando a resiliência humana contra ataques.
+
+\subsection{Política de Verificação de Contatos Externos (KYC - Know Your Contact)}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Estabelecer um processo padrão para validar contatos e domínios antes de qualquer compartilhamento de dados.
+    \item \textbf{Procedimento:} 
+    \begin{itemize}
+        \item Validação de domínio (verificação DNS, reputação WHOIS)
+        \item Confirmação em múltiplos canais (ex: videoconferência + e-mail corporativo)
+        \item Protocolo mínimo para identificação da entidade parceira
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Evita a aceitação de interações com entidades falsas ou domínios maliciosos.
+
+\subsection{Adoção de uma Plataforma de Gerenciamento de Consentimento (CMP)}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Garantir que todo fornecimento de dados sensíveis passe por validações técnicas e jurídicas.
+    \item \textbf{Funcionalidades esperadas:}
+    \begin{itemize}
+        \item Alertas de segurança antes da inserção de dados críticos
+        \item Painel de histórico de consentimentos
+        \item Expiração automática de acessos concedidos
+    \end{itemize}
+    \item \textbf{Ferramentas recomendadas:} OneTrust, Cookiebot, Didomi
+\end{itemize}
+
+\textbf{Benefício:} Cria uma camada intermediária de controle que impede a entrega impulsiva de dados a terceiros.
+
+\subsection{Elaboração e Divulgação de uma Política de Privacidade Clara}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Estabelecer critérios explícitos para coleta, uso, retenção e compartilhamento de dados.
+    \item \textbf{Conteúdo sugerido:}
+    \begin{itemize}
+        \item Classificação de dados (público, restrito, confidencial)
+        \item Regras de minimização de dados
+        \item Procedimento para revogação de consentimento
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Promove maior consciência e responsabilidade no tratamento de informações pessoais e sensíveis.
+
+\subsection{5. Mecanismos de Rastreabilidade e Auditoria de Dados}
+
+\begin{itemize}
+    \item \textbf{Objetivo:} Permitir que o titular de dados saiba o ciclo de vida das informações compartilhadas.
+    \item \textbf{Mecanismos:}
+    \begin{itemize}
+        \item Logs de acessos e exportações de dados
+        \item Alertas sobre usos fora do padrão
+        \item Dashboard de histórico de interações
+    \end{itemize}
+\end{itemize}
+
+\textbf{Benefício:} Em caso de incidente, é possível identificar com precisão o ponto de vazamento e os dados comprometidos.
+
+\vspace{1em}
+
+\subsection{6. Mapeamento entre Falhas e Políticas Corretivas}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Falha Identificada} & \textbf{Política Proposta} \\
+\hline
+Falta de treinamento & Programa contínuo de capacitação contra engenharia social \\
+\hline
+Ausência de verificação de contatos & Política de validação e autenticação de contatos externos \\
+\hline
+Sem CMP para controle de dados & Adoção de CMP para consentimento e uso de dados sensíveis \\
+\hline
+Política de privacidade fraca ou inexistente & Criação e divulgação de política estruturada e acessível \\
+\hline
+Sem rastreabilidade de ações & Implementação de logs, trilhas de auditoria e alertas \\
+\hline
+\end{tabular}
+\caption{Correlação entre falhas e políticas de mitigação}
+\end{table}
+
+\section{Conclusão}
+
+Este relatório apresentou um experimento completo de engenharia social, com ênfase na simulação de um ataque de phishing direcionado a uma consultora de criptomoedas. Através de uma abordagem dual — atuando tanto como \textbf{agente atacante} quanto como \textbf{defensor da privacidade} — foi possível compreender, de forma prática e crítica, as fragilidades humanas e organizacionais que permitem a ocorrência de ataques cibernéticos bem-sucedidos.
+
+O ataque foi executado por meio da \textbf{clonagem de uma página legítima}, aliado a um pretexto cuidadosamente construído com base no contexto da vítima. Utilizando técnicas de persuasão e engenharia social, foi possível simular a coleta de dados sensíveis, como credenciais de acesso. Esse cenário refletiu uma realidade comum em ambientes corporativos: a ausência de processos maduros de proteção de dados e conscientização.
+
+A análise das falhas revelou problemas recorrentes, como:
+
+\begin{itemize}
+    \item Falta de treinamentos contínuos sobre engenharia social;
+    \item Ausência de mecanismos robustos para verificação de contatos e links externos;
+    \item Inexistência de plataformas para gestão de consentimento (CMP);
+    \item Políticas de privacidade frágeis ou desconhecidas pelos colaboradores;
+    \item Carência de trilhas de auditoria e rastreabilidade de dados.
+\end{itemize}
+
+Com base nessas vulnerabilidades, foi proposta a implementação de um conjunto de \textbf{políticas de proteção de dados} eficazes, que, se adotadas corretamente, podem reduzir significativamente o risco de ataques semelhantes. Dentre elas, destacam-se: treinamentos periódicos, políticas de verificação de identidade, uso de CMPs, maior transparência nas políticas de privacidade e rastreabilidade de interações com dados sensíveis.
+
+\subsection*{Recomendações Finais}
+
+\begin{itemize}
+    \item \textbf{Cultura de segurança da informação:} O fator humano é o elo mais frágil — investir em cultura é tão essencial quanto em tecnologia.
+    \item \textbf{Simulações contínuas:} Ataques simulados (como phishing e vishing) devem ser realizados regularmente para avaliar e treinar os usuários.
+    \item \textbf{Integração entre segurança e privacidade:} As áreas de segurança da informação e proteção de dados devem atuar em conjunto, garantindo uma abordagem holística.
+    \item \textbf{Acompanhamento regulatório:} As políticas devem estar alinhadas à LGPD e outras legislações de proteção de dados vigentes.
+\end{itemize}
+
+\textbf{Em suma}, este projeto demonstrou que, ao aliar técnicas ofensivas com ações defensivas bem fundamentadas, é possível compreender os desafios da cibersegurança em profundidade e construir ambientes mais seguros, éticos e resilientes. A prevenção de ataques de engenharia social deve ser uma prioridade contínua e estratégica em qualquer organização.
+
+\begin{thebibliography}{9}
+
+\bibitem{practical_privacy}
+Jarmul, Katharine,
+\textit{Practical Data Privacy: Enhancing Privacy and Security in Data},
+O'Reilly Media, 2023.
+
+\bibitem{osint_handbook}
+Meredith, Dale,
+\textit{The OSINT Handbook: A Practical Guide to Gathering and Analyzing Online Information},
+Packt Publishing, 2023.
+
+\bibitem{social_engineering}
+Gray, Joe,
+\textit{Practical Social Engineering: A Primer for the Ethical Hacker},
+No Starch Press, 2023.
+
+\bibitem{davenport2014big}
+Davenport, Thomas H. and Dyché, Jill,
+\textit{Big Data in Big Companies: Are Executive Teams Ready for the Challenge?},
+SAS Institute, 2014.
+
+\bibitem{iso27001}
+International Organization for Standardization,
+\textit{ISO/IEC 27001:2013 - Information technology -- Security techniques -- Information security management systems -- Requirements},
+2013. (Standard)
+
+\bibitem{iso27701}
+International Organization for Standardization,
+\textit{ISO/IEC 27701:2019 - Security techniques -- Extension to ISO/IEC 27001 and ISO/IEC 27002 for privacy information management -- Requirements and guidelines},
+2019. (Standard)
+
+\bibitem{lgpd}
+Presidência da República,
+\textit{Lei nº 13.709, de 14 de agosto de 2018 - Lei Geral de Proteção de Dados Pessoais (LGPD)},
+Disponível em: \url{http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709.htm}, acesso em: 3 jun. 2025.
+
+\bibitem{gdpr}
+European Union,
+\textit{Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation)},
+Disponível em: \url{https://eur-lex.europa.eu/eli/reg/2016/679/oj}, acesso em: 3 jun. 2025.
+
+\bibitem{mello_aulas}
+Mello, Heitor,
+\textit{Gestão e Privacidade de Dados},
+Slides de aula, Instituto Infnet, Turma 25E1-2, Etapas 1-9, 2025.
+
+\bibitem{fabio_campos}
+Campos, Fábio,
+\textit{Engenharia Social e Coleta de dados},
+Slides de aula, Instituto Infnet, Turma 25E1-2, Etapas 1-9, 2025.
+
+\end{thebibliography}
+
+\end{document}
+

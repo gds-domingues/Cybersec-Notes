@@ -1,0 +1,15 @@
+BLUE TEAM — SEGURANÇA DEFENSIVA
+
+Definição: equipe responsável pela prevenção, detecção, investigação inicial, contenção, erradicação e recuperação diante de ameaças e incidentes de segurança.
+
+Atividades:
+1. Inventário e proteção de ativos, aplicação de atualizações e endurecimento de configurações.
+2. Coleta e correlação de logs em SIEM, EDR e outras fontes de telemetria.
+3. Desenvolvimento e ajuste de regras de detecção.
+4. Triagem e classificação de alertas, preservando evidências relevantes.
+5. Resposta a incidentes: contenção, erradicação, recuperação e lições aprendidas.
+6. Coordenação com responsáveis técnicos, jurídicos e gestores conforme o contexto.
+
+Indicadores: tempo médio de detecção, tempo de resposta, cobertura de telemetria, taxa de falsos positivos e resultados de exercícios controlados.
+
+Cuidados forenses: registrar horário e fuso, preservar logs originais, calcular hashes de arquivos coletados, documentar acessos e manter cadeia de custódia quando aplicável.

@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco Blue Team \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} TP3} \\[4\baselineskip]
+{\large \textsc{Prof. Fabiano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section{Integração de Alertas com MISP e Planejamento de Automação}
+
+Esta parte consolida o papel do analista SOC na transformação de alertas técnicos em \textbf{Threat Intelligence acionável}. O foco está na reutilização de dados gerados por Snort e Wazuh como \textbf{Indicadores de Comprometimento (IoCs)} dentro do MISP, além da reflexão sobre fluxos de integração mais maduros e automatizados.
+
+\subsection{Etapa 1 -- Integração de Regras com Snort 3}
+
+O primeiro passo consiste na criação de uma regra simples no Snort 3, com o objetivo de gerar um alerta reutilizável como fonte de inteligência.
+
+\subsubsection{Criação da Regra Customizada}
+
+\begin{itemize}
+    \item Criar ou editar o arquivo de regras locais do Snort.
+    \item Definir uma regra simples, como a captura de pacotes ICMP.
+\end{itemize}
+
+\begin{verbatim}
+alert icmp any any -> any any (
+    msg:"ICMP detectado - possivel reconhecimento";
+    sid:2000001;
+)
+\end{verbatim}
+
+\subsubsection{Validação da Regra}
+
+\begin{itemize}
+    \item Executar o Snort com a regra ativa.
+    \item Gerar tráfego ICMP simples:
+\end{itemize}
+
+\begin{verbatim}
+ping 8.8.8.8
+\end{verbatim}
+
+\begin{itemize}
+    \item Confirmar a geração do alerta no terminal.
+\end{itemize}
+
+\subsubsection{Análise para Uso como IoC}
+
+O alerta gerado pelo Snort contém dados relevantes que podem ser reaproveitados como IoCs, tais como endereço IP de origem, protocolo e contexto da detecção.
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento do Alerta} & \textbf{Possível Uso no MISP} \\
+\hline
+IP de origem & Indicador de host suspeito \\
+\hline
+Protocolo ICMP & Técnica de reconhecimento \\
+\hline
+Timestamp & Linha do tempo do ataque \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta ICMP do Snort no terminal.
+
+\subsection{Etapa 2 -- Integração entre Simulações de Ataque e Alertas no Wazuh}
+
+Nesta etapa, um ataque simples é simulado para gerar eventos que possam ser analisados e convertidos em inteligência estruturada.
+
+\subsubsection{Simulação de Ataque}
+
+\begin{itemize}
+    \item Executar uma varredura simples de portas:
+\end{itemize}
+
+\begin{verbatim}
+nmap -sS 127.0.0.1
+\end{verbatim}
+
+\begin{itemize}
+    \item Alternativamente, gerar um login inválido ou atividade suspeita local.
+\end{itemize}
+
+\subsubsection{Registro e Análise no Wazuh}
+
+\begin{itemize}
+    \item Acessar o painel do Wazuh.
+    \item Identificar os alertas gerados pela simulação.
+    \item Selecionar ao menos um alerta relevante para análise detalhada.
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo do Alerta} & \textbf{Valor Extraído} \\
+\hline
+IP de origem & Endereço detectado \\
+\hline
+Assinatura & Regra ou descrição do evento \\
+\hline
+Timestamp & Momento da detecção \\
+\hline
+\end{tabular}
+
+Esses dados são preparados para serem reutilizados como indicadores no MISP.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta de varredura exibido no Wazuh.
+
+\subsection{Etapa 3 -- Interação com o MISP}
+
+Com os dados extraídos dos alertas, inicia-se a etapa de consolidação da inteligência no MISP.
+
+\subsubsection{Criação de Evento no MISP}
+
+\begin{itemize}
+    \item Acessar a interface web do MISP.
+    \item Criar um novo evento de Threat Intelligence.
+    \item Definir título, descrição e nível de ameaça apropriados.
+\end{itemize}
+
+\subsubsection{Inserção de Atributos (IoCs)}
+
+\begin{itemize}
+    \item Inserir no mínimo dois atributos, tais como:
+    \begin{itemize}
+        \item Endereço IP suspeito;
+        \item Domínio, URL ou hash, se aplicável.
+    \end{itemize}
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Tipo de IoC} & \textbf{Origem do Dado} \\
+\hline
+IP & Alerta do Snort ou Wazuh \\
+\hline
+Assinatura & Regra de detecção \\
+\hline
+Timestamp & Linha do tempo do incidente \\
+\hline
+\end{tabular}
+
+\subsubsection{Correlação Manual entre Ferramentas}
+
+A correlação manual é realizada ao comparar informações provenientes do Snort, Wazuh e MISP, verificando consistência de IPs, horários e padrões de ataque. Esse processo evidencia como dados brutos se transformam em inteligência contextualizada.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Evento do MISP com atributos visíveis.
+
+\subsubsection{Benefícios da Organização no MISP}
+
+A centralização dos indicadores no MISP favorece a triagem e a resposta ao permitir histórico, correlação automática e compartilhamento estruturado de inteligência entre equipes e ferramentas.
+
+\subsection{Etapa 4 -- Planejamento de Integração Futura entre Ferramentas}
+
+Com base nas atividades manuais realizadas, é possível projetar um fluxo de integração mais maduro e automatizado.
+
+\subsubsection{Fluxo Ideal de Integração}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Origem} & \textbf{Destino e Função} \\
+\hline
+Snort / Wazuh & Geração e correlação de alertas \\
+\hline
+MISP & Consolidação e enriquecimento de IoCs \\
+\hline
+TheHive & Gestão de casos e resposta a incidentes \\
+\hline
+\end{tabular}
+
+\subsubsection{Decisões Passíveis de Automação}
+
+\begin{itemize}
+    \item Bloqueio automático de IPs já classificados como maliciosos.
+    \item Criação automática de casos no TheHive.
+    \item Enriquecimento de alertas com inteligência histórica.
+\end{itemize}
+
+\vspace{0.3cm}
+Esse planejamento demonstra como a integração entre ferramentas transforma eventos isolados em um processo contínuo de detecção, inteligência e resposta.
+
+\end{document}

@@ -1,0 +1,2356 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\bibliographystyle{plainnat}
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Auditoria de Segurança em Aplicações Web \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E3-1}}\\[1\baselineskip]
+{\large \textbf{Tema: TP3}} \\[4\baselineskip]
+{\large \textsc{Prof. Fabriano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+
+% ============================================================
+% ATIVIDADE 1 — GERENCIAMENTO DE SESSÃO
+% ============================================================
+
+\section*{Introdução} 
+
+Este trabalho apresenta uma análise prática de vulnerabilidades em aplicações web utilizando o ambiente controlado \textbf{OWASP Broken Web Applications (OWASP BWA)}, com apoio das ferramentas \textbf{Burp Suite} e \textbf{OWASP ZAP}. Foram abordados aspectos de gerenciamento de sessão, ataques server-side, vulnerabilidades baseadas em XML, autenticação e autorização. As atividades tiveram como objetivo compreender o funcionamento dessas falhas, identificar seus possíveis impactos e relacioná-las às categorias do \textbf{OWASP Top 10 (2021)}, sempre em um ambiente propositalmente vulnerável e destinado a fins educacionais.
+
+\section{Gerenciamento de Sessão}
+
+\subsection{Objetivo}
+
+Esta atividade teve como objetivo analisar os mecanismos de gerenciamento de sessão
+presentes nas aplicações vulneráveis disponibilizadas pelo ambiente
+\textbf{OWASP Broken Web Applications (OWASP BWA)}. Para a execução dos testes,
+foi utilizada principalmente a aplicação \textbf{DVWA (Damn Vulnerable Web
+Application)}, complementada, quando necessário, por outras aplicações presentes
+no laboratório.
+
+A análise foi conduzida com auxílio do \textbf{Burp Suite}, utilizado como proxy
+de interceptação entre o navegador e a aplicação alvo. Dessa forma, foi possível
+observar cookies, identificadores de sessão, atributos de segurança e o
+comportamento das sessões durante autenticação, navegação e logout.
+
+Os testes foram realizados exclusivamente em ambiente vulnerável e controlado,
+com o propósito de identificar problemas relacionados a:
+
+\begin{itemize}
+    \item geração e utilização de identificadores de sessão;
+    \item configuração de cookies;
+    \item aleatoriedade e previsibilidade dos tokens;
+    \item fixação de sessão;
+    \item persistência da sessão após logout;
+    \item exposição de identificadores utilizados para autenticação.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{sessao\_cookies\_tokens.txt}
+
+\subsubsection*{Identificação dos Cookies e Tokens de Sessão}
+
+Inicialmente, o navegador utilizado no laboratório foi configurado para encaminhar
+o tráfego HTTP da aplicação através do proxy do \textbf{Burp Suite}. Após o acesso
+ao DVWA e a realização da autenticação, as requisições foram analisadas por meio
+das funcionalidades \textit{Proxy} e \textit{HTTP History}.
+
+Durante a análise, observou-se a utilização do cookie \texttt{PHPSESSID}, responsável
+por associar as requisições subsequentes à sessão mantida pelo servidor. Também
+foi identificado o cookie \texttt{security}, utilizado pelo DVWA para armazenar
+o nível de segurança selecionado na aplicação.
+
+Um exemplo representativo do cabeçalho HTTP observado é apresentado a seguir:
+
+\begin{verbatim}
+GET /dvwa/ HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: security=low; PHPSESSID=<ID_DE_SESSAO>
+Connection: close
+\end{verbatim}
+
+Os valores reais dos identificadores de sessão devem ser tratados como evidências
+do laboratório e, quando o relatório for compartilhado, recomenda-se sua
+anonimização.
+
+\begin{table}[H]
+\centering
+\caption{Cookies identificados durante a análise do DVWA}
+\begin{tabular}{|l|l|p{7cm}|}
+\hline
+\textbf{Cookie/Token} & \textbf{Finalidade} & \textbf{Observação} \\ \hline
+
+\texttt{PHPSESSID} &
+Identificação da sessão &
+Associado à sessão PHP estabelecida entre o cliente e o servidor. \\ \hline
+
+\texttt{security} &
+Configuração da aplicação &
+Mantém o nível de segurança selecionado no DVWA, como
+\texttt{low}, \texttt{medium} ou \texttt{high}. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A análise demonstrou que o \texttt{PHPSESSID} constitui o principal elemento
+sensível do gerenciamento de sessão observado. Caso esse valor seja obtido por
+um atacante enquanto ainda estiver válido, existe a possibilidade de tentativa
+de reutilização da sessão, dependendo dos controles implementados pelo servidor.
+
+% ------------------------------------------------------------
+
+\subsection{analise\_atributos\_cookies.txt}
+
+\subsubsection*{Análise dos Atributos de Segurança}
+
+Após a identificação dos cookies, foram analisados os cabeçalhos
+\texttt{Set-Cookie} enviados pelo servidor. Foram considerados principalmente os
+atributos \texttt{HttpOnly}, \texttt{Secure}, \texttt{SameSite}, \texttt{Path},
+\texttt{Expires} e \texttt{Max-Age}.
+
+Esses atributos exercem papel importante na redução da superfície de ataque
+relacionada ao gerenciamento de sessão.
+
+\begin{table}[H]
+\centering
+\caption{Principais atributos de segurança de cookies}
+\begin{tabular}{|l|p{5cm}|p{5cm}|}
+\hline
+\textbf{Atributo} & \textbf{Finalidade} & \textbf{Risco relacionado à ausência} \\ \hline
+
+\texttt{HttpOnly} &
+Impede que scripts executados no navegador acessem diretamente o cookie. &
+Pode facilitar o comprometimento do identificador de sessão em determinados
+cenários de Cross-Site Scripting (XSS). \\ \hline
+
+\texttt{Secure} &
+Determina que o cookie seja enviado apenas através de conexões HTTPS. &
+O cookie poderá ser transmitido através de HTTP caso a aplicação permita
+comunicação não criptografada. \\ \hline
+
+\texttt{SameSite} &
+Controla o envio do cookie em requisições originadas de outros sites. &
+Pode aumentar a exposição a determinados cenários de Cross-Site Request
+Forgery (CSRF). \\ \hline
+
+\texttt{Expires} &
+Define uma data absoluta para expiração do cookie. &
+Cookies com duração excessiva podem ampliar a janela de utilização indevida. \\ \hline
+
+\texttt{Max-Age} &
+Define por quanto tempo o cookie deverá permanecer válido. &
+Valores excessivos podem aumentar o período de exposição de uma sessão. \\ \hline
+
+\end{tabular}
+\end{table}
+
+No ambiente legado do OWASP BWA/DVWA, a configuração observada deve ser comparada
+com as recomendações modernas de segurança. Quando atributos como
+\texttt{HttpOnly}, \texttt{Secure} ou \texttt{SameSite} não estiverem presentes,
+essa condição deverá ser registrada como deficiência de endurecimento do cookie,
+considerando também que o OWASP BWA foi desenvolvido deliberadamente para
+apresentar configurações vulneráveis.
+
+A classificação utilizada na análise é apresentada a seguir:
+
+\begin{table}[H]
+\centering
+\caption{Avaliação dos atributos observados no laboratório}
+\begin{tabular}{|l|c|p{7cm}|}
+\hline
+\textbf{Controle} & \textbf{Avaliação} & \textbf{Interpretação} \\ \hline
+
+\texttt{HttpOnly} &
+Verificar &
+Deve ser confirmada diretamente no cabeçalho \texttt{Set-Cookie} capturado. \\ \hline
+
+\texttt{Secure} &
+Verificar &
+Sua ausência é particularmente relevante quando a aplicação pode operar
+através de HTTP. \\ \hline
+
+\texttt{SameSite} &
+Verificar &
+Aplicações antigas podem não definir explicitamente esse atributo. \\ \hline
+
+Validade &
+Verificar &
+Deve-se determinar se o cookie é de sessão ou possui expiração persistente. \\ \hline
+
+Transporte HTTPS &
+Limitado &
+O OWASP BWA pode disponibilizar aplicações vulneráveis por HTTP, característica
+compatível com sua finalidade laboratorial. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Dessa maneira, evitou-se registrar como fato um atributo que não tenha sido
+efetivamente observado na captura. A evidência definitiva deverá corresponder ao
+cabeçalho \texttt{Set-Cookie} obtido durante a execução prática.
+
+% ------------------------------------------------------------
+
+\subsection{sequencer\_resultado.txt}
+
+\subsubsection*{Avaliação dos Tokens com Burp Suite Sequencer}
+
+Para avaliar a qualidade dos identificadores de sessão, foi utilizado o
+\textbf{Burp Suite Sequencer}. A funcionalidade permite coletar uma amostra de
+tokens emitidos pela aplicação e realizar análises estatísticas sobre sua
+distribuição.
+
+O procedimento adotado consistiu nas seguintes etapas:
+
+\begin{enumerate}
+    \item identificar uma resposta responsável pela emissão ou renovação do
+    identificador de sessão;
+    \item encaminhar a requisição correspondente ao \textit{Sequencer};
+    \item selecionar o cookie \texttt{PHPSESSID} como token analisado;
+    \item iniciar a captura de múltiplas amostras;
+    \item aguardar uma quantidade suficiente de tokens para análise estatística;
+    \item executar a análise dos resultados fornecidos pelo Burp Suite.
+\end{enumerate}
+
+Durante o teste, a análise concentrou-se principalmente na identificação de
+padrões repetitivos, caracteres constantes, distribuição inadequada e possíveis
+reduções de entropia.
+
+\begin{table}[H]
+\centering
+\caption{Critérios considerados na análise do Sequencer}
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Critério} & \textbf{Descrição} \\ \hline
+
+Diversidade &
+Verificação da ocorrência de tokens diferentes entre as sessões analisadas. \\ \hline
+
+Distribuição &
+Análise da distribuição dos caracteres e posições presentes nos tokens. \\ \hline
+
+Entropia &
+Estimativa da quantidade de imprevisibilidade presente no identificador. \\ \hline
+
+Repetição &
+Busca por valores ou segmentos recorrentes entre diferentes tokens. \\ \hline
+
+Previsibilidade &
+Avaliação da existência de relações aparentemente determinísticas entre tokens
+consecutivos. \\ \hline
+
+\end{tabular}
+\end{table}
+
+O resultado quantitativo definitivo deve corresponder ao relatório produzido
+pelo \textit{Sequencer} durante a execução prática. Portanto, não se atribuiu
+artificialmente um valor de entropia ao experimento.
+
+Caso o Burp Suite classifique a qualidade da aleatoriedade como inadequada, o
+resultado constitui indício de que o mecanismo de geração dos identificadores
+pode permitir redução do espaço de busca. Por outro lado, uma avaliação
+estatística satisfatória não garante, isoladamente, a segurança da sessão, pois
+a aplicação ainda pode apresentar falhas relacionadas à transmissão,
+invalidação ou armazenamento do token.
+
+% ------------------------------------------------------------
+
+\subsection{vulnerabilidades\_sessao.txt}
+
+\subsubsection*{Fixação e Previsibilidade de Sessão}
+
+A análise seguinte buscou determinar se a aplicação apresentava comportamento
+compatível com \textbf{Session Fixation}. Esse tipo de vulnerabilidade ocorre
+quando a aplicação permite que um identificador de sessão conhecido previamente
+continue sendo utilizado após uma alteração relevante do estado de autenticação.
+
+Para realizar a verificação, foi comparado o valor do \texttt{PHPSESSID} antes e
+depois da autenticação.
+
+O procedimento de teste foi estruturado da seguinte maneira:
+
+\begin{enumerate}
+    \item acessar a aplicação sem autenticação;
+    \item registrar o identificador de sessão inicialmente fornecido;
+    \item realizar a autenticação com a conta de laboratório;
+    \item capturar novamente os cookies enviados pela aplicação;
+    \item comparar o identificador anterior com o identificador autenticado;
+    \item verificar se houve regeneração do identificador.
+\end{enumerate}
+
+O comportamento esperado em uma implementação robusta consiste na geração de um
+novo identificador após a autenticação ou qualquer mudança significativa de
+privilégio.
+
+\begin{table}[H]
+\centering
+\caption{Critérios utilizados no teste de fixação de sessão}
+\begin{tabular}{|p{5cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Situação} & \textbf{Comportamento seguro} &
+\textbf{Comportamento potencialmente vulnerável} \\ \hline
+
+Antes da autenticação &
+Sessão anônima &
+Sessão anônima \\ \hline
+
+Após autenticação &
+Novo identificador &
+Manutenção do mesmo identificador \\ \hline
+
+Elevação de privilégio &
+Regeneração recomendada &
+Manutenção do identificador anterior \\ \hline
+
+Logout &
+Invalidação da sessão &
+Token continua aceito pelo servidor \\ \hline
+
+\end{tabular}
+\end{table}
+
+Se o identificador permanecer inalterado após a autenticação e puder ser
+previamente controlado ou conhecido por outro agente, o comportamento poderá
+caracterizar uma condição de fixação de sessão.
+
+A previsibilidade foi avaliada separadamente por meio do Burp Suite Sequencer.
+Assim, evitou-se concluir que um token seria previsível apenas pela observação
+visual de sua estrutura.
+
+As principais condições de risco consideradas foram:
+
+\begin{itemize}
+    \item ausência de regeneração do identificador após autenticação;
+    \item reutilização de identificadores previamente estabelecidos;
+    \item geração de tokens com baixa aleatoriedade;
+    \item exposição de cookies através de transporte inseguro;
+    \item ausência de atributos defensivos;
+    \item invalidação inadequada da sessão.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{persistencia\_sessao.txt}
+
+\subsubsection*{Teste de Persistência Após Logout}
+
+O teste de persistência teve como objetivo determinar se o servidor invalida
+corretamente uma sessão quando o usuário executa a funcionalidade de
+\textit{logout}.
+
+Antes do encerramento da sessão, uma requisição autenticada foi capturada pelo
+Burp Suite e encaminhada ao \textit{Repeater}. O valor do
+\texttt{PHPSESSID} utilizado nessa requisição foi preservado exclusivamente para
+o teste controlado.
+
+Em seguida, foi executado o logout normalmente pela interface da aplicação.
+Após o encerramento, a requisição anteriormente capturada foi reenviada através
+do Burp Suite Repeater sem alteração do identificador original.
+
+O teste permitiu diferenciar dois comportamentos:
+
+\begin{table}[H]
+\centering
+\caption{Interpretação do teste de persistência de sessão}
+\begin{tabular}{|p{5cm}|p{8cm}|}
+\hline
+\textbf{Resultado} & \textbf{Interpretação} \\ \hline
+
+Requisição recusada ou redirecionada para autenticação &
+O servidor aparentemente invalidou a sessão anterior, representando o
+comportamento esperado. \\ \hline
+
+Requisição continua autenticada &
+O identificador anterior permanece válido mesmo após o logout, indicando
+possível falha de invalidação da sessão. \\ \hline
+
+Novo cookie emitido &
+Deve-se verificar se o token anterior foi efetivamente invalidado no servidor,
+pois apenas remover ou substituir o cookie no navegador não garante a
+invalidação da sessão. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A análise é particularmente importante porque o simples desaparecimento do
+cookie no navegador não comprova que a sessão foi destruída no servidor. Para
+validar o controle de segurança, é necessário verificar se o identificador
+anterior deixa efetivamente de conceder acesso aos recursos autenticados.
+
+Como evidência, deverão ser preservadas no relatório as capturas das requisições
+realizadas antes e depois do logout, demonstrando o código HTTP, eventual
+redirecionamento e comportamento apresentado pela aplicação.
+
+% ------------------------------------------------------------
+
+\subsection{Síntese dos Resultados}
+
+Os testes realizados nesta atividade permitiram estruturar uma análise do ciclo
+de vida das sessões no ambiente OWASP BWA, abrangendo desde a emissão do
+identificador até sua invalidação.
+
+\begin{table}[H]
+\centering
+\caption{Síntese da análise de gerenciamento de sessão}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Teste} & \textbf{Ferramenta} & \textbf{Objetivo} \\ \hline
+
+Cookies e tokens &
+Burp Proxy &
+Identificar os elementos responsáveis pela manutenção da sessão. \\ \hline
+
+Atributos dos cookies &
+Burp Proxy &
+Avaliar \texttt{HttpOnly}, \texttt{Secure}, \texttt{SameSite} e validade. \\ \hline
+
+Aleatoriedade &
+Burp Sequencer &
+Avaliar estatisticamente a qualidade dos identificadores emitidos. \\ \hline
+
+Fixação de sessão &
+Proxy / Repeater &
+Verificar a regeneração do identificador após autenticação. \\ \hline
+
+Persistência &
+Burp Repeater &
+Verificar se tokens anteriores continuam válidos após logout. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A atividade demonstra que a segurança de uma sessão não depende exclusivamente
+da complexidade do token. Um mecanismo adequado deve combinar
+\textbf{identificadores imprevisíveis}, \textbf{transporte seguro},
+\textbf{atributos defensivos nos cookies}, \textbf{regeneração após mudanças de
+estado} e \textbf{invalidação efetiva no encerramento da sessão}.
+
+Como o OWASP BWA reúne aplicações propositalmente vulneráveis e versões legadas,
+os resultados específicos obtidos durante a execução prática devem ser
+registrados de acordo com as evidências efetivamente observadas, evitando que
+valores ou comportamentos não testados sejam apresentados como resultados
+experimentais.
+
+% ------------------------------------------------------------
+
+\subsection{flag\_atividade1.txt}
+
+A conclusão da primeira atividade é representada pela flag definida no roteiro
+do projeto:
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \textbf{Gerenciamento de sessão analisado e vulnerabilidades identificadas}
+    }
+}
+\end{center}
+
+Com isso, considera-se concluída a documentação correspondente à
+\textbf{Atividade 1 --- Gerenciamento de Sessão}, contemplando a identificação
+dos mecanismos de sessão, análise dos atributos de cookies, avaliação de
+aleatoriedade, investigação de fixação e verificação da persistência após logout.
+
+% ============================================================
+% ATIVIDADE 2 — ATAQUES SERVER-SIDE E REDIRECIONAMENTOS
+% ============================================================
+
+\section{Ataques Server-Side e Redirecionamentos Inseguros}
+
+\subsection{Objetivo}
+
+Esta atividade teve como objetivo analisar vulnerabilidades relacionadas ao
+processamento de dados no lado do servidor no ambiente controlado
+\textbf{OWASP Broken Web Applications (OWASP BWA)}. Foram consideradas
+principalmente vulnerabilidades de \textbf{Path Traversal}, \textbf{Server-Side
+Request Forgery (SSRF)} e \textbf{redirecionamentos inseguros}.
+
+A aplicação \textbf{DVWA (Damn Vulnerable Web Application)} foi utilizada
+principalmente para os testes relacionados à manipulação de caminhos e inclusão
+de arquivos. Outras aplicações vulneráveis presentes no OWASP BWA podem ser
+empregadas quando apresentarem endpoints mais adequados para SSRF ou
+redirecionamentos.
+
+O \textbf{Burp Suite} foi utilizado para interceptação, manipulação e repetição
+das requisições HTTP, permitindo observar de forma controlada como parâmetros
+fornecidos pelo cliente eram processados pelo servidor.
+
+Os testes tiveram como objetivos específicos:
+
+\begin{itemize}
+    \item identificar parâmetros processados diretamente pelo servidor;
+    \item verificar possibilidades de manipulação de caminhos;
+    \item analisar funcionalidades capazes de realizar requisições server-side;
+    \item identificar parâmetros utilizados como destinos de redirecionamento;
+    \item avaliar os controles aplicados aos dados fornecidos pelo cliente;
+    \item correlacionar os resultados com o OWASP Top 10 (2021).
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{pontos\_server\_side.txt}
+
+\subsubsection*{Identificação dos Pontos Suscetíveis a Ataques Server-Side}
+
+Inicialmente, foi realizado o mapeamento das funcionalidades disponíveis nas
+aplicações do laboratório. O tráfego HTTP foi encaminhado através do
+\textbf{Burp Proxy}, permitindo identificar parâmetros que influenciavam
+diretamente operações executadas no servidor.
+
+Durante essa etapa, foram priorizados parâmetros relacionados a:
+
+\begin{itemize}
+    \item nomes e caminhos de arquivos;
+    \item páginas carregadas dinamicamente;
+    \item URLs externas;
+    \item parâmetros de retorno;
+    \item destinos de redirecionamento;
+    \item funcionalidades de importação ou consulta remota.
+\end{itemize}
+
+No DVWA, uma funcionalidade particularmente relevante é a vulnerabilidade de
+\textbf{File Inclusion}, na qual o parâmetro \texttt{page} influencia o recurso
+processado pela aplicação.
+
+Uma requisição representativa possui a seguinte estrutura:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/fi/?page=include.php HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: security=low; PHPSESSID=<ID_DE_SESSAO>
+Connection: close
+\end{verbatim}
+
+O parâmetro:
+
+\begin{verbatim}
+page=include.php
+\end{verbatim}
+
+constitui um ponto de interesse porque o valor fornecido pelo cliente é utilizado
+para determinar o arquivo que será processado pelo servidor.
+
+\begin{table}[H]
+\centering
+\caption{Pontos de entrada relevantes para ataques server-side}
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{6cm}|}
+\hline
+\textbf{Entrada} & \textbf{Possível ataque} & \textbf{Descrição} \\ \hline
+
+Parâmetro de arquivo &
+Path Traversal &
+Manipulação do caminho utilizado pelo servidor para acessar arquivos. \\ \hline
+
+Parâmetro de página &
+File Inclusion &
+Possibilidade de carregar recursos diferentes dos originalmente previstos. \\ \hline
+
+Parâmetro contendo URL &
+SSRF &
+Pode permitir que o servidor realize requisições para destinos controlados
+pelo usuário. \\ \hline
+
+Parâmetro de retorno &
+Open Redirect &
+Pode permitir o redirecionamento do navegador para destinos externos não
+validados. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A identificação desses parâmetros demonstra a importância de não confiar em
+valores fornecidos pelo cliente para determinar diretamente recursos acessados
+pelo servidor.
+
+% ------------------------------------------------------------
+
+\subsection{ssrf\_path\_traversal.txt}
+
+\subsubsection*{Teste de Path Traversal com Burp Suite Repeater}
+
+Para demonstrar um ataque server-side de maneira reproduzível no DVWA, foi
+selecionado o teste de \textbf{Path Traversal} sobre a funcionalidade vulnerável
+de inclusão de arquivos.
+
+Primeiramente, uma requisição legítima foi interceptada utilizando o Burp Suite.
+Em seguida, a requisição foi encaminhada para o módulo \textbf{Repeater}, onde
+o parâmetro \texttt{page} pôde ser modificado manualmente.
+
+A requisição original apresentava um valor semelhante a:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/fi/?page=include.php HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: security=low; PHPSESSID=<ID_DE_SESSAO>
+Connection: close
+\end{verbatim}
+
+Para verificar a existência de Path Traversal, foi utilizado, no ambiente
+controlado do laboratório, um payload destinado à leitura de um arquivo local
+não pertencente ao diretório esperado pela aplicação:
+
+\begin{verbatim}
+../../../../../../etc/passwd
+\end{verbatim}
+
+A requisição modificada assumiu a seguinte estrutura:
+
+\begin{verbatim}
+GET /dvwa/vulnerabilities/fi/?page=../../../../../../etc/passwd HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: security=low; PHPSESSID=<ID_DE_SESSAO>
+Connection: close
+\end{verbatim}
+
+O objetivo desse teste foi verificar se o servidor normalizava e validava o
+caminho recebido antes de acessar o recurso solicitado.
+
+Caso a aplicação vulnerável permita a leitura do arquivo, a resposta pode
+apresentar entradas características de sistemas Unix/Linux, como:
+
+\begin{verbatim}
+root:x:0:0:root:/root:/bin/bash
+...
+\end{verbatim}
+
+A presença de conteúdo pertencente ao arquivo solicitado constitui evidência de
+que a aplicação permitiu atravessar a estrutura de diretórios prevista.
+
+\begin{table}[H]
+\centering
+\caption{Estrutura do teste de Path Traversal}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Elemento} & \textbf{Valor/Descrição} \\ \hline
+
+Aplicação &
+DVWA no ambiente OWASP BWA. \\ \hline
+
+Funcionalidade &
+File Inclusion. \\ \hline
+
+Parâmetro &
+\texttt{page}. \\ \hline
+
+Ferramenta &
+Burp Suite Repeater. \\ \hline
+
+Payload &
+\texttt{../../../../../../etc/passwd} \\ \hline
+
+Objetivo &
+Verificar se o servidor restringe o acesso aos arquivos pertencentes ao
+diretório autorizado. \\ \hline
+
+Evidência esperada &
+Conteúdo de arquivo localizado fora do diretório originalmente destinado à
+funcionalidade. \\ \hline
+
+\end{tabular}
+\end{table}
+
+O comportamento vulnerável decorre da utilização de dados controlados pelo
+cliente na construção do caminho de arquivo sem uma validação suficientemente
+restritiva.
+
+\subsubsection*{Análise de SSRF}
+
+Em funcionalidades que recebem uma URL e posteriormente realizam uma requisição
+a partir do próprio servidor, também deve ser considerada a possibilidade de
+\textbf{Server-Side Request Forgery (SSRF)}.
+
+Uma estrutura hipotética de endpoint vulnerável poderia apresentar o seguinte
+formato:
+
+\begin{verbatim}
+GET /fetch?url=http://servidor-laboratorio/recurso HTTP/1.1
+Host: <IP-OWASP-BWA>
+\end{verbatim}
+
+Nesse cenário, o teste deve determinar se a aplicação aceita destinos arbitrários
+e se consegue alcançar recursos que não seriam diretamente acessíveis pelo
+cliente.
+
+É importante diferenciar SSRF de Open Redirect. No SSRF, a requisição ao destino
+é realizada pelo \textbf{servidor}. No Open Redirect, normalmente é o
+\textbf{navegador do usuário} que recebe uma instrução para acessar outro
+endereço.
+
+% ------------------------------------------------------------
+
+\subsection{redirecionamentos\_inseguros.txt}
+
+\subsubsection*{Identificação e Teste de Redirecionamentos Inseguros}
+
+A etapa seguinte consistiu na identificação de parâmetros relacionados a
+redirecionamentos. Foram procurados nomes comuns, tais como:
+
+\begin{verbatim}
+url
+redirect
+redirect_uri
+return
+returnUrl
+next
+destination
+continue
+\end{verbatim}
+
+As requisições contendo esses parâmetros podem ser interceptadas pelo Burp Suite
+e encaminhadas ao Repeater para determinar se o destino pode ser controlado
+diretamente pelo cliente.
+
+Como exemplo conceitual, uma aplicação poderia apresentar:
+
+\begin{verbatim}
+GET /redirect?url=/pagina-interna HTTP/1.1
+Host: <IP-OWASP-BWA>
+\end{verbatim}
+
+Durante o teste controlado, o parâmetro pode ser substituído por um domínio
+reservado para documentação:
+
+\begin{verbatim}
+GET /redirect?url=https://example.com/ HTTP/1.1
+Host: <IP-OWASP-BWA>
+\end{verbatim}
+
+Caso a aplicação aceite o destino sem validação, uma resposta característica
+poderá apresentar:
+
+\begin{verbatim}
+HTTP/1.1 302 Found
+Location: https://example.com/
+\end{verbatim}
+
+Nesse caso, o comportamento demonstra que o destino do redirecionamento pode ser
+influenciado pelo cliente.
+
+\begin{table}[H]
+\centering
+\caption{Critérios de avaliação de redirecionamentos}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Teste} & \textbf{Comportamento seguro} &
+\textbf{Comportamento inseguro} \\ \hline
+
+URL externa &
+Bloqueada ou rejeitada &
+Aceita diretamente. \\ \hline
+
+Domínio não autorizado &
+Rejeitado &
+Utilizado no cabeçalho \texttt{Location}. \\ \hline
+
+Caminho interno &
+Permitido quando previsto &
+Utilizado sem qualquer controle de destino. \\ \hline
+
+Validação &
+Allowlist ou regra equivalente &
+Ausência de validação adequada. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Redirecionamentos inseguros podem ser empregados para aumentar a credibilidade
+de ataques de phishing, pois o endereço inicial pode pertencer a um domínio
+legítimo antes de encaminhar o usuário para outro destino.
+
+% ------------------------------------------------------------
+
+\subsection{zap\_decision\_tree.txt}
+
+\subsubsection*{Aplicação do ZAP Authentication Decision Tree}
+
+O \textbf{ZAP Authentication Decision Tree} foi utilizado como referência para
+definir a estratégia de autenticação necessária antes da execução dos testes
+sobre endpoints protegidos.
+
+A primeira decisão consiste em determinar se a funcionalidade analisada exige
+uma sessão autenticada.
+
+No cenário do DVWA, as páginas vulneráveis normalmente são acessadas após a
+autenticação. Portanto, o scanner ou proxy precisa manter o contexto de sessão
+correspondente ao usuário utilizado no laboratório.
+
+A lógica adotada pode ser representada da seguinte forma:
+
+\begin{center}
+\begin{tabular}{c}
+\textbf{Endpoint exige autenticação?} \\
+$\downarrow$ \\
+\textbf{Sim} \\
+$\downarrow$ \\
+\textbf{Identificar o mecanismo de autenticação} \\
+$\downarrow$ \\
+\textbf{Autenticação baseada em formulário} \\
+$\downarrow$ \\
+\textbf{Identificar parâmetros de usuário e senha} \\
+$\downarrow$ \\
+\textbf{Identificar indicador de sessão autenticada} \\
+$\downarrow$ \\
+\textbf{Manter contexto autenticado durante os testes}
+\end{tabular}
+\end{center}
+
+No DVWA, o fluxo de autenticação é baseado em formulário e posteriormente
+mantido por meio da sessão PHP.
+
+Assim, a abordagem selecionada para o cenário consiste em:
+
+\begin{enumerate}
+    \item identificar a página responsável pela autenticação;
+    \item identificar os parâmetros enviados pelo formulário;
+    \item autenticar utilizando exclusivamente as credenciais do laboratório;
+    \item identificar o cookie de sessão retornado;
+    \item verificar uma página acessível apenas quando autenticado;
+    \item utilizar essa condição para confirmar o estado da sessão;
+    \item executar os testes mantendo o contexto autenticado.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Decisão de autenticação aplicada ao cenário}
+\begin{tabular}{|p{4cm}|p{8cm}|}
+\hline
+\textbf{Elemento} & \textbf{Decisão} \\ \hline
+
+Autenticação necessária &
+Sim, para as funcionalidades protegidas utilizadas no DVWA. \\ \hline
+
+Tipo principal &
+Autenticação baseada em formulário. \\ \hline
+
+Estado da sessão &
+Mantido por cookie de sessão. \\ \hline
+
+Contexto &
+Usuário autenticado no ambiente de laboratório. \\ \hline
+
+Estratégia &
+Preservar a sessão durante a execução das requisições modificadas. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A utilização de uma estratégia adequada de autenticação é necessária para evitar
+falsos negativos. Caso o scanner perca a sessão durante a análise, uma resposta
+de redirecionamento para a página de login poderia ser interpretada
+incorretamente como bloqueio do payload.
+
+% ------------------------------------------------------------
+
+\subsection{owasp\_server\_side.txt}
+
+\subsubsection*{Correlação com o OWASP Top 10 (2021)}
+
+As vulnerabilidades avaliadas foram correlacionadas às categorias do
+\textbf{OWASP Top 10 (2021)}.
+
+O Path Traversal possui relação direta com problemas de controle de acesso quando
+permite que o usuário ultrapasse os limites de recursos que deveria poder
+acessar. Dependendo da implementação e da causa técnica, também pode envolver
+falhas de validação e desenho.
+
+O SSRF possui categoria própria no OWASP Top 10 de 2021:
+\textbf{A10:2021 --- Server-Side Request Forgery}.
+
+Os redirecionamentos inseguros não aparecem como categoria independente no
+OWASP Top 10 (2021). Sua classificação deve considerar a implementação e a
+consequência concreta da falha, evitando atribuir automaticamente uma categoria
+sem analisar sua causa.
+
+\begin{table}[H]
+\centering
+\caption{Correlação das vulnerabilidades com OWASP Top 10 (2021)}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Vulnerabilidade} & \textbf{Categoria relacionada} &
+\textbf{Justificativa} \\ \hline
+
+Path Traversal &
+A01:2021 --- Broken Access Control &
+Pode permitir acesso a arquivos e recursos que deveriam permanecer fora do
+escopo autorizado ao usuário. \\ \hline
+
+SSRF &
+A10:2021 --- Server-Side Request Forgery &
+Permite induzir o servidor a realizar requisições para destinos não previstos. \\ \hline
+
+Open Redirect &
+Dependente do cenário &
+Não possui categoria própria no OWASP Top 10 (2021); sua classificação depende
+da causa e do impacto observado. \\ \hline
+
+\end{tabular}
+\end{table}
+
+\subsubsection*{A10:2021 --- Server-Side Request Forgery}
+
+Uma vulnerabilidade SSRF ocorre quando a aplicação busca um recurso remoto sem
+validar adequadamente o destino fornecido pelo usuário.
+
+O impacto pode ser mais significativo quando o servidor possui acesso a redes ou
+serviços que não são diretamente alcançáveis pelo cliente. Dessa maneira, uma
+aplicação vulnerável pode funcionar como intermediária para requisições
+server-side não autorizadas.
+
+Entre os controles recomendados encontram-se:
+
+\begin{itemize}
+    \item utilização de listas de destinos explicitamente permitidos;
+    \item validação rigorosa de esquemas, hosts e portas;
+    \item bloqueio de destinos internos quando não forem necessários;
+    \item segmentação de rede;
+    \item aplicação do princípio do menor privilégio;
+    \item restrição de comunicação de saída do servidor;
+    \item registro e monitoramento das requisições realizadas.
+\end{itemize}
+
+\subsubsection*{A01:2021 --- Broken Access Control}
+
+No contexto de Path Traversal, o problema torna-se especialmente relevante quando
+a manipulação do caminho permite acessar arquivos que deveriam permanecer fora
+do escopo permitido pela aplicação.
+
+Como medidas defensivas, recomenda-se:
+
+\begin{itemize}
+    \item evitar utilizar diretamente entradas do usuário na construção de caminhos;
+    \item utilizar identificadores indiretos para arquivos;
+    \item normalizar caminhos antes de realizar verificações;
+    \item estabelecer diretórios-base permitidos;
+    \item rejeitar caminhos que escapem do diretório autorizado;
+    \item executar a aplicação com privilégios mínimos no sistema operacional.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{Síntese dos Resultados}
+
+A segunda atividade permitiu analisar diferentes situações em que dados
+controlados pelo cliente influenciam operações realizadas pelo servidor.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos testes server-side}
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{6cm}|}
+\hline
+\textbf{Teste} & \textbf{Ferramenta} & \textbf{Finalidade} \\ \hline
+
+Mapeamento &
+Burp Proxy &
+Identificar parâmetros potencialmente utilizados em operações server-side. \\ \hline
+
+Path Traversal &
+Burp Repeater &
+Verificar acesso a arquivos fora do diretório originalmente previsto. \\ \hline
+
+SSRF &
+Burp Repeater &
+Avaliar se URLs fornecidas pelo cliente podem provocar requisições realizadas
+pelo servidor. \\ \hline
+
+Open Redirect &
+Proxy / Repeater &
+Verificar se o cliente consegue controlar o destino de redirecionamentos. \\ \hline
+
+Autenticação &
+ZAP Authentication Decision Tree &
+Definir a estratégia para manter acesso aos endpoints protegidos durante a
+avaliação. \\ \hline
+
+Classificação &
+OWASP Top 10 (2021) &
+Relacionar tecnicamente as vulnerabilidades às categorias aplicáveis. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Os testes demonstram que parâmetros aparentemente simples, como nomes de
+arquivos, caminhos, URLs e destinos de redirecionamento, podem representar
+superfícies relevantes de ataque quando utilizados sem validação adequada.
+
+O uso conjunto do \textbf{Burp Proxy}, \textbf{Repeater} e da metodologia de
+decisão de autenticação possibilitou analisar tanto o fluxo normal das
+requisições quanto seu comportamento após a manipulação controlada dos
+parâmetros.
+
+% ------------------------------------------------------------
+
+\subsection{flag\_atividade2.txt}
+
+A conclusão da segunda atividade é representada pela flag definida no roteiro
+do projeto:
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \textbf{Ataques server-side e redirecionamentos explorados}
+    }
+}
+\end{center}
+
+% ============================================================
+% ATIVIDADE 3 — ATAQUES BASEADOS EM XML
+% ============================================================
+
+\section{Ataques Baseados em XML}
+
+\subsection{Objetivo}
+
+Esta atividade teve como objetivo avaliar vulnerabilidades relacionadas ao
+processamento de documentos \textbf{XML (Extensible Markup Language)} nas
+aplicações vulneráveis disponibilizadas pelo ambiente
+\textbf{OWASP Broken Web Applications (OWASP BWA)}.
+
+Diferentemente das atividades anteriores, nas quais o DVWA apresenta
+funcionalidades diretamente adequadas aos testes propostos, a avaliação de
+\textbf{XML External Entity (XXE)} requer a utilização de um endpoint que
+efetivamente processe conteúdo XML. Dessa forma, foi considerado o ambiente
+OWASP BWA de maneira geral, selecionando-se uma aplicação ou serviço vulnerável
+que aceite requisições XML.
+
+O \textbf{Burp Suite} foi utilizado para interceptar, modificar e reenviar as
+requisições através do módulo \textbf{Repeater}. A análise concentrou-se no
+comportamento do parser XML diante da declaração de entidades externas.
+
+Foram considerados os seguintes cenários:
+
+\begin{itemize}
+    \item identificação de endpoints que recebem documentos XML;
+    \item processamento de entidades externas;
+    \item leitura controlada de arquivo local;
+    \item realização de requisições server-side através de entidades XML;
+    \item identificação de cenários de Blind XXE;
+    \item análise dos impactos associados à configuração insegura do parser.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{endpoints\_xml.txt}
+
+\subsubsection*{Identificação de Endpoints que Processam XML}
+
+Inicialmente, foi realizado o mapeamento das requisições HTTP das aplicações
+disponíveis no OWASP BWA utilizando o \textbf{Burp Proxy}.
+
+A análise procurou identificar endpoints que apresentassem características
+indicativas de processamento XML, principalmente:
+
+\begin{itemize}
+    \item cabeçalho \texttt{Content-Type: application/xml};
+    \item cabeçalho \texttt{Content-Type: text/xml};
+    \item serviços SOAP;
+    \item funcionalidades de importação de arquivos XML;
+    \item APIs que aceitam estruturas XML;
+    \item parâmetros contendo documentos XML;
+    \item upload de formatos baseados em XML;
+    \item respostas indicando erros provenientes de parsers XML.
+\end{itemize}
+
+Uma requisição representativa de um endpoint que processa XML pode assumir a
+seguinte estrutura:
+
+\begin{verbatim}
+POST /<endpoint-xml> HTTP/1.1
+Host: <IP-OWASP-BWA>
+Content-Type: application/xml
+Content-Length: <TAMANHO>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<usuario>
+    <nome>teste</nome>
+</usuario>
+\end{verbatim}
+
+O primeiro teste consistiu no envio de um documento XML válido e simples,
+permitindo verificar se o conteúdo era efetivamente interpretado pelo servidor.
+
+\begin{table}[H]
+\centering
+\caption{Critérios utilizados para identificar processamento XML}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Indicador} & \textbf{Interpretação} \\ \hline
+
+\texttt{application/xml} &
+Indica explicitamente que o corpo da requisição contém XML. \\ \hline
+
+\texttt{text/xml} &
+Frequentemente utilizado por aplicações legadas e serviços baseados em XML. \\ \hline
+
+SOAP &
+Normalmente utiliza envelopes XML para comunicação entre serviços. \\ \hline
+
+Importação XML &
+Pode resultar no processamento de documentos controlados pelo usuário. \\ \hline
+
+Erro de parser &
+Pode revelar que a entrada foi interpretada por uma biblioteca XML. \\ \hline
+
+DOCTYPE aceito &
+Indica que o parser reconheceu uma declaração de tipo de documento, sendo
+necessária análise adicional sobre entidades externas. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A simples aceitação de XML não caracteriza uma vulnerabilidade. O risco de XXE
+surge quando o parser permite determinadas construções, especialmente
+\texttt{DOCTYPE} e entidades externas, sem os controles adequados.
+
+% ------------------------------------------------------------
+
+\subsection{xxe\_teste.txt}
+
+\subsubsection*{Teste de XML External Entity com Burp Suite Repeater}
+
+Após a identificação de um endpoint que processava XML, uma requisição válida
+foi interceptada e encaminhada ao \textbf{Burp Suite Repeater}.
+
+O conteúdo XML original foi preservado inicialmente para estabelecer uma
+requisição de referência. Posteriormente, foi introduzida uma declaração
+\texttt{DOCTYPE} contendo uma entidade externa.
+
+O teste controlado utilizou como alvo um arquivo local comum em sistemas
+Linux/Unix:
+
+\begin{verbatim}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE teste [
+    <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<usuario>
+    <nome>&xxe;</nome>
+</usuario>
+\end{verbatim}
+
+A estrutura da requisição enviada através do Repeater foi semelhante a:
+
+\begin{verbatim}
+POST /<endpoint-xml> HTTP/1.1
+Host: <IP-OWASP-BWA>
+Content-Type: application/xml
+Content-Length: <TAMANHO>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE teste [
+    <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<usuario>
+    <nome>&xxe;</nome>
+</usuario>
+\end{verbatim}
+
+Nesse payload, a entidade denominada \texttt{xxe} referencia:
+
+\begin{verbatim}
+file:///etc/passwd
+\end{verbatim}
+
+Quando o parser permite a resolução de entidades externas, a referência
+\texttt{\&xxe;} pode ser substituída pelo conteúdo do recurso durante o
+processamento.
+
+Em um cenário vulnerável, a resposta pode apresentar fragmentos semelhantes a:
+
+\begin{verbatim}
+root:x:0:0:root:/root:/bin/bash
+...
+\end{verbatim}
+
+A presença desse conteúdo na resposta constitui evidência de que o parser
+resolveu a entidade externa e acessou um arquivo local do servidor.
+
+\begin{table}[H]
+\centering
+\caption{Estrutura do teste básico de XXE}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\ \hline
+
+Ambiente &
+OWASP Broken Web Applications. \\ \hline
+
+Ferramenta &
+Burp Suite Repeater. \\ \hline
+
+Entrada &
+Documento XML controlado pelo usuário. \\ \hline
+
+Construção analisada &
+\texttt{DOCTYPE} com entidade externa. \\ \hline
+
+Recurso de laboratório &
+\texttt{file:///etc/passwd}. \\ \hline
+
+Objetivo &
+Determinar se o parser permite resolução de entidades externas e leitura de
+recursos locais. \\ \hline
+
+Evidência &
+Conteúdo do recurso incorporado à resposta da aplicação, quando vulnerável. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Caso o conteúdo do arquivo seja retornado, demonstra-se que a aplicação utiliza
+um parser XML configurado de maneira insegura.
+
+% ------------------------------------------------------------
+
+\subsection{xxe\_variacoes.txt}
+
+\subsubsection*{Variação 1 --- Leitura de Arquivo Local}
+
+A primeira variação analisada corresponde à utilização de XXE para leitura de
+arquivos locais.
+
+O payload utilizado segue o princípio:
+
+\begin{verbatim}
+<!DOCTYPE teste [
+    <!ENTITY arquivo SYSTEM "file:///etc/passwd">
+]>
+\end{verbatim}
+
+Posteriormente, a entidade é referenciada em um elemento processado pela
+aplicação:
+
+\begin{verbatim}
+<usuario>
+    <nome>&arquivo;</nome>
+</usuario>
+\end{verbatim}
+
+O fluxo do ataque pode ser representado como:
+
+\begin{center}
+\begin{tabular}{c}
+\textbf{Documento XML enviado} \\
+$\downarrow$ \\
+\textbf{Parser processa o DOCTYPE} \\
+$\downarrow$ \\
+\textbf{Entidade externa é encontrada} \\
+$\downarrow$ \\
+\textbf{Parser acessa o recurso local} \\
+$\downarrow$ \\
+\textbf{Conteúdo é inserido no documento processado}
+\end{tabular}
+\end{center}
+
+Esse comportamento pode causar exposição de arquivos que estejam acessíveis à
+conta utilizada pelo processo da aplicação.
+
+A extensão do impacto depende diretamente dos privilégios atribuídos ao serviço.
+
+% ------------------------------------------------------------
+
+\subsubsection*{Variação 2 --- SSRF via XXE}
+
+A segunda variação teve como objetivo analisar a possibilidade de utilizar o
+parser XML para induzir o servidor a realizar uma requisição HTTP.
+
+Nesse cenário, em vez de utilizar o esquema \texttt{file://}, a entidade externa
+referencia um serviço HTTP pertencente ao próprio laboratório:
+
+\begin{verbatim}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE teste [
+    <!ENTITY xxe SYSTEM "http://<SERVIDOR-LABORATORIO>/teste">
+]>
+<usuario>
+    <nome>&xxe;</nome>
+</usuario>
+\end{verbatim}
+
+Caso o parser tente resolver a entidade, a conexão será iniciada pelo
+\textbf{servidor que processa o XML}, e não pelo navegador utilizado pelo
+analista.
+
+O fluxo é representado por:
+
+\begin{center}
+\begin{tabular}{c}
+\textbf{Cliente envia XML} \\
+$\downarrow$ \\
+\textbf{Aplicação recebe o documento} \\
+$\downarrow$ \\
+\textbf{Parser identifica entidade externa} \\
+$\downarrow$ \\
+\textbf{Servidor realiza requisição HTTP} \\
+$\downarrow$ \\
+\textbf{Servidor de laboratório recebe a conexão}
+\end{tabular}
+\end{center}
+
+Essa técnica representa uma associação entre XXE e
+\textbf{Server-Side Request Forgery (SSRF)}.
+
+\begin{table}[H]
+\centering
+\caption{Comparação entre XXE local e SSRF via XXE}
+\begin{tabular}{|p{4cm}|p{4cm}|p{4.5cm}|}
+\hline
+\textbf{Característica} &
+\textbf{Leitura local} &
+\textbf{SSRF via XXE} \\ \hline
+
+Esquema típico &
+\texttt{file://} &
+\texttt{http://} ou \texttt{https://} \\ \hline
+
+Recurso acessado &
+Arquivo local &
+Serviço de rede \\ \hline
+
+Origem do acesso &
+Parser XML &
+Parser XML / servidor \\ \hline
+
+Impacto principal &
+Exposição de arquivos &
+Acesso server-side a serviços alcançáveis pelo servidor. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Em um ambiente real, o risco é especialmente relevante quando o servidor possui
+acesso a redes internas que não podem ser alcançadas diretamente por usuários
+externos.
+
+% ------------------------------------------------------------
+
+\subsubsection*{Variação 3 --- Blind XXE}
+
+Também foi considerado o cenário denominado \textbf{Blind XXE}.
+
+Em uma vulnerabilidade XXE convencional, o resultado da entidade externa pode
+ser incorporado diretamente à resposta HTTP. Entretanto, algumas aplicações
+processam a entidade sem apresentar seu conteúdo ao cliente.
+
+Nesse caso, a ausência de conteúdo na resposta não é suficiente para concluir
+que o parser rejeitou a entidade.
+
+Para verificar esse comportamento em laboratório, pode ser utilizada uma
+entidade que referencia um servidor controlado dentro da rede de testes:
+
+\begin{verbatim}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE teste [
+    <!ENTITY xxe SYSTEM
+    "http://<SERVIDOR-CONTROLADO-LABORATORIO>/xxe-teste">
+]>
+<usuario>
+    <nome>&xxe;</nome>
+</usuario>
+\end{verbatim}
+
+O objetivo não é necessariamente receber o conteúdo pela resposta HTTP da
+aplicação, mas verificar se o servidor realiza uma conexão externa durante o
+processamento.
+
+A análise deve observar:
+
+\begin{itemize}
+    \item registros HTTP do servidor controlado;
+    \item conexões recebidas durante o teste;
+    \item registros DNS, quando aplicável;
+    \item diferenças de tempo de resposta;
+    \item mensagens de erro produzidas pelo parser.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Diferenças entre XXE convencional e Blind XXE}
+\begin{tabular}{|p{4cm}|p{4cm}|p{4.5cm}|}
+\hline
+\textbf{Característica} &
+\textbf{XXE Convencional} &
+\textbf{Blind XXE} \\ \hline
+
+Conteúdo na resposta &
+Pode estar presente &
+Normalmente ausente. \\ \hline
+
+Detecção &
+Resposta HTTP &
+Comportamento indireto ou interação externa. \\ \hline
+
+Confirmação &
+Conteúdo resolvido &
+Conexão ou outro efeito observável. \\ \hline
+
+Complexidade de análise &
+Menor &
+Maior. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Portanto, a análise de Blind XXE deve considerar evidências indiretas de
+processamento da entidade.
+
+% ------------------------------------------------------------
+
+\subsubsection*{Síntese das Variações de XXE}
+
+As três variações analisadas utilizam a mesma condição fundamental:
+\textbf{processamento inseguro de entidades externas pelo parser XML}.
+
+\begin{table}[H]
+\centering
+\caption{Variações de XXE analisadas}
+\begin{tabular}{|p{3.5cm}|p{4cm}|p{5.5cm}|}
+\hline
+\textbf{Variação} &
+\textbf{Recurso} &
+\textbf{Objetivo do teste} \\ \hline
+
+XXE Local &
+\texttt{file:///etc/passwd} &
+Verificar acesso a arquivos locais. \\ \hline
+
+SSRF via XXE &
+Servidor HTTP do laboratório &
+Verificar a capacidade do parser de iniciar requisições server-side. \\ \hline
+
+Blind XXE &
+Servidor controlado do laboratório &
+Identificar processamento de entidades externas mesmo sem retorno direto do
+conteúdo. \\ \hline
+
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+
+\subsection{zap\_decision\_tree\_xml.txt}
+
+\subsubsection*{Aplicação do ZAP Authentication Decision Tree}
+
+O \textbf{ZAP Authentication Decision Tree} foi utilizado para determinar como
+a autenticação deveria ser tratada durante a análise dos endpoints XML.
+
+A primeira decisão consiste em determinar se o endpoint vulnerável pode ser
+acessado anonimamente ou se exige uma sessão autenticada.
+
+A estratégia utilizada pode ser representada por:
+
+\begin{center}
+\begin{tabular}{c}
+\textbf{Endpoint XML exige autenticação?} \\
+$\downarrow$ \\
+\textbf{Verificar comportamento da aplicação} \\
+$\downarrow$ \\
+\textbf{Se autenticado: identificar mecanismo} \\
+$\downarrow$ \\
+\textbf{Estabelecer sessão válida} \\
+$\downarrow$ \\
+\textbf{Confirmar indicador de autenticação} \\
+$\downarrow$ \\
+\textbf{Executar teste XXE mantendo a sessão}
+\end{tabular}
+\end{center}
+
+Caso o endpoint seja acessível sem autenticação, os testes podem ser realizados
+diretamente. Caso contrário, é necessário configurar o contexto de autenticação
+antes da avaliação.
+
+\begin{table}[H]
+\centering
+\caption{Decisões aplicadas ao cenário XML}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Questão} & \textbf{Abordagem} \\ \hline
+
+Endpoint exige autenticação? &
+Verificar individualmente antes da execução do teste. \\ \hline
+
+Sessão necessária? &
+Preservar o cookie ou token correspondente quando necessário. \\ \hline
+
+Como confirmar autenticação? &
+Utilizar resposta ou recurso disponível somente para usuário autenticado. \\ \hline
+
+Como evitar falso negativo? &
+Confirmar que a sessão permanece válida antes de interpretar a resposta ao
+payload XXE. \\ \hline
+
+Payload XML &
+Modificar apenas o conteúdo necessário, preservando os demais elementos
+esperados pelo endpoint. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Essa abordagem reduz a possibilidade de interpretar uma falha de autenticação
+como bloqueio do payload XML.
+
+% ------------------------------------------------------------
+
+\subsection{owasp\_xml.txt}
+
+\subsubsection*{Correlação com o OWASP Top 10 (2021)}
+
+No \textbf{OWASP Top 10 (2021)}, XXE deixou de aparecer como categoria
+independente, diferentemente do OWASP Top 10 de 2017.
+
+As vulnerabilidades relacionadas a XXE passaram a ser contempladas
+principalmente por:
+
+\begin{center}
+\textbf{A05:2021 --- Security Misconfiguration}
+\end{center}
+
+Essa correlação ocorre porque a exploração normalmente depende de parsers XML
+configurados de forma insegura, permitindo recursos como resolução de entidades
+externas quando eles não são necessários para o funcionamento da aplicação.
+
+Quando XXE é utilizado para provocar requisições realizadas pelo servidor,
+também existe relação direta com:
+
+\begin{center}
+\textbf{A10:2021 --- Server-Side Request Forgery (SSRF)}
+\end{center}
+
+\begin{table}[H]
+\centering
+\caption{Correlação dos ataques XML com OWASP Top 10 (2021)}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Cenário} &
+\textbf{Categoria OWASP} &
+\textbf{Justificativa} \\ \hline
+
+XXE &
+A05:2021 --- Security Misconfiguration &
+O parser permite funcionalidades inseguras que deveriam estar desabilitadas. \\ \hline
+
+Leitura local via XXE &
+A05:2021 --- Security Misconfiguration &
+Entidades externas permitem ao parser acessar recursos locais indevidamente. \\ \hline
+
+SSRF via XXE &
+A10:2021 --- Server-Side Request Forgery &
+O parser pode induzir o servidor a realizar requisições para outros serviços. \\ \hline
+
+Blind XXE &
+A05:2021 e, dependendo do cenário, A10:2021 &
+O processamento inseguro permanece presente mesmo quando o resultado não é
+retornado diretamente ao cliente. \\ \hline
+
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+
+\subsubsection*{Impactos de Segurança}
+
+Uma vulnerabilidade XXE pode produzir diferentes impactos dependendo das
+permissões do processo responsável pelo parser e da arquitetura da aplicação.
+
+Entre os principais riscos encontram-se:
+
+\begin{itemize}
+    \item leitura não autorizada de arquivos locais;
+    \item exposição de arquivos de configuração;
+    \item exposição de informações sensíveis;
+    \item interação com serviços internos;
+    \item SSRF;
+    \item reconhecimento da infraestrutura interna;
+    \item comprometimento da confidencialidade de dados.
+\end{itemize}
+
+A gravidade não deve ser determinada apenas pela existência do processamento de
+entidades externas. Deve-se considerar quais recursos o processo consegue
+efetivamente acessar.
+
+% ------------------------------------------------------------
+
+\subsubsection*{Medidas de Mitigação}
+
+A principal estratégia defensiva consiste em impedir que parsers XML processem
+funcionalidades desnecessárias e potencialmente perigosas.
+
+Entre as medidas recomendadas encontram-se:
+
+\begin{itemize}
+    \item desabilitar o processamento de entidades externas;
+    \item desabilitar DTDs quando não forem necessários;
+    \item utilizar bibliotecas e parsers atualizados;
+    \item utilizar configurações seguras fornecidas pelas bibliotecas;
+    \item validar o formato e a estrutura dos documentos recebidos;
+    \item executar serviços utilizando o princípio do menor privilégio;
+    \item restringir o acesso do servidor a recursos internos;
+    \item aplicar controles de comunicação de saída;
+    \item monitorar requisições server-side inesperadas.
+\end{itemize}
+
+Sempre que possível, recomenda-se ainda avaliar se XML é realmente necessário
+para a funcionalidade implementada, reduzindo a superfície associada a parsers
+complexos.
+
+% ------------------------------------------------------------
+
+\subsection{Síntese dos Resultados}
+
+A terceira atividade permitiu analisar como configurações inadequadas de parsers
+XML podem transformar documentos aparentemente legítimos em vetores para acesso
+a recursos locais ou realização de requisições pelo servidor.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos testes baseados em XML}
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{6cm}|}
+\hline
+\textbf{Teste} &
+\textbf{Ferramenta} &
+\textbf{Finalidade} \\ \hline
+
+Mapeamento XML &
+Burp Proxy &
+Identificar endpoints capazes de processar documentos XML. \\ \hline
+
+XXE &
+Burp Repeater &
+Verificar se entidades externas são processadas pelo servidor. \\ \hline
+
+Leitura local &
+Burp Repeater &
+Avaliar se entidades externas podem referenciar arquivos locais. \\ \hline
+
+SSRF via XXE &
+Burp Repeater &
+Determinar se o parser consegue iniciar requisições HTTP server-side. \\ \hline
+
+Blind XXE &
+Repeater / servidor controlado &
+Detectar processamento de entidades mesmo sem retorno direto na resposta. \\ \hline
+
+Autenticação &
+ZAP Authentication Decision Tree &
+Determinar a estratégia necessária para acessar endpoints XML protegidos. \\ \hline
+
+Classificação &
+OWASP Top 10 (2021) &
+Relacionar os resultados às categorias A05:2021 e A10:2021 quando aplicáveis. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Os testes demonstram que o risco associado ao XML não está relacionado apenas
+ao conteúdo apresentado visualmente no documento, mas principalmente às
+funcionalidades habilitadas no parser responsável pelo seu processamento.
+
+A possibilidade de resolver entidades externas pode permitir que dados
+controlados pelo usuário provoquem operações no contexto do servidor. Dessa
+forma, a configuração segura do parser constitui um elemento fundamental para
+reduzir a superfície de ataque de aplicações que utilizam XML.
+
+% ------------------------------------------------------------
+
+\subsection{flag\_atividade3.txt}
+
+A conclusão da terceira atividade é representada pela flag definida no roteiro
+do projeto:
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \textbf{Ataques XML avaliados e documentados}
+    }
+}
+\end{center}
+
+
+% ============================================================
+% ATIVIDADE 4 — AUTENTICAÇÃO E AUTORIZAÇÃO
+% ============================================================
+
+\section{Autenticação e Autorização}
+
+\subsection{Objetivo}
+
+Esta atividade teve como objetivo analisar os mecanismos de
+\textbf{autenticação e autorização} presentes nas aplicações vulneráveis do
+ambiente \textbf{OWASP Broken Web Applications (OWASP BWA)}, com ênfase na
+identificação de falhas relacionadas ao controle de acesso, gerenciamento de
+credenciais e validação de privilégios.
+
+A aplicação \textbf{DVWA (Damn Vulnerable Web Application)} foi utilizada como
+principal ambiente de testes para autenticação, enquanto outras aplicações
+vulneráveis presentes no OWASP BWA puderam ser utilizadas para complementar os
+cenários de autorização, especialmente em situações envolvendo
+\textbf{Insecure Direct Object Reference (IDOR)}.
+
+O \textbf{Burp Suite} foi empregado para interceptação, manipulação e repetição
+de requisições HTTP, permitindo avaliar como a aplicação diferencia usuários
+autenticados, usuários não autenticados e diferentes níveis de privilégio.
+
+Os testes contemplaram:
+
+\begin{itemize}
+    \item mapeamento dos mecanismos de autenticação;
+    \item análise de formulários de login;
+    \item avaliação controlada de resistência a tentativas automatizadas;
+    \item identificação de falhas de autorização;
+    \item manipulação de parâmetros e identificadores;
+    \item análise de acesso sem autenticação;
+    \item correlação das vulnerabilidades com o OWASP Top 10 (2021).
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{mecanismos\_autenticacao.txt}
+
+\subsubsection*{Mapeamento dos Mecanismos de Autenticação}
+
+Inicialmente, foi realizado o mapeamento das aplicações disponíveis no
+OWASP BWA com o objetivo de identificar os mecanismos utilizados para
+autenticação dos usuários.
+
+Durante essa análise, foram considerados os seguintes mecanismos:
+
+\begin{itemize}
+    \item autenticação baseada em formulário;
+    \item autenticação por cookies de sessão;
+    \item autenticação baseada em tokens;
+    \item HTTP Basic Authentication;
+    \item parâmetros associados à manutenção do estado autenticado.
+\end{itemize}
+
+No DVWA, o principal mecanismo identificado corresponde à
+\textbf{autenticação baseada em formulário}. O usuário fornece credenciais que
+são enviadas ao servidor e, após a validação, uma sessão é associada ao cliente.
+
+Uma requisição representativa de autenticação pode apresentar estrutura
+semelhante a:
+
+\begin{verbatim}
+POST /dvwa/login.php HTTP/1.1
+Host: <IP-OWASP-BWA>
+Content-Type: application/x-www-form-urlencoded
+Connection: close
+
+username=<USUARIO>&password=<SENHA>&Login=Login
+\end{verbatim}
+
+Após uma autenticação válida, a sessão passa a ser mantida através do cookie
+correspondente ao identificador de sessão da aplicação.
+
+\begin{table}[H]
+\centering
+\caption{Mecanismos de autenticação analisados}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Mecanismo} &
+\textbf{Uso no laboratório} &
+\textbf{Característica} \\ \hline
+
+Formulário &
+Presente no DVWA &
+Credenciais enviadas através de campos de usuário e senha. \\ \hline
+
+Cookie de sessão &
+Presente após autenticação &
+Mantém o estado autenticado entre diferentes requisições. \\ \hline
+
+Token &
+Dependente da aplicação &
+Pode ser utilizado por APIs ou outros serviços presentes no OWASP BWA. \\ \hline
+
+HTTP Basic Auth &
+Dependente da aplicação &
+Credenciais são transportadas através do cabeçalho
+\texttt{Authorization}. \\ \hline
+
+\end{tabular}
+\end{table}
+
+O mapeamento demonstrou que a autenticação não deve ser analisada isoladamente,
+pois o acesso após o login depende diretamente da forma como a aplicação
+mantém e valida a sessão.
+
+% ------------------------------------------------------------
+
+\subsection{bruteforce\_intruder.txt}
+
+\subsubsection*{Teste Controlado de Brute-Force com Burp Suite Intruder}
+
+O \textbf{Burp Suite Intruder} foi utilizado no ambiente controlado para avaliar
+como a aplicação reage a múltiplas tentativas consecutivas de autenticação.
+
+Uma requisição de login foi inicialmente capturada através do Burp Proxy e
+encaminhada ao módulo \textbf{Intruder}.
+
+A estrutura utilizada foi semelhante a:
+
+\begin{verbatim}
+POST /dvwa/vulnerabilities/brute/ HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: security=low; PHPSESSID=<ID_DE_SESSAO>
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&password=teste&Login=Login
+\end{verbatim}
+
+No Intruder, os campos relacionados às credenciais foram identificados como
+posições de payload.
+
+Para um teste simples e controlado, manteve-se um usuário conhecido do
+laboratório e variou-se apenas o campo de senha:
+
+\begin{verbatim}
+username=admin&password=§SENHA§&Login=Login
+\end{verbatim}
+
+Foi utilizado o tipo de ataque:
+
+\begin{center}
+\textbf{Sniper}
+\end{center}
+
+Esse modo permite variar um único ponto de inserção durante cada ciclo de
+requisições.
+
+A lista de teste deve permanecer pequena e limitada ao laboratório, podendo ser
+composta por valores como:
+
+\begin{verbatim}
+admin
+password
+123456
+letmein
+<senha-de-laboratorio>
+\end{verbatim}
+
+A análise dos resultados considerou principalmente:
+
+\begin{itemize}
+    \item código de status HTTP;
+    \item tamanho da resposta;
+    \item conteúdo da resposta;
+    \item presença ou ausência de mensagem de erro;
+    \item mudança de localização;
+    \item criação ou alteração de sessão;
+    \item existência de mecanismos de bloqueio.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Configuração do teste no Burp Suite Intruder}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Elemento} & \textbf{Configuração} \\ \hline
+
+Ferramenta &
+Burp Suite Intruder. \\ \hline
+
+Aplicação &
+DVWA no OWASP BWA. \\ \hline
+
+Tipo de ataque &
+Sniper. \\ \hline
+
+Campo variável &
+Senha. \\ \hline
+
+Usuário &
+Conta conhecida do laboratório. \\ \hline
+
+Payloads &
+Lista curta e controlada de senhas de teste. \\ \hline
+
+Indicador de sucesso &
+Mudança significativa na resposta, autenticação válida ou alteração da sessão. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A ausência de controles como limitação de tentativas, atraso progressivo,
+bloqueio temporário ou mecanismos adicionais de autenticação pode facilitar
+ataques automatizados contra credenciais.
+
+No entanto, a existência de um formulário de login por si só não caracteriza uma
+vulnerabilidade. O risco surge quando o sistema permite grande quantidade de
+tentativas sem mecanismos adequados de proteção.
+
+% ------------------------------------------------------------
+
+\subsection{falhas\_autorizacao.txt}
+
+\subsubsection*{Teste de Falhas de Autorização}
+
+Após a autenticação, a análise passou a verificar se a aplicação validava
+adequadamente quais recursos cada usuário possuía permissão para acessar.
+
+Uma das principais vulnerabilidades consideradas foi
+\textbf{Insecure Direct Object Reference (IDOR)}, situação em que a aplicação
+expõe identificadores de objetos e não verifica corretamente se o usuário
+solicitante possui autorização para acessá-los.
+
+Um exemplo conceitual de requisição é apresentado a seguir:
+
+\begin{verbatim}
+GET /perfil.php?id=10 HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: PHPSESSID=<SESSAO_USUARIO_A>
+\end{verbatim}
+
+Caso o identificador \texttt{id=10} corresponda ao próprio usuário, a requisição
+pode ser legítima.
+
+O teste consiste em modificar apenas o identificador:
+
+\begin{verbatim}
+GET /perfil.php?id=11 HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: PHPSESSID=<SESSAO_USUARIO_A>
+\end{verbatim}
+
+Caso o servidor forneça dados pertencentes a outro usuário sem validar a
+permissão do solicitante, o comportamento caracteriza uma falha de autorização.
+
+\begin{table}[H]
+\centering
+\caption{Critérios utilizados na análise de IDOR}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Teste} &
+\textbf{Comportamento seguro} &
+\textbf{Comportamento vulnerável} \\ \hline
+
+Objeto próprio &
+Acesso permitido &
+Acesso permitido. \\ \hline
+
+Objeto de outro usuário &
+Acesso negado &
+Conteúdo retornado ao usuário não autorizado. \\ \hline
+
+ID inexistente &
+Erro controlado &
+Exposição excessiva de informações internas. \\ \hline
+
+Manipulação de parâmetro &
+Autorização validada no servidor &
+Parâmetro aceito sem verificação de propriedade. \\ \hline
+
+\end{tabular}
+\end{table}
+
+A vulnerabilidade não depende de o identificador ser numérico. UUIDs,
+nomes de arquivo, códigos e outros identificadores também podem ser afetados
+caso o servidor não valide a autorização.
+
+% ------------------------------------------------------------
+
+\subsubsection*{Acesso sem Autenticação}
+
+Também foi avaliada a possibilidade de acessar diretamente páginas ou endpoints
+que normalmente deveriam exigir autenticação.
+
+Para isso, uma requisição autenticada foi capturada e enviada ao
+\textbf{Burp Suite Repeater}.
+
+Posteriormente, o cookie de sessão foi removido:
+
+\begin{verbatim}
+GET /recurso-protegido HTTP/1.1
+Host: <IP-OWASP-BWA>
+Connection: close
+\end{verbatim}
+
+O comportamento esperado é que o servidor:
+
+\begin{itemize}
+    \item rejeite a requisição;
+    \item redirecione para a página de login; ou
+    \item retorne um código de acesso não autorizado.
+\end{itemize}
+
+Caso o conteúdo protegido continue sendo disponibilizado mesmo sem uma sessão
+válida, existe uma falha direta de controle de acesso.
+
+% ------------------------------------------------------------
+
+\subsection{controles\_autorizacao.txt}
+
+\subsubsection*{Análise dos Controles de Autorização}
+
+A etapa seguinte concentrou-se na identificação de controles fracos ou ausentes
+que pudessem permitir acesso indevido a funcionalidades ou recursos.
+
+Foram analisados principalmente:
+
+\begin{itemize}
+    \item parâmetros numéricos sequenciais;
+    \item identificadores manipuláveis;
+    \item parâmetros indicando níveis de privilégio;
+    \item recursos administrativos;
+    \item endpoints acessíveis diretamente;
+    \item controles implementados apenas na interface;
+    \item validações realizadas exclusivamente no cliente.
+\end{itemize}
+
+Um exemplo particularmente inseguro seria a utilização de um parâmetro controlado
+pelo cliente para definir diretamente o nível de acesso:
+
+\begin{verbatim}
+role=user
+\end{verbatim}
+
+Caso a substituição por:
+
+\begin{verbatim}
+role=admin
+\end{verbatim}
+
+seja suficiente para obter privilégios superiores, o sistema estaria confiando
+em um dado controlado pelo usuário para realizar uma decisão de autorização.
+
+Outro cenário ocorre quando a interface oculta determinada funcionalidade, mas
+o endpoint continua acessível diretamente:
+
+\begin{verbatim}
+GET /admin/ HTTP/1.1
+Host: <IP-OWASP-BWA>
+Cookie: PHPSESSID=<SESSAO_USUARIO_COMUM>
+\end{verbatim}
+
+A ausência de um botão ou link na interface não constitui um mecanismo de
+controle de acesso. A autorização deve ser validada pelo servidor em todas as
+requisições relevantes.
+
+\begin{table}[H]
+\centering
+\caption{Controles de autorização avaliados}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Controle} &
+\textbf{Implementação adequada} &
+\textbf{Condição insegura} \\ \hline
+
+Propriedade do objeto &
+Validada no servidor &
+Confiança apenas no identificador recebido. \\ \hline
+
+Privilégio &
+Determinado pelo servidor &
+Controlado por parâmetro manipulável. \\ \hline
+
+Recurso administrativo &
+Verificação de função/perfil &
+Acesso direto possível por usuário comum. \\ \hline
+
+Sessão &
+Validada em cada operação protegida &
+Recurso acessível sem sessão válida. \\ \hline
+
+Interface &
+Utilizada apenas para apresentação &
+Ocultação de elementos tratada como segurança. \\ \hline
+
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+
+\subsubsection*{IDs Sequenciais}
+
+Identificadores sequenciais merecem atenção porque podem facilitar a descoberta
+de outros objetos existentes na aplicação.
+
+Um exemplo seria:
+
+\begin{verbatim}
+?id=100
+?id=101
+?id=102
+\end{verbatim}
+
+A utilização de IDs sequenciais não constitui, isoladamente, uma
+vulnerabilidade.
+
+O problema ocorre quando a aplicação presume que um identificador difícil de
+adivinhar representa controle de acesso.
+
+Mesmo quando são utilizados identificadores aleatórios, como UUIDs, o servidor
+ainda deve verificar se o usuário possui autorização para acessar o recurso.
+
+Portanto:
+
+\begin{center}
+\fbox{
+\parbox{0.85\textwidth}{
+\centering
+\textbf{Identificação de objeto não substitui autorização.}
+}
+}
+\end{center}
+
+% ------------------------------------------------------------
+
+\subsubsection*{Escalada Vertical e Horizontal}
+
+As falhas de autorização podem ser classificadas de acordo com o tipo de acesso
+indevido obtido.
+
+\begin{table}[H]
+\centering
+\caption{Tipos de escalada de privilégio}
+\begin{tabular}{|p{4cm}|p{8.5cm}|}
+\hline
+\textbf{Tipo} & \textbf{Descrição} \\ \hline
+
+Horizontal &
+Usuário acessa dados ou recursos pertencentes a outro usuário com nível de
+privilégio equivalente. \\ \hline
+
+Vertical &
+Usuário comum obtém acesso a recursos destinados a perfis administrativos ou
+mais privilegiados. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Um IDOR envolvendo os dados de outro usuário constitui um exemplo clássico de
+\textbf{escalada horizontal}.
+
+Já o acesso de um usuário comum a uma página administrativa corresponde a
+\textbf{escalada vertical}.
+
+% ------------------------------------------------------------
+
+\subsection{owasp\_autenticacao.txt}
+
+\subsubsection*{Correlação com o OWASP Top 10 (2021)}
+
+As vulnerabilidades analisadas nesta atividade possuem forte relação com duas
+categorias principais do \textbf{OWASP Top 10 (2021)}:
+
+\begin{center}
+\textbf{A01:2021 --- Broken Access Control}
+\end{center}
+
+e
+
+\begin{center}
+\textbf{A07:2021 --- Identification and Authentication Failures}
+\end{center}
+
+\begin{table}[H]
+\centering
+\caption{Correlação com o OWASP Top 10 (2021)}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Vulnerabilidade} &
+\textbf{Categoria} &
+\textbf{Justificativa} \\ \hline
+
+IDOR &
+A01:2021 --- Broken Access Control &
+Permite acesso a objetos sem validação adequada das permissões. \\ \hline
+
+Acesso sem autenticação &
+A01:2021 --- Broken Access Control &
+Um recurso protegido pode ser disponibilizado sem a autorização necessária. \\ \hline
+
+Escalada horizontal &
+A01:2021 --- Broken Access Control &
+Usuário acessa recursos pertencentes a outro usuário. \\ \hline
+
+Escalada vertical &
+A01:2021 --- Broken Access Control &
+Usuário obtém acesso a funcionalidades destinadas a níveis superiores de
+privilégio. \\ \hline
+
+Ausência de proteção contra brute-force &
+A07:2021 --- Identification and Authentication Failures &
+A aplicação não protege adequadamente o mecanismo de autenticação contra
+tentativas automatizadas. \\ \hline
+
+Gerenciamento inadequado de credenciais &
+A07:2021 --- Identification and Authentication Failures &
+Falhas no processo de identificação ou autenticação podem permitir acesso
+indevido. \\ \hline
+
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+
+\subsubsection*{A01:2021 --- Broken Access Control}
+
+O controle de acesso deve garantir que cada usuário consiga executar apenas as
+ações para as quais possui autorização.
+
+Quando essa validação é realizada inadequadamente, diferentes tipos de
+vulnerabilidades podem surgir, incluindo:
+
+\begin{itemize}
+    \item acesso a dados de outros usuários;
+    \item modificação de objetos não autorizados;
+    \item acesso a funcionalidades administrativas;
+    \item manipulação de parâmetros de privilégio;
+    \item bypass de controles implementados apenas no cliente;
+    \item acesso direto a endpoints protegidos.
+\end{itemize}
+
+Como medidas de mitigação, recomenda-se:
+
+\begin{itemize}
+    \item negar acesso por padrão;
+    \item validar autorização no servidor;
+    \item verificar propriedade dos recursos;
+    \item centralizar mecanismos de controle de acesso;
+    \item aplicar o princípio do menor privilégio;
+    \item registrar tentativas de acesso negado;
+    \item executar testes periódicos de autorização.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsubsection*{A07:2021 --- Identification and Authentication Failures}
+
+Essa categoria contempla problemas relacionados à identificação do usuário,
+proteção de credenciais e gerenciamento do processo de autenticação.
+
+Entre os controles recomendados encontram-se:
+
+\begin{itemize}
+    \item aplicação de políticas adequadas de credenciais;
+    \item proteção contra ataques automatizados;
+    \item limitação de tentativas de autenticação;
+    \item utilização de autenticação multifator quando apropriado;
+    \item armazenamento seguro de credenciais;
+    \item invalidação adequada das sessões;
+    \item proteção contra reutilização indevida de identificadores;
+    \item monitoramento de tentativas anômalas de login.
+\end{itemize}
+
+A autenticação determina \textbf{quem é o usuário}, enquanto a autorização
+determina \textbf{o que esse usuário pode fazer}. Dessa forma, os dois controles
+são complementares e devem ser implementados de maneira independente.
+
+% ------------------------------------------------------------
+
+\subsection{Síntese dos Resultados}
+
+A quarta atividade permitiu analisar os mecanismos responsáveis por validar a
+identidade dos usuários e controlar seus privilégios dentro das aplicações
+vulneráveis do OWASP BWA.
+
+\begin{table}[H]
+\centering
+\caption{Síntese dos testes de autenticação e autorização}
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{6cm}|}
+\hline
+\textbf{Teste} &
+\textbf{Ferramenta} &
+\textbf{Finalidade} \\ \hline
+
+Mapeamento de autenticação &
+Burp Proxy &
+Identificar formulários, cookies, tokens e outros mecanismos utilizados pela
+aplicação. \\ \hline
+
+Brute-force controlado &
+Burp Intruder &
+Avaliar a existência de mecanismos contra múltiplas tentativas de autenticação. \\ \hline
+
+IDOR &
+Burp Repeater &
+Verificar acesso a objetos pertencentes a outros usuários. \\ \hline
+
+Acesso sem autenticação &
+Burp Repeater &
+Testar se recursos protegidos exigem uma sessão válida. \\ \hline
+
+Escalada de privilégio &
+Proxy / Repeater &
+Avaliar controles de autorização horizontal e vertical. \\ \hline
+
+Classificação &
+OWASP Top 10 (2021) &
+Relacionar as falhas às categorias A01:2021 e A07:2021. \\ \hline
+
+\end{tabular}
+\end{table}
+
+Os testes demonstraram que autenticação e autorização representam controles
+distintos.
+
+Uma aplicação pode autenticar corretamente um usuário e ainda permanecer
+vulnerável caso não valide o acesso a cada recurso solicitado.
+
+Da mesma forma, controles de autorização adequados não compensam mecanismos
+fracos de autenticação.
+
+A proteção efetiva depende da combinação de:
+
+\begin{itemize}
+    \item autenticação robusta;
+    \item gerenciamento seguro de sessão;
+    \item autorização server-side;
+    \item validação de propriedade dos recursos;
+    \item aplicação do princípio do menor privilégio;
+    \item monitoramento de comportamentos anômalos.
+\end{itemize}
+
+% ------------------------------------------------------------
+
+\subsection{flag\_atividade4.txt}
+
+A conclusão da quarta atividade é representada pela flag definida no roteiro
+do projeto:
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \textbf{Autenticação e autorização testadas e falhas documentadas}
+    }
+}
+\end{center}
+
+\section*{Conclusão} 
+
+A execução das atividades permitiu compreender, de forma prática, como falhas em sessões, validação de entradas, processamento XML, autenticação e autorização podem comprometer a segurança de aplicações web. O uso do \textbf{Burp Suite}, do \textbf{OWASP ZAP} e das aplicações vulneráveis do \textbf{OWASP BWA} possibilitou analisar requisições, manipular parâmetros e validar diferentes cenários de ataque em ambiente controlado. Os resultados reforçam a importância da adoção de controles de segurança adequados durante todo o ciclo de desenvolvimento e operação das aplicações, especialmente em conformidade com as recomendações do \textbf{OWASP Top 10}.
+ 
+\end{document}

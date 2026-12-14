@@ -1,0 +1,6 @@
+Filtro de revisão no banco da linha do tempo: objeto 79, descrição 38. Eventos em UTC, com precisão de segundos.
+27/10/2020 04:01:00 | 152 | Modificação do conteúdo
+27/10/2020 04:28:15 | 150 | Acesso
+27/10/2020 05:31:58 | 149 e 151 | Criação e alteração do registro
+05/12/2026 16:18:42.465090 | sessao.json | Troca HTTP local, horário externo à MFT.
+A modificação anterior à criação é compatível com preservação de horários durante cópia. A sequência não demonstra adulteração.

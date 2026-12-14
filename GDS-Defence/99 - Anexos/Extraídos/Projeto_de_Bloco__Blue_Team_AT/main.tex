@@ -1,0 +1,1213 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Respostas a Incidentes com SOAR \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} AT} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Magioli}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+% ===============================
+% Parte I - Configuração do Ambiente de Monitoramento com Snort 3 e Wazuh
+% ===============================
+
+\section*{Introdução}
+
+A consolidação de um fluxo completo de \textit{Security Operations Center} (SOC) exige mais do que o uso isolado de ferramentas de detecção, monitoramento ou resposta a incidentes. É fundamental compreender como essas tecnologias se integram, compartilham informações e viabilizam decisões coordenadas ao longo do ciclo de vida de um incidente de segurança. Nesse contexto, este trabalho tem como objetivo demonstrar, de forma prática e estruturada, a integração automatizada entre Snort, Wazuh, MISP, TheHive e Cortex, simulando a operação real de um SOC moderno orientado a Blue Team.
+
+O cenário proposto reproduz um fluxo contínuo que inicia na detecção de eventos suspeitos em nível de rede, passa pela agregação e correlação desses alertas, avança para o enriquecimento com inteligência de ameaças e culmina na resposta e encerramento do incidente. A proposta não é apenas validar integrações técnicas, mas também evidenciar como a automação reduz a intervenção manual, melhora o tempo de resposta e aumenta a qualidade da análise realizada pelos analistas de segurança.
+
+Ao integrar sensores de detecção, plataformas de SIEM, repositórios de Threat Intelligence e ferramentas de orquestração e resposta, o trabalho reforça a importância de arquiteturas integradas para ambientes de segurança cibernética. Além disso, busca-se estimular uma visão crítica sobre limitações, falhas de integração e oportunidades de melhoria, aspectos essenciais para a maturidade operacional de um SOC real.
+
+\section{Parte I -- Configuração do Ambiente de Monitoramento com Snort 3 e Wazuh}
+
+Esta parte descreve os procedimentos operacionais para validação de um ambiente básico de monitoramento e detecção de intrusões, integrando o \textbf{Snort 3} como IDS de rede e o \textbf{Wazuh} como plataforma de monitoramento, correlação e resposta. As etapas foram estruturadas de forma sequencial, simulando a atuação prática de um analista SOC.
+
+\subsection{Visão Geral do Ambiente}
+
+O ambiente de monitoramento é composto pelos seguintes elementos principais:
+
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Componente} & \textbf{Função no Ambiente} \\
+\hline
+Snort 3 & Detecção de tráfego de rede suspeito por meio de inspeção de pacotes e regras \\
+\hline
+Wazuh Agent & Coleta de logs, eventos de sistema e monitoramento de integridade \\
+\hline
+Wazuh Manager & Centralização, correlação e visualização dos eventos coletados \\
+\hline
+Sistema Operacional & Hospeda o Snort e o agente Wazuh \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Diagrama lógico do ambiente Snort + Wazuh.
+
+\subsection{Etapa 1 -- Teste Inicial do Snort 3}
+
+O primeiro passo consiste em validar o funcionamento do Snort 3 de forma isolada, garantindo que o mecanismo de captura de pacotes esteja operacional.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o ambiente de laboratório fornecido.
+    \item Realizar a instalação do Snort 3 conforme o guia oficial do laboratório.
+    \item Executar o Snort em modo de escuta no terminal:
+\end{itemize}
+
+\begin{verbatim}
+snort -A console -i eth0
+\end{verbatim}
+
+\begin{itemize}
+    \item Gerar tráfego de rede simples a partir do próprio host ou de outro sistema, por exemplo:
+\end{itemize}
+
+\begin{verbatim}
+ping 8.8.8.8
+\end{verbatim}
+
+\begin{itemize}
+    \item Observar no terminal se o Snort está capturando e exibindo informações sobre os pacotes trafegados.
+\end{itemize}
+
+\subsubsection{Resultado Esperado}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Critério} & \textbf{Evidência Esperada} \\
+\hline
+Execução do Snort & Processo ativo sem erros críticos \\
+\hline
+Captura de pacotes & Exibição de eventos ou pacotes no console \\
+\hline
+Interface correta & Uso da interface de rede adequada (ex: eth0) \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Terminal com Snort 3 em execução capturando pacotes.
+
+\subsection{Etapa 2 -- Confirmação do Funcionamento do Wazuh}
+
+Nesta etapa, o objetivo é validar se o agente Wazuh está corretamente conectado ao manager e se eventos simples do sistema são detectados e exibidos no painel.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o painel web do Wazuh por meio do navegador.
+    \item Identificar o agente correspondente ao ambiente de laboratório.
+    \item Gerar um evento simples no sistema monitorado, como a criação de um arquivo temporário:
+\end{itemize}
+
+\begin{verbatim}
+touch /tmp/teste_wazuh.txt
+\end{verbatim}
+
+\begin{itemize}
+    \item Verificar no dashboard do Wazuh se o evento de criação de arquivo foi registrado.
+\end{itemize}
+
+\subsubsection{Resultado Esperado}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Critério} & \textbf{Evidência Esperada} \\
+\hline
+Agente conectado & Status ativo no painel do Wazuh \\
+\hline
+Coleta de eventos & Registro de evento de criação de arquivo \\
+\hline
+Visibilidade & Evento visível na interface gráfica \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Dashboard do Wazuh exibindo evento do sistema.
+
+\subsection{Etapa 3 -- Verificação da Integração Básica entre Snort e Wazuh}
+
+Após validar os componentes individualmente, inicia-se a análise da integração indireta, observando se o Wazuh consegue coletar informações relacionadas à execução do Snort.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Verificar se o Wazuh está monitorando:
+    \begin{itemize}
+        \item Logs de execução do Snort (ex: \texttt{/var/log/snort/});
+        \item Processos em execução relacionados ao Snort;
+        \item Eventos indiretos ou correlacionados.
+    \end{itemize}
+    \item Navegar pelos logs locais ou utilizar a interface do Wazuh para buscar referências ao Snort.
+\end{itemize}
+
+\subsubsection{Pontos de Observação}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento} & \textbf{Análise Esperada} \\
+\hline
+Logs do Snort & Existência e atualização dos arquivos \\
+\hline
+Processos & Snort listado como processo ativo \\
+\hline
+Eventos no Wazuh & Registro ou correlação indireta \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Visualização de logs do Snort monitorados pelo Wazuh.
+
+\subsection{Etapa 4 -- Provocação e Rastreamento de Evento Conjunto}
+
+A última etapa busca provocar um evento que gere evidência tanto no Snort quanto no Wazuh, validando a capacidade de monitoramento integrado.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Executar novamente o Snort, preferencialmente com uma regra mínima ou interação simulada.
+    \item Verificar se um novo log foi criado ou alterado, como:
+\end{itemize}
+
+\begin{verbatim}
+/var/log/snort/snort.log
+\end{verbatim}
+
+\begin{itemize}
+    \item No painel do Wazuh, confirmar se a alteração do log ou a atividade do processo foi detectada.
+    \item Opcionalmente, configurar o Wazuh para monitorar explicitamente o diretório de logs do Snort.
+\end{itemize}
+
+\subsubsection{Resultado Esperado}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Critério} & \textbf{Evidência Esperada} \\
+\hline
+Evento no Snort & Geração ou modificação de log \\
+\hline
+Detecção no Wazuh & Registro da alteração ou atividade \\
+\hline
+Correlação & Evidência da complementaridade entre as ferramentas \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Evento do Snort refletido no Wazuh.
+
+% ===============================
+% Parte II - Reflexão Estratégica Guiada por Vozes da Comunidade
+% ===============================
+
+\section{Parte II -- Reflexão Estratégica Guiada por Vozes da Comunidade}
+
+Esta parte tem como objetivo promover uma reflexão estratégica sobre o papel do Blue Team a partir de experiências reais compartilhadas por profissionais da área, conforme apresentado no livro \textit{Tribe of Hackers: Blue Team}. A abordagem busca conectar teoria, prática e maturidade profissional, indo além da experimentação puramente técnica.
+
+\subsection{Objetivo da Atividade}
+
+A atividade propõe analisar diferentes perspectivas de profissionais experientes em segurança defensiva, permitindo ao aluno compreender como desafios recorrentes são enfrentados no mundo real e como decisões estratégicas moldam ambientes de segurança mais resilientes.
+
+\subsection{Metodologia}
+
+O professor seleciona cinco entrevistados distintos do livro para cada aluno. A partir das respostas desses profissionais, realiza-se uma síntese temática para cada pergunta proposta, destacando convergências, divergências e aprendizados centrais.
+
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\
+\hline
+Fonte & Livro \textit{Tribe of Hackers: Blue Team} \\
+\hline
+Amostra & 5 profissionais de Blue Team \\
+\hline
+Abordagem & Análise qualitativa e síntese crítica \\
+\hline
+Resultado esperado & Reflexões estratégicas aplicáveis a ambientes reais \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Capa do livro ou ilustração conceitual de Blue Team.
+
+\subsection{Reconhecimento do Trabalho de Blue Team}
+
+Os entrevistados destacam que, embora o Red Team receba maior visibilidade, o sucesso do Blue Team é medido pela \textbf{ausência de incidentes graves} e pela \textbf{continuidade do negócio}. O reconhecimento interno costuma vir quando processos funcionam silenciosamente e riscos são mitigados antes de se tornarem crises.
+
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Ponto enfatizado} & \textbf{Visão dos entrevistados} \\
+\hline
+Visibilidade & Baixa, porém estratégica \\
+\hline
+Métrica de sucesso & Resiliência e redução de impacto \\
+\hline
+Valor percebido & Proteção contínua do negócio \\
+\hline
+\end{tabular}
+
+\subsection{Primeiros Passos em uma SMB com Infraestrutura Primitiva}
+
+Quando questionados sobre por onde começariam em uma pequena ou média empresa com apenas um firewall perimetral, os profissionais convergem na priorização de fundamentos básicos antes de soluções complexas.
+
+\subsubsection{Prioridades Iniciais}
+
+\begin{itemize}
+    \item Inventário de ativos e compreensão do ambiente.
+    \item Centralização de logs e visibilidade mínima.
+    \item Aplicação de atualizações e correções básicas.
+    \item Definição de processos simples de resposta a incidentes.
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Área} & \textbf{Ação Inicial} \\
+\hline
+Visibilidade & Logging centralizado \\
+\hline
+Higiene & Patches e hardening básico \\
+\hline
+Processos & Procedimentos claros e simples \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Fluxo básico de segurança em SMB.
+
+\subsection{Definição de Blue Team}
+
+Os entrevistados definem o Blue Team não apenas como um grupo reativo, mas como um conjunto de profissionais responsáveis por \textbf{prevenção, detecção, resposta e melhoria contínua}. Mesmo aqueles que constroem sistemas seguros fazem parte do ecossistema defensivo, ainda que não atuem diretamente em resposta a incidentes.
+
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Dimensão} & \textbf{Descrição} \\
+\hline
+Prevenção & Redução da superfície de ataque \\
+\hline
+Detecção & Identificação rápida de anomalias \\
+\hline
+Resposta & Contenção e erradicação de incidentes \\
+\hline
+Evolução & Aprendizado contínuo pós-incidente \\
+\hline
+\end{tabular}
+
+\subsection{Elemento Fundamental para Construção de uma Rede Segura}
+
+De forma quase unânime, os profissionais apontam que o principal elemento fundamental é a \textbf{visibilidade}. Sem visibilidade adequada, não é possível detectar, responder ou mesmo saber o que proteger.
+
+\subsubsection{Aspectos Relacionados à Visibilidade}
+
+\begin{itemize}
+    \item Logs completos e confiáveis.
+    \item Monitoramento contínuo.
+    \item Conhecimento do comportamento normal do ambiente.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Representação de visibilidade em camadas de segurança.
+
+\subsection{Reflexão a partir de Marcus J. Carey}
+
+Marcus J. Carey menciona a chamada ``escola dos próprios erros'', comum em profissionais que aprendem apenas após falhas reais. O conjunto de vozes apresentadas no livro atua como um \textbf{atalho de maturidade}, permitindo aprender com erros, acertos e experiências de outros sem necessariamente sofrer o impacto direto de cada falha.
+
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Conceito} & \textbf{Contribuição das experiências} \\
+\hline
+Aprendizado coletivo & Redução de erros repetidos \\
+\hline
+Maturidade profissional & Decisões mais embasadas \\
+\hline
+Visão estratégica & Menos improvisação, mais planejamento \\
+\hline
+\end{tabular}
+
+\subsection{Aprendizado Pessoal e Aplicação Futura}
+
+Como futuro membro de um time Blue Team, o principal aprendizado extraído é a importância de construir bases sólidas antes de buscar soluções sofisticadas. Processos simples, visibilidade e consistência são mais eficazes do que ferramentas complexas mal compreendidas.
+
+\vspace{0.3cm}
+Esse entendimento reforça a atuação do analista não apenas como operador de ferramentas, mas como agente estratégico na proteção da organização.
+
+% ===============================
+% Fim da Parte II
+% ===============================
+
+% ===============================
+% Parte III - Criação de Regras, Simulação de Ataques e Resposta a Incidentes
+% ===============================
+
+\section{Parte III -- Criação de Regras, Simulação de Ataques e Resposta a Incidentes}
+
+Nesta parte, o foco é a atuação prática do analista SOC no ciclo completo de \textbf{detecção, alerta e resposta}, utilizando regras personalizadas no Snort 3 integradas ao Wazuh. O objetivo é demonstrar a capacidade do ambiente em identificar comportamentos suspeitos, correlacionar eventos e acionar respostas adequadas.
+
+\subsection{Etapa 1 -- Criação de Regras Personalizadas no Snort 3}
+
+O primeiro passo consiste na criação de regras customizadas para detectar padrões simples, porém representativos, de atividades potencialmente maliciosas.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o ambiente onde o Snort 3 está instalado.
+    \item Criar ou editar um arquivo de regras personalizado, por exemplo:
+\end{itemize}
+
+\begin{verbatim}
+/etc/snort/rules/local.rules
+\end{verbatim}
+
+\begin{itemize}
+    \item Adicionar as seguintes regras:
+\end{itemize}
+
+\subsubsection{Exemplos de Regras Criadas}
+
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Regra} & \textbf{Descrição} \\
+\hline
+Conteúdo HTTP & Detecção da palavra ``senha'' em tráfego HTTP \\
+\hline
+Porta 6667 & Identificação de conexões IRC \\
+\hline
+Varredura TCP & Possível tentativa de port scan \\
+\hline
+\end{tabular}
+
+\begin{verbatim}
+alert tcp any any -> any 80 (
+    msg:"HTTP contendo palavra senha";
+    content:"senha";
+    http_client_body;
+    sid:1000001;
+)
+
+alert tcp any any -> any 6667 (
+    msg:"Conexao IRC detectada";
+    sid:1000002;
+)
+
+alert tcp any any -> any any (
+    flags:S;
+    threshold:type both, track by_src, count 10, seconds 5;
+    msg:"Possivel varredura de portas TCP";
+    sid:1000003;
+)
+\end{verbatim}
+
+\begin{itemize}
+    \item Reiniciar o Snort 3 com as regras ativas.
+\end{itemize}
+
+\subsubsection{Resultado Esperado}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Critério} & \textbf{Evidência Esperada} \\
+\hline
+Regras carregadas & Snort inicia sem erros \\
+\hline
+SID válido & Identificadores únicos reconhecidos \\
+\hline
+Mensagens & Alertas com descrição clara \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Arquivo de regras customizadas do Snort.
+
+\subsection{Etapa 2 -- Simulação de Eventos no Ambiente}
+
+Com as regras ativas, o próximo passo é gerar tráfego que dispare cada um dos alertas configurados.
+
+\subsubsection{Simulações Realizadas}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Tipo de Evento} & \textbf{Comando de Simulação} \\
+\hline
+HTTP com palavra-chave & curl ou requisição HTTP contendo ``senha'' \\
+\hline
+Conexão IRC & nc ou telnet para porta 6667 \\
+\hline
+Varredura TCP & nmap com múltiplas portas \\
+\hline
+\end{tabular}
+
+\begin{verbatim}
+curl http://servidor_teste/?credencial=senha123
+
+nc 127.0.0.1 6667
+
+nmap -p 1-100 127.0.0.1
+\end{verbatim}
+
+\subsubsection{Validação}
+
+\begin{itemize}
+    \item Observar o terminal onde o Snort está em execução.
+    \item Confirmar o disparo dos três alertas configurados.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Terminal exibindo alertas do Snort em tempo real.
+
+\subsection{Etapa 3 -- Confirmação dos Alertas no Wazuh}
+
+Após a geração dos alertas no Snort, é necessário validar se esses eventos foram coletados, processados e exibidos corretamente pelo Wazuh.
+
+\subsubsection{Procedimentos}
+
+\begin{itemize}
+    \item Acessar o painel do Wazuh.
+    \item Navegar até a seção de eventos ou alertas de segurança.
+    \item Localizar os eventos originados pelo Snort.
+\end{itemize}
+
+\subsubsection{Elementos de Análise}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo} & \textbf{Análise} \\
+\hline
+Agente & Host onde o Snort está em execução \\
+\hline
+Tipo de alerta & Correspondente à regra do Snort \\
+\hline
+Timestamp & Horário coerente com a simulação \\
+\hline
+Enriquecimento & IPs, portas ou contexto adicional \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Dashboard do Wazuh com alertas do Snort.
+
+\subsection{Etapa 4 -- Ativação de Respostas no Wazuh}
+
+Nesta etapa, demonstra-se a capacidade do Wazuh de apoiar tanto respostas automatizadas quanto ações manuais de um analista SOC.
+
+\subsubsection{Resposta Automática (Active Response)}
+
+\begin{itemize}
+    \item Configurar uma resposta ativa no Wazuh para bloquear um IP suspeito.
+    \item Associar a resposta a alertas de varredura ou atividade suspeita.
+\end{itemize}
+
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Elemento} & \textbf{Descrição} \\
+\hline
+Gatilho & Alerta do Snort (ex: port scan) \\
+\hline
+Ação & Bloqueio de IP via firewall \\
+\hline
+Objetivo & Conter a ameaça automaticamente \\
+\hline
+\end{tabular}
+
+\subsubsection{Resposta Manual Simulada}
+
+\begin{itemize}
+    \item Criar uma anotação ou arquivo local indicando a triagem do alerta.
+    \item Registrar informações como SID, IP de origem e decisão tomada.
+\end{itemize}
+
+\begin{verbatim}
+echo "Alerta Snort SID 1000003 analisado.
+IP de origem identificado como scanner.
+Evento classificado e monitorado." > /tmp/triagem_snort.txt
+\end{verbatim}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Evidência de resposta automática e registro manual.
+
+\subsection{Integração Snort e Wazuh: Detecção, Alerta e Resposta}
+
+A integração entre Snort e Wazuh segue uma lógica clara e progressiva. O Snort atua como sensor de rede, detectando padrões suspeitos e gerando alertas. Esses alertas são coletados pelo Wazuh, que centraliza, correlaciona e enriquece os eventos, permitindo tanto respostas automáticas quanto ações manuais orientadas por análise humana.
+
+\vspace{0.3cm}
+Esse fluxo demonstra, de forma prática, como ferramentas distintas se complementam dentro de um SOC, fortalecendo a capacidade de defesa e resposta a incidentes.
+
+% ===============================
+% Fim da Parte III
+% ===============================
+
+% ===============================
+% Parte IV - Integração de Alertas com MISP e Planejamento de Automação
+% ===============================
+
+\section{Parte IV -- Integração de Alertas com MISP e Planejamento de Automação}
+
+Esta parte consolida o papel do analista SOC na transformação de alertas técnicos em \textbf{Threat Intelligence acionável}. O foco está na reutilização de dados gerados por Snort e Wazuh como \textbf{Indicadores de Comprometimento (IoCs)} dentro do MISP, além da reflexão sobre fluxos de integração mais maduros e automatizados.
+
+\subsection{Etapa 1 -- Integração de Regras com Snort 3}
+
+O primeiro passo consiste na criação de uma regra simples no Snort 3, com o objetivo de gerar um alerta reutilizável como fonte de inteligência.
+
+\subsubsection{Criação da Regra Customizada}
+
+\begin{itemize}
+    \item Criar ou editar o arquivo de regras locais do Snort.
+    \item Definir uma regra simples, como a captura de pacotes ICMP.
+\end{itemize}
+
+\begin{verbatim}
+alert icmp any any -> any any (
+    msg:"ICMP detectado - possivel reconhecimento";
+    sid:2000001;
+)
+\end{verbatim}
+
+\subsubsection{Validação da Regra}
+
+\begin{itemize}
+    \item Executar o Snort com a regra ativa.
+    \item Gerar tráfego ICMP simples:
+\end{itemize}
+
+\begin{verbatim}
+ping 8.8.8.8
+\end{verbatim}
+
+\begin{itemize}
+    \item Confirmar a geração do alerta no terminal.
+\end{itemize}
+
+\subsubsection{Análise para Uso como IoC}
+
+O alerta gerado pelo Snort contém dados relevantes que podem ser reaproveitados como IoCs, tais como endereço IP de origem, protocolo e contexto da detecção.
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento do Alerta} & \textbf{Possível Uso no MISP} \\
+\hline
+IP de origem & Indicador de host suspeito \\
+\hline
+Protocolo ICMP & Técnica de reconhecimento \\
+\hline
+Timestamp & Linha do tempo do ataque \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta ICMP do Snort no terminal.
+
+\subsection{Etapa 2 -- Integração entre Simulações de Ataque e Alertas no Wazuh}
+
+Nesta etapa, um ataque simples é simulado para gerar eventos que possam ser analisados e convertidos em inteligência estruturada.
+
+\subsubsection{Simulação de Ataque}
+
+\begin{itemize}
+    \item Executar uma varredura simples de portas:
+\end{itemize}
+
+\begin{verbatim}
+nmap -sS 127.0.0.1
+\end{verbatim}
+
+\begin{itemize}
+    \item Alternativamente, gerar um login inválido ou atividade suspeita local.
+\end{itemize}
+
+\subsubsection{Registro e Análise no Wazuh}
+
+\begin{itemize}
+    \item Acessar o painel do Wazuh.
+    \item Identificar os alertas gerados pela simulação.
+    \item Selecionar ao menos um alerta relevante para análise detalhada.
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo do Alerta} & \textbf{Valor Extraído} \\
+\hline
+IP de origem & Endereço detectado \\
+\hline
+Assinatura & Regra ou descrição do evento \\
+\hline
+Timestamp & Momento da detecção \\
+\hline
+\end{tabular}
+
+Esses dados são preparados para serem reutilizados como indicadores no MISP.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta de varredura exibido no Wazuh.
+
+\subsection{Etapa 3 -- Interação com o MISP}
+
+Com os dados extraídos dos alertas, inicia-se a etapa de consolidação da inteligência no MISP.
+
+\subsubsection{Criação de Evento no MISP}
+
+\begin{itemize}
+    \item Acessar a interface web do MISP.
+    \item Criar um novo evento de Threat Intelligence.
+    \item Definir título, descrição e nível de ameaça apropriados.
+\end{itemize}
+
+\subsubsection{Inserção de Atributos (IoCs)}
+
+\begin{itemize}
+    \item Inserir no mínimo dois atributos, tais como:
+    \begin{itemize}
+        \item Endereço IP suspeito;
+        \item Domínio, URL ou hash, se aplicável.
+    \end{itemize}
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Tipo de IoC} & \textbf{Origem do Dado} \\
+\hline
+IP & Alerta do Snort ou Wazuh \\
+\hline
+Assinatura & Regra de detecção \\
+\hline
+Timestamp & Linha do tempo do incidente \\
+\hline
+\end{tabular}
+
+\subsubsection{Correlação Manual entre Ferramentas}
+
+A correlação manual é realizada ao comparar informações provenientes do Snort, Wazuh e MISP, verificando consistência de IPs, horários e padrões de ataque. Esse processo evidencia como dados brutos se transformam em inteligência contextualizada.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Evento do MISP com atributos visíveis.
+
+\subsubsection{Benefícios da Organização no MISP}
+
+A centralização dos indicadores no MISP favorece a triagem e a resposta ao permitir histórico, correlação automática e compartilhamento estruturado de inteligência entre equipes e ferramentas.
+
+\subsection{Etapa 4 -- Planejamento de Integração Futura entre Ferramentas}
+
+Com base nas atividades manuais realizadas, é possível projetar um fluxo de integração mais maduro e automatizado.
+
+\subsubsection{Fluxo Ideal de Integração}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Origem} & \textbf{Destino e Função} \\
+\hline
+Snort / Wazuh & Geração e correlação de alertas \\
+\hline
+MISP & Consolidação e enriquecimento de IoCs \\
+\hline
+TheHive & Gestão de casos e resposta a incidentes \\
+\hline
+\end{tabular}
+
+\subsubsection{Decisões Passíveis de Automação}
+
+\begin{itemize}
+    \item Bloqueio automático de IPs já classificados como maliciosos.
+    \item Criação automática de casos no TheHive.
+    \item Enriquecimento de alertas com inteligência histórica.
+\end{itemize}
+
+\vspace{0.3cm}
+Esse planejamento demonstra como a integração entre ferramentas transforma eventos isolados em um processo contínuo de detecção, inteligência e resposta.
+
+% ===============================
+% Fim da Parte IV
+% ===============================
+
+% ===============================
+% Parte V - Integração Completa do Ecossistema SOC: Snort, Wazuh, MISP e TheHive
+% ===============================
+
+\section{Parte V -- Integração Completa do Ecossistema SOC: Snort, Wazuh, MISP e TheHive}
+
+Esta parte representa a consolidação do ecossistema SOC, integrando \textbf{detecção}, \textbf{monitoramento}, \textbf{inteligência} e \textbf{resposta a incidentes}. O objetivo é demonstrar, de forma prática, como eventos de rede evoluem para casos investigativos completos, apoiados por Threat Intelligence.
+
+\subsection{Etapa 1 -- Integração entre Snort e Wazuh para Coleta de Alertas}
+
+O primeiro passo consiste em garantir que os alertas gerados pelo Snort sejam corretamente coletados e interpretados pelo Wazuh.
+
+\subsubsection{Geração de Alertas no Snort}
+
+\begin{itemize}
+    \item Executar simulações de tráfego para gerar alertas no Snort:
+\end{itemize}
+
+\begin{verbatim}
+nmap -sS 127.0.0.1
+curl http://servidor_teste
+ftp 127.0.0.1
+\end{verbatim}
+
+\subsubsection{Monitoramento dos Logs pelo Wazuh}
+
+\begin{itemize}
+    \item Configurar o agente Wazuh para monitorar os logs do Snort, por exemplo:
+\end{itemize}
+
+\begin{verbatim}
+/var/log/snort/
+\end{verbatim}
+
+\begin{itemize}
+    \item Alternativamente, configurar o envio dos alertas via syslog.
+\end{itemize}
+
+\subsubsection{Validação da Coleta}
+
+\begin{itemize}
+    \item Acessar o painel do Wazuh.
+    \item Confirmar que os alertas do Snort estão sendo exibidos corretamente.
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento} & \textbf{Validação} \\
+\hline
+Origem do evento & Snort \\
+\hline
+Tipo de alerta & Assinatura de regra \\
+\hline
+Timestamp & Coerente com a simulação \\
+\hline
+\end{tabular}
+
+\subsubsection{Relação com o TheHive}
+
+Esse monitoramento estruturado permite que os alertas do Snort, já contextualizados no Wazuh, sejam posteriormente encaminhados ao TheHive de forma padronizada, facilitando a criação automática de casos.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alertas do Snort visíveis no Wazuh.
+
+\subsection{Etapa 2 -- Integração entre Wazuh e TheHive para Criação Automática de Casos}
+
+Nesta etapa, o Wazuh atua como gatilho para a abertura automática de casos no TheHive.
+
+\subsubsection{Configuração da Integração}
+
+\begin{itemize}
+    \item Configurar no Wazuh uma regra ou integração que envie alertas ao TheHive via webhook.
+    \item Utilizar uma regra padrão ou customizada, como:
+    \begin{itemize}
+        \item Detecção de varredura de portas;
+        \item Alerta originado de regra do Snort;
+        \item Tentativa de acesso não autorizado.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Geração e Validação do Caso}
+
+\begin{itemize}
+    \item Gerar um novo alerta no ambiente.
+    \item Verificar no TheHive a criação automática de um novo caso.
+\end{itemize}
+
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo do Caso} & \textbf{Conteúdo Esperado} \\
+\hline
+Título & Descrição do alerta \\
+\hline
+Fonte & Wazuh / Snort \\
+\hline
+Observáveis & IPs, portas, protocolos \\
+\hline
+\end{tabular}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Caso criado automaticamente no TheHive.
+
+\subsection{Etapa 3 -- Integração entre Inteligência (MISP) e Detecção (Snort)}
+
+Esta etapa demonstra como a Threat Intelligence retroalimenta a camada de detecção.
+
+\subsubsection{Criação de Evento no MISP}
+
+\begin{itemize}
+    \item Acessar o MISP e criar um evento de inteligência.
+    \item Inserir indicadores de ameaça, como:
+    \begin{itemize}
+        \item IP malicioso;
+        \item Domínio suspeito;
+        \item Hash de malware.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Criação de Regra Snort Baseada em IoC}
+
+\begin{itemize}
+    \item Selecionar um IoC do MISP.
+    \item Criar uma regra Snort que detecte esse padrão.
+\end{itemize}
+
+\begin{verbatim}
+alert ip any any -> 192.168.1.100 any (
+    msg:"Conexao com IP malicioso (IoC MISP)";
+    sid:3000001;
+)
+\end{verbatim}
+
+\subsubsection{Validação do Fluxo}
+
+\begin{itemize}
+    \item Testar a regra localmente.
+    \item Confirmar o alerta no Snort.
+    \item Verificar a coleta do alerta no Wazuh.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Regra Snort baseada em IoC do MISP.
+
+\subsection{Etapa 4 -- Integração entre MISP e TheHive para Enriquecimento de Casos}
+
+Nesta etapa, o foco está no enriquecimento de investigações por meio da inteligência centralizada no MISP.
+
+\subsubsection{Configuração da Integração}
+
+\begin{itemize}
+    \item Configurar no TheHive a integração com o MISP (URL e chave de API).
+    \item Validar a comunicação entre as plataformas.
+\end{itemize}
+
+\subsubsection{Criação de Caso a partir de Evento do MISP}
+
+\begin{itemize}
+    \item Utilizar a funcionalidade \textit{Create Case from MISP Event}.
+    \item Importar o evento criado no MISP.
+\end{itemize}
+
+\subsubsection{Validação dos Observáveis}
+
+\begin{itemize}
+    \item Verificar se os IoCs aparecem como observáveis no TheHive.
+    \item Confirmar a associação correta entre evento e caso.
+\end{itemize}
+
+\subsubsection{Benefícios para a Investigação}
+
+Os dados provenientes do MISP enriquecem o caso ao fornecer contexto histórico, relacionamentos e indicadores previamente observados, apoiando decisões mais rápidas e embasadas.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Caso do TheHive enriquecido com IoCs do MISP.
+
+\subsection{Importância da Integração Automática}
+
+A integração automática entre Snort, Wazuh e TheHive reduz o tempo de resposta a incidentes, enquanto o uso do MISP garante que decisões sejam baseadas em inteligência consolidada e compartilhável. Esse modelo transforma eventos isolados em um processo contínuo de defesa e resposta.
+
+% ===============================
+% Fim da Parte V
+% ===============================
+
+% ===============================
+% Parte VI - Fluxo Completo de SOC: Integração Automatizada e Orquestrada
+% ===============================
+
+\section{Parte VI -- Fluxo Completo de SOC: Integração Automatizada entre Snort, Wazuh, MISP, TheHive e Cortex}
+
+Esta parte final consolida todas as ferramentas e conceitos trabalhados ao longo do curso em um \textbf{fluxo contínuo de operação de um SOC}. O foco não está apenas na execução técnica isolada, mas na compreensão de como os dados trafegam entre as camadas de \textit{detecção}, \textit{inteligência}, \textit{resposta} e \textit{enriquecimento automatizado}, simulando a rotina real de um time Blue Team.
+
+\subsection{Visão Geral do Fluxo Operacional}
+
+O fluxo implementado segue a lógica apresentada na Tabela~\ref{tab:fluxo_soc}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Ferramenta} & \textbf{Função no Fluxo SOC} \\
+\hline
+Snort & Sensor de rede e geração de alertas de detecção \\
+\hline
+Wazuh & Coleta, correlação e normalização de eventos \\
+\hline
+MISP & Armazenamento e correlação de indicadores de ameaça (IoCs) \\
+\hline
+TheHive & Gestão de incidentes e coordenação da resposta \\
+\hline
+Cortex & Enriquecimento automatizado de observáveis \\
+\hline
+\end{tabular}
+\caption{Fluxo funcional de um SOC integrado}
+\label{tab:fluxo_soc}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Diagrama completo do fluxo SOC integrado.
+
+\subsection{Checklist Inicial de Preparação}
+
+Antes do início das atividades, foram verificados os seguintes pré-requisitos operacionais:
+
+\begin{itemize}
+    \item Snort ativo e exportando alertas via arquivo ou syslog.
+    \item Wazuh monitorando os logs do Snort.
+    \item MISP acessível com chave de API válida.
+    \item TheHive integrado ao MISP.
+    \item Cortex disponível com ao menos um analyzer funcional.
+\end{itemize}
+
+\subsection{Etapa 1 -- Integração Automatizada: Snort \texorpdfstring{$\rightarrow$}{->} Wazuh}
+
+\subsubsection{Geração de Alerta no Snort}
+
+\begin{itemize}
+    \item Simular tráfego malicioso para ativar regras do Snort:
+\end{itemize}
+
+\begin{verbatim}
+nmap -sS 127.0.0.1
+curl http://servidor_teste
+ftp 127.0.0.1
+\end{verbatim}
+
+\subsubsection{Exportação e Monitoramento de Logs}
+
+\begin{itemize}
+    \item Configurar o Snort para exportar alertas em:
+\end{itemize}
+
+\begin{verbatim}
+/var/log/snort/alert
+\end{verbatim}
+
+\begin{itemize}
+    \item Configurar o Wazuh para monitorar automaticamente esse caminho.
+\end{itemize}
+
+\subsubsection{Validação no Wazuh}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Campo do Alerta} & \textbf{Valor Observado} \\
+\hline
+IP de origem & Identificado corretamente \\
+\hline
+Assinatura & Regra Snort associada \\
+\hline
+Data e hora & Coerente com a simulação \\
+\hline
+Tipo de evento & Detecção de rede \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Alerta do Snort capturado no Wazuh.
+
+\subsection{Etapa 2 -- Integração Automatizada: Wazuh \texorpdfstring{$\rightarrow$}{->} TheHive}
+
+\subsubsection{Configuração de Envio de Alertas}
+
+\begin{itemize}
+    \item Configurar o Wazuh para encaminhar alertas críticos ao TheHive via webhook.
+    \item Definir regras de severidade ou tipo de evento como gatilho.
+\end{itemize}
+
+\subsubsection{Criação Automática do Caso}
+
+\begin{itemize}
+    \item Gerar novamente um alerta no Snort.
+    \item Verificar a criação automática de um caso no TheHive.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{9cm}|}
+\hline
+\textbf{Elemento do Caso} & \textbf{Origem} \\
+\hline
+Título & Alerta do Wazuh \\
+\hline
+Descrição & Regra Snort associada \\
+\hline
+Observáveis & IP, porta, protocolo \\
+\hline
+\end{tabular}
+\end{table}
+
+Caso a automação não seja possível, o caso é criado manualmente, descrevendo-se claramente o ponto de falha e os ajustes necessários para correção.
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Caso criado automaticamente no TheHive.
+
+\subsection{Etapa 3 -- Integração de Inteligência: Enriquecimento com MISP}
+
+\subsubsection{Adição de Observáveis}
+
+\begin{itemize}
+    \item Abrir o caso no TheHive.
+    \item Adicionar observáveis como IP de origem ou hash.
+\end{itemize}
+
+\subsubsection{Consulta ao MISP}
+
+\begin{itemize}
+    \item Executar o enriquecimento via MISP.
+    \item Verificar se existem eventos ou atributos relacionados.
+\end{itemize}
+
+\subsubsection{Criação Manual de Evento no MISP (se necessário)}
+
+\begin{itemize}
+    \item Criar um evento no MISP com os IoCs extraídos.
+    \item Publicar o evento.
+    \item Reexecutar o enriquecimento no TheHive.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Enriquecimento do caso no TheHive via MISP.
+
+\subsection{Etapa 4 -- Integração com Cortex: Execução de Analyzer}
+
+\subsubsection{Seleção do Observável}
+
+\begin{itemize}
+    \item Selecionar um observável relevante no TheHive (ex: IP).
+\end{itemize}
+
+\subsubsection{Execução do Analyzer}
+
+\begin{itemize}
+    \item Executar um analyzer do Cortex, como:
+    \begin{itemize}
+        \item VirusTotal;
+        \item MISP Lookup;
+        \item Analyzer de reputação de IP.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Análise do Resultado}
+
+\begin{itemize}
+    \item Verificar se o resultado é anexado automaticamente ao caso.
+    \item Avaliar se o enriquecimento confirma ou descarta a ameaça.
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Espaço reservado para imagem:} Resultado do analyzer do Cortex no TheHive.
+
+\subsection{Etapa 5 -- Encerramento do Ciclo de Resposta}
+
+\subsubsection{Documentação das Ações}
+
+\begin{itemize}
+    \item Registrar no TheHive:
+    \begin{itemize}
+        \item Detecção inicial;
+        \item Correlação;
+        \item Enriquecimento;
+        \item Decisão tomada.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Análise de Impacto}
+
+Uma breve análise de impacto ou criticidade é incluída, considerando o contexto, alcance e potencial dano do incidente simulado.
+
+\subsubsection{Encerramento do Caso}
+
+\begin{itemize}
+    \item Marcar o caso como resolvido.
+    \item Justificar o encerramento com base nas evidências integradas.
+\end{itemize}
+
+\subsection{Avaliação Final do Fluxo}
+
+O fluxo automatizado demonstrou a eficiência da integração entre ferramentas, reduzindo o tempo de resposta e aumentando a qualidade das decisões. Entre os pontos fortes destacam-se a centralização da inteligência e o enriquecimento automático. As principais dificuldades estiveram relacionadas à configuração de integrações e dependências entre APIs, comuns em ambientes SOC reais.
+
+\vspace{0.3cm}
+Esse encerramento evidencia a maturidade operacional alcançada ao longo do curso e reforça a importância da automação e da integração em centros de operações de segurança modernos.
+
+% ===============================
+% Fim da Parte VI
+% ===============================
+
+\section*{Conclusão}
+
+A execução do fluxo automatizado entre Snort, Wazuh, MISP, TheHive e Cortex demonstrou, na prática, como a integração entre detecção, inteligência e resposta é essencial para a operação eficiente de um SOC. A capacidade de capturar alertas automaticamente, correlacioná-los, enriquecê-los com informações contextuais e transformá-los em casos estruturados reduz significativamente o tempo de resposta a incidentes e aumenta a assertividade das decisões tomadas.
+
+O uso do Snort como sensor de rede permitiu identificar atividades suspeitas de forma proativa, enquanto o Wazuh atuou como elemento centralizador e correlacionador dos eventos. A integração com o TheHive viabilizou a transformação desses alertas em casos investigáveis, garantindo rastreabilidade e padronização do processo de resposta. O MISP, por sua vez, agregou valor ao fornecer inteligência de ameaças reutilizável, permitindo tanto o enriquecimento de casos quanto a retroalimentação das camadas de detecção. Por fim, o Cortex demonstrou o potencial da automação no enriquecimento técnico, acelerando análises que, de outra forma, exigiriam esforço manual significativo.
+
+Apesar dos benefícios observados, o exercício também evidenciou desafios comuns em ambientes reais, como ajustes finos de integrações, dependência de formatos de logs e limitações de automação. Ainda assim, o fluxo apresentado reflete boas práticas amplamente adotadas em SOCs modernos e reforça a importância de arquiteturas integradas, escaláveis e orientadas à inteligência. Dessa forma, o trabalho cumpre seu papel ao consolidar o aprendizado prático e fornecer uma visão realista da operação de um SOC automatizado.
+
+\section{Referências Bibliográficas}
+
+\begin{thebibliography}{99}
+
+\bibitem{wazuh}
+WAZUH.
+\textit{Wazuh Documentation}. 
+Disponível em: \texttt{https://documentation.wazuh.com}. 
+Acesso em: 17 dez. 2025.
+
+\bibitem{misp}
+MISP PROJECT.
+\textit{MISP Threat Sharing Platform}. 
+Disponível em: \texttt{https://www.misp-project.org}. 
+Acesso em: 17 dez. 2025.
+
+\bibitem{thehive}
+THEHIVE PROJECT.
+\textit{TheHive Documentation}. 
+Disponível em: \texttt{https://docs.thehive-project.org}. 
+Acesso em: 17 dez. 2025.
+
+\bibitem{cortex}
+CORTEX PROJECT.
+\textit{Cortex: Analyzers and Responders}. 
+Disponível em: \texttt{https://docs.thehive-project.org/cortex}. 
+Acesso em: 17 dez. 2025.
+
+\bibitem{mitre}
+MITRE.
+\textit{MITRE ATT\&CK Framework}. 
+Disponível em: \texttt{https://attack.mitre.org}. 
+Acesso em: 17 dez. 2025.
+
+\bibitem{nist80061}
+NIST.
+\textit{Computer Security Incident Handling Guide}.
+Special Publication 800-61 Revision 2.
+Gaithersburg: National Institute of Standards and Technology, 2012.
+
+\bibitem{behl2017}
+BEHL, Abhishek; BEHL, Kavita.
+\textit{Cyberwar: The Next Threat to National Security and What to Do About It}.
+Oxford: Oxford University Press, 2017.
+
+\end{thebibliography}
+
+\end{document}

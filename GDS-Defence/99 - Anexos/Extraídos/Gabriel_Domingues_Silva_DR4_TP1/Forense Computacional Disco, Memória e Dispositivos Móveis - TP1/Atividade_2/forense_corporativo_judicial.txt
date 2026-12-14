@@ -1,0 +1,14 @@
+FORENSE CORPORATIVA E FORENSE JUDICIAL
+
+Forense corporativa: aplicada a incidentes, apurações internas, investigações de fraude e análise de violação de políticas. A coleta depende de autorização, regras de privacidade, contratos, legislação e governança organizacional.
+
+Forense judicial: vinculada à produção e ao exame de prova em procedimentos legais; exige atenção às normas processuais, competência, formalidades, contraditório quando aplicável e cadeia de custódia.
+
+COMPARATIVO
+Objetivo — Corporativa: entender incidente e orientar remediação. Judicial: produzir análise técnica relevante a processo.
+Autorização — Corporativa: base legal e autorização organizacional apropriada. Judicial: fundamento processual e determinações aplicáveis.
+Escopo — Corporativa: ativos e fatos sob apuração. Judicial: objetos e quesitos formalmente delimitados.
+Documentação — Ambas: procedimentos, fontes, hashes, limitações e histórico de acessos; a judicial pode exigir formalidades adicionais.
+Produto — Corporativa: relatório de incidente e recomendações. Judicial: laudo ou parecer técnico conforme a função do profissional.
+
+Não há oposição absoluta entre os contextos: uma apuração corporativa pode originar procedimento judicial. A preservação rigorosa desde o primeiro contato reduz perda de informações e questionamentos futuros.

@@ -1,0 +1,12 @@
+PRINCÍPIOS DA FORENSE COMPUTACIONAL
+
+1. Legalidade e autorização: a coleta e a análise devem respeitar a competência, o escopo e as exigências legais aplicáveis.
+2. Integridade: preservar os dados contra alteração, contaminação ou destruição; utilizar bloqueadores de escrita quando apropriado.
+3. Autenticidade e proveniência: registrar origem, identificadores, responsável pela coleta, método e circunstâncias da obtenção.
+4. Cadeia de custódia: documentar cronologicamente posse, acesso, transferência, armazenamento e destinação dos vestígios.
+5. Reprodutibilidade: registrar ferramentas, versões, parâmetros, procedimentos e resultados para permitir revisão independente.
+6. Rastreabilidade: relacionar cada conclusão aos dados e aos procedimentos que a sustentam.
+7. Minimização e confidencialidade: limitar o tratamento a dados necessários e restringir acesso a informações sensíveis.
+8. Imparcialidade: separar fatos observados, hipóteses e interpretações; registrar limitações e resultados negativos.
+
+Hashes criptográficos como SHA-256 permitem comparar conteúdos, mas não demonstram, isoladamente, quem os produziu nem asseguram a cadeia de custódia completa.

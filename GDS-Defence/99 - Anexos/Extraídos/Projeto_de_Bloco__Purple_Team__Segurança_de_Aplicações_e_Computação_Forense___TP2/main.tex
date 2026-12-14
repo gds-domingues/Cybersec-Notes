@@ -1,0 +1,4472 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{amsmath,amscd,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+
+\usepackage{url}
+\usepackage[all,cmtip]{xy}
+\usepackage{bbm}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Projeto de Bloco: Purple Team: Segurança de Aplicações e Computação Forense - TP2-3 \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 26E3-5}}\\[1\baselineskip]
+{\large \textbf{Tema: TP2-3}} \\[4\baselineskip]
+{\large \textsc{Prof. Fabriano Domingues}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM
+\tableofcontents
+
+A segurança da informação demanda a integração entre
+avaliação técnica, monitoramento, resposta a incidentes
+e investigação digital. Nesse contexto, a compreensão
+das vulnerabilidades deve ser acompanhada da capacidade
+de identificar seus efeitos, preservar evidências
+e avaliar a eficácia dos controles de proteção.
+
+Este trabalho aborda esses elementos em um ambiente
+de laboratório baseado em Kali Linux e aplicações
+vulneráveis disponibilizadas em Docker. O DVWA constitui
+a referência para os testes de segurança web e para
+a análise da comunicação HTTP. O DVGA complementa
+o ambiente com recursos destinados ao estudo de APIs
+GraphQL, incluindo introspecção, seleção de propriedades
+e restrições de acesso a funções.
+
+A primeira atividade apresenta o gerenciamento de
+autenticação por macros do Burp Suite e o desenvolvimento
+de uma automação JavaScript no ZAP. A abordagem relaciona
+tokens anti-CSRF, cookies, repetição de requisições
+e critérios de classificação das respostas, considerando
+também o custo de preparação e as limitações da automação.
+
+A segunda atividade examina a superfície de uma API
+GraphQL e estabelece procedimentos para avaliar
+exposição de propriedades e falhas de autorização.
+As condições analisadas são relacionadas ao
+\textit{OWASP API Security Top 10}. A integração com
+LLMs não compõe o ambiente devido às limitações de
+hardware, permanecendo documentadas as superfícies
+que deveriam ser avaliadas em uma ampliação futura.
+
+A terceira atividade apresenta a configuração do
+Wireshark, a seleção de interfaces, a captura de
+tráfego e a aplicação de filtros. Também contempla
+a reconstrução de sessões HTTP, a identificação
+de dados transmitidos sem proteção de transporte
+e a captura remota pelo mecanismo Extcap.
+
+A quarta atividade diferencia os papéis de Red,
+Blue e Purple Team, relacionando ações ofensivas,
+observação defensiva e validação colaborativa.
+O cenário de SQL injection permite organizar
+a avaliação dos controles e fornece o evento
+de referência para a investigação da quinta atividade.
+
+Por fim, a abordagem forense reúne cadeia de custódia,
+descoberta de rede, coleta lógica de artefatos
+e reconstrução temporal. Ao longo do trabalho,
+distinguem-se os procedimentos propostos, os resultados
+esperados e as conclusões que dependem de evidências
+efetivamente preservadas, favorecendo a rastreabilidade
+e a reprodução dos testes.
+
+ 
+\section{Automações e Extensões para Testes de Segurança}
+
+\subsection{\texttt{macro\_burp.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a1_macro.png}
+\caption{Autenticação e recuperação de sessão. Elaboração própria.}
+\label{fig:a1_macro}
+\end{figure}
+
+
+\subsubsection*{Configuração do ambiente}
+
+O ambiente de referência utiliza o DVWA em Docker, com acesso
+restrito ao laboratório. O Burp Suite realiza a interceptação
+das requisições e o gerenciamento automático da autenticação.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.27\textwidth}|>{\RaggedRight\arraybackslash}p{0.65\textwidth}|}
+\hline
+\textbf{Componente} & \textbf{Configuração} \\ \hline
+Sistema operacional &
+Kali Linux atualizado. \\ \hline
+Aplicação &
+DVWA obtido do repositório oficial. \\ \hline
+Disponibilização &
+Docker Engine e Docker Compose. \\ \hline
+Endereço &
+\texttt{http://127.0.0.1:4280}. \\ \hline
+Ferramenta &
+Burp Suite Desktop atualizado. \\ \hline
+Conta de laboratório &
+Usuário \texttt{admin}; senha \texttt{password}. \\ \hline
+Nível do DVWA &
+\texttt{low}. \\ \hline
+Módulo de teste &
+\texttt{/vulnerabilities/xss\_r/}. \\ \hline
+Macro &
+\texttt{DVWA\_Login}. \\ \hline
+\end{tabular}
+\caption{Parâmetros utilizados no procedimento de automação.}
+\end{table}
+
+A preparação do DVWA utiliza o arquivo Compose mantido pelo
+projeto oficial:
+
+\begin{verbatim}
+git clone https://github.com/digininja/DVWA.git
+cd DVWA
+
+# Ajustar a publicacao do servico web no compose.yml:
+# ports:
+#   - "127.0.0.1:4280:80"
+
+docker compose pull
+docker compose up -d
+docker compose ps
+\end{verbatim}
+
+Quando necessário, realiza-se a inicialização do banco de dados
+pela página \texttt{/setup.php}, antes da autenticação.
+
+A utilização de versões atualizadas deve ser acompanhada pelo
+registro de seus identificadores. A etiqueta \texttt{latest}
+pode mudar ao longo do tempo; portanto, a reprodutibilidade exige
+o registro do commit do DVWA e do \textit{digest} da imagem.
+
+\begin{verbatim}
+git rev-parse HEAD
+
+docker image inspect ghcr.io/digininja/dvwa:latest \
+  --format '{{json .RepoDigests}}'
+\end{verbatim}
+
+\subsubsection*{Fluxo da macro}
+
+A macro automatiza três operações: obtenção do formulário de
+login, envio das credenciais com token anti-CSRF e verificação
+do acesso autenticado.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.58\textwidth}|}
+\hline
+\textbf{Etapa} & \textbf{Requisição} & \textbf{Tratamento} \\ \hline
+1 &
+\texttt{GET /login.php} &
+Obtenção de \texttt{PHPSESSID} e do campo
+\texttt{user\_token}. \\ \hline
+2 &
+\texttt{POST /login.php} &
+Envio de credenciais, token atualizado e cookie da sessão. \\ \hline
+3 &
+\texttt{GET /index.php} &
+Verificação de acesso à área autenticada. \\ \hline
+\end{tabular}
+\caption{Sequência de autenticação da macro.}
+\end{table}
+
+\subsubsection*{Configuração passo a passo}
+
+\begin{enumerate}
+    \item \textbf{Delimitação do escopo:}
+    adiciona-se o endereço
+    \texttt{http://127.0.0.1:4280} ao escopo do projeto.
+
+    \item \textbf{Registro da autenticação:}
+    abre-se o navegador integrado do Burp Suite, acessa-se
+    o DVWA e realiza-se o login com a conta de laboratório.
+
+    \item \textbf{Seleção das mensagens:}
+    no histórico HTTP, identificam-se o GET do formulário,
+    o POST de autenticação e o GET da página inicial.
+
+    \item \textbf{Criação da macro:}
+    em \textit{Settings}, na área de \textit{Sessions},
+    adiciona-se uma macro denominada \texttt{DVWA\_Login},
+    utilizando as mensagens selecionadas.
+
+    \item \textbf{Correlação do token:}
+    configura-se o parâmetro \texttt{user\_token} do POST
+    para utilizar o valor extraído da resposta ao GET
+    de \texttt{/login.php}.
+
+    \item \textbf{Atualização dos cookies:}
+    configura-se a utilização do \textit{cookie jar}
+    para preservar e atualizar o identificador de sessão.
+
+    \item \textbf{Teste da macro:}
+    utiliza-se a opção de teste do editor para conferir
+    o token enviado, os cookies e a resposta da página
+    autenticada.
+
+    \item \textbf{Criação da regra de sessão:}
+    adiciona-se a regra
+    \texttt{DVWA\_Sessao\_Autenticada}, limitada ao endereço
+    autorizado e habilitada para o Repeater.
+
+    \item \textbf{Verificação da sessão:}
+    utiliza-se \texttt{/index.php} como página de validação.
+    O redirecionamento para \texttt{login.php} ou a presença
+    do formulário de senha indica sessão inválida.
+
+    \item \textbf{Recuperação automática:}
+    quando a sessão estiver inválida, configura-se a execução
+    da macro e a atualização dos cookies da requisição original.
+
+    \item \textbf{Validação da recuperação:}
+    encerra-se a sessão por \texttt{/logout.php} e envia-se
+    novamente uma requisição protegida pelo Repeater.
+    A verificação deve demonstrar a recuperação da autenticação.
+\end{enumerate}
+
+As URLs de login e logout devem ser excluídas do acionamento
+da regra quando necessário, evitando interferência no próprio
+fluxo de autenticação.
+
+\subsubsection*{Estrutura da autenticação}
+
+Os valores entre sinais de menor e maior representam dados
+dinâmicos extraídos das respostas da aplicação.
+
+\begin{verbatim}
+POST /login.php HTTP/1.1
+Host: 127.0.0.1:4280
+Content-Type: application/x-www-form-urlencoded
+Cookie: PHPSESSID=<sessao_atual>
+
+username=admin&password=password&Login=Login&user_token=<token_atual>
+\end{verbatim}
+
+O token anti-CSRF não deve ser reutilizado como valor fixo.
+Sua extração deve acompanhar a sessão correspondente.
+
+\subsubsection*{Critérios de validação}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.56\textwidth}|}
+\hline
+\textbf{Verificação} & \textbf{Resultado esperado} \\ \hline
+Acesso ao formulário &
+Resposta HTTP 200 e presença de \texttt{user\_token}. \\ \hline
+Envio das credenciais &
+Redirecionamento compatível com a autenticação. \\ \hline
+Acesso à página protegida &
+Resposta HTTP 200, presença de link de logout e ausência
+do formulário de senha. \\ \hline
+Sessão encerrada &
+Detecção da perda de autenticação. \\ \hline
+Recuperação &
+Execução da macro e atualização dos cookies. \\ \hline
+Requisição original &
+Processamento em contexto autenticado. \\ \hline
+\end{tabular}
+\caption{Critérios para avaliação da macro.}
+\end{table}
+
+O redirecionamento após o POST não constitui, isoladamente,
+comprovação de login. A confirmação depende da resposta
+subsequente de uma página protegida.
+
+\subsection{\texttt{zap\_developer\_guide.txt}}
+
+\subsubsection*{Recursos de extensão}
+
+O \textit{ZAP Developer Guide} apresenta orientações para
+construção de complementos, preparação do ambiente de
+desenvolvimento, verificação de alterações e integração com
+recursos internos da aplicação.
+
+A documentação de scripts complementa essas orientações,
+permitindo implementar verificações menores sem desenvolver
+um complemento completo.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|}
+\hline
+\textbf{Recurso} & \textbf{Funcionamento} &
+\textbf{Aplicação em testes} \\ \hline
+Stand Alone &
+Executa uma rotina acionada explicitamente. &
+Encadear autenticação, requisições e validações. \\ \hline
+Authentication &
+Implementa autenticação associada a um contexto. &
+Tratar tokens e fluxos de login específicos. \\ \hline
+Session Management &
+Personaliza o tratamento da sessão. &
+Reconhecer e atualizar o estado autenticado. \\ \hline
+HTTP Sender &
+Atua sobre mensagens enviadas e recebidas pelo ZAP. &
+Adicionar cabeçalhos e realizar verificações transversais. \\ \hline
+Proxy &
+Processa mensagens que passam pelo proxy. &
+Inspecionar e modificar tráfego do navegador. \\ \hline
+Passive Rules &
+Analisa mensagens existentes. &
+Identificar exposição de informações sem ataques adicionais. \\ \hline
+Active Rules &
+Envia requisições de teste ao alvo. &
+Implementar verificações ativas personalizadas. \\ \hline
+Targeted &
+Executa uma rotina sobre uma URL selecionada. &
+Aplicar testes pontuais. \\ \hline
+Input Vector &
+Define entradas exercitadas pelos testes. &
+Tratar parâmetros e formatos particulares. \\ \hline
+Extender &
+Acrescenta funcionalidades ao ZAP. &
+Criar integrações, elementos de interface e recursos adicionais. \\ \hline
+Add-ons &
+Distribuem funcionalidades reutilizáveis. &
+Empacotar regras, ferramentas e integrações. \\ \hline
+API e Automation Framework &
+Permitem controle e encadeamento de tarefas. &
+Integrar testes a processos automatizados. \\ \hline
+\end{tabular}
+\caption{Mecanismos de extensão aplicáveis ao cenário.}
+\end{table}
+
+\subsubsection*{Abordagem selecionada}
+
+Seleciona-se um script \textbf{Stand Alone} em
+\textbf{JavaScript}, executado pelo motor
+\texttt{ECMAScript : Graal.js}.
+
+A abordagem permite controlar a sequência completa do teste,
+incluindo autenticação, cookies, envio das entradas e classificação
+das respostas.
+
+A versão estável de referência do ZAP é a \textbf{2.17.0}.
+Os complementos devem ser atualizados pelo gerenciador da
+ferramenta, com registro das versões efetivamente instaladas.
+
+\subsubsection*{Preparação do console}
+
+\begin{enumerate}
+    \item Verifica-se a instalação do complemento
+    \textit{Script Console}.
+
+    \item Instala-se ou atualiza-se o complemento
+    \textit{GraalVM JavaScript}.
+
+    \item Na árvore de scripts, cria-se uma entrada do tipo
+    \textit{Stand Alone}.
+
+    \item Seleciona-se o motor
+    \texttt{ECMAScript : Graal.js}.
+
+    \item Insere-se o código da subseção seguinte.
+
+    \item Confere-se a disponibilidade do DVWA antes
+    do acionamento da rotina.
+\end{enumerate}
+
+\subsection{\texttt{script\_zap\_automacao.js}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a1_zap.png}
+\caption{Fluxo do script ZAP. Elaboração própria.}
+\label{fig:a1_zap}
+\end{figure}
+
+
+\subsubsection*{Definição dos casos}
+
+O script analisa a reflexão do parâmetro \texttt{name}
+no módulo \texttt{/vulnerabilities/xss\_r/}.
+
+São utilizadas três categorias:
+
+\begin{itemize}
+    \item \textbf{Controle textual:}
+    marcador alfanumérico para confirmar o ponto de reflexão.
+
+    \item \textbf{Marcação HTML:}
+    elemento \texttt{b} para verificar preservação de marcação.
+
+    \item \textbf{Estrutura de script:}
+    elemento \texttt{script} contendo somente um comentário,
+    para verificar sua presença na resposta.
+\end{itemize}
+
+Cada categoria recebe dez marcadores distintos, totalizando
+30 casos. O script avalia o corpo HTTP e não executa JavaScript
+em navegador.
+
+\subsubsection*{Leitura das respostas}
+O modelo ilustrado relaciona a autenticação e a classificação de respostas. A análise compara o marcador enviado com sua representação no documento HTML.
+
+\subsection{\texttt{resultado\_automacao.txt}}
+
+
+\subsubsection*{Execução e verificação}
+
+\begin{enumerate}
+    \item Confere-se a disponibilidade do contêiner e do banco.
+
+    \item Carrega-se o script no console do ZAP.
+
+    \item Seleciona-se o motor Graal.js e aciona-se
+    \textit{Run}.
+
+    \item Verifica-se a confirmação \texttt{AUTH=OK}.
+
+    \item Conferem-se as linhas individuais dos 30 casos.
+
+    \item Preservam-se a saída integral e as mensagens HTTP
+    correspondentes para documentação das evidências.
+\end{enumerate}
+
+\subsubsection*{Saída esperada}
+
+\begin{verbatim}
+AUTH=OK
+
+CASE=baseline MARKER=TP5_BASE_01 STATUS=200
+RAW=true ESCAPED=true
+
+CASE=html MARKER=TP5_HTML_01 STATUS=200
+RAW=true ESCAPED=false
+
+CASE=script MARKER=TP5_SCRIPT_01 STATUS=200
+RAW=true ESCAPED=false
+
+... casos intermediarios ...
+
+CASE=baseline MARKER=TP5_BASE_10 STATUS=200
+RAW=true ESCAPED=true
+
+CASE=html MARKER=TP5_HTML_10 STATUS=200
+RAW=true ESCAPED=false
+
+CASE=script MARKER=TP5_SCRIPT_10 STATUS=200
+RAW=true ESCAPED=false
+
+REQUESTS=33
+TESTS=30
+EXPECTED_RESULTS=30
+RAW_MARKUP=20
+ESCAPED_MARKUP=0
+\end{verbatim}
+
+O campo \texttt{ELAPSED\_SECONDS} é calculado durante a execução,
+sem valor fixo no código.
+
+No controle alfanumérico, \texttt{RAW} e \texttt{ESCAPED}
+podem ser verdadeiros simultaneamente, pois a entrada não possui
+caracteres alterados pela função de codificação HTML.
+
+\subsubsection*{Derivação das contagens}
+
+A quantidade de testes decorre de três categorias executadas
+dez vezes:
+
+\[
+N_{\text{testes}} = 3 \times 10 = 30.
+\]
+
+O fluxo de autenticação utiliza três requisições:
+
+\[
+N_{\text{autenticação}} =
+1_{\text{GET login}} +
+1_{\text{POST login}} +
+1_{\text{GET index}} = 3.
+\]
+
+Consequentemente:
+
+\[
+N_{\text{total}} = 30 + 3 = 33.
+\]
+
+As categorias HTML e script contêm marcação, resultando em:
+
+\[
+N_{\text{marcação}} = 2 \times 10 = 20.
+\]
+
+\subsubsection*{Requisição representativa}
+
+\begin{verbatim}
+GET /vulnerabilities/xss_r/?name=%3Cb%3ETP5_HTML_01%3C%2Fb%3E HTTP/1.1
+Host: 127.0.0.1:4280
+Cookie: PHPSESSID=<sessao_atual>; security=low
+\end{verbatim}
+
+No nível baixo do módulo, a entrada é concatenada à resposta.
+O trecho relevante esperado é:
+
+\begin{verbatim}
+<pre>Hello <b>TP5_HTML_01</b></pre>
+\end{verbatim}
+
+Para o caso de estrutura de script:
+
+\begin{verbatim}
+<pre>Hello <script>/*TP5_SCRIPT_01*/</script></pre>
+\end{verbatim}
+
+\subsubsection*{Interpretação}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.40\textwidth}|}
+\hline
+\textbf{Categoria} & \textbf{Comportamento esperado} &
+\textbf{Significado} \\ \hline
+Controle textual &
+10 reflexões do marcador. &
+Confirmação do ponto de saída do parâmetro. \\ \hline
+HTML &
+10 reflexões de marcação bruta. &
+Preservação de estrutura HTML fornecida na entrada. \\ \hline
+Script &
+10 reflexões de estrutura bruta. &
+Preservação do elemento de script no corpo da resposta. \\ \hline
+Sessão &
+Respostas de páginas protegidas. &
+Execução dos casos em contexto autenticado. \\ \hline
+\end{tabular}
+\caption{Interpretação dos critérios de resposta.}
+\end{table}
+
+As repetições representam diferentes observações de uma mesma
+condição de saída insegura, e não vulnerabilidades independentes.
+
+A preservação de um elemento \texttt{script} na resposta
+é um indício relevante de saída sem codificação. A confirmação
+da execução depende de validação em navegador, considerando
+o contexto HTML e eventuais políticas de segurança.
+
+\subsection{\texttt{comparativo\_automacao.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a1_custo.png}
+\caption{Custo de preparação e reutilização. Elaboração própria.}
+\label{fig:a1_custo}
+\end{figure}
+
+
+\subsubsection*{Critérios de comparação}
+
+A comparação considera o mesmo conjunto de 30 casos,
+a mesma conta e o mesmo nível de segurança do DVWA.
+
+No procedimento manual, o analista prepara as entradas,
+envia as requisições pelo Repeater e inspeciona as respostas.
+No automatizado, o script realiza essas operações conforme
+critérios previamente definidos.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.30\textwidth}|>{\RaggedRight\arraybackslash}p{0.29\textwidth}|>{\RaggedRight\arraybackslash}p{0.29\textwidth}|}
+\hline
+\textbf{Critério} & \textbf{Manual} &
+\textbf{Automatizado} \\ \hline
+Casos &
+30. &
+30. \\ \hline
+Autenticação &
+Conduzida pelo operador. &
+Executada pelo script. \\ \hline
+Entradas &
+Preparadas individualmente. &
+Geradas por repetição controlada. \\ \hline
+Verificação &
+Inspeção de cada resposta. &
+Comparação com padrões programados. \\ \hline
+Registro &
+Depende da organização do analista. &
+Saída padronizada no console. \\ \hline
+Repetibilidade &
+Sujeita a variações operacionais. &
+Mesmas entradas e critérios. \\ \hline
+Análise contextual &
+Disponível durante a inspeção. &
+Exige revisão dos resultados. \\ \hline
+Preparação &
+Menor para poucos testes. &
+Maior devido ao desenvolvimento e à validação. \\ \hline
+\end{tabular}
+\caption{Comparação operacional das abordagens.}
+\end{table}
+
+\subsubsection*{Modelo de eficiência temporal}
+
+Para demonstrar o cálculo da eficiência, adotam-se os
+seguintes parâmetros de comparação:
+
+\begin{itemize}
+    \item duração manual por rodada: 300 segundos;
+    \item duração automatizada por rodada: 15 segundos;
+    \item preparação adicional da automação: 600 segundos.
+\end{itemize}
+
+Esses parâmetros permitem calcular a relação entre duração,
+repetição e custo inicial. As medições da execução devem
+substituí-los na avaliação experimental.
+
+A redução de duração por rodada é:
+
+\[
+R =
+\frac{T_{\text{manual}} - T_{\text{automatizado}}}
+{T_{\text{manual}}} \times 100.
+\]
+
+\[
+R = \frac{300 - 15}{300} \times 100 = 95\%.
+\]
+
+O fator correspondente é:
+
+\[
+F = \frac{300}{15} = 20.
+\]
+
+Considerando a preparação adicional:
+
+\[
+T_{\text{manual}}(n) = 300n,
+\]
+
+\[
+T_{\text{automatizado}}(n) = 600 + 15n.
+\]
+
+A automação apresenta menor duração acumulada quando:
+
+\[
+600 + 15n < 300n,
+\]
+
+\[
+n > \frac{600}{285} \approx 2{,}11.
+\]
+
+Portanto, dentro dos parâmetros adotados, a vantagem temporal
+ocorre a partir da terceira rodada.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Rodadas} &
+\textbf{Manual: tempo acumulado} &
+\textbf{Automatizado: tempo acumulado} \\ \hline
+1 & 300 s & 615 s \\ \hline
+2 & 600 s & 630 s \\ \hline
+3 & 900 s & 645 s \\ \hline
+5 & 1500 s & 675 s \\ \hline
+10 & 3000 s & 750 s \\ \hline
+\end{tabular}
+\caption{Efeito da reutilização sobre o custo temporal.}
+\end{table}
+
+A comparação avalia os procedimentos definidos, sem estabelecer
+um ranking de desempenho entre Burp Suite e ZAP.
+
+\subsection{\texttt{limitacoes\_extensoes.txt}}
+
+\subsubsection*{Limitações técnicas}
+
+\begin{enumerate}
+    \item \textbf{Dependência de versões:}
+    alterações nas APIs do ZAP, no motor JavaScript ou
+    no DVWA podem exigir adaptação do código.
+
+    \item \textbf{Extração do token:}
+    a expressão regular considera o formulário esperado.
+    Mudanças estruturais no HTML podem impedir a extração.
+
+    \item \textbf{Cookies simplificados:}
+    o código não implementa integralmente regras de domínio,
+    caminho, expiração e remoção de cookies.
+
+    \item \textbf{Critério de autenticação:}
+    o marcador \texttt{logout.php} é específico do cenário.
+    Outras aplicações exigem indicadores próprios.
+
+    \item \textbf{Expiração de sessão:}
+    o script interrompe a execução quando perde autenticação.
+    A macro do Burp possui fluxo de recuperação separado.
+
+    \item \textbf{Validação restrita ao HTTP:}
+    não há processamento do documento por navegador
+    nem observação de execução de JavaScript.
+
+    \item \textbf{Cobertura limitada:}
+    a rotina analisa somente o parâmetro \texttt{name}
+    no módulo selecionado.
+
+    \item \textbf{Dependência do nível baixo:}
+    níveis diferentes podem remover, modificar ou codificar
+    as entradas, alterando os resultados esperados.
+
+    \item \textbf{Critérios fixos de resposta:}
+    mudanças na estrutura \texttt{<pre>Hello ...</pre>}
+    exigem atualização das verificações.
+
+    \item \textbf{Estado compartilhado:}
+    outros scripts e configurações de sessão do ZAP
+    podem interferir nas mensagens. A execução deve ocorrer
+    em um contexto controlado.
+
+    \item \textbf{Privilégios do script:}
+    o código executado no ZAP possui acesso aos recursos
+    disponibilizados ao processo, exigindo revisão prévia.
+\end{enumerate}
+
+\subsubsection*{Possibilidades de extensão}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.30\textwidth}|>{\RaggedRight\arraybackslash}p{0.60\textwidth}|}
+\hline
+\textbf{Melhoria} & \textbf{Aplicação} \\ \hline
+Autenticação por contexto &
+Integrar usuários e sessões aos mecanismos nativos do ZAP. \\ \hline
+Recuperação controlada &
+Reautenticar com limite de tentativas e registro das falhas. \\ \hline
+Cookies completos &
+Respeitar domínio, caminho, expiração e demais atributos. \\ \hline
+Analisador HTML &
+Extrair tokens com maior tolerância a mudanças no formulário. \\ \hline
+Validação em navegador &
+Confirmar interpretação e execução controlada da entrada. \\ \hline
+Regra ativa &
+Integrar a verificação ao mecanismo de alertas do ZAP. \\ \hline
+Automation Framework &
+Encadear carregamento, execução e geração de relatórios. \\ \hline
+Exportação estruturada &
+Produzir JSON ou CSV com identificação dos casos. \\ \hline
+Matriz de segurança &
+Comparar entradas nos diferentes níveis do DVWA. \\ \hline
+Medições repetidas &
+Calcular mediana, dispersão e taxa de falhas. \\ \hline
+Rastreabilidade &
+Associar cada resultado à mensagem HTTP correspondente. \\ \hline
+\end{tabular}
+\caption{Extensões propostas para a rotina.}
+\end{table}
+
+\subsubsection*{Preservação dos registros}
+
+Para permitir revisão e reprodução, o conjunto de evidências
+deve incluir:
+
+\begin{itemize}
+    \item código utilizado e seu hash SHA-256;
+    \item versões do Burp Suite, do ZAP e dos complementos;
+    \item commit e identificador da imagem do DVWA;
+    \item saída integral do console;
+    \item requisições e respostas dos casos analisados;
+    \item data, horário e fuso da execução;
+    \item alterações realizadas no ambiente;
+    \item relação entre cada achado e sua evidência.
+\end{itemize}
+
+O hash permite verificar a integridade de um artefato em relação
+ao valor registrado. Sua utilização deve estar acompanhada
+da identificação de origem, do responsável e do procedimento
+de preservação.
+
+\subsection{\texttt{flag\_atividade1.txt}}
+
+
+O conteúdo literal previsto para o arquivo de flag é:
+
+\begin{quote}
+Automações e extensões de segurança desenvolvidas e executadas
+\end{quote}
+
+ 
+\section{Exploração de Vulnerabilidades em APIs GraphQL e LLMs}
+
+\subsection{\texttt{deploy\_graphql.txt}}
+
+\subsubsection*{Aplicação selecionada}
+
+Seleciona-se a aplicação \textit{Damn Vulnerable GraphQL
+Application} (DVGA), desenvolvida para o estudo de segurança
+em APIs GraphQL.
+
+O DVGA complementa o ambiente da atividade anterior, pois
+disponibiliza operações GraphQL, consultas de introspecção
+e mecanismos de proteção deliberadamente vulneráveis.
+O DVWA permanece destinado aos testes de segurança web
+tradicionais.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.64\textwidth}|}
+\hline
+\textbf{Componente} & \textbf{Configuração} \\ \hline
+Sistema operacional &
+Kali Linux atualizado. \\ \hline
+Aplicação &
+Damn Vulnerable GraphQL Application. \\ \hline
+Contêiner &
+\texttt{dvga-tp5}. \\ \hline
+Imagem &
+\texttt{dolevf/dvga:latest}. \\ \hline
+Publicação &
+\texttt{127.0.0.1:5013:5013}. \\ \hline
+Interface web &
+\texttt{http://127.0.0.1:5013}. \\ \hline
+Endpoint GraphQL &
+\texttt{http://127.0.0.1:5013/graphql}. \\ \hline
+Interface GraphiQL &
+\texttt{http://127.0.0.1:5013/graphiql}. \\ \hline
+Ferramentas &
+Burp Suite, curl e Python 3. \\ \hline
+Modos de teste &
+Beginner para reconhecimento; Expert para o teste
+de contorno da lista de bloqueio. \\ \hline
+Integração com LLM &
+Não incluída devido às limitações de hardware do laboratório. \\ \hline
+\end{tabular}
+\caption{Configuração do ambiente GraphQL.}
+\end{table}
+
+\subsubsection*{Disponibilização pelo Docker}
+
+A preparação utiliza a imagem indicada pelo projeto:
+
+\begin{verbatim}
+docker pull dolevf/dvga:latest
+
+docker run -d \
+  --name dvga-tp5 \
+  -p 127.0.0.1:5013:5013 \
+  -e WEB_HOST=0.0.0.0 \
+  dolevf/dvga:latest
+
+docker ps --filter name=dvga-tp5
+docker logs --tail 50 dvga-tp5
+\end{verbatim}
+
+A variável \texttt{WEB\_HOST=0.0.0.0} permite que o serviço
+escute nas interfaces internas do contêiner.
+A publicação em \texttt{127.0.0.1} restringe o acesso
+à máquina hospedeira.
+
+\subsubsection*{Alternativa pelo código-fonte}
+
+Para vincular a imagem a uma revisão específica do projeto,
+pode-se construir o contêiner a partir do repositório oficial:
+
+\begin{verbatim}
+git clone \
+  https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application.git
+
+cd Damn-Vulnerable-GraphQL-Application
+
+git rev-parse HEAD
+docker build -t dvga-tp5:local .
+\end{verbatim}
+
+A execução dessa imagem utiliza os mesmos parâmetros de
+publicação, substituindo-se o nome da imagem por
+\texttt{dvga-tp5:local}.
+
+As dependências internas devem respeitar as versões
+compatíveis com o projeto. A atualização das ferramentas
+de teste não exige substituir indiscriminadamente as
+dependências da aplicação vulnerável.
+
+\subsubsection*{Verificação do endpoint}
+
+A primeira verificação consulta somente o nome do tipo raiz:
+
+\begin{verbatim}
+curl -sS http://127.0.0.1:5013/graphql \
+  -H 'Content-Type: application/json' \
+  --data-binary '{"query":"{ __typename }"}'
+\end{verbatim}
+
+A estrutura esperada é:
+
+\begin{verbatim}
+{
+  "data": {
+    "__typename": "Query"
+  }
+}
+\end{verbatim}
+
+Essa resposta identifica o processamento de uma operação
+GraphQL. A verificação deve considerar o conteúdo do JSON,
+pois o código HTTP isolado não demonstra sucesso da operação.
+
+\subsubsection*{Identificação da versão}
+
+A etiqueta \texttt{latest} é mutável. Para permitir a
+reprodução do ambiente, devem ser registrados o identificador
+da imagem e, quando utilizado o código-fonte, o commit
+correspondente.
+
+\begin{verbatim}
+docker image inspect dolevf/dvga:latest \
+  --format '{{json .RepoDigests}}'
+
+docker inspect dvga-tp5 \
+  --format '{{.Image}}'
+\end{verbatim}
+
+\subsection{\texttt{graphql\_schema.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a2_graphql.png}
+\caption{Resolução e autorização GraphQL. Elaboração própria.}
+\label{fig:a2_graphql}
+\end{figure}
+
+
+\subsubsection*{Introspecção do schema}
+
+A introspecção permite consultar os tipos, campos,
+argumentos e operações disponibilizados pela API.
+
+O reconhecimento é realizado no modo Beginner, separadamente
+do teste de proteção aplicado no modo Expert.
+
+A consulta a seguir identifica os tipos raiz:
+
+\begin{verbatim}
+query MapeamentoRaizes {
+  __schema {
+    queryType {
+      name
+    }
+    mutationType {
+      name
+    }
+    subscriptionType {
+      name
+    }
+  }
+}
+\end{verbatim}
+
+Para mapear os campos e seus argumentos, utiliza-se:
+
+\begin{verbatim}
+query MapeamentoSchema {
+  __schema {
+    types {
+      kind
+      name
+      fields(includeDeprecated: true) {
+        name
+        isDeprecated
+        deprecationReason
+        args {
+          name
+          defaultValue
+          type {
+            kind
+            name
+            ofType {
+              kind
+              name
+              ofType {
+                kind
+                name
+              }
+            }
+          }
+        }
+        type {
+          kind
+          name
+          ofType {
+            kind
+            name
+            ofType {
+              kind
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}
+\end{verbatim}
+
+A consulta representa um inventário de campos e argumentos.
+Para uma exportação integral do schema, também devem ser
+incluídos detalhes de diretivas, enumerações, interfaces,
+uniões e objetos de entrada.
+
+\subsubsection*{Interpretação dos tipos}
+
+Os elementos \texttt{kind}, \texttt{name} e
+\texttt{ofType} devem ser interpretados conjuntamente.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.66\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Interpretação} \\ \hline
+SCALAR &
+Valor simples, como texto, número ou booleano. \\ \hline
+OBJECT &
+Tipo composto por campos selecionáveis. \\ \hline
+LIST &
+Coleção de elementos do tipo indicado em \texttt{ofType}. \\ \hline
+NON\_NULL &
+Restrição de nulidade aplicada ao tipo interno. \\ \hline
+ENUM &
+Conjunto de valores previamente definidos. \\ \hline
+INPUT\_OBJECT &
+Estrutura utilizada como entrada de uma operação. \\ \hline
+\end{tabular}
+\caption{Elementos utilizados na leitura da introspecção.}
+\end{table}
+
+A solicitação de campos descontinuados permite verificar
+se propriedades antigas continuam acessíveis.
+A marcação \textit{deprecated} não remove o campo nem
+implementa autorização.
+
+\subsubsection*{Operações relevantes ao teste}
+
+O mapeamento deve conferir, na revisão utilizada, os campos
+relacionados às operações abaixo:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.23\textwidth}|>{\RaggedRight\arraybackslash}p{0.35\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|}
+\hline
+\textbf{Operação} & \textbf{Finalidade} &
+\textbf{Interesse de segurança} \\ \hline
+\texttt{pastes} &
+Consulta de publicações. &
+Seleção de conteúdo e metadados. \\ \hline
+\texttt{paste} &
+Consulta de publicação específica. &
+Validação de autorização por objeto. \\ \hline
+\texttt{systemHealth} &
+Consulta de informações operacionais. &
+Verificação de restrição de acesso. \\ \hline
+\texttt{createPaste} &
+Criação de publicação. &
+Validação de entradas e conteúdo armazenado. \\ \hline
+\texttt{importPaste} &
+Importação de conteúdo. &
+Análise de destinos acessados pelo servidor. \\ \hline
+\texttt{uploadPaste} &
+Envio de conteúdo para armazenamento. &
+Validação de nomes e caminhos de arquivos. \\ \hline
+\end{tabular}
+\caption{Operações selecionadas para o reconhecimento.}
+\end{table}
+
+A identificação de uma operação não comprova sua
+vulnerabilidade. Os argumentos e controles devem ser
+verificados individualmente.
+
+\subsubsection*{Consulta com relacionamento}
+
+Uma consulta moderada permite observar o relacionamento
+entre uma publicação e seu proprietário:
+
+\begin{verbatim}
+query MapearPublicacoes {
+  pastes(public: true) {
+    title
+    owner {
+      name
+    }
+  }
+}
+\end{verbatim}
+
+A relação entre proprietários e publicações permite construir
+seleções aninhadas. Entretanto, o reconhecimento deve utilizar
+profundidade reduzida, sem provocar consumo excessivo de
+recursos.
+
+A disponibilidade da introspecção também não constitui,
+isoladamente, uma vulnerabilidade. O risco depende da política
+de exposição do schema e dos controles aplicados aos dados
+e às operações.
+
+\subsection{\texttt{graphql\_vulnerabilidades.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a2_falhas.png}
+\caption{Duas falhas, dois critérios de evidência. Elaboração própria.}
+\label{fig:a2_falhas}
+\end{figure}
+
+
+\subsubsection*{GQL-01 --- Exposição de propriedades sensíveis}
+
+O primeiro cenário verifica se uma consulta de publicações
+permite obter metadados técnicos que deveriam ser restritos.
+
+Para o teste, adota-se a seguinte política:
+\textbf{a publicação de título e conteúdo não autoriza
+automaticamente a divulgação do endereço IP e do agente
+de usuário associados ao registro}.
+
+Essa distinção permite avaliar autorização por propriedade,
+sem confundir a publicidade de uma publicação com a
+publicidade de todos os seus atributos.
+
+
+
+A seleção deve ser ajustada ao schema da revisão instalada.
+Campos descontinuados também devem ser conferidos quando
+permanecerem disponíveis.
+
+\paragraph{Critério de identificação.}
+
+A condição é caracterizada quando o endpoint retorna
+metadados não autorizados ao solicitante.
+A presença do nome do campo na introspecção não comprova,
+por si só, exposição do valor.
+
+\paragraph{Estrutura de resposta representativa.}
+
+Os valores abaixo representam um registro de referência
+para leitura da resposta:
+
+\begin{verbatim}
+{
+  "data": {
+    "pastes": [
+      {
+        "title": "Registro de laboratorio",
+        "ipAddr": "192.0.2.10",
+        "userAgent": "Cliente-Laboratorio/1.0",
+        "owner": {
+          "name": "DVGAUser"
+        }
+      }
+    ]
+  }
+}
+\end{verbatim}
+
+O endereço \texttt{192.0.2.10} pertence a uma faixa destinada
+à documentação e não identifica um ativo investigado.
+
+\paragraph{Causa técnica.}
+
+A falha ocorre quando o tipo GraphQL disponibiliza
+propriedades do modelo de dados sem aplicar a política
+de acesso correspondente a cada propriedade.
+
+\paragraph{Impacto.}
+
+\begin{itemize}
+    \item exposição de metadados associados a usuários;
+    \item identificação de características dos clientes;
+    \item correlação entre publicações e origens de acesso;
+    \item divulgação de informações desnecessárias à finalidade
+    da consulta pública.
+\end{itemize}
+
+\paragraph{Correções recomendadas.}
+
+\begin{enumerate}
+    \item Expor somente propriedades necessárias à operação.
+
+    \item Aplicar autorização nos resolvers dos campos restritos.
+
+    \item Evitar a publicação automática de modelos completos
+    do banco de dados.
+
+    \item Remover propriedades obsoletas quando não forem
+    mais necessárias.
+
+    \item Validar a resposta com diferentes perfis de acesso.
+\end{enumerate}
+
+\subsubsection*{GQL-02 --- Contorno de restrição de função}
+
+O segundo cenário analisa o mecanismo de bloqueio da
+consulta \texttt{systemHealth} no modo Expert.
+
+O teste compara uma operação anônima com uma operação
+nomeada que seleciona o mesmo campo.
+
+\paragraph{Consulta de controle.}
+
+
+
+\paragraph{Consulta alternativa.}
+
+
+
+O nome \texttt{getPastes} identifica a operação enviada
+pelo cliente. Ele não altera o campo selecionado,
+que permanece sendo \texttt{systemHealth}.
+
+\paragraph{Critério de identificação.}
+
+A falha é demonstrada quando a consulta de controle é
+bloqueada, mas a operação nomeada alcança a mesma função
+sem uma autorização adicional.
+
+\paragraph{Causa técnica.}
+
+O mecanismo de restrição considera características da
+representação textual ou do nome da operação, sem assegurar
+que a autorização seja aplicada ao campo efetivamente
+resolvido.
+
+O cliente controla o nome da operação. Consequentemente,
+esse nome não deve ser utilizado como prova de permissão.
+
+\paragraph{Impacto.}
+
+\begin{itemize}
+    \item acesso a uma função que deveria estar restrita;
+    \item obtenção de informações operacionais;
+    \item inconsistência entre consultas semanticamente
+    equivalentes;
+    \item possibilidade de falhas semelhantes em outros
+    campos protegidos pelo mesmo mecanismo.
+\end{itemize}
+
+O acesso a \texttt{systemHealth} não comprova execução
+arbitrária de comandos nem comprometimento completo
+do servidor.
+
+\paragraph{Correções recomendadas.}
+
+\begin{enumerate}
+    \item Aplicar autenticação e autorização no resolver
+    da função restrita.
+
+    \item Validar campos e operações pela árvore sintática
+    do documento GraphQL.
+
+    \item Não confiar no nome fornecido pelo cliente.
+
+    \item Quando forem utilizadas operações persistidas,
+    validar o documento aprovado e seu identificador.
+
+    \item Testar operações anônimas, nomeadas e com aliases,
+    preservando a mesma política de autorização.
+\end{enumerate}
+
+\subsection{\texttt{graphql\_exploracao.txt}}
+
+\subsubsection*{Preparação no Burp Suite}
+
+\begin{enumerate}
+    \item Adiciona-se
+    \texttt{http://127.0.0.1:5013}
+    ao escopo do projeto.
+
+    \item Acessa-se a aplicação pelo navegador integrado.
+
+    \item Identifica-se uma requisição ao endpoint
+    \texttt{/graphql} no histórico HTTP.
+
+    \item Encaminha-se a mensagem ao Repeater.
+
+    \item Define-se o método POST e o tipo de conteúdo
+    \texttt{application/json}.
+
+    \item Para o teste da lista de bloqueio, utiliza-se
+    o cabeçalho \texttt{X-DVGA-MODE: Expert}.
+
+    \item Mantêm-se os demais parâmetros constantes
+    durante a comparação.
+\end{enumerate}
+
+O cabeçalho de modo é um mecanismo didático do DVGA.
+Ele não representa uma credencial de autenticação.
+
+\subsubsection*{Teste da exposição de metadados}
+
+
+
+O comprimento do corpo deve ser recalculado pelo Burp.
+A análise deve registrar:
+
+\begin{itemize}
+    \item identidade ou ausência de autenticação do solicitante;
+    \item campos selecionados;
+    \item valores efetivamente retornados;
+    \item política que restringe os metadados;
+    \item presença de erros ou valores nulos.
+\end{itemize}
+
+A evidência de exposição depende do retorno do dado restrito,
+e não somente de resposta HTTP 200.
+
+\subsubsection*{Teste de controle da função restrita}
+
+Envia-se inicialmente a consulta sem nome:
+
+
+
+O comportamento de referência é a rejeição da consulta
+pelo mecanismo de bloqueio. A mensagem exata e o código
+HTTP dependem da revisão da aplicação.
+
+\subsubsection*{Validação da autorização}
+Comparam-se as decisões do servidor para o mesmo campo sob a mesma identidade. A autorização deve ser aplicada no resolver, independentemente do nome da operação.
+
+\subsubsection*{Comparação das evidências}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.21\textwidth}|>{\RaggedRight\arraybackslash}p{0.33\textwidth}|>{\RaggedRight\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Teste} & \textbf{Alteração} &
+\textbf{Critério de avaliação} \\ \hline
+Metadados &
+Inclusão de propriedades técnicas na seleção. &
+Retorno de valores vedados pela política definida. \\ \hline
+Controle &
+Consulta anônima de \texttt{systemHealth}. &
+Rejeição pelo mecanismo de restrição. \\ \hline
+Contorno &
+Inclusão do nome \texttt{getPastes}. &
+Retorno da função anteriormente bloqueada. \\ \hline
+\end{tabular}
+\caption{Critérios de avaliação das consultas.}
+\end{table}
+
+Devem ser preservados o corpo integral das requisições,
+as respostas, os cabeçalhos e o modo utilizado.
+Também devem ser inspecionados os campos
+\texttt{data} e \texttt{errors}, pois uma resposta GraphQL
+pode conter dados parciais e erros simultaneamente.
+
+\subsection{\texttt{llm\_superficies\_ataque.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a2_llm.png}
+\caption{Limite atual e extensão futura com LLM. Elaboração própria.}
+\label{fig:a2_llm}
+\end{figure}
+
+
+\subsubsection*{Ausência de integração com LLM}
+
+\textbf{O ambiente desta atividade não possui integração
+com LLM devido às limitações de hardware do laboratório.}
+
+A configuração adotada mantém a aplicação GraphQL e as
+ferramentas de análise, sem acrescentar um serviço de
+inferência local. A decisão considera a necessidade de
+preservar recursos computacionais para o funcionamento
+dos contêineres, do navegador e das ferramentas de teste.
+
+Não são especificadas quantidades de memória ou características
+de GPU que não tenham sido inventariadas. A limitação registrada
+refere-se à configuração disponível para esta atividade e não
+à impossibilidade geral de executar modelos menores em CPU.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.56\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Situação no escopo} \\ \hline
+API GraphQL &
+Incluída no laboratório. \\ \hline
+Serviço de inferência &
+Não incluído. \\ \hline
+Modelo local &
+Não carregado. \\ \hline
+Integração com provedor externo &
+Não configurada. \\ \hline
+Testes de prompt injection &
+Não realizados por ausência de integração. \\ \hline
+Vazamento de contexto de LLM &
+Não avaliado no ambiente. \\ \hline
+\end{tabular}
+\caption{Delimitação da etapa relacionada a LLMs.}
+\end{table}
+
+A ausência de integração não permite afirmar que mecanismos
+de proteção contra prompt injection foram aprovados.
+O componente necessário ao teste não está presente.
+
+\subsubsection*{Superfícies para uma extensão futura}
+
+Caso seja incorporado um LLM ao fluxo da aplicação,
+as seguintes superfícies deverão ser avaliadas:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.23\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.33\textwidth}|}
+\hline
+\textbf{Superfície} & \textbf{Risco a avaliar} &
+\textbf{Controle proposto} \\ \hline
+Entrada do usuário &
+Instruções para desviar o comportamento do modelo. &
+Separação de instruções e dados, com avaliação adversarial. \\ \hline
+Conteúdo das publicações &
+Instruções maliciosas em conteúdo recuperado. &
+Tratamento do conteúdo externo como não confiável. \\ \hline
+Contexto enviado &
+Inclusão de propriedades restritas ou desnecessárias. &
+Minimização de dados e autorização antes da recuperação. \\ \hline
+Ferramentas do agente &
+Execução de operações além das permissões do usuário. &
+Autorização no servidor e privilégio mínimo. \\ \hline
+Histórico e memória &
+Mistura de dados entre usuários ou sessões. &
+Isolamento por identidade e política de retenção. \\ \hline
+Geração de consultas &
+Produção de operações excessivas ou não autorizadas. &
+Validação estrutural, limites de custo e controle de acesso. \\ \hline
+\end{tabular}
+\caption{Superfícies previstas para uma integração futura.}
+\end{table}
+
+As superfícies apresentadas constituem pontos de avaliação
+para ampliação do laboratório. Não representam achados
+de uma integração existente.
+
+\subsubsection*{Relação com as falhas GraphQL}
+
+Uma integração futura poderia ampliar o alcance da exposição
+de dados caso o serviço encaminhasse propriedades restritas
+ao contexto do modelo.
+
+Da mesma forma, um agente que utilizasse a API precisaria
+respeitar as permissões do usuário em cada operação.
+A autorização deve permanecer no servidor, independentemente
+das instruções fornecidas ao modelo.
+
+\subsection{\texttt{owasp\_api\_correlacao.txt}}
+
+\subsubsection*{Categorias aplicáveis}
+
+Utiliza-se a edição 2023 do
+\textit{OWASP API Security Top 10} para correlacionar os
+cenários de teste.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.18\textwidth}|>{\RaggedRight\arraybackslash}p{0.33\textwidth}|>{\RaggedRight\arraybackslash}p{0.39\textwidth}|}
+\hline
+\textbf{Registro} & \textbf{Categoria} &
+\textbf{Justificativa} \\ \hline
+GQL-01 &
+API3:2023 --- Broken Object Property Level Authorization &
+Aplica-se quando propriedades restritas são retornadas
+a um solicitante sem autorização para esses campos. \\ \hline
+GQL-02 &
+API5:2023 --- Broken Function Level Authorization &
+Aplica-se ao acesso a uma função restrita mediante
+alteração da apresentação da operação. \\ \hline
+Reconhecimento &
+API8:2023 --- Security Misconfiguration, quando aplicável &
+A exposição de recursos de depuração ou detalhes internos
+deve ser confrontada com a política do ambiente.
+Introspecção, isoladamente, não comprova a categoria. \\ \hline
+Consultas complexas &
+API4:2023 --- Unrestricted Resource Consumption,
+como avaliação complementar &
+Exige comprovação de limites inadequados de custo,
+profundidade, volume ou duração. Não é demonstrada
+somente pela existência de relacionamentos. \\ \hline
+\end{tabular}
+\caption{Correlação dos cenários com o OWASP API Security Top 10.}
+\end{table}
+
+\subsubsection*{Distinção entre objeto, propriedade e função}
+
+\begin{itemize}
+    \item \textbf{API1 --- Autorização por objeto:}
+    ocorre quando o solicitante acessa um objeto ao qual
+    não deveria ter acesso.
+
+    \item \textbf{API3 --- Autorização por propriedade:}
+    ocorre quando o solicitante obtém ou modifica um campo
+    para o qual não possui permissão, mesmo que possa acessar
+    outras propriedades do objeto.
+
+    \item \textbf{API5 --- Autorização por função:}
+    ocorre quando uma operação restrita fica acessível
+    a um perfil sem a permissão necessária.
+\end{itemize}
+
+No cenário de metadados, o objeto público pode ser acessível,
+enquanto determinadas propriedades permanecem restritas.
+Por isso, o enquadramento principal é API3.
+
+No cenário de \texttt{systemHealth}, o objeto de avaliação
+é o acesso à função restrita. O enquadramento principal
+é API5, sem necessidade de atribuir uma falha de autorização
+por objeto.
+
+\subsubsection*{Critérios para validação das correções}
+
+\begin{enumerate}
+    \item Repetir a consulta de metadados com perfil público
+    e confirmar a ausência de propriedades restritas.
+
+    \item Verificar a mesma seleção com um perfil autorizado,
+    conforme a política de acesso.
+
+    \item Repetir a consulta de \texttt{systemHealth}
+    sem nome de operação.
+
+    \item Repetir a consulta com nome de operação diferente.
+
+    \item Utilizar alias para o campo e confirmar que
+    a política permanece aplicada.
+
+    \item Conferir que a restrição decorre de autorização
+    no servidor, e não de uma comparação textual isolada.
+
+    \item Preservar requisições e respostas para demonstrar
+    o comportamento anterior e posterior à correção.
+\end{enumerate}
+
+\subsection{\texttt{flag\_atividade2.txt}}
+
+
+O conteúdo literal previsto para a flag da atividade é:
+
+\begin{quote}
+Vulnerabilidades em GraphQL e LLMs identificadas e documentadas
+\end{quote}
+
+A frase corresponde ao requisito textual do enunciado.
+O escopo técnico permanece delimitado pelas subseções
+anteriores: a integração com LLM não está presente devido
+às limitações de hardware, e seus testes não foram realizados.
+
+ 
+\section{Captura e Análise de Tráfego com Wireshark}
+
+\subsection{\texttt{wireshark\_config.txt}}
+
+\subsubsection*{Instalação e configuração}
+
+O procedimento utiliza o Wireshark no Kali Linux para
+analisar a comunicação HTTP com o DVWA disponibilizado
+em Docker.
+
+O acesso ocorre pelo endereço
+\texttt{http://127.0.0.1:4280}, mantendo a configuração
+das atividades anteriores. As mensagens apresentadas
+representam o comportamento esperado do laboratório;
+números de quadros, horários e hashes devem ser extraídos
+da captura efetivamente produzida.
+
+A instalação utiliza os pacotes disponibilizados
+pelos repositórios configurados no sistema:
+
+\begin{verbatim}
+sudo apt update
+sudo apt install wireshark tshark \
+  wireshark-common wireshark-qt libcap2-bin
+\end{verbatim}
+
+As versões instaladas podem ser registradas por:
+
+\begin{verbatim}
+wireshark --version
+tshark --version
+dumpcap --version
+\end{verbatim}
+
+A versão disponível no repositório do Kali pode diferir
+da versão mais recente publicada pelo projeto.
+Por isso, o relatório deve utilizar a identificação
+obtida no ambiente.
+
+\subsubsection*{Permissão de captura para usuário não-root}
+
+A configuração privilegia a separação entre a interface
+gráfica e o componente responsável pela captura.
+
+\begin{verbatim}
+sudo dpkg-reconfigure wireshark-common
+\end{verbatim}
+
+Na configuração apresentada, habilita-se a captura
+para usuários não privilegiados.
+
+Em seguida, adiciona-se a conta utilizada ao grupo
+\texttt{wireshark}:
+
+\begin{verbatim}
+sudo usermod -aG wireshark "$USER"
+\end{verbatim}
+
+A associação deve ser aplicada por meio de uma nova
+sessão de login. Após esse procedimento:
+
+\begin{verbatim}
+id
+getcap "$(command -v dumpcap)"
+dumpcap -D
+\end{verbatim}
+
+A listagem das interfaces confirma que o componente
+de captura consegue enumerá-las. A permissão de captura
+deve ser validada iniciando uma coleta curta na interface
+selecionada.
+
+\subsubsection*{Separação de privilégios}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.65\textwidth}|}
+\hline
+\textbf{Componente} & \textbf{Tratamento} \\ \hline
+Wireshark &
+Executado com a conta comum do analista. \\ \hline
+TShark &
+Utilizado para análise e extração de campos. \\ \hline
+Dumpcap &
+Responsável pela aquisição de pacotes, com permissões
+configuradas pelo sistema. \\ \hline
+Grupo wireshark &
+Restringe quais usuários podem utilizar o mecanismo
+de captura autorizado. \\ \hline
+\end{tabular}
+\caption{Separação de responsabilidades na captura.}
+\end{table}
+
+A interface gráfica não precisa ser executada como root.
+Caso a captura falhe, devem ser examinados o grupo,
+as permissões do executável e as capacidades configuradas
+pelo pacote.
+
+\subsection{\texttt{interfaces\_rede.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a3_topologia.png}
+\caption{Ponto de captura no laboratório Docker. Elaboração própria.}
+\label{fig:a3_topologia}
+\end{figure}
+
+
+\subsubsection*{Identificação das interfaces}
+
+As interfaces são identificadas com:
+
+\begin{verbatim}
+ip -br link
+ip -br address
+ip route
+dumpcap -D
+\end{verbatim}
+
+A análise considera a função de cada interface,
+sem presumir nomes fixos para interfaces físicas
+ou bridges Docker.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|}
+\hline
+\textbf{Interface} & \textbf{Função} &
+\textbf{Aplicação à captura} \\ \hline
+\texttt{lo} &
+Comunicação local por loopback. &
+Observação do acesso a
+\texttt{127.0.0.1:4280}. \\ \hline
+Ethernet ou Wi-Fi &
+Comunicação com outras máquinas. &
+Aplicável quando cliente e servidor estão separados. \\ \hline
+Bridge Docker &
+Comunicação associada à rede dos contêineres. &
+Observação do trecho interno do encaminhamento. \\ \hline
+Interface \texttt{veth} &
+Extremidade virtual de conexão de contêiner. &
+Inspeção de tráfego específico do ambiente virtual. \\ \hline
+\texttt{any} &
+Captura agregada em interfaces suportadas. &
+Reconhecimento inicial, com atenção a duplicidades. \\ \hline
+\end{tabular}
+\caption{Interfaces relevantes ao ambiente de captura.}
+\end{table}
+
+\subsubsection*{Interface selecionada}
+
+Seleciona-se inicialmente a interface \texttt{lo},
+pois o navegador e a porta publicada pelo Docker
+estão na mesma máquina.
+
+O teste de visibilidade utiliza:
+
+\begin{verbatim}
+curl -I http://127.0.0.1:4280/login.php
+\end{verbatim}
+
+A captura deve apresentar a comunicação correspondente.
+Se isso não ocorrer, examinam-se a topologia,
+o encaminhamento Docker e a interface utilizada.
+
+Na bridge Docker, a aplicação pode aparecer em sua porta
+interna, como TCP/80, em vez da porta publicada TCP/4280.
+O filtro deve corresponder ao ponto de observação.
+
+\subsection{\texttt{captura\_http.pcap}}
+
+\subsubsection*{Preparação da coleta}
+
+Antes da captura, verifica-se a disponibilidade do DVWA
+e a inicialização de seu banco de dados.
+
+A coleta utiliza somente a comunicação necessária
+ao exercício:
+
+\begin{verbatim}
+umask 077
+
+dumpcap -i lo \
+  -f 'tcp port 4280' \
+  -s 0 \
+  -a duration:120 \
+  -F pcap \
+  -w captura_http.pcap
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.66\textwidth}|}
+\hline
+\textbf{Parâmetro} & \textbf{Finalidade} \\ \hline
+\texttt{-i lo} &
+Selecionar a interface de loopback. \\ \hline
+\texttt{-f} &
+Aplicar filtro de captura BPF. \\ \hline
+\texttt{-s 0} &
+Solicitar captura sem truncamento pelo limite de
+snapshot padrão configurável. \\ \hline
+\texttt{-a duration:120} &
+Encerrar a coleta após 120 segundos. \\ \hline
+\texttt{-F pcap} &
+Selecionar o formato PCAP. \\ \hline
+\texttt{-w} &
+Definir o arquivo de saída. \\ \hline
+\end{tabular}
+\caption{Parâmetros de aquisição do tráfego HTTP.}
+\end{table}
+
+A extensão do arquivo não define seu formato.
+A opção \texttt{-F pcap} evita que um arquivo PCAPNG
+seja apenas nomeado com extensão \texttt{.pcap}.
+
+\subsubsection*{Geração do tráfego}
+
+Durante a coleta, executa-se a seguinte sequência:
+
+\begin{enumerate}
+    \item acesso ao formulário de autenticação;
+
+    \item login com a conta de laboratório;
+
+    \item acesso à página inicial;
+
+    \item abertura do módulo de XSS refletido;
+
+    \item envio do marcador \texttt{TP5\_HTTP\_01};
+
+    \item encerramento da sessão.
+\end{enumerate}
+
+O endereço do teste de reflexão é:
+
+\begin{verbatim}
+http://127.0.0.1:4280/vulnerabilities/xss_r/?name=TP5_HTTP_01
+\end{verbatim}
+
+O marcador permite localizar a transação sem depender
+de um número de quadro previamente conhecido.
+
+\subsubsection*{Verificação do arquivo}
+
+Após o encerramento da captura:
+
+\begin{verbatim}
+capinfos captura_http.pcap
+sha256sum captura_http.pcap
+
+tshark -r captura_http.pcap \
+  -d tcp.port==4280,http \
+  -Y http \
+  -T fields \
+  -e frame.number \
+  -e http.request.method \
+  -e http.request.uri \
+  -e http.response.code
+\end{verbatim}
+
+A opção de decodificação associa TCP/4280 ao HTTP
+durante a análise.
+
+Devem ser registrados o formato identificado, a quantidade
+de pacotes, o intervalo temporal e o hash calculado.
+Esses valores dependem do arquivo adquirido.
+
+\subsection{\texttt{filtros\_wireshark.txt}}
+
+\subsubsection*{Filtros de captura e de exibição}
+
+O filtro de captura seleciona quais pacotes serão gravados.
+O filtro de exibição seleciona quais pacotes já presentes
+no arquivo serão mostrados.
+
+As sintaxes são diferentes:
+
+\begin{verbatim}
+# Filtro de captura:
+tcp port 4280
+
+# Filtro de exibicao:
+tcp.port == 4280
+\end{verbatim}
+
+\subsubsection*{Filtros utilizados}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.55\textwidth}|>{\RaggedRight\arraybackslash}p{0.35\textwidth}|}
+\hline
+\textbf{Filtro de exibição} & \textbf{Finalidade} \\ \hline
+\texttt{http} &
+Exibir mensagens HTTP reconhecidas. \\ \hline
+\texttt{ip.addr == 127.0.0.1} &
+Selecionar pacotes IPv4 associados ao loopback. \\ \hline
+\texttt{tcp.port == 4280} &
+Isolar a porta publicada do DVWA. \\ \hline
+\texttt{http.request} &
+Exibir requisições HTTP. \\ \hline
+\texttt{http.response} &
+Exibir respostas HTTP. \\ \hline
+\texttt{http.request.method == "POST"} &
+Localizar submissões de formulário. \\ \hline
+\texttt{http.request.uri contains "login.php"} &
+Localizar o fluxo de autenticação. \\ \hline
+\texttt{http.cookie} &
+Identificar requisições contendo cookies. \\ \hline
+\texttt{http.set\_cookie} &
+Identificar respostas que definem cookies. \\ \hline
+\texttt{http.response.code == 302} &
+Selecionar redirecionamentos. \\ \hline
+\texttt{tcp.analysis.retransmission} &
+Examinar retransmissões identificadas pelo analisador. \\ \hline
+\end{tabular}
+\caption{Filtros aplicáveis à captura do laboratório.}
+\end{table}
+
+Filtros mais extensos podem ser inseridos diretamente
+na barra de exibição:
+
+\begin{verbatim}
+http.request &&
+http.request.uri contains "/vulnerabilities/xss_r/"
+\end{verbatim}
+
+\begin{verbatim}
+http.request.uri contains "TP5_HTTP_01"
+\end{verbatim}
+
+\begin{verbatim}
+http.request.method == "POST" &&
+http.request.uri contains "login.php"
+\end{verbatim}
+
+Para um fluxo específico:
+
+\begin{verbatim}
+tcp.stream == N
+\end{verbatim}
+
+O valor \texttt{N} deve ser substituído pelo identificador
+encontrado na captura.
+
+\subsubsection*{Decodificação da porta}
+
+Caso o tráfego apareça apenas como TCP:
+
+\begin{enumerate}
+    \item seleciona-se um pacote da conexão;
+
+    \item abre-se \textit{Analyze --- Decode As};
+
+    \item associa-se a porta TCP/4280 ao protocolo HTTP;
+
+    \item reaplicam-se os filtros de exibição.
+\end{enumerate}
+
+A associação de porta não transforma um protocolo
+em outro. Ela orienta o analisador quando o conteúdo
+capturado corresponde efetivamente ao HTTP.
+
+\subsection{\texttt{dados\_sensiveis\_trafego.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a3_http.png}
+\caption{Reconstrução do fluxo HTTP. Elaboração própria.}
+\label{fig:a3_http}
+\end{figure}
+
+
+\subsubsection*{Identificação do formulário}
+
+A análise procura o POST enviado para
+\texttt{/login.php}.
+
+A estrutura relevante da mensagem é:
+
+\begin{verbatim}
+POST /login.php HTTP/1.1
+Host: 127.0.0.1:4280
+Content-Type: application/x-www-form-urlencoded
+Cookie: PHPSESSID=<identificador_da_sessao>
+
+username=admin&password=password&Login=Login&user_token=<token>
+\end{verbatim}
+
+Os marcadores representam valores dinâmicos.
+A mensagem demonstra a estrutura de dados que deve
+ser examinada no fluxo de autenticação.
+
+\subsubsection*{Informações expostas pelo HTTP}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.23\textwidth}|>{\RaggedRight\arraybackslash}p{0.31\textwidth}|>{\RaggedRight\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Localização} &
+\textbf{Relevância} \\ \hline
+Usuário &
+Corpo do formulário. &
+Identificação da conta utilizada. \\ \hline
+Senha &
+Corpo do formulário. &
+Credencial transmitida sem proteção de transporte. \\ \hline
+PHPSESSID &
+Cabeçalhos Cookie e Set-Cookie. &
+Identificador associado à sessão. \\ \hline
+Token anti-CSRF &
+Formulário e corpo do POST. &
+Valor de validação vinculado ao fluxo. \\ \hline
+Parâmetros &
+URI ou corpo. &
+Informações fornecidas à aplicação. \\ \hline
+Conteúdo retornado &
+Corpo da resposta. &
+Dados apresentados ao cliente. \\ \hline
+\end{tabular}
+\caption{Elementos examinados na comunicação HTTP.}
+\end{table}
+
+A utilização de POST não cifra o conteúdo.
+O token anti-CSRF também não oferece confidencialidade
+ao transporte.
+
+A proteção contra leitura do tráfego depende de mecanismos
+como TLS, além da configuração adequada do cliente
+e do servidor.
+
+\subsubsection*{Exame no Wireshark}
+
+\begin{enumerate}
+    \item aplica-se o filtro de POST para
+    \texttt{login.php};
+
+    \item expande-se a árvore do protocolo HTTP;
+
+    \item examina-se o formulário URL-encoded,
+    quando reconhecido pelo dissector;
+
+    \item utiliza-se \textit{Follow --- TCP Stream}
+    para conferir a mensagem reconstruída;
+
+    \item registra-se a relação entre o formulário,
+    os cookies e a resposta.
+\end{enumerate}
+
+A ausência de uma sequência em um pacote isolado
+não comprova ausência no fluxo. O conteúdo pode estar
+segmentado entre vários pacotes TCP.
+
+\subsubsection*{Interpretação e proteção}
+
+A conta \texttt{admin/password} pertence ao laboratório.
+A documentação deve evitar a reprodução de credenciais
+reais ou identificadores de sessão utilizáveis.
+
+As medidas de proteção incluem:
+
+\begin{itemize}
+    \item utilização de HTTPS;
+    \item restrição do ambiente vulnerável ao laboratório;
+    \item proteção dos arquivos de captura;
+    \item ocultação de tokens nas figuras do relatório;
+    \item invalidação das sessões após o exercício.
+\end{itemize}
+
+A exposição observável em uma captura local não demonstra
+que terceiros externos tiveram acesso ao tráfego.
+
+\subsection{\texttt{extcap\_config.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a3_extcap.png}
+\caption{Captura remota com sshdump. Elaboração própria.}
+\label{fig:a3_extcap}
+\end{figure}
+
+
+\subsubsection*{Recurso selecionado}
+
+Seleciona-se o \textbf{sshdump}, integrante do mecanismo
+Extcap do Wireshark.
+
+O recurso permite executar uma ferramenta de captura
+em uma máquina remota autorizada e transportar os
+pacotes até o Wireshark por SSH.
+
+O procedimento complementa a captura local e atende
+ao cenário em que a interface relevante não pertence
+à máquina do analista.
+
+\subsubsection*{Topologia da extensão}
+
+Para essa etapa, considera-se um hospedeiro Linux
+autorizado executando Docker e DVWA.
+O Kali acessa esse hospedeiro por SSH.
+
+O DVWA pode permanecer publicado apenas no loopback
+do hospedeiro remoto. Nesse caso:
+
+\begin{itemize}
+    \item a captura remota observa a interface
+    \texttt{lo};
+
+    \item o tráfego HTTP deve ser gerado no próprio
+    hospedeiro remoto ou por um encaminhamento SSH;
+
+    \item não é necessário publicar o DVWA
+    em uma interface externa.
+\end{itemize}
+
+\subsubsection*{Pré-requisitos}
+
+\begin{enumerate}
+    \item acesso SSH autorizado ao hospedeiro;
+
+    \item chave do servidor conferida;
+
+    \item ferramenta de captura instalada no destino;
+
+    \item permissão de captura para a conta remota;
+
+    \item interface e filtro previamente identificados.
+\end{enumerate}
+
+As permissões locais do Wireshark não concedem
+automaticamente permissão de captura na máquina remota.
+
+\subsubsection*{Configuração pela interface gráfica}
+
+\begin{enumerate}
+    \item abre-se a lista de interfaces de captura;
+
+    \item seleciona-se a opção de captura remota SSH
+    disponibilizada pelo sshdump;
+
+    \item informa-se o endereço privado do hospedeiro;
+
+    \item configura-se a conta e a autenticação SSH;
+
+    \item define-se a interface remota
+    \texttt{lo};
+
+    \item configura-se o mecanismo remoto de captura
+    com \texttt{dumpcap};
+
+    \item aplica-se o filtro
+    \texttt{tcp port 4280};
+
+    \item inicia-se a captura e gera-se o acesso ao DVWA;
+
+    \item preserva-se o resultado em arquivo separado,
+    como \texttt{captura\_extcap.pcapng}.
+\end{enumerate}
+
+O comando remoto equivalente de aquisição é:
+
+\begin{verbatim}
+dumpcap -i lo -P \
+  -f 'tcp port 4280' \
+  -w -
+\end{verbatim}
+
+Nesse comando, a saída padrão transporta os pacotes.
+A opção \texttt{-P} seleciona a saída PCAP do dumpcap.
+
+Se for utilizado um comando remoto personalizado,
+o filtro deve constar no próprio comando.
+Não se deve pressupor que o sshdump acrescentará
+automaticamente todos os parâmetros configurados.
+
+\subsubsection*{Critérios de validação}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.29\textwidth}|>{\RaggedRight\arraybackslash}p{0.61\textwidth}|}
+\hline
+\textbf{Verificação} & \textbf{Critério} \\ \hline
+Conexão SSH &
+Autenticação no hospedeiro autorizado. \\ \hline
+Aquisição &
+Recebimento de pacotes da interface remota. \\ \hline
+Filtro &
+Presença do tráfego selecionado e redução de ruído. \\ \hline
+HTTP &
+Reconhecimento das mensagens do DVWA. \\ \hline
+Origem &
+Registro de que o ponto de coleta é remoto. \\ \hline
+Arquivo &
+Abertura e inspeção do resultado preservado. \\ \hline
+\end{tabular}
+\caption{Validação do procedimento Extcap.}
+\end{table}
+
+O SSH protege o transporte entre a ferramenta remota
+e o analista. Isso não altera o fato de que o HTTP
+é observado em texto claro no ponto de captura.
+
+\subsection{\texttt{analise\_avancada\_trafego.txt}}
+
+\subsubsection*{Reconstrução da sessão HTTP}
+
+A análise utiliza o marcador
+\texttt{TP5\_HTTP\_01} para identificar a transação:
+
+\begin{verbatim}
+http.request.uri contains "TP5_HTTP_01"
+\end{verbatim}
+
+Após localizar a requisição:
+
+\begin{enumerate}
+    \item identifica-se o campo \texttt{tcp.stream};
+
+    \item aplica-se o filtro correspondente;
+
+    \item utiliza-se \textit{Follow --- TCP Stream};
+
+    \item relaciona-se a requisição à resposta;
+
+    \item confere-se a presença do marcador no HTML.
+\end{enumerate}
+
+A estrutura esperada da resposta ao módulo é:
+
+\begin{verbatim}
+<pre>Hello TP5_HTTP_01</pre>
+\end{verbatim}
+
+A reflexão desse marcador confirma a relação entre
+entrada e resposta, mas não caracteriza sozinha XSS,
+pois o conteúdo utilizado é alfanumérico.
+
+\subsubsection*{Análise da reflexão de marcação}
+
+Para relacionar a captura à Atividade 1, pode-se enviar
+uma entrada HTML sem ações adicionais:
+
+\begin{verbatim}
+GET /vulnerabilities/xss_r/?name=%3Cb%3ETP5_HTML_01%3C%2Fb%3E HTTP/1.1
+Host: 127.0.0.1:4280
+Cookie: PHPSESSID=<sessao_valida>; security=low
+\end{verbatim}
+
+No nível vulnerável, o trecho relevante esperado é:
+
+\begin{verbatim}
+<pre>Hello <b>TP5_HTML_01</b></pre>
+\end{verbatim}
+
+A análise verifica se os delimitadores HTML foram
+preservados ou codificados na saída.
+
+A presença de marcação no corpo HTTP não comprova
+execução de JavaScript. Essa conclusão exigiria
+uma etapa própria de validação em navegador.
+
+\subsubsection*{Identificação de entrada suspeita}
+
+A captura também pode incluir a requisição controlada
+do exercício de SQL injection da Atividade 4.
+
+O primeiro filtro seleciona o módulo:
+
+\begin{verbatim}
+http.request &&
+http.request.uri contains "/vulnerabilities/sqli/"
+\end{verbatim}
+
+Em seguida, examina-se o parâmetro após a decodificação
+da URL:
+
+
+
+A estrutura combina um delimitador de texto,
+um operador lógico e uma comparação constante.
+
+A classificação inicial corresponde a uma tentativa
+suspeita. A confirmação do efeito exige examinar
+a resposta e compará-la à consulta legítima.
+
+\subsubsection*{Extração por TShark}
+
+O inventário das requisições pode ser produzido com:
+
+\begin{verbatim}
+tshark -r captura_http.pcap \
+  -d tcp.port==4280,http \
+  -Y http.request \
+  -T fields \
+  -E header=y \
+  -E separator=, \
+  -E quote=d \
+  -e frame.number \
+  -e frame.time_epoch \
+  -e ip.src \
+  -e ip.dst \
+  -e tcp.stream \
+  -e http.request.method \
+  -e http.request.uri
+\end{verbatim}
+
+Para reconstruir um fluxo:
+
+\begin{verbatim}
+# Substituir N pelo identificador localizado:
+tshark -r captura_http.pcap \
+  -q -z follow,tcp,ascii,N
+\end{verbatim}
+
+A utilização de TShark permite repetir a extração
+com os mesmos critérios, sem substituir a avaliação
+contextual do analista.
+
+\subsubsection*{Correlação dos elementos}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Verificação} &
+\textbf{Interpretação} \\ \hline
+Formulário &
+POST e campos enviados. &
+Transmissão das credenciais de laboratório. \\ \hline
+Sessão &
+Cookies nas mensagens. &
+Continuidade do contexto HTTP. \\ \hline
+Marcador &
+Entrada e resposta correspondentes. &
+Vínculo entre requisição e conteúdo retornado. \\ \hline
+Marcação HTML &
+Delimitadores preservados. &
+Indício de saída sem codificação adequada. \\ \hline
+Entrada SQL &
+Estrutura lógica no parâmetro. &
+Tentativa que exige análise do efeito. \\ \hline
+Resposta &
+Conteúdo comparado ao controle. &
+Avaliação do comportamento da aplicação. \\ \hline
+\end{tabular}
+\caption{Correlação dos elementos examinados no tráfego.}
+\end{table}
+
+\subsubsection*{Limitações da análise}
+
+\begin{itemize}
+    \item filtros de captura podem excluir tráfego relevante;
+
+    \item pacotes perdidos ou truncados podem impedir
+    a reconstrução completa;
+
+    \item a interface escolhida determina a visibilidade;
+
+    \item o ponto de coleta pode apresentar endereços
+    anteriores ou posteriores ao encaminhamento Docker;
+
+    \item capturas em múltiplas interfaces podem conter
+    observações duplicadas;
+
+    \item avisos de checksum podem decorrer de offloading,
+    sem demonstração automática de corrupção;
+
+    \item a ausência de um pacote não comprova ausência
+    de uma ação;
+
+    \item uma captura não estabelece, isoladamente,
+    autoria pessoal.
+\end{itemize}
+
+\subsubsection*{Preservação do artefato}
+
+Após a aquisição, recomenda-se preservar o arquivo
+original e realizar a análise em uma cópia:
+
+\begin{verbatim}
+sha256sum captura_http.pcap \
+  > captura_http.pcap.sha256
+
+cp -p captura_http.pcap \
+  captura_http_trabalho.pcap
+
+sha256sum -c captura_http.pcap.sha256
+\end{verbatim}
+
+O hash permite conferir alterações posteriores
+do arquivo preservado. O registro deve incluir
+interface, filtro, ferramenta, versão, período
+e responsável pela captura.
+
+\subsection{\texttt{flag\_atividade3.txt}}
+
+
+O conteúdo literal previsto para a flag é:
+
+\begin{quote}
+Tráfego capturado e analisado com Wireshark
+\end{quote}
+
+ 
+\section{Red, Blue e Purple Team: Papéis e Operações}
+
+\subsection{\texttt{red\_team.txt}}
+
+\subsubsection*{Objetivos e responsabilidades}
+
+O Red Team avalia a capacidade de proteção da organização
+por meio da reprodução autorizada de comportamentos adversários.
+Sua atuação considera pessoas, processos e tecnologias,
+conforme os objetivos e limites estabelecidos para a operação.
+
+Um teste de invasão pode integrar uma operação de Red Team,
+mas os dois conceitos não são equivalentes. O teste de invasão
+geralmente concentra-se na identificação e exploração de
+vulnerabilidades dentro de um escopo. Uma operação de Red Team
+pode avaliar objetivos mais amplos, incluindo prevenção,
+detecção e resposta.
+
+As principais responsabilidades compreendem:
+
+\begin{itemize}
+    \item definir objetivos técnicos em conjunto com os
+    responsáveis pelo exercício;
+
+    \item respeitar os ativos, horários e técnicas autorizados;
+
+    \item identificar caminhos de ataque relevantes;
+
+    \item executar provas de conceito com impacto controlado;
+
+    \item registrar procedimentos, requisições e evidências;
+
+    \item comunicar condições de interrupção ou efeitos
+    inesperados;
+
+    \item apresentar recomendações relacionadas às causas
+    das falhas.
+\end{itemize}
+
+\subsubsection*{Ferramentas}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.65\textwidth}|}
+\hline
+\textbf{Ferramenta} & \textbf{Aplicação} \\ \hline
+Nmap &
+Identificação de portas e serviços nos ativos autorizados. \\ \hline
+Burp Suite &
+Inspeção, modificação e repetição de requisições HTTP. \\ \hline
+ZAP &
+Análise de aplicações e automação de verificações. \\ \hline
+curl &
+Reprodução controlada de mensagens HTTP. \\ \hline
+Python e Bash &
+Automação de procedimentos e organização de evidências. \\ \hline
+Wireshark &
+Verificação do tráfego produzido durante o exercício. \\ \hline
+\end{tabular}
+\caption{Ferramentas aplicáveis à atuação ofensiva no laboratório.}
+\end{table}
+
+O uso de uma ferramenta não define, isoladamente, a equipe.
+Nmap e Wireshark, por exemplo, também podem apoiar atividades
+defensivas e investigações.
+
+\subsubsection*{Entregáveis e métricas}
+
+Os entregáveis incluem plano de teste, registro das ações,
+evidências técnicas, descrição dos impactos e recomendações.
+
+As métricas podem considerar:
+
+\begin{itemize}
+    \item proporção de objetivos alcançados;
+    \item caminhos de ataque reproduzíveis;
+    \item controles preventivos exercitados;
+    \item ações detectadas e não detectadas;
+    \item qualidade e rastreabilidade das evidências.
+\end{itemize}
+
+A quantidade de vulnerabilidades ou ferramentas utilizadas
+não deve ser adotada como medida exclusiva de qualidade.
+
+\subsection{\texttt{blue\_team.txt}}
+
+\subsubsection*{Objetivos e responsabilidades}
+
+O Blue Team protege o ambiente por meio da prevenção,
+do monitoramento, da investigação e da resposta a incidentes.
+
+No laboratório, sua atuação concentra-se na identificação
+do tráfego ofensivo, na correlação com registros da aplicação
+e na avaliação das medidas de contenção e correção.
+
+As principais responsabilidades compreendem:
+
+\begin{enumerate}
+    \item \textbf{Prevenção:}
+    aplicar configurações seguras, atualizações, segmentação
+    e controles de acesso.
+
+    \item \textbf{Visibilidade:}
+    garantir a disponibilidade de logs e telemetria úteis.
+
+    \item \textbf{Detecção:}
+    reconhecer comportamentos suspeitos e produzir alertas
+    contextualizados.
+
+    \item \textbf{Triagem:}
+    avaliar relevância, origem e possível impacto dos eventos.
+
+    \item \textbf{Investigação:}
+    correlacionar requisições, respostas, logs e alterações
+    no ambiente.
+
+    \item \textbf{Resposta:}
+    conter o incidente e apoiar a recuperação do serviço.
+
+    \item \textbf{Preservação:}
+    manter evidências com integridade e rastreabilidade.
+
+    \item \textbf{Melhoria:}
+    ajustar controles e validar sua eficácia.
+\end{enumerate}
+
+\subsubsection*{Ferramentas}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.26\textwidth}|>{\RaggedRight\arraybackslash}p{0.64\textwidth}|}
+\hline
+\textbf{Recurso} & \textbf{Aplicação} \\ \hline
+Logs do servidor web &
+Identificação de caminhos, parâmetros e respostas HTTP. \\ \hline
+Wireshark e TShark &
+Inspeção de pacotes e reconstrução de sessões. \\ \hline
+Suricata ou Snort &
+Detecção de padrões no tráfego visível ao sensor. \\ \hline
+SIEM &
+Centralização, pesquisa e correlação de eventos. \\ \hline
+EDR &
+Investigação de processos, arquivos e atividades no host. \\ \hline
+Ferramentas de integridade &
+Verificação de hashes e preservação de artefatos. \\ \hline
+\end{tabular}
+\caption{Recursos de apoio à atuação defensiva.}
+\end{table}
+
+A instalação de SIEM, EDR ou IDS não é pressuposta para
+o cenário mínimo. Logs HTTP e captura de tráfego já permitem
+exercitar etapas de identificação e investigação.
+
+\subsubsection*{Entregáveis e métricas}
+
+Os entregáveis incluem registros de investigação,
+regras de detecção, procedimentos de resposta e recomendações.
+
+As métricas podem considerar:
+
+\begin{itemize}
+    \item tempo entre a ação e a identificação;
+    \item tempo entre a identificação e a contenção;
+    \item cobertura de telemetria;
+    \item proporção de casos detectados;
+    \item falsos positivos nos controles de referência;
+    \item qualidade das informações disponíveis ao analista.
+\end{itemize}
+
+Um alerta não comprova que a exploração teve sucesso.
+A conclusão depende da análise das evidências.
+
+\subsection{\texttt{purple\_team.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a4_papeis.png}
+\caption{Papéis e entregáveis complementares. Elaboração própria.}
+\label{fig:a4_papeis}
+\end{figure}
+
+
+\subsubsection*{Modelo colaborativo}
+
+O Purple Team integra conhecimento ofensivo e defensivo
+para verificar e melhorar controles.
+
+Esse modelo pode ser conduzido por profissionais dedicados
+ou pela colaboração entre Red e Blue Team. Não exige,
+necessariamente, a criação de uma terceira equipe permanente.
+
+O Red Team apresenta a ação executada e o comportamento
+esperado. O Blue Team informa quais registros recebeu,
+como interpretou o evento e quais controles responderam.
+A análise conjunta identifica lacunas e orienta o reteste.
+
+\subsubsection*{Ciclo de trabalho}
+
+\begin{enumerate}
+    \item \textbf{Definição da hipótese:}
+    estabelece-se o comportamento adversário e o controle
+    que deve identificá-lo ou bloqueá-lo.
+
+    \item \textbf{Preparação da visibilidade:}
+    conferem-se interfaces, logs, horários e fontes de eventos.
+
+    \item \textbf{Execução controlada:}
+    realiza-se o teste com identificadores que permitam
+    localizar os eventos correspondentes.
+
+    \item \textbf{Comparação:}
+    confrontam-se a ação executada, os registros produzidos
+    e a resposta defensiva.
+
+    \item \textbf{Ajuste:}
+    corrigem-se falhas na aplicação, na coleta ou na análise.
+
+    \item \textbf{Reteste:}
+    repete-se o procedimento e verifica-se se o resultado
+    atende aos critérios estabelecidos.
+
+    \item \textbf{Documentação:}
+    registram-se limitações, responsáveis e próximos passos.
+\end{enumerate}
+
+\subsubsection*{Aplicação ao laboratório}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.23\textwidth}|>{\RaggedRight\arraybackslash}p{0.67\textwidth}|}
+\hline
+\textbf{Participação} & \textbf{Contribuição} \\ \hline
+Red Team &
+Produção da requisição de teste e explicação da falha. \\ \hline
+Blue Team &
+Identificação do evento e correlação das evidências. \\ \hline
+Purple Team &
+Definição dos critérios de sucesso, registro das lacunas
+e coordenação do reteste. \\ \hline
+\end{tabular}
+\caption{Colaboração entre os papéis no exercício.}
+\end{table}
+
+O resultado esperado é uma melhoria verificável do controle,
+e não apenas a demonstração de uma técnica ofensiva.
+
+\subsection{\texttt{comparativo\_teams.md}}
+
+
+\subsubsection*{Comparação dos papéis}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.14\textwidth}|>{\RaggedRight\arraybackslash}p{0.245\textwidth}|>{\RaggedRight\arraybackslash}p{0.245\textwidth}|>{\RaggedRight\arraybackslash}p{0.245\textwidth}|}
+\hline
+\textbf{Critério} &
+\textbf{Red Team} &
+\textbf{Blue Team} &
+\textbf{Purple Team} \\ \hline
+Objetivo &
+Exercitar caminhos de ataque e avaliar controles. &
+Prevenir, detectar, investigar e responder. &
+Melhorar controles pela validação conjunta. \\ \hline
+Perspectiva &
+Comportamento adversário autorizado. &
+Proteção e operação do ambiente. &
+Relação entre ação e resposta defensiva. \\ \hline
+Ferramentas &
+Burp Suite, ZAP, Nmap e scripts. &
+Logs, Wireshark, IDS, SIEM e EDR. &
+Recursos ofensivos e defensivos, com matriz de testes. \\ \hline
+Entregáveis &
+Plano, evidências e descrição dos impactos. &
+Alertas, investigação e procedimentos de resposta. &
+Lacunas, ajustes e resultados de reteste. \\ \hline
+Métricas &
+Objetivos alcançados e controles exercitados. &
+Cobertura, tempo de identificação e falsos positivos. &
+Melhoria de cobertura e encerramento de lacunas. \\ \hline
+No DVWA &
+Envia a entrada de SQL injection. &
+Localiza o evento e avalia a resposta. &
+Relaciona a falha aos controles e valida a correção. \\ \hline
+\end{tabular}
+\caption{Comparação entre Red, Blue e Purple Team.}
+\end{table}
+
+\subsubsection*{Interpretação das métricas}
+
+As métricas devem refletir o escopo do exercício.
+Um teste com poucas requisições não permite estimar
+a eficácia de toda a operação de segurança.
+
+Da mesma forma, o bloqueio de uma entrada específica
+não demonstra proteção contra todas as variações da técnica.
+
+\subsection{\texttt{simulacao\_incidente.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a4_incidente.png}
+\caption{SQL injection e validação defensiva. Elaboração própria.}
+\label{fig:a4_incidente}
+\end{figure}
+
+
+\subsubsection*{Definição do cenário}
+
+O cenário utiliza o módulo de SQL injection do DVWA,
+no ambiente Docker definido anteriormente.
+
+A hipótese de teste estabelece que uma entrada manipulada
+pode alterar a consulta ao banco no nível \texttt{low}.
+O exercício verifica tanto o comportamento da aplicação
+quanto a capacidade de identificar a requisição.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.29\textwidth}|>{\RaggedRight\arraybackslash}p{0.63\textwidth}|}
+\hline
+\textbf{Parâmetro} & \textbf{Definição} \\ \hline
+Aplicação &
+DVWA em Docker. \\ \hline
+Endereço &
+\texttt{http://127.0.0.1:4280}. \\ \hline
+Módulo &
+\texttt{/vulnerabilities/sqli/}. \\ \hline
+Parâmetro &
+\texttt{id}. \\ \hline
+Nível &
+\texttt{low}. \\ \hline
+Identificador &
+\texttt{TP5-AT4-001}. \\ \hline
+Objetivo ofensivo &
+Verificar ampliação indevida dos registros retornados. \\ \hline
+Objetivo defensivo &
+Identificar a entrada e correlacioná-la com a resposta. \\ \hline
+Limite &
+Sem alteração de dados, persistência ou acesso externo. \\ \hline
+\end{tabular}
+\caption{Parâmetros do exercício integrado.}
+\end{table}
+
+\subsubsection*{Preparação da observação}
+
+Antes do teste, conferem-se:
+
+\begin{itemize}
+    \item disponibilidade do DVWA e autenticação válida;
+    \item nível de segurança selecionado;
+    \item interface pela qual o tráfego será observado;
+    \item disponibilidade dos logs HTTP;
+    \item sincronização dos relógios;
+    \item utilização exclusiva de dados do laboratório.
+\end{itemize}
+
+O acesso à porta publicada em loopback pode exigir captura
+na interface \texttt{lo}. Na bridge Docker, os endereços
+e portas podem ser diferentes devido ao encaminhamento.
+
+O nome do serviço Compose deve ser identificado antes
+da consulta aos logs:
+
+\begin{verbatim}
+docker compose ps
+docker compose config --services
+
+# Substituir SERVICO_WEB pelo nome identificado:
+docker compose logs --since 10m SERVICO_WEB
+\end{verbatim}
+
+Os logs de acesso podem ser encaminhados à saída do contêiner
+ou armazenados em arquivo. A localização deve ser verificada
+na imagem utilizada.
+
+\subsubsection*{Fase 1 --- Atuação do Red Team}
+
+Inicialmente, envia-se uma consulta de referência:
+
+\begin{verbatim}
+GET /vulnerabilities/sqli/?id=1&Submit=Submit HTTP/1.1
+Host: 127.0.0.1:4280
+Cookie: PHPSESSID=<sessao_valida>; security=low
+X-Lab-Test-ID: TP5-AT4-001
+\end{verbatim}
+
+A consulta permite observar a resposta associada
+a um identificador válido.
+
+No caso de teste, examina-se o parâmetro \texttt{id}:
+
+
+
+Após a decodificação da URL, a entrada corresponde a:
+
+
+
+Em uma implementação que concatena a entrada diretamente
+na condição SQL, a estrutura resultante pode assumir
+a seguinte forma:
+
+
+
+A condição lógica verdadeira pode ampliar o conjunto
+de registros retornados.
+
+\paragraph{Critério ofensivo.}
+
+O comportamento vulnerável é caracterizado pelo retorno
+indevido de registros adicionais em relação à consulta
+de referência, acompanhado de análise compatível do código
+ou da consulta utilizada.
+
+A resposta HTTP 200 não constitui, isoladamente,
+evidência de exploração bem-sucedida.
+
+\subsubsection*{Fase 2 --- Atuação do Blue Team}
+
+A investigação procura a requisição pelo caminho,
+pelo horário e pelos parâmetros enviados.
+
+No Wireshark, podem ser utilizados:
+
+\begin{verbatim}
+http.request &&
+http.request.uri contains "/vulnerabilities/sqli/"
+\end{verbatim}
+
+Para localizar o identificador do exercício:
+
+\begin{verbatim}
+http.request.line contains "X-Lab-Test-ID: TP5-AT4-001"
+\end{verbatim}
+
+Caso o HTTP não seja reconhecido na porta publicada,
+utiliza-se \textit{Decode As} para associar TCP/4280
+ao dissector HTTP.
+
+O cabeçalho de identificação estará disponível na captura,
+mas somente aparecerá nos logs web se o formato de registro
+estiver configurado para armazená-lo.
+
+\paragraph{Hipótese de detecção.}
+
+A regra de análise procura a combinação dos seguintes
+elementos:
+
+\begin{enumerate}
+    \item acesso ao módulo de SQL injection;
+
+    \item parâmetro \texttt{id} com aspas e operadores lógicos;
+
+    \item comparação booleana constante;
+
+    \item correlação com a resposta da aplicação.
+\end{enumerate}
+
+A implementação deve normalizar a entrada antes da comparação,
+considerando a codificação de URL.
+
+\paragraph{Pseudocódigo da regra.}
+
+\begin{verbatim}
+SE caminho == "/vulnerabilities/sqli/"
+E parametro_id_decodificado possui:
+    - delimitador de texto
+    - operador logico OR
+    - comparacao constante verdadeira
+ENTAO:
+    gerar evento de possivel SQL injection
+    preservar requisicao e contexto
+    encaminhar para analise
+\end{verbatim}
+
+Essa regra é específica ao exercício. Sua utilização
+em produção exige avaliação de variações, falsos positivos
+e técnicas de evasão.
+
+\paragraph{Tratamento do evento.}
+
+\begin{enumerate}
+    \item Classifica-se inicialmente o evento como tentativa
+    suspeita de SQL injection.
+
+    \item Confere-se a origem visível no ponto de coleta.
+
+    \item Compara-se a resposta com a consulta legítima.
+
+    \item Verifica-se se houve retorno indevido de registros.
+
+    \item Preservam-se as evidências antes de alterar o ambiente.
+
+    \item Encaminha-se a causa técnica para correção.
+\end{enumerate}
+
+O endereço observado pelo contêiner pode representar
+o hospedeiro ou o encaminhamento Docker. Sua interpretação
+deve considerar a topologia.
+
+\subsubsection*{Fase 3 --- Atuação do Purple Team}
+
+A análise conjunta relaciona a requisição enviada,
+os eventos disponíveis e o efeito observado na aplicação.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.33\textwidth}|>{\RaggedRight\arraybackslash}p{0.33\textwidth}|}
+\hline
+\textbf{Aspecto} &
+\textbf{Questão de validação} &
+\textbf{Ação decorrente} \\ \hline
+Prevenção &
+A entrada altera a consulta? &
+Substituir concatenação por parametrização. \\ \hline
+Visibilidade &
+A requisição aparece nas fontes? &
+Corrigir coleta ou ponto de observação. \\ \hline
+Detecção &
+O padrão é identificado após decodificação? &
+Ajustar normalização e critérios. \\ \hline
+Investigação &
+A resposta pode ser relacionada à requisição? &
+Preservar sessão, horário e mensagens. \\ \hline
+Correção &
+A entrada deixa de ampliar os resultados? &
+Executar o reteste. \\ \hline
+Qualidade &
+Entradas legítimas continuam funcionando? &
+Revisar efeitos colaterais e falsos positivos. \\ \hline
+\end{tabular}
+\caption{Pontos de validação do Purple Team.}
+\end{table}
+
+\subsubsection*{Correção da causa técnica}
+
+Uma implementação corrigida deve utilizar consulta
+parametrizada. O exemplo abaixo ilustra o tratamento
+do identificador com PDO:
+
+\begin{verbatim}
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if ($id === false || $id === null || $id < 1) {
+    http_response_code(400);
+    exit('Identificador invalido');
+}
+
+$stmt = $pdo->prepare(
+    'SELECT first_name, last_name
+     FROM users
+     WHERE user_id = :id'
+);
+
+$stmt->bindValue(':id', $id, PDO::PARAM_INT);
+$stmt->execute();
+
+$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+\end{verbatim}
+
+O exemplo pressupõe uma conexão PDO previamente configurada.
+Ele representa a lógica de correção, e não uma substituição
+direta de toda a implementação do módulo.
+
+A validação verifica o formato aceito para o identificador.
+A parametrização mantém os dados separados da estrutura SQL.
+
+\subsubsection*{Reteste}
+
+\begin{enumerate}
+    \item Repete-se a consulta com um identificador válido.
+
+    \item Confirma-se a manutenção da funcionalidade legítima.
+
+    \item Repete-se a entrada de SQL injection.
+
+    \item Confirma-se que não ocorre ampliação indevida
+    do conjunto de registros.
+
+    \item Verifica-se se a tentativa permanece observável.
+
+    \item Registra-se a diferença entre prevenção e detecção.
+\end{enumerate}
+
+Uma entrada rejeitada ainda pode gerar alerta.
+Portanto, a presença do alerta após a correção não significa
+que a vulnerabilidade permaneça explorável.
+
+\subsubsection*{Registro sequencial do exercício}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.10\textwidth}|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}p{0.58\textwidth}|}
+\hline
+\textbf{Ordem} & \textbf{Responsável} &
+\textbf{Evento previsto} \\ \hline
+1 & Purple Team &
+Definição do escopo e dos critérios. \\ \hline
+2 & Blue Team &
+Conferência da coleta e dos horários. \\ \hline
+3 & Red Team &
+Envio da consulta legítima. \\ \hline
+4 & Red Team &
+Envio da entrada manipulada. \\ \hline
+5 & Blue Team &
+Identificação e análise do evento. \\ \hline
+6 & Purple Team &
+Correlação da ação com a resposta defensiva. \\ \hline
+7 & Equipe responsável &
+Aplicação da correção. \\ \hline
+8 & Red e Blue Team &
+Reteste funcional e de segurança. \\ \hline
+\end{tabular}
+\caption{Sequência de execução do exercício.}
+\end{table}
+
+\subsubsection*{Métricas do exercício}
+
+As métricas temporais dependem dos horários efetivamente
+registrados:
+
+\[
+\Delta t_{\text{detecção}} =
+t_{\text{identificação}} - t_{\text{requisição}}.
+\]
+
+\[
+\Delta t_{\text{contenção}} =
+t_{\text{contenção}} - t_{\text{identificação}}.
+\]
+
+A cobertura dos casos pode ser expressa por:
+
+\[
+C =
+\frac{N_{\text{casos detectados}}}
+{N_{\text{casos executados}}} \times 100.
+\]
+
+Requisições repetidas não devem ser contabilizadas como
+incidentes independentes sem um critério explícito.
+Em um único exercício, os valores representam intervalos
+observados; não constituem médias operacionais.
+
+\subsection{\texttt{frameworks\_purple\_team.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a4_purple.png}
+\caption{Ciclo Purple Team e frameworks. Elaboração própria.}
+\label{fig:a4_purple}
+\end{figure}
+
+
+\subsubsection*{MITRE ATT\&CK}
+
+O MITRE ATT\&CK organiza comportamentos adversários em
+táticas e técnicas, oferecendo uma linguagem comum
+para planejamento e avaliação de controles.
+
+No Purple Team, sua utilização permite:
+
+\begin{itemize}
+    \item selecionar comportamentos relevantes;
+    \item definir fontes de telemetria;
+    \item documentar hipóteses de detecção;
+    \item relacionar testes e controles;
+    \item registrar lacunas e resultados de reteste.
+\end{itemize}
+
+\paragraph{Aplicação ao cenário.}
+
+A técnica \textbf{T1190 --- Exploit Public-Facing Application}
+pode orientar exercícios que reproduzam exploração
+de uma aplicação exposta como caminho de acesso inicial.
+
+O DVWA deste laboratório está restrito ao ambiente local.
+Assim, a associação com T1190 representa uma referência
+ao comportamento exercitado em uma aplicação que,
+em outro contexto, poderia estar exposta.
+A mera presença de SQL injection não demonstra toda
+a sequência de acesso inicial descrita pela técnica.
+
+O mapeamento deve considerar o objetivo e o contexto.
+Não se atribuem técnicas adicionais de persistência,
+movimentação lateral ou exfiltração sem ações e evidências
+correspondentes.
+
+\subsubsection*{Cyber Kill Chain}
+
+A Cyber Kill Chain organiza a progressão de uma intrusão
+em sete etapas. No exercício, o modelo permite identificar
+o ponto em que os controles podem interromper o ataque.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.27\textwidth}|>{\RaggedRight\arraybackslash}p{0.63\textwidth}|}
+\hline
+\textbf{Etapa} & \textbf{Aplicação ao exercício} \\ \hline
+Reconhecimento &
+Identificação do módulo e do parâmetro de entrada. \\ \hline
+Preparação &
+Construção da requisição de teste. \\ \hline
+Entrega &
+Envio da entrada ao serviço HTTP. \\ \hline
+Exploração &
+Tentativa de alterar a condição da consulta SQL. \\ \hline
+Instalação &
+Não integra o cenário. \\ \hline
+Comando e controle &
+Não integra o cenário. \\ \hline
+Ações sobre objetivos &
+Verificação limitada do retorno indevido de registros. \\ \hline
+\end{tabular}
+\caption{Uso da Cyber Kill Chain para organizar o exercício.}
+\end{table}
+
+Nem todo teste percorre as sete etapas. O modelo não exige
+a execução de instalação ou comando e controle quando
+essas ações não fazem parte do objetivo.
+
+\subsubsection*{Uso complementar dos modelos}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.65\textwidth}|}
+\hline
+\textbf{Modelo} & \textbf{Contribuição} \\ \hline
+MITRE ATT\&CK &
+Organiza comportamentos e orienta avaliação de cobertura. \\ \hline
+Cyber Kill Chain &
+Organiza a progressão e os pontos de interrupção. \\ \hline
+Purple Team &
+Aplica o ciclo colaborativo de execução, observação,
+ajuste e reteste. \\ \hline
+\end{tabular}
+\caption{Contribuições complementares ao exercício.}
+\end{table}
+
+Os modelos apoiam a documentação e o planejamento.
+Sua utilização não substitui a validação técnica dos
+controles nem comprova cobertura integral do ambiente.
+
+\subsection{\texttt{flag\_atividade4.txt}}
+
+
+O conteúdo literal previsto para a flag é:
+
+\begin{quote}
+Operações de Red, Blue e Purple Team compreendidas e simuladas
+\end{quote}
+
+ 
+\section{Forense Computacional e Investigação Digital}
+
+\subsection{\texttt{cadeia\_custodia.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a5_custodia.png}
+\caption{Cadeia de custódia e análise. Elaboração própria.}
+\label{fig:a5_custodia}
+\end{figure}
+
+
+\subsubsection*{Identificação do caso}
+
+A investigação utiliza o evento de tentativa de SQL injection
+descrito na Atividade 4, associado ao identificador
+\texttt{TP5-AT4-001}.
+
+O objetivo consiste em estabelecer a sequência das ações,
+identificar os artefatos relacionados e avaliar se as
+evidências permitem distinguir tentativa de exploração
+e acesso indevido a dados.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.64\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Definição} \\ \hline
+Identificador do caso &
+\texttt{TP5-FOR-001}. \\ \hline
+Evento relacionado &
+\texttt{TP5-AT4-001}. \\ \hline
+Ambiente &
+Kali Linux e aplicação DVWA em Docker. \\ \hline
+Objeto da análise &
+Requisições ao módulo de SQL injection. \\ \hline
+Fontes previstas &
+Tráfego HTTP, logs, histórico de comandos,
+configuração Docker e arquivos temporários. \\ \hline
+Responsável pelo relatório &
+Gabriel Domingues Silva. \\ \hline
+Referência temporal &
+UTC, com identificação dos fusos originais. \\ \hline
+Limite da investigação &
+Ativos e dados do laboratório autorizado. \\ \hline
+\end{tabular}
+\caption{Identificação e delimitação da investigação.}
+\end{table}
+
+\subsubsection*{Identificação das evidências}
+
+A identificação estabelece quais fontes podem responder
+às questões investigativas.
+
+São consideradas as seguintes perguntas:
+
+\begin{enumerate}
+    \item Qual requisição iniciou o evento?
+
+    \item Qual parâmetro recebeu a entrada manipulada?
+
+    \item A aplicação processou a requisição?
+
+    \item A resposta apresentou dados além do resultado
+    esperado para a consulta legítima?
+
+    \item Quais ações pertencem ao exercício e quais
+    foram produzidas posteriormente pela investigação?
+
+    \item Existem elementos suficientes para atribuir
+    o comportamento a uma sessão, processo ou pessoa?
+\end{enumerate}
+
+O endereço IP, isoladamente, identifica uma origem observada
+na rede. Ele não comprova a identidade de uma pessoa.
+
+\subsubsection*{Preservação}
+
+A preservação busca reduzir alterações desnecessárias
+e impedir perda de informações relevantes.
+
+Antes de reiniciar ou encerrar os contêineres, priorizam-se
+os elementos sujeitos a desaparecimento ou mudança:
+
+\begin{itemize}
+    \item conexões ativas;
+    \item processos em execução;
+    \item horário e configuração temporal;
+    \item logs sujeitos à rotação;
+    \item conteúdo temporário;
+    \item estado e configuração dos contêineres.
+\end{itemize}
+
+A coleta em um sistema ligado modifica seu estado.
+Por isso, os comandos executados e seus efeitos devem
+ser registrados. A preservação não deve ser descrita
+como ausência absoluta de alterações.
+
+\subsubsection*{Coleta}
+
+Cada artefato deve receber um identificador, acompanhado
+de origem, método de obtenção, responsável e horário.
+
+A organização proposta é:
+
+\begin{verbatim}
+TP5-FOR-001/
+  originais/
+    estado/
+    docker/
+    logs/
+    historicos/
+    temporarios/
+    rede/
+  trabalho/
+  relatorios/
+  manifesto_sha256.txt
+  registro_custodia.csv
+\end{verbatim}
+
+A pasta \texttt{originais} contém as primeiras cópias
+adquiridas. A análise deve utilizar cópias de trabalho.
+
+Os horários reais de aquisição e os hashes devem ser
+calculados a partir dos artefatos obtidos, sem utilização
+de valores arbitrários.
+
+\subsubsection*{Análise}
+
+A análise correlaciona as fontes preservadas, considerando:
+
+\begin{itemize}
+    \item correspondência entre caminho, parâmetro e conteúdo;
+    \item sequência temporal das requisições;
+    \item sessão e conexão utilizadas;
+    \item contexto de encaminhamento do Docker;
+    \item diferença entre registro da requisição
+    e comprovação de seu efeito;
+    \item limitações e fontes ausentes.
+\end{itemize}
+
+Logs, histórico de comandos e tráfego possuem finalidades
+e limitações diferentes. A convergência entre fontes
+aumenta a sustentação de uma interpretação, mas não
+elimina a necessidade de avaliar sua origem.
+
+\subsubsection*{Apresentação}
+
+A apresentação deve permitir que outro analista compreenda
+o procedimento e verifique as conclusões.
+
+Cada achado deve indicar:
+
+\begin{enumerate}
+    \item evidência utilizada;
+    \item método de exame;
+    \item informação diretamente observável;
+    \item interpretação técnica;
+    \item limitações;
+    \item grau de sustentação da conclusão.
+\end{enumerate}
+
+\subsubsection*{Registro de movimentação}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.11\textwidth}|>{\RaggedRight\arraybackslash}p{0.23\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.29\textwidth}|}
+\hline
+\textbf{Campo} & \textbf{Finalidade} &
+\textbf{Exemplo de conteúdo} & \textbf{Controle} \\ \hline
+ID &
+Identificar o item. &
+\texttt{E01}. &
+Identificador único. \\ \hline
+Origem &
+Relacionar o item à fonte. &
+Captura HTTP. &
+Interface e ponto de coleta. \\ \hline
+Aquisição &
+Registrar a obtenção. &
+Data e horário UTC. &
+Método e responsável. \\ \hline
+Integridade &
+Verificar alterações. &
+SHA-256 calculado. &
+Revalidação após transferência. \\ \hline
+Transferência &
+Registrar movimentações. &
+Origem, destino e finalidade. &
+Responsáveis e horários. \\ \hline
+Armazenamento &
+Localizar a evidência. &
+Caminho ou identificador. &
+Controle de acesso. \\ \hline
+\end{tabular}
+\caption{Campos do registro de cadeia de custódia.}
+\end{table}
+
+O hash contribui para verificar a integridade do arquivo
+desde o momento em que foi calculado. Ele não comprova,
+isoladamente, autenticidade, completude ou origem.
+
+\subsection{\texttt{nmap\_scan.txt}}
+
+\subsubsection*{Delimitação da rede}
+
+A descoberta de hosts deve considerar a topologia
+efetivamente configurada.
+
+No ambiente utilizado nas atividades anteriores,
+as aplicações estão publicadas em loopback:
+
+\begin{itemize}
+    \item DVWA: \texttt{127.0.0.1:4280};
+    \item DVGA: \texttt{127.0.0.1:5013}.
+\end{itemize}
+
+Essas publicações não equivalem a serviços acessíveis
+por outros computadores na interface de rede do Kali.
+
+Para a descoberta de hosts, considera-se um segmento
+privado de laboratório. O exemplo de endereçamento
+adota \texttt{192.168.56.0/24}, condicionado à confirmação
+da interface e à ausência de sobreposição com outras redes.
+
+\subsubsection*{Identificação das interfaces e rotas}
+
+\begin{verbatim}
+ip -br address
+ip route
+docker network ls
+\end{verbatim}
+
+A interface e o segmento devem ser conferidos antes
+da varredura. Não se deve assumir que toda instalação
+Docker utiliza a mesma bridge ou sub-rede.
+
+\subsubsection*{Descoberta de hosts}
+
+Após a confirmação do segmento autorizado:
+
+\begin{verbatim}
+sudo nmap -sn -n --reason \
+  192.168.56.0/24 \
+  -oA descoberta_hosts
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.71\textwidth}|}
+\hline
+\textbf{Opção} & \textbf{Função} \\ \hline
+\texttt{-sn} &
+Realizar descoberta sem varredura de portas. \\ \hline
+\texttt{-n} &
+Evitar resolução DNS. \\ \hline
+\texttt{--reason} &
+Informar a razão utilizada para classificar o host. \\ \hline
+\texttt{-oA} &
+Produzir saídas normal, XML e grepable. \\ \hline
+\end{tabular}
+\caption{Opções utilizadas na descoberta com Nmap.}
+\end{table}
+
+A ausência de resposta não demonstra, por si só,
+que um host esteja desligado. Filtragem e diferenças
+de alcance podem afetar a descoberta.
+
+\subsubsection*{Identificação dos serviços locais}
+
+As portas publicadas em loopback são verificadas
+separadamente:
+
+\begin{verbatim}
+nmap -sT -sV --version-light -n \
+  -p 4280,5013 \
+  127.0.0.1 \
+  -oN nmap_scan.txt \
+  -oX nmap_scan.xml
+\end{verbatim}
+
+A opção \texttt{-sT} utiliza conexões TCP completas.
+A opção \texttt{-sV} envia sondagens para identificar
+os serviços disponíveis.
+
+\subsubsection*{Resultados esperados}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.18\textwidth}|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|}
+\hline
+\textbf{Destino} & \textbf{Porta} &
+\textbf{Estado esperado} & \textbf{Validação complementar} \\ \hline
+Loopback &
+4280/TCP &
+Aberta com o DVWA ativo. &
+Resposta HTTP da aplicação. \\ \hline
+Loopback &
+5013/TCP &
+Aberta com o DVGA ativo. &
+Resposta HTTP ou GraphQL. \\ \hline
+Rede privada &
+Conforme o inventário. &
+Dependente dos hosts ativos. &
+Correlação com ARP e configuração. \\ \hline
+\end{tabular}
+\caption{Comportamento esperado dos serviços do laboratório.}
+\end{table}
+
+A versão exata deve ser transcrita da saída obtida.
+O nome associado à porta não substitui a identificação
+do protocolo e da aplicação.
+
+\subsubsection*{Limitação forense}
+
+A varredura produz tráfego e pode gerar novos logs.
+Sua execução deve ocorrer após a preservação inicial
+das fontes relevantes e ser identificada como atividade
+do investigador.
+
+Os eventos do Nmap não devem ser incorporados à linha
+do tempo do ataque como se fossem ações anteriores
+do adversário.
+
+\subsection{\texttt{netdiscover\_scan.txt}}
+
+\subsubsection*{Finalidade}
+
+O Netdiscover permite identificar participantes de um
+segmento Ethernet por meio de ARP.
+
+A ferramenta complementa o Nmap ao relacionar endereços
+IPv4 e MAC no domínio de camada 2 acessível à interface.
+
+Ela não descobre hosts por ARP através de roteadores
+e não utiliza ARP na interface de loopback.
+
+\subsubsection*{Procedimento}
+
+Primeiramente, identifica-se a interface conectada
+ao segmento autorizado:
+
+\begin{verbatim}
+ip -br link
+ip -br address
+\end{verbatim}
+
+No exemplo abaixo, \texttt{eth1} representa a interface
+confirmada para a rede privada:
+
+\begin{verbatim}
+sudo netdiscover \
+  -i eth1 \
+  -r 192.168.56.0/24 \
+  -P -N \
+  > netdiscover_scan.txt
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.17\textwidth}|>{\RaggedRight\arraybackslash}p{0.73\textwidth}|}
+\hline
+\textbf{Opção} & \textbf{Função} \\ \hline
+\texttt{-i} &
+Selecionar a interface. \\ \hline
+\texttt{-r} &
+Delimitar o intervalo de descoberta. \\ \hline
+\texttt{-P} &
+Utilizar saída apropriada para registro e processamento. \\ \hline
+\texttt{-N} &
+Omitir o cabeçalho da saída nesse modo. \\ \hline
+\end{tabular}
+\caption{Parâmetros de descoberta ARP.}
+\end{table}
+
+Uma observação passiva pode ser realizada com:
+
+\begin{verbatim}
+sudo netdiscover -i eth1 -p -P
+\end{verbatim}
+
+O modo passivo depende do tráfego presente durante
+o período de observação. Ele pode deixar de identificar
+hosts que permaneçam silenciosos.
+
+\subsubsection*{Interpretação}
+
+A análise deve registrar os pares IPv4/MAC observados,
+sem atribuir uma identidade pessoal ao equipamento.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.27\textwidth}|>{\RaggedRight\arraybackslash}p{0.63\textwidth}|}
+\hline
+\textbf{Informação} & \textbf{Interpretação} \\ \hline
+Endereço IPv4 &
+Endereço anunciado ou respondente no segmento. \\ \hline
+Endereço MAC &
+Identificador de interface observado em camada 2. \\ \hline
+Fabricante &
+Inferência baseada no prefixo MAC, quando disponível. \\ \hline
+Quantidade de respostas &
+Observação dependente do método e da duração. \\ \hline
+\end{tabular}
+\caption{Interpretação dos dados do Netdiscover.}
+\end{table}
+
+Interfaces virtuais podem utilizar endereços administrados
+localmente, sem fabricante identificável.
+
+Os contêineres publicados em loopback não devem ser
+apresentados como hosts descobertos na rede privada
+sem comprovação de sua presença naquele segmento.
+
+\subsection{\texttt{shodan\_consulta.txt}}
+
+\subsubsection*{Metodologia}
+
+O Shodan permite pesquisar serviços e informações
+previamente coletados de ativos acessíveis pela Internet.
+
+A metodologia de consulta deve utilizar um endereço
+público ou bloco pertencente ao escopo autorizado.
+
+Exemplos de estrutura de consulta:
+
+\begin{verbatim}
+net:<BLOCO_PUBLICO_AUTORIZADO> port:80
+
+net:<BLOCO_PUBLICO_AUTORIZADO> port:443
+
+net:<BLOCO_PUBLICO_AUTORIZADO> port:4280
+
+net:<BLOCO_PUBLICO_AUTORIZADO> port:5013
+\end{verbatim}
+
+Os marcadores devem ser substituídos somente por
+endereços efetivamente pertencentes ao escopo.
+
+\subsubsection*{Aplicabilidade ao laboratório}
+
+O ambiente utiliza loopback e endereçamento privado.
+Portanto, a consulta pública não permite identificar
+diretamente os serviços locais descritos nas atividades.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.31\textwidth}|>{\RaggedRight\arraybackslash}p{0.59\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Resultado metodológico} \\ \hline
+\texttt{127.0.0.1} &
+Não identifica um ativo público do laboratório. \\ \hline
+Rede privada &
+Não constitui um bloco público pesquisável para atribuição
+dos serviços locais. \\ \hline
+Portas Docker &
+A publicação em loopback não demonstra exposição externa. \\ \hline
+Consulta externa &
+Não executada sem um endereço público autorizado
+associado ao ambiente. \\ \hline
+\end{tabular}
+\caption{Delimitação da consulta ao Shodan.}
+\end{table}
+
+O resultado desta etapa é a documentação da metodologia
+e de sua limitação de aplicação ao ambiente.
+
+Não se atribui ao Shodan um resultado de ``zero serviços''
+quando nenhuma consulta pertinente foi executada.
+
+\subsubsection*{Validação complementar}
+
+A configuração local pode ser examinada por:
+
+\begin{verbatim}
+ss -lntp
+
+docker ps --format \
+  'table {{.Names}}\t{{.Ports}}'
+\end{verbatim}
+
+A inspeção permite conferir as interfaces de publicação.
+Entretanto, a avaliação completa de exposição externa
+também depende de firewall, encaminhamento de portas,
+proxies e configuração do hospedeiro.
+
+Mesmo para ativos públicos, a ausência de resultados
+no Shodan não comprova ausência de exposição.
+Os registros podem estar desatualizados ou incompletos.
+
+\subsection{\texttt{artefatos\_coletados.txt}}
+
+\subsubsection*{Inventário dos artefatos}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Artefato} &
+\textbf{Finalidade} & \textbf{Limitação} \\ \hline
+E01 &
+Captura HTTP, quando disponível. &
+Relacionar requisição e resposta. &
+Depende do ponto de coleta. \\ \hline
+E02 &
+Logs de acesso. &
+Identificar caminho, horário e status. &
+Podem não conter corpo ou cabeçalhos. \\ \hline
+E03 &
+Logs de erro. &
+Identificar falhas de processamento. &
+Ausência de erro não exclui exploração. \\ \hline
+E04 &
+Histórico de comandos. &
+Contextualizar ações locais. &
+Pode estar incompleto ou sem horários. \\ \hline
+E05 &
+Metadados Docker. &
+Identificar imagem, publicação e estado. &
+Retratam o momento da coleta. \\ \hline
+E06 &
+Arquivos temporários. &
+Localizar artefatos transitórios. &
+São voláteis e podem ser alheios ao evento. \\ \hline
+E07 &
+Estado de processos e conexões. &
+Contextualizar serviços ativos. &
+Não reconstrói sozinho estados anteriores. \\ \hline
+E08 &
+Mensagens exportadas do Burp. &
+Examinar o conteúdo HTTP. &
+Representam o ponto de vista do proxy. \\ \hline
+\end{tabular}
+\caption{Inventário previsto das fontes de evidência.}
+\end{table}
+
+\subsubsection*{Preparação da estrutura}
+
+Os comandos seguintes destinam-se à coleta no laboratório.
+O diretório do caso deve ser novo para evitar mistura
+com aquisições anteriores.
+
+\begin{verbatim}
+umask 077
+CASO="$PWD/TP5-FOR-001"
+
+mkdir -p "$CASO/originais"/{estado,docker,logs}
+mkdir -p "$CASO/originais"/{historicos,temporarios,rede}
+mkdir -p "$CASO/trabalho" "$CASO/relatorios"
+
+date -u --iso-8601=seconds \
+  > "$CASO/originais/estado/inicio_coleta_utc.txt"
+
+timedatectl \
+  > "$CASO/originais/estado/configuracao_temporal.txt"
+
+uname -a \
+  > "$CASO/originais/estado/sistema.txt"
+
+ps auxww \
+  > "$CASO/originais/estado/processos.txt"
+
+sudo ss -tunap \
+  > "$CASO/originais/estado/conexoes.txt"
+\end{verbatim}
+
+A captura de memória completa não está incluída nesse
+procedimento. A relação de processos não equivale
+a uma imagem de memória RAM.
+
+\subsubsection*{Coleta de metadados Docker}
+
+\begin{verbatim}
+docker ps --no-trunc \
+  > "$CASO/originais/docker/conteineres.txt"
+
+docker network ls \
+  > "$CASO/originais/docker/redes.txt"
+
+docker compose ps \
+  > "$CASO/originais/docker/compose_ps.txt"
+
+docker compose config --services \
+  > "$CASO/originais/docker/servicos.txt"
+\end{verbatim}
+
+Após identificar o contêiner do DVWA:
+
+\begin{verbatim}
+# Substituir pelo identificador confirmado:
+CID_DVWA="IDENTIFICADOR_DO_CONTEINER"
+
+docker inspect "$CID_DVWA" \
+  > "$CASO/originais/docker/inspect_dvwa.json"
+
+docker logs --timestamps "$CID_DVWA" \
+  > "$CASO/originais/logs/docker_stdout_stderr.txt" 2>&1
+
+docker diff "$CID_DVWA" \
+  > "$CASO/originais/docker/alteracoes_camada.txt"
+\end{verbatim}
+
+O comando \texttt{docker diff} indica diferenças na camada
+gravável do contêiner. Ele não apresenta, sozinho, autoria,
+horário de cada alteração ou conteúdo de volumes montados.
+
+\subsubsection*{Coleta de logs em arquivo}
+
+A localização dos logs deve ser verificada na imagem.
+Quando os arquivos existirem no caminho indicado:
+
+\begin{verbatim}
+docker cp \
+  "$CID_DVWA":/var/log/apache2 \
+  "$CASO/originais/logs/apache2"
+\end{verbatim}
+
+Algumas imagens encaminham esses caminhos para saída
+padrão ou utilizam outros destinos. A inexistência
+do arquivo deve ser registrada, sem criação de um log
+substituto apresentado como original.
+
+\subsubsection*{Histórico de comandos}
+
+O histórico deve ser coletado no contexto do usuário
+que participou do exercício:
+
+\begin{verbatim}
+if [ -f "$HOME/.bash_history" ]; then
+  cp -p "$HOME/.bash_history" \
+    "$CASO/originais/historicos/bash_history"
+fi
+
+if [ -f "$HOME/.zsh_history" ]; then
+  cp -p "$HOME/.zsh_history" \
+    "$CASO/originais/historicos/zsh_history"
+fi
+\end{verbatim}
+
+O histórico da sessão ativa pode ainda não ter sido
+gravado nesses arquivos. A informação deve ser registrada
+como limitação.
+
+Históricos podem ser alterados, desabilitados ou
+compartilhados entre sessões. Seu conteúdo não comprova
+isoladamente execução bem-sucedida ou autoria pessoal.
+
+\subsubsection*{Arquivos temporários}
+
+A coleta deve ser restrita aos caminhos relevantes
+e autorizados. No contêiner de laboratório:
+
+\begin{verbatim}
+docker cp \
+  "$CID_DVWA":/tmp \
+  "$CASO/originais/temporarios/tmp_dvwa"
+\end{verbatim}
+
+A aquisição de arquivos em uso pode produzir um conjunto
+inconsistente entre instantes diferentes.
+Arquivos especiais, permissões e conteúdo volátil
+também podem limitar a cópia.
+
+Uma cópia lógica não equivale a uma imagem forense
+bit a bit e não recupera automaticamente arquivos excluídos.
+
+\subsubsection*{Integridade e cópias de trabalho}
+
+Após o encerramento da aquisição inicial:
+
+\begin{verbatim}
+cd "$CASO"
+
+find originais -type f -print0 \
+  | sort -z \
+  | xargs -0 -r sha256sum \
+  > manifesto_sha256.txt
+
+sha256sum -c manifesto_sha256.txt
+
+cp -a originais/. trabalho/
+\end{verbatim}
+
+O manifesto fica fora da árvore sobre a qual os hashes
+são calculados, evitando inclusão recursiva do próprio
+arquivo.
+
+A verificação pode ser repetida após transferências.
+As permissões e os mecanismos de armazenamento devem
+restringir alterações nas primeiras cópias adquiridas.
+
+\subsection{\texttt{timeline\_evento.txt}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a5_timeline.png}
+\caption{Linha do tempo baseada em fontes. Elaboração própria.}
+\label{fig:a5_timeline}
+\end{figure}
+
+
+\subsubsection*{Normalização temporal}
+
+A reconstrução deve preservar o horário original de
+cada fonte e acrescentar uma representação normalizada.
+
+Devem ser considerados:
+
+\begin{itemize}
+    \item fuso registrado pelo servidor web;
+    \item horário de captura;
+    \item relógio do hospedeiro;
+    \item timestamps do Docker;
+    \item precisão de cada fonte;
+    \item eventuais diferenças entre relógios.
+\end{itemize}
+
+O horário acrescentado pelo Docker representa o registro
+da mensagem no fluxo de logs e pode diferir do horário
+do evento escrito pela aplicação.
+
+\subsubsection*{Sequência do evento}
+
+A sequência abaixo estabelece a ordem lógica a ser
+validada pelos artefatos. Os rótulos não representam
+timestamps medidos.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|>{\RaggedRight\arraybackslash}p{0.32\textwidth}|>{\RaggedRight\arraybackslash}p{0.24\textwidth}|>{\RaggedRight\arraybackslash}p{0.25\textwidth}|}
+\hline
+\textbf{Ordem} & \textbf{Evento} &
+\textbf{Fonte} & \textbf{Interpretação} \\ \hline
+T0 &
+Acesso autenticado ao DVWA. &
+HTTP e logs. &
+Estabelecimento da sessão. \\ \hline
+T1 &
+Consulta com \texttt{id=1}. &
+Requisição e resposta. &
+Referência funcional. \\ \hline
+T2 &
+Envio da entrada manipulada. &
+HTTP e log de acesso. &
+Tentativa de SQL injection. \\ \hline
+T3 &
+Resposta à entrada manipulada. &
+Corpo HTTP preservado. &
+Avaliação do efeito. \\ \hline
+T4 &
+Identificação defensiva. &
+Registro de análise. &
+Reconhecimento do evento. \\ \hline
+T5 &
+Preservação e coleta. &
+Registro de custódia. &
+Início da aquisição. \\ \hline
+T6 &
+Varreduras de inventário. &
+Nmap e Netdiscover. &
+Atividade do investigador. \\ \hline
+T7 &
+Correção e reteste. &
+Registro técnico. &
+Validação posterior. \\ \hline
+\end{tabular}
+\caption{Estrutura de reconstrução do evento.}
+\end{table}
+
+\subsubsection*{Correlação da requisição}
+
+A busca em cópias dos logs pode utilizar:
+
+\begin{verbatim}
+rg -n -i \
+  'vulnerabilities/sqli|TP5-AT4-001' \
+  trabalho/logs
+\end{verbatim}
+
+O identificador do exercício somente estará presente
+no log web se o formato de registro armazenar o cabeçalho
+correspondente.
+
+Para localizar o evento pelo URI, devem ser consideradas
+diferenças de codificação, como espaços representados
+por \texttt{\%20} ou pelo sinal de adição.
+
+\subsubsection*{Exame de uma captura disponível}
+
+Quando houver um PCAP preservado, a extração pode utilizar os comandos abaixo:
+
+\begin{verbatim}
+tshark -r trabalho/rede/captura_http.pcap \
+  -d tcp.port==4280,http \
+  -Y 'http.request.uri contains "/vulnerabilities/sqli/"' \
+  -T fields \
+  -E header=y \
+  -E separator=, \
+  -E quote=d \
+  -e frame.number \
+  -e frame.time_epoch \
+  -e ip.src \
+  -e ip.dst \
+  -e tcp.stream \
+  -e http.request.method \
+  -e http.request.uri
+\end{verbatim}
+
+O nome do arquivo deve corresponder ao artefato
+efetivamente adquirido. A inexistência de captura
+impede a aplicação dessa etapa e deve constar
+nas limitações.
+
+\subsubsection*{Reconstrução da sessão}
+
+Após identificar o número do fluxo TCP:
+
+\begin{verbatim}
+# Substituir N pelo fluxo identificado:
+tshark -r trabalho/rede/captura_http.pcap \
+  -q -z follow,tcp,ascii,N
+\end{verbatim}
+
+A reconstrução deve relacionar o conteúdo enviado
+com a resposta correspondente.
+
+Quando requisição e resposta utilizarem conexões
+diferentes ou múltiplos fluxos, a correlação também
+deve considerar sessão, caminho e sequência temporal.
+
+\subsubsection*{Interpretação do efeito}
+
+A análise diferencia três situações:
+
+\begin{enumerate}
+    \item \textbf{Tentativa registrada:}
+    existe a entrada manipulada, mas não há resposta
+    suficiente para demonstrar seu efeito.
+
+    \item \textbf{Exploração sustentada:}
+    a resposta apresenta registros indevidos, em
+    comparação com a consulta de referência.
+
+    \item \textbf{Tentativa bloqueada:}
+    o controle rejeita a entrada e não ocorre o efeito
+    indevido verificado no cenário vulnerável.
+\end{enumerate}
+
+Uma resposta HTTP 200 não demonstra exploração.
+Da mesma forma, um alerta não comprova retorno de dados.
+
+\subsection{\texttt{relatorio\_forense\_tp2.pdf}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth,height=0.65\textheight,keepaspectratio]{imagens/a5_evidencia.png}
+\caption{Da observação à conclusão forense. Elaboração própria.}
+\label{fig:a5_evidencia}
+\end{figure}
+
+
+\subsubsection*{Sumário executivo}
+
+O caso \texttt{TP5-FOR-001} examina uma tentativa de
+SQL injection no módulo correspondente do DVWA.
+
+A investigação relaciona mensagens HTTP, registros
+de aplicação, estado do ambiente e ações do operador,
+com o objetivo de reconstruir o evento e avaliar
+a sustentação de seus efeitos.
+
+A conclusão sobre acesso indevido depende da presença
+de evidências da resposta da aplicação.
+O registro de uma entrada ofensiva demonstra a tentativa,
+mas não comprova sozinho a obtenção de dados.
+
+\subsubsection*{Metodologia}
+
+O procedimento compreende:
+
+\begin{enumerate}
+    \item identificação do evento e das fontes;
+    \item preservação inicial;
+    \item coleta lógica e registro de custódia;
+    \item cálculo e verificação de hashes;
+    \item exame em cópias de trabalho;
+    \item normalização temporal;
+    \item correlação entre fontes;
+    \item apresentação de achados e limitações.
+\end{enumerate}
+
+As varreduras de descoberta complementam o inventário.
+Elas não substituem a preservação nem constituem
+evidência de um estado anterior à sua execução.
+
+\subsubsection*{Evidências}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\RaggedRight\arraybackslash}p{0.20\textwidth}|>{\RaggedRight\arraybackslash}p{0.34\textwidth}|>{\RaggedRight\arraybackslash}p{0.36\textwidth}|}
+\hline
+\textbf{Elemento} & \textbf{Informação sustentada} &
+\textbf{Limite} \\ \hline
+Requisição HTTP &
+Conteúdo enviado ao parâmetro. &
+Não demonstra seu efeito isoladamente. \\ \hline
+Resposta HTTP &
+Conteúdo retornado pela aplicação. &
+Exige vínculo com a requisição. \\ \hline
+Log de acesso &
+Processamento de uma solicitação. &
+Pode não conter resposta ou sessão. \\ \hline
+Histórico &
+Comandos registrados no ambiente. &
+Não assegura completude ou autoria. \\ \hline
+Metadados Docker &
+Estado e configuração na coleta. &
+Não reconstitui automaticamente o passado. \\ \hline
+Manifesto de hashes &
+Referência de integridade dos arquivos. &
+Não comprova autenticidade da origem. \\ \hline
+\end{tabular}
+\caption{Valor e limites das fontes utilizadas.}
+\end{table}
+
+\subsubsection*{Análise técnica}
+
+A entrada de referência do exercício é:
+
+
+
+Sua estrutura procura alterar uma condição SQL,
+introduzindo uma expressão logicamente verdadeira.
+
+A sustentação da exploração requer demonstrar que:
+
+\begin{itemize}
+    \item a entrada alcançou o módulo;
+    \item o processamento ocorreu no nível vulnerável;
+    \item a resposta corresponde à requisição examinada;
+    \item registros adicionais foram retornados indevidamente;
+    \item o resultado não decorre de outra sessão ou ação.
+\end{itemize}
+
+Se apenas o log de acesso estiver disponível, o achado
+deve permanecer limitado à tentativa identificada.
+
+O cenário não inclui ações de persistência,
+movimentação lateral ou instalação de ferramentas.
+A ausência dessas ações no escopo não permite concluir
+que foram pesquisadas exaustivamente em todas as fontes.
+
+\subsubsection*{Limitações}
+
+\begin{enumerate}
+    \item A coleta lógica não equivale a imagem integral
+    de disco ou memória.
+
+    \item Arquivos excluídos e espaço não alocado não
+    integram o procedimento apresentado.
+
+    \item Logs podem sofrer rotação e não registrar
+    todos os campos necessários.
+
+    \item O histórico pode não conter comandos de
+    sessões ainda abertas.
+
+    \item Arquivos temporários podem mudar durante
+    a aquisição.
+
+    \item NAT e encaminhamento Docker podem alterar
+    a origem observada.
+
+    \item Ausência de registros não comprova ausência
+    de atividade.
+
+    \item Timestamps sem informação de fuso ou com
+    relógios divergentes reduzem a precisão temporal.
+\end{enumerate}
+
+\subsubsection*{Conclusões periciais e recomendações}
+
+A classificação final deve respeitar a força das evidências:
+
+\begin{itemize}
+    \item \textbf{Tentativa:} sustentada pela requisição
+    contendo a entrada manipulada.
+
+    \item \textbf{Exploração:} sustentada somente quando
+    a resposta comprovar retorno indevido.
+
+    \item \textbf{Autoria:} não estabelecida apenas por
+    endereço IP ou histórico de comandos.
+
+    \item \textbf{Exposição pública:} não demonstrada
+    pela publicação local em loopback.
+\end{itemize}
+
+Recomenda-se:
+
+\begin{enumerate}
+    \item corrigir a consulta com parametrização;
+
+    \item validar o formato do identificador;
+
+    \item aplicar privilégio mínimo ao usuário do banco;
+
+    \item manter logs com retenção e contexto suficientes;
+
+    \item sincronizar relógios e registrar fusos;
+
+    \item preservar evidências antes de reiniciar o ambiente;
+
+    \item repetir os testes legítimos e ofensivos
+    após a correção.
+\end{enumerate}
+
+Este relatório integra o documento principal.
+
+\subsection{\texttt{flag\_atividade5.txt}}
+
+
+O conteúdo literal previsto para a flag é:
+
+\begin{quote}
+Investigação forense executada e relatório produzido
+\end{quote}
+
+ 
+\section*{Conclusão}
+
+O desenvolvimento do trabalho permitiu relacionar
+testes ofensivos, análise defensiva e investigação
+digital em uma sequência técnica integrada.
+A organização dos procedimentos evidencia que
+a identificação de uma entrada suspeita, a confirmação
+de uma vulnerabilidade e a demonstração de seu impacto
+exigem critérios distintos de avaliação.
+
+No gerenciamento de sessões, destacou-se a necessidade
+de tratar dinamicamente cookies e tokens anti-CSRF.
+As macros do Burp Suite e os scripts do ZAP representam
+recursos complementares para reduzir tarefas repetitivas
+e padronizar verificações. Entretanto, sua utilidade
+depende da validação do código, da estabilidade
+do ambiente e da revisão dos resultados pelo analista.
+
+Na análise GraphQL, observou-se a importância de
+distinguir autorização por objeto, por propriedade
+e por função. A disponibilidade da introspecção não
+comprova, isoladamente, uma falha, assim como o nome
+de uma operação não constitui uma autorização.
+Os controles devem ser aplicados no servidor,
+considerando os dados e as funções efetivamente
+acessados. A ausência de integração com LLM delimita
+essa etapa, sem permitir conclusões sobre a resistência
+a ataques específicos contra modelos.
+
+A análise de tráfego demonstrou, em termos de método,
+como a escolha da interface, a decodificação do protocolo
+e a reconstrução de fluxos influenciam a interpretação
+das mensagens. Também se destacou que o uso de POST
+não oferece confidencialidade às credenciais e que
+a proteção do transporte requer mecanismos apropriados,
+como TLS.
+
+A colaboração entre Red, Blue e Purple Team organiza
+a passagem da ação ofensiva para a melhoria defensiva.
+O ciclo de execução, observação, ajuste e reteste
+permite avaliar controles com critérios verificáveis,
+sem confundir a geração de um alerta com a comprovação
+de exploração ou com a correção da causa técnica.
+
+Na investigação forense, a preservação, a documentação
+da aquisição e a correlação entre fontes constituem
+elementos essenciais. Hashes contribuem para verificar
+integridade, mas não substituem registros de origem
+e custódia. Da mesma forma, endereços IP, históricos
+e códigos HTTP precisam ser interpretados em conjunto
+com o contexto e as limitações de cada artefato.
+
+O conjunto apresentado estabelece uma base reproduzível
+para continuidade do laboratório. A validação experimental
+deve acrescentar versões, horários, saídas e evidências
+aos procedimentos, mantendo as conclusões proporcionais
+ao que os registros efetivamente permitem demonstrar.
+
+ 
+\begin{thebibliography}{99}
+\bibitem{burpsessions}
+PORTSWIGGER.
+    \textbf{Sessions settings}.
+    Disponível em:
+    \url{https://portswigger.net/burp/documentation/desktop/settings/sessions}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{burpmacros}
+PORTSWIGGER.
+    \textbf{Macro editor}.
+    Disponível em:
+    \url{https://portswigger.net/burp/documentation/desktop/settings/sessions/macros}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{burprules}
+PORTSWIGGER.
+    \textbf{Session handling rule editor}.
+    Disponível em:
+    \url{https://portswigger.net/burp/documentation/desktop/settings/sessions/session-handling-rules}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{zapdev}
+ZAP DEVELOPMENT TEAM.
+    \textbf{ZAP Developer Guide}.
+    Disponível em:
+    \url{https://www.zaproxy.org/docs/developer/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{zapscripts}
+ZAP DEVELOPMENT TEAM.
+    \textbf{Scripts}.
+    Disponível em:
+    \url{https://www.zaproxy.org/docs/desktop/start/features/scripts/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{zapautomation}
+ZAP DEVELOPMENT TEAM.
+    \textbf{Scripts Automation Framework Support}.
+    Disponível em:
+    \url{https://www.zaproxy.org/docs/desktop/addons/script-console/automation/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{dvwa}
+DIGININJA.
+    \textbf{DVWA: Damn Vulnerable Web Application}.
+    Repositório de código-fonte.
+    Disponível em:
+    \url{https://github.com/digininja/DVWA}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{dvga}
+FARHI, Dolev et al.
+    \textbf{Damn Vulnerable GraphQL Application}.
+    Repositório de código-fonte.
+    Disponível em:
+    \url{https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{owaspapi}
+OWASP FOUNDATION.
+    \textbf{OWASP Top 10 API Security Risks --- 2023}.
+    Disponível em:
+    \url{https://api-security.owasp.org/editions/2023/en/0x11-t10/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{wspriv}
+WIRESHARK FOUNDATION.
+    \textbf{Capture privileges}.
+    Disponível em:
+    \url{https://wiki.wireshark.org/CaptureSetup/CapturePrivileges}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{dumpcap}
+WIRESHARK FOUNDATION.
+    \textbf{dumpcap: manual page}.
+    Disponível em:
+    \url{https://www.wireshark.org/docs/man-pages/dumpcap.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{extcap}
+WIRESHARK FOUNDATION.
+    \textbf{Extcap: manual page}.
+    Disponível em:
+    \url{https://www.wireshark.org/docs/man-pages/extcap.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{sshdump}
+WIRESHARK FOUNDATION.
+    \textbf{sshdump: manual page}.
+    Disponível em:
+    \url{https://www.wireshark.org/docs/man-pages/sshdump.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{attack}
+MITRE.
+    \textbf{ATT\&CK: Enterprise techniques}.
+    Disponível em:
+    \url{https://attack.mitre.org/techniques/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{t1190}
+MITRE.
+    \textbf{Exploit Public-Facing Application: T1190}.
+    Disponível em:
+    \url{https://attack.mitre.org/techniques/T1190/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{killchain}
+LOCKHEED MARTIN.
+    \textbf{Cyber Kill Chain}.
+    Disponível em:
+    \url{https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{nist86}
+KENT, Karen; CHEVALIER, Suzanne;
+    GRANCE, Tim; DANG, Hung.
+    \textbf{Guide to Integrating Forensic Techniques
+    into Incident Response}.
+    Gaithersburg: National Institute of Standards
+    and Technology, 2006.
+    NIST Special Publication 800-86.
+    Disponível em:
+    \url{https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-86.pdf}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{nmapoptions}
+NMAP PROJECT.
+    \textbf{Nmap Reference Guide: options summary}.
+    Disponível em:
+    \url{https://nmap.org/book/man-briefoptions.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{nmapoutput}
+NMAP PROJECT.
+    \textbf{Nmap Reference Guide: output}.
+    Disponível em:
+    \url{https://nmap.org/book/man-output.html}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{netdiscover}
+KALI LINUX.
+    \textbf{Netdiscover}.
+    Disponível em:
+    \url{https://www.kali.org/tools/netdiscover/}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{shodanquery}
+SHODAN.
+    \textbf{Search Query Fundamentals}.
+    Disponível em:
+    \url{https://help.shodan.io/the-basics/search-query-fundamentals}.
+    Acesso em: 15 nov. 2026.
+
+\bibitem{shodanapi}
+SHODAN.
+    \textbf{Shodan API Documentation}.
+    Disponível em:
+    \url{https://developer.shodan.io/api}.
+    Acesso em: 15 nov. 2026.
+
+\end{thebibliography}
+
+\end{document}

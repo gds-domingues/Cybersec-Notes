@@ -1,0 +1,4 @@
+FONTE: https://github.com/eribertomota/forensics-samples
+RESULTADOS DOCUMENTADOS: setor 2048; tamanho do setor 512 bytes; offset 1048576 bytes; diretórios removidos audio2, movie2, pic2, text2.
+Procedimento ext4 publicado: dcfldd bs=1M count=50 => 52428800 bytes (derivado).
+Os valores SHA256/MD5, os identificadores de arquivos e os resultados fls/fsstat devem ser gerados executando o roteiro da seção Resultados verificáveis do main.tex.

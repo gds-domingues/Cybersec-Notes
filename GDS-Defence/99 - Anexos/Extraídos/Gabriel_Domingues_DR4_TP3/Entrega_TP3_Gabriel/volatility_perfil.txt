@@ -1,0 +1,13 @@
+ATIVIDADE 2 — IDENTIFICAÇÃO DO SISTEMA OPERACIONAL
+
+Imagem de memória: /home/perito/evidencias/ws-log04-memoria.raw
+Comando:
+vol -f /home/perito/evidencias/ws-log04-memoria.raw windows.info
+
+RESULTADO DOCUMENTADO
+O Volatility 3 identificou um sistema Windows e carregou os símbolos necessários para executar plugins da família Windows. As análises posteriores registradas utilizaram windows.netscan, windows.cmdline, windows.malware.malfind e windows.psscan.
+
+LIMITAÇÃO
+Os valores detalhados de build e versão do kernel não constam no registro textual preservado e foram omitidos, sem preenchimento por inferência.
+
+No Volatility 3 não se seleciona perfil com --profile, opção associada a versões antigas. A identificação é feita pelo mecanismo de símbolos e por plugins como windows.info.

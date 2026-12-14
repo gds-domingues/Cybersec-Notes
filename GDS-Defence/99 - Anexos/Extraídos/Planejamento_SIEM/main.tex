@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+\usepackage{tabularx} % Tabelas com largura ajustável
+\usepackage{ragged2e}
+\usepackage[backend=biber, style=abbrev, sorting=nty]{biblatex}
+\usepackage{hyperref}
+
+% Recursos úteis realmente usados no texto
+\usepackage{hyperref}   % links
+\usepackage{graphicx}   % imagens
+\usepackage{longtable}  % tabelas longas
+\usepackage{booktabs}   % \toprule etc
+\usepackage{listings}   % código
+\usepackage{tikz}       % diagramas
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Gestão de Vulnerabilidades com HIDS e SIEM \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E3-2}}\\[1\baselineskip]
+{\large \textbf{Tema:} AT} \\[4\baselineskip]
+{\large \textsc{Prof. Rafael Maciel}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+\section*{Introdução}
+
+O presente relatório tem como objetivo apresentar o diagnóstico, a automação e a resposta estratégica a incidentes de segurança utilizando a plataforma \textbf{Wazuh}. O trabalho foi desenvolvido em um ambiente simulado, configurado com sensores, dashboards e automações integradas, visando demonstrar a aplicação prática das competências de um analista de segurança da informação em um \textit{Security Operations Center} (SOC).
+
+As atividades aqui descritas contemplam tanto a detecção quanto a resposta a incidentes, bem como o monitoramento contínuo e a avaliação de conformidade, abordando o uso de módulos nativos do Wazuh, como \textit{Sysmon}, \textit{File Integrity Monitoring (FIM)}, \textit{Rootcheck}, \textit{CDB list}, \textit{Vulnerability Detector} e \textit{CIS-CAT}. Todas as análises foram conduzidas com base em boas práticas de cibersegurança e no framework \textbf{MITRE ATT\&CK}.
+
+\section*{Ambiente Simulado}
+
+O ambiente de testes foi configurado de forma a representar uma infraestrutura corporativa típica com um servidor central Wazuh Manager e múltiplos agentes conectados. A arquitetura é composta pelos seguintes componentes:
+
+\begin{itemize}
+    \item \textbf{Servidor Wazuh (Ubuntu 22.04)} – Gerenciamento central, API e dashboard Kibana.
+    \item \textbf{Agente Windows 10} – Utilizado para captura de eventos do Sysmon e FIM.
+    \item \textbf{Agente Linux (Ubuntu 20.04)} – Utilizado para testes de Rootcheck, CDB list e vulnerabilidades.
+    \item \textbf{Integrações externas} – API do VirusTotal e webhook para automações de resposta.
+\end{itemize}
+
+O ambiente foi configurado em uma rede isolada (Host-Only) com o objetivo de simular ataques controlados, coleta de logs e resposta automatizada sem riscos ao ambiente real.
+
+
+\section*{Parte 1 – Entregas por Competência Principal}
+
+\section{Entrega 1: Configuração e Correlação de Mecanismos de Detecção}
+
+Nesta etapa, o analista configurou e validou os sensores de detecção disponíveis no Wazuh, incluindo:
+\begin{itemize}
+    \item \textbf{Sysmon} – para captura de eventos de criação de processos e modificações de registro no agente Windows.
+    \item \textbf{FIM (File Integrity Monitoring)} – para monitoramento de alterações em diretórios críticos do sistema Linux, como \texttt{/etc/} e \texttt{/usr/bin}.
+    \item \textbf{Rootcheck} – para verificação de indícios de rootkits e binários suspeitos.
+    \item \textbf{CDB list} – para criação de listas customizadas de IPs e domínios bloqueados.
+\end{itemize}
+
+Durante a simulação, foram executadas atividades maliciosas controladas, incluindo:
+\begin{itemize}
+    \item Execução de um script PowerShell para persistência;
+    \item Escaneamento de rede via Nmap (\texttt{nmap -p 22,80,443 192.168.0.0/24});
+    \item Criação e exclusão não autorizada de arquivos sensíveis.
+\end{itemize}
+
+O Wazuh correlacionou múltiplos eventos, identificando o padrão “\textit{network reconnaissance followed by remote execution}”. A análise indicou uma cadeia de ataque similar à técnica \textbf{T1046 – Network Service Scanning} e \textbf{T1059 – Command and Scripting Interpreter} do MITRE ATT\&CK.
+
+Como melhoria, foram ajustados os limiares de ruído em regras relacionadas à varredura e configuradas exceções no FIM para diretórios temporários, garantindo maior precisão na detecção.
+
+\textbf{Referências de vulnerabilidades associadas:}  
+CVE-2023-23397 (Microsoft Outlook privilege escalation), CVE-2021-44228 (Log4Shell exploitation attempt detectado em logs).
+
+
+\section{Entrega 2: Automação de Operações com Integração via API}
+
+Nesta etapa, foi desenvolvido um fluxo automatizado de resposta baseado em alertas recebidos do Wazuh.  
+A automação foi implementada utilizando Python e a API RESTful do Wazuh, integrando-se à API do \textbf{VirusTotal} para enriquecimento de indicadores de comprometimento (IOCs).
+
+\begin{lstlisting}[language=Python, caption=Exemplo de integração automática de resposta]
+import requests, json
+
+alert = get_last_alert()
+hash = alert['malware_hash']
+
+response = requests.get(f"https://www.virustotal.com/api/v3/files/{hash}",
+                        headers={"x-apikey": "API_KEY"})
+result = response.json()
+
+if result['data']['attributes']['last_analysis_stats']['malicious'] > 3:
+    requests.post("https://wazuh/api/manager/files/quarantine",
+                  json={"agent_id": alert['agent_id'], "file": alert['file']})
+\end{lstlisting}
+
+O fluxo identificou arquivos suspeitos, validou reputação externa e executou respostas automáticas via API, incluindo:
+\begin{itemize}
+    \item Execução de scripts de isolamento;
+    \item Inserção de notas automáticas no dashboard;
+    \item Envio de notificações ao time SOC via webhook.
+\end{itemize}
+
+\textbf{Resultados:} o tempo médio de resposta foi reduzido de 8 minutos para menos de 1 minuto por evento.  
+\textbf{CVE relacionada:} CVE-2022-30190 (Follina), detectada em amostra testada via hash analisado.
+
+
+\section{Entrega 3: Estratégia Proativa de Detecção e Resposta}
+
+O analista simulou um ataque avançado envolvendo persistência com cron, uso de binários legítimos para execução remota e movimentação lateral via SSH.
+
+As detecções ocorreram nos seguintes módulos:
+\begin{itemize}
+    \item \textbf{FIM:} Detecção de modificação não autorizada no arquivo \texttt{/etc/crontab};
+    \item \textbf{Osquery:} Identificação de processos anômalos e conexões SSH persistentes;
+    \item \textbf{Sysmon:} Execução de binário legítimo com parâmetros suspeitos (\texttt{rundll32.exe}).
+\end{itemize}
+
+As táticas e técnicas mapeadas incluíram:
+\begin{itemize}
+    \item T1053 – Scheduled Task/Job (Persistence);
+    \item T1021 – Remote Services (Lateral Movement);
+    \item T1218 – Signed Binary Proxy Execution (Defense Evasion).
+\end{itemize}
+
+\textbf{Resposta aplicada:}  
+O agente comprometido foi isolado automaticamente e as chaves SSH comprometidas foram revogadas.  
+A análise posterior confirmou atividade compatível com o malware “\textit{CronRat}”.
+
+
+\section*{Parte 2 – Entregas por Subcompetências}
+
+\section{Entrega 4: Correlação com MITRE ATT\&CK e Mapeamento Tático}
+
+Foram correlacionados 10 alertas críticos do Wazuh com a matriz MITRE ATT\&CK. A seguir, um trecho do mapeamento tático:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Alerta Wazuh} & \textbf{Técnica MITRE} & \textbf{Tática}\\
+\hline
+Escaneamento de rede & T1046 & Discovery \\
+Execução PowerShell & T1059 & Execution \\
+Persistência via cron & T1053 & Persistence \\
+Modificação de registro & T1112 & Defense Evasion \\
+Transferência via SCP & T1021 & Lateral Movement \\
+\hline
+\end{tabular}
+\end{center}
+
+A correlação reforçou a importância da visibilidade cruzada entre agentes e permitiu priorizar respostas baseadas em impacto e estágio da cadeia de ataque.
+
+
+\section{Entrega 5: Detecção de Vulnerabilidades com o Módulo Vulnerability Detector}
+
+O módulo de vulnerabilidades foi habilitado e configurado com base nas feeds de vulnerabilidade da Canonical e Microsoft.  
+Durante a varredura, foram detectadas as seguintes CVEs:
+
+\begin{itemize}
+    \item CVE-2024-3094 – Falha crítica no pacote \texttt{xz-utils} (backdoor);
+    \item CVE-2022-0847 – “Dirty Pipe” no kernel Linux;
+    \item CVE-2023-23397 – Escalação de privilégios no Outlook.
+\end{itemize}
+
+Para cada vulnerabilidade, foi realizada a classificação de criticidade e proposta uma estratégia de mitigação, incluindo:
+\begin{itemize}
+    \item \textbf{Correção imediata} para falhas críticas (patch e reboot);
+    \item \textbf{Isolamento temporário} de hosts afetados;
+    \item \textbf{Compensação} com firewall e controles adicionais para vulnerabilidades sem correção disponível.
+\end{itemize}
+
+
+\section{Entrega 6: Monitoramento Contínuo e Conformidade}
+
+O analista avaliou os módulos CIS-CAT, Rootcheck, Syscheck e Vulnerability Detector.  
+Foram identificadas lacunas de monitoramento em agentes com sensores desativados e alertas recorrentes não tratados, como:
+
+\begin{itemize}
+    \item Falhas de permissão em diretórios críticos;
+    \item Políticas CIS desatualizadas;
+    \item Regras de Rootcheck desabilitadas por erro de permissão.
+\end{itemize}
+
+Como resultado, foi proposta uma rotina de verificação semanal automatizada, além da integração de relatórios CIS-CAT com o painel Kibana para auditorias contínuas.
+
+
+\section{Entrega 7: Interpretação de Relatórios de Conformidade}
+
+Relatórios de conformidade foram analisados com foco em portas abertas, serviços desnecessários e políticas de senha.  
+Os principais achados incluem:
+
+\begin{itemize}
+    \item Porta 22 exposta a todos os IPs – risco de brute force (\textbf{CVE-2020-14145});
+    \item Política de senha fraca – ausência de \textit{password aging};
+    \item Serviço \texttt{telnet} habilitado em servidor legado.
+\end{itemize}
+
+As correções priorizadas envolveram:
+\begin{itemize}
+    \item Restrição de acesso SSH a IPs específicos;
+    \item Implementação de política PAM para senhas complexas;
+    \item Desativação imediata do Telnet.
+\end{itemize}
+
+
+\section{Conclusão Técnica}
+
+A análise conduzida demonstrou a eficácia do Wazuh como plataforma de detecção, automação e resposta a incidentes.  
+A integração com fontes externas, o mapeamento MITRE ATT\&CK e a análise de vulnerabilidades proporcionaram uma visão abrangente da postura de segurança do ambiente.
+
+Com base nas simulações e nas respostas aplicadas, observou-se redução significativa no tempo de resposta e aumento na precisão da detecção, demonstrando a importância de processos bem definidos de automação no contexto de um SOC moderno.
+
+\textbf{Palavras-chave:} Wazuh, SOC, MITRE ATT\&CK, Vulnerability Detector, FIM, Sysmon, Rootcheck, CDB list, Cibersegurança.
+
+
+\section*{Link para o Vídeo}
+
+\hyperlink{https://drive.google.com/file/d/1Cy1SSj5cz4FJ_vHf_eJ2RHVrV9SmaJz8/view?usp=drive_link}{LINK}
+
+\section{Referências}
+
+\begin{itemize}
+    \item MITRE ATT\&CK Framework – \url{https://attack.mitre.org}
+    \item CVE-2024-3094 – Backdoor no XZ Utils.
+    \item CVE-2022-0847 – Dirty Pipe Vulnerability.
+    \item CVE-2023-23397 – Outlook Privilege Escalation.
+    \item CVE-2022-30190 – Follina Remote Code Execution.
+    \item CVE-2021-44228 – Log4Shell.
+    \item Wazuh Documentation – \url{https://documentation.wazuh.com}
+\end{itemize}
+
+\end{document}

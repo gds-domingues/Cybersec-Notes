@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx} % Permite inserir imagens
+\usepackage{multicol} % Suporte para múltiplas colunas
+\usepackage[letterpaper,margin=1in,bottom=1in]{geometry} % Configurações de margens
+\usepackage{float} % Melhor controle sobre o posicionamento de objetos flutuantes
+\usepackage{hyperref} % Hiperlinks no documento
+\usepackage{mathrsfs} % Fonte para notação matemática
+\usepackage{amsmath,amscd,amssymb} % Pacotes matemáticos
+\usepackage[utf8]{inputenc} % Reconhecimento de caracteres UTF-8
+\usepackage[portuguese]{babel} % Suporte ao português
+\usepackage{natbib} % Gerenciamento de bibliografias
+\bibliographystyle{plainnat} % Estilo de citação compatível com natbib
+\usepackage{url} % Formatação de URLs
+\usepackage[all,cmtip]{xy} % Suporte para diagramas
+\usepackage{bbm} % Fonte adicional para matemática
+
+% Comando personalizado para título
+\newcommand*{\titleGM}{\begingroup
+\hbox{
+\hspace*{0.2\textwidth}
+\rule{1pt}{\textheight}
+\hspace*{0.05\textwidth}
+\parbox[b]{0.75\textwidth}{
+{\noindent\Huge\bfseries Gestão Integrada de Segurança da Informação e Continuidade de Negócios \\[2\baselineskip]}
+{\large \textit{\textbf{Nome:} Gabriel Domingues Silva \ \ \ \ \textbf{Turma:} 25E1-1}}\\[1\baselineskip]
+{\large \textbf{Tema:} Assessment} \\[4\baselineskip]
+{\large \textsc{Prof. Fabio Campos Chaves}} \\
+\vspace{0.5\textheight}
+{\noindent Instituto Infnet}\\[\baselineskip]
+}}
+\endgroup}
+
+\begin{document}
+
+\titleGM % Título gerado pelo comando personalizado
+\tableofcontents % Geração automática do índice
+
+\section*{Parte 1 - Conceitos Fundamentais sobre Ameaças Cibernéticas}
+
+\section{Qual a diferença entre ameaças internas e externas à segurança da informação? Forneça exemplos reais de incidentes que ilustrem essas ameaças.}
+
+Ameaças internas são originadas por pessoas que possuem acesso legítimo aos sistemas e dados da organização, como funcionários, terceirizados ou parceiros de negócios. Já as ameaças externas provêm de agentes não autorizados fora do perímetro organizacional, como hackers, grupos de cibercriminosos e atacantes patrocinados por Estados-nação.
+
+\textbf{Exemplo de ameaça interna:} O caso da Edward Snowden, ex-colaborador da NSA (Agência de Segurança Nacional dos EUA), que divulgou documentos classificados demonstrando práticas de vigilância em massa. O incidente expôs falhas de controle de acesso e políticas de segregação de funções.
+
+\textbf{Exemplo de ameaça externa:} O ataque cibernético ao sistema da Equifax em 2017, onde dados pessoais de cerca de 147 milhões de pessoas foram comprometidos devido à exploração de uma vulnerabilidade no Apache Struts.
+
+As normas ISO/IEC 27001 e ISO/IEC 27005 orientam na identificação e avaliação desses riscos, recomendando a implementação de controles técnicos e administrativos apropriados.
+
+\section{Quais são os principais agentes de ameaça cibernética? Compare suas motivações e capacidades técnicas.}
+
+Os principais agentes de ameaça incluem:
+
+\begin{itemize}
+    \item \textbf{Cibercriminosos:} Motivados financeiramente, buscam roubo de dados, fraudes ou extorsões por meio de ransomware. Possuem alta capacidade técnica e acesso a ferramentas sofisticadas.
+    
+    \item \textbf{Hacktivistas:} Movidos por ideologias ou causas políticas, visam desfigurar sites, expor dados ou gerar impacto reputacional.
+    
+    \item \textbf{Atores patrocinados por Estados-nação:} Realizam espionagem cibernética, sabotagem ou coleta de inteligência. Detêm vastos recursos e expertise técnica, representando alto risco para infraestruturas críticas.
+    
+    \item \textbf{Insiders maliciosos:} Funcionários ou ex-funcionários com acesso privilegiado e motivações pessoais, como vingança ou lucro. Podem causar danos significativos com poucos recursos.
+    
+    \item \textbf{Script kiddies:} Atores com pouca experiência, que utilizam ferramentas prontas encontradas na internet, geralmente com motivações recreativas.
+\end{itemize}
+
+O NIST SP 800-30 e a ISO/IEC 27005 classificam e avaliam essas ameaças considerando tanto o impacto quanto a probabilidade.
+
+\section{Como ataques persistentes avançados (APT) podem comprometer a segurança de uma organização? Dê exemplos de ataques reais e suas consequências.}
+
+Ataques Persistentes Avançados (APT) são ações coordenadas, geralmente conduzidas por atores com alta capacidade técnica e recursos substanciais. Esses ataques são caracterizados por sua persistência, sigilo e foco em alvos específicos. Utilizam múltiplos vetores e etapas, como engenharia social, malware, movimentação lateral e exfiltração de dados.
+
+\textbf{Exemplo:} O ataque APT conhecido como \textit{Stuxnet}, atribuído aos Estados Unidos e Israel, comprometeu sistemas de controle industrial no Irã e causou danos significativos a centrífugas nucleares.
+
+\textbf{Outro exemplo:} O APT29 (Cozy Bear), grupo ligado ao governo russo, esteve envolvido em ataques a organizações governamentais e à campanha eleitoral dos EUA em 2016.
+
+As normas ISO/IEC 27035 e ISO/IEC 27001 sugerem processos de resposta a incidentes, detecção precoce, e estratégias de defesa em profundidade para mitigar esse tipo de ameaça.
+
+\section{Quais são os vetores mais comuns de ataque cibernético? Como as empresas podem se proteger contra ameaças vindas de e-mails, redes sem fio, mídias removíveis e acesso físico?}
+
+\textbf{Vetores comuns:}
+
+\begin{itemize}
+    \item \textbf{E-mail:} Phishing, spear phishing e malwares embutidos em anexos.
+    \item \textbf{Redes sem fio:} Ataques como Evil Twin, escuta de tráfego (sniffing) e acesso não autorizado por falhas de configuração.
+    \item \textbf{Mídias removíveis:} Disseminação de malwares por USBs ou discos externos.
+    \item \textbf{Acesso físico:} Roubo de equipamentos, espionagem ou sabotagem física.
+\end{itemize}
+
+\textbf{Medidas de proteção:}
+\begin{itemize}
+    \item \textbf{E-mails:} Filtros anti-spam, autenticação SPF/DKIM/DMARC, treinamento de usuários.
+    \item \textbf{Redes sem fio:} Criptografia WPA3, segmentação de redes, autenticação multifator.
+    \item \textbf{Mídias removíveis:} Desativação automática de portas USB, uso de soluções DLP (Data Loss Prevention).
+    \item \textbf{Acesso físico:} Controles de acesso físico, câmeras de vigilância, políticas de segurança perimetral.
+\end{itemize}
+
+As normas ISO/IEC 27001 (controles A.9 e A.13) e NIST SP 800-53 fornecem diretrizes específicas para proteger esses vetores.
+
+\section{O que são indicadores de comprometimento (IoCs) e como podem ser utilizados para detectar ameaças cibernéticas? Cite ferramentas que ajudam na identificação de IoCs.}
+
+\textbf{Indicadores de Comprometimento (IoCs)} são evidências forenses de que uma rede, sistema ou dispositivo pode ter sido comprometido. Exemplos incluem endereços IP maliciosos, hashes de arquivos, domínios suspeitos, assinaturas de malware ou comportamento anômalo em logs.
+
+\textbf{Utilização:} IoCs são empregados por ferramentas de detecção de ameaças e SIEMs (Security Information and Event Management) para identificar atividades maliciosas. A detecção rápida baseada em IoCs permite ações de contenção e remediação.
+
+\textbf{Ferramentas:}
+\begin{itemize}
+    \item \textbf{MISP (Malware Information Sharing Platform):} Plataforma colaborativa para compartilhamento de IoCs.
+    \item \textbf{YARA:} Ferramenta de identificação de malwares com base em regras.
+    \item \textbf{OSSEC e Wazuh:} Sistemas de detecção de intrusão baseados em host.
+    \item \textbf{AlienVault OSSIM, Splunk, QRadar:} Plataformas SIEM que analisam e correlacionam IoCs.
+\end{itemize}
+
+A ISO/IEC 27035 trata do uso de IoCs em processos de detecção e resposta a incidentes. O NIST CSF também recomenda sua utilização contínua no processo de monitoramento.
+
+\section*{Parte 2 - Gestão de Segurança e Estratégias}
+
+\section{Como a inteligência de ameaças pode ser usada para prevenir ataques cibernéticos? Quais são as principais fontes de inteligência que uma organização pode utilizar?}
+
+A inteligência de ameaças (Threat Intelligence) é o processo de coleta, análise e disseminação de informações sobre ameaças atuais e emergentes. Seu objetivo é antecipar ataques, identificar vulnerabilidades e fortalecer a postura de segurança.
+
+\textbf{Aplicações:}
+\begin{itemize}
+    \item Identificação proativa de IoCs e TTPs (táticas, técnicas e procedimentos) dos atacantes.
+    \item Enriquecimento de alertas de segurança com contexto relevante.
+    \item Suporte à tomada de decisão no SOC (Security Operations Center) e na gestão de riscos.
+\end{itemize}
+
+\textbf{Principais fontes de inteligência:}
+\begin{itemize}
+    \item \textbf{Fontes abertas (OSINT):} Blogs especializados, fóruns, feeds públicos de IoCs (como AbuseIPDB, CIRCL, etc.).
+    \item \textbf{Fontes comerciais:} Serviços como FireEye, Recorded Future, Mandiant, que oferecem inteligência sob demanda.
+    \item \textbf{Compartilhamento colaborativo:} Plataformas como MISP e ISACs (Information Sharing and Analysis Centers).
+    \item \textbf{Fontes internas:} Logs de rede, incidentes passados e sensores próprios.
+\end{itemize}
+
+A ISO/IEC 27010 fornece diretrizes para o intercâmbio de informações de segurança, enquanto o NIST SP 800-150 trata especificamente da gestão de inteligência contra ameaças.
+
+\section{Quais são as etapas do gerenciamento de riscos na segurança da informação? Como elas contribuem para a mitigação de ameaças cibernéticas?}
+
+O gerenciamento de riscos é o processo estruturado para identificar, avaliar, tratar e monitorar riscos que possam afetar a segurança da informação. Seguindo a ISO/IEC 27005 e o NIST SP 800-30, as etapas são:
+
+\begin{enumerate}
+    \item \textbf{Contextualização:} Definição do escopo, ativos críticos e critérios de risco.
+    \item \textbf{Identificação de riscos:} Levantamento de ameaças, vulnerabilidades e possíveis impactos.
+    \item \textbf{Análise de riscos:} Avaliação da probabilidade e impacto de cada risco.
+    \item \textbf{Avaliação de riscos:} Priorização dos riscos com base em critérios definidos.
+    \item \textbf{Tratamento de riscos:} Decisão sobre aceitar, mitigar, transferir ou evitar os riscos.
+    \item \textbf{Monitoramento e revisão:} Reavaliação contínua do ambiente e eficácia dos controles implementados.
+\end{enumerate}
+
+Cada etapa contribui para tornar os riscos compreensíveis, tratáveis e monitoráveis, reduzindo a exposição a incidentes cibernéticos.
+
+\section{Defina e compare KPIs, KRIs e KGIs no contexto da segurança da informação. Como essas métricas podem ser aplicadas para avaliar a eficácia de um programa de segurança?}
+
+\textbf{KPI (Key Performance Indicator):} Métrica que avalia o desempenho de processos. Exemplo: tempo médio para aplicar patches de segurança.
+
+\textbf{KRI (Key Risk Indicator):} Métrica que antecipa a possibilidade de um risco se materializar. Exemplo: número de dispositivos sem antivírus atualizado.
+
+\textbf{KGI (Key Goal Indicator):} Métrica que mostra se os objetivos estratégicos estão sendo alcançados. Exemplo: porcentagem de conformidade com a ISO/IEC 27001.
+
+\textbf{Comparação:}
+\begin{itemize}
+    \item KPIs monitoram eficiência operacional.
+    \item KRIs monitoram exposição a riscos.
+    \item KGIs monitoram resultados estratégicos.
+\end{itemize}
+
+Essas métricas são fundamentais para a gestão baseada em dados. Elas permitem a avaliação contínua da maturidade do programa de segurança, ajudam na priorização de recursos e comprovam valor aos stakeholders. A ISO/IEC 27004 trata especificamente da medição da eficácia dos controles de segurança.
+
+\section{Como a conformidade com normas como a ISO 27001 pode fortalecer a segurança da informação? Quais os principais desafios para a certificação?}
+
+A conformidade com a ISO/IEC 27001 estrutura e formaliza a gestão da segurança da informação, por meio da implementação de um SGSI (Sistema de Gestão de Segurança da Informação). Seus benefícios incluem:
+
+\begin{itemize}
+    \item Padronização de controles técnicos e administrativos.
+    \item Redução de riscos e incidentes.
+    \item Aumento da confiança de clientes, parceiros e órgãos reguladores.
+    \item Suporte à conformidade com outras leis como LGPD, GDPR e NIST.
+\end{itemize}
+
+\textbf{Desafios para a certificação:}
+\begin{itemize}
+    \item \textbf{Cultura organizacional:} Adoção efetiva das políticas e procedimentos por todos os colaboradores.
+    \item \textbf{Recursos:} Necessidade de investimento em tempo, pessoal e ferramentas.
+    \item \textbf{Documentação:} Exigência de registros detalhados e manutenção contínua.
+    \item \textbf{Auditorias:} Preparação para auditorias internas e externas periódicas.
+\end{itemize}
+
+A certificação exige compromisso de longo prazo com a melhoria contínua e é frequentemente integrada com outras normas como ISO/IEC 27701 (privacidade da informação) e ISO/IEC 22301 (continuidade de negócios).
+
+\section{De que maneira o monitoramento contínuo pode ajudar na identificação e resposta a ameaças cibernéticas? Quais ferramentas e técnicas são mais eficazes para esse processo?}
+
+O monitoramento contínuo consiste na observação em tempo real (ou quase real) de eventos, sistemas e comportamentos para detectar anomalias ou ameaças cibernéticas.
+
+\textbf{Benefícios:}
+\begin{itemize}
+    \item Identificação precoce de ataques.
+    \item Redução do tempo de resposta e contenção.
+    \item Detecção de comportamentos anômalos que podem indicar comprometimento.
+\end{itemize}
+
+\textbf{Ferramentas e técnicas:}
+\begin{itemize}
+    \item \textbf{SIEMs (ex: Splunk, QRadar, ELK Stack):} Correlacionam e analisam eventos de segurança.
+    \item \textbf{EDR/XDR (ex: CrowdStrike, SentinelOne):} Monitoram e respondem a ameaças em endpoints.
+    \item \textbf{NDR (Network Detection and Response):} Focam na visibilidade da rede.
+    \item \textbf{UEBA (User and Entity Behavior Analytics):} Identificam desvios comportamentais.
+    \item \textbf{SOAR (Security Orchestration, Automation and Response):} Automatizam respostas a incidentes.
+\end{itemize}
+
+O NIST SP 800-137 (Information Security Continuous Monitoring - ISCM) e a ISO/IEC 27035 oferecem diretrizes específicas para a implementação de um programa de monitoramento eficaz e integrado.
+
+\section*{Parte 3 - Estudos de Caso e Aplicações Práticas}
+
+\section{Durante uma auditoria, foi identificado que os funcionários de uma empresa não seguem as políticas de segurança da informação. Como você estruturaria um plano de treinamento e conscientização para mitigar esse problema?}
+
+A falta de adesão às políticas de segurança por parte dos funcionários é um risco crítico identificado tanto pela ISO/IEC 27002 quanto pela NIST SP 800-50 (Building an Information Technology Security Awareness and Training Program). Um plano eficaz de treinamento deve contemplar:
+
+\textbf{1. Diagnóstico e Planejamento:}
+\begin{itemize}
+    \item Avaliação do nível atual de conscientização.
+    \item Segmentação do público por áreas e funções.
+\end{itemize}
+
+\textbf{2. Conteúdo Personalizado:}
+\begin{itemize}
+    \item Temas como engenharia social, uso seguro de senhas, classificação da informação, dispositivos móveis, etc.
+    \item Exemplos práticos e simulações de ameaças reais.
+\end{itemize}
+
+\textbf{3. Múltiplos formatos:}
+\begin{itemize}
+    \item Treinamentos presenciais e online.
+    \item Pílulas de conhecimento e campanhas periódicas.
+\end{itemize}
+
+\textbf{4. Avaliação e Melhoria Contínua:}
+\begin{itemize}
+    \item Aplicação de quizzes e simulações (ex: phishing simulado).
+    \item KPIs de aderência e engajamento.
+\end{itemize}
+
+A ISO/IEC 27001 requer que a organização assegure que todos os colaboradores estejam cientes da importância da segurança da informação, tornando o treinamento um pilar essencial do SGSI.
+
+\section{Uma organização terceiriza parte de seus serviços de TI para um fornecedor externo. Como garantir que esses fornecedores sigam as diretrizes de segurança estabelecidas?}
+
+O relacionamento com terceiros deve ser formalizado e gerido conforme a ISO/IEC 27036 (Segurança da informação na relação com fornecedores) e ISO/IEC 27001, além de princípios da NIST SP 800-161.
+
+\textbf{1. Seleção e Avaliação:}
+\begin{itemize}
+    \item Avaliar o histórico de segurança do fornecedor.
+    \item Solicitar certificações como ISO/IEC 27001 ou SOC 2.
+\end{itemize}
+
+\textbf{2. Contratualização de Requisitos:}
+\begin{itemize}
+    \item Incluir cláusulas específicas sobre confidencialidade, privacidade, resposta a incidentes e direito de auditoria.
+    \item Garantir aderência à LGPD e GDPR no tratamento de dados pessoais.
+\end{itemize}
+
+\textbf{3. Monitoramento Contínuo:}
+\begin{itemize}
+    \item Auditorias periódicas e relatórios de conformidade.
+    \item Avaliação de KPIs e SLAs relacionados à segurança.
+\end{itemize}
+
+\textbf{4. Gestão de Riscos de Terceiros:}
+\begin{itemize}
+    \item Integração com o processo de gerenciamento de riscos.
+    \item Uso de ferramentas de TPRM (Third Party Risk Management).
+\end{itemize}
+
+\section{Um ataque de ransomware foi detectado em uma empresa. Quais ações imediatas devem ser tomadas para conter o ataque, mitigar os danos e prevenir novas ocorrências?}
+
+A resposta a incidentes de ransomware deve seguir as diretrizes do NIST SP 800-61r2 (Computer Security Incident Handling Guide) e ISO/IEC 27035. As etapas incluem:
+
+\textbf{1. Contenção imediata:}
+\begin{itemize}
+    \item Isolar os sistemas afetados da rede.
+    \item Interromper conexões externas (VPN, RDP, etc.).
+\end{itemize}
+
+\textbf{2. Identificação e Análise:}
+\begin{itemize}
+    \item Verificar a extensão do comprometimento.
+    \item Identificar a variante do ransomware e os IoCs.
+\end{itemize}
+
+\textbf{3. Erradicação e Recuperação:}
+\begin{itemize}
+    \item Eliminar o malware e restaurar sistemas a partir de backups íntegros.
+    \item Reforçar credenciais e aplicar patches.
+\end{itemize}
+
+\textbf{4. Comunicação:}
+\begin{itemize}
+    \item Notificar as autoridades e os titulares de dados (conforme LGPD e GDPR).
+    \item Comunicar stakeholders internos e externos.
+\end{itemize}
+
+\textbf{5. Prevenção futura:}
+\begin{itemize}
+    \item Reforçar políticas de backup.
+    \item Implementar EDR e treinamento contra phishing.
+    \item Revisar o plano de resposta a incidentes.
+\end{itemize}
+
+\section{Uma análise de risco identificou que a organização está vulnerável a ataques de phishing. Como desenvolver um plano para reduzir esse risco?}
+
+Um plano de mitigação contra phishing deve abordar pessoas, processos e tecnologia:
+
+\textbf{1. Treinamento e Conscientização:}
+\begin{itemize}
+    \item Campanhas educativas contínuas com simulações.
+    \item Orientação sobre como identificar e reportar mensagens suspeitas.
+\end{itemize}
+
+\textbf{2. Controles Técnicos:}
+\begin{itemize}
+    \item Implementar SPF, DKIM e DMARC para autenticação de e-mails.
+    \item Uso de filtros antiphishing e soluções de sandboxing.
+    \item Ativação de autenticação multifator (MFA).
+\end{itemize}
+
+\textbf{3. Processos:}
+\begin{itemize}
+    \item Criação de canal de denúncia interno.
+    \item Resposta rápida a eventos de phishing detectados.
+\end{itemize}
+
+\textbf{4. Monitoramento e Melhoria Contínua:}
+\begin{itemize}
+    \item Coleta de métricas (ex: taxa de cliques em phishing simulado).
+    \item Ajustes constantes nas regras de filtragem.
+\end{itemize}
+
+A ISO/IEC 27002 recomenda controles específicos para proteção contra engenharia social, enquanto a NIST SP 800-177 aborda boas práticas para segurança de e-mail.
+
+\section{Durante uma revisão de segurança, foi descoberto que a empresa não possui um sistema eficaz para monitorar ameaças emergentes. Como você estruturaria um programa de inteligência de ameaças para essa organização?}
+
+A criação de um programa de Threat Intelligence deve seguir os princípios da ISO/IEC 27010 e NIST SP 800-150. A estrutura sugerida é:
+
+\textbf{1. Definição de objetivos:}
+\begin{itemize}
+    \item Identificar os tipos de ameaças mais relevantes ao negócio.
+    \item Priorizar ativos críticos.
+\end{itemize}
+
+\textbf{2. Fontes de coleta:}
+\begin{itemize}
+    \item OSINT, feeds comerciais, ISACs, CERTs e logs internos.
+    \item Parcerias com setores estratégicos e órgãos de segurança.
+\end{itemize}
+
+\textbf{3. Análise e Enriquecimento:}
+\begin{itemize}
+    \item Classificação de IoCs e correlação com eventos locais.
+    \item Uso de frameworks como MITRE ATT\&CK.
+\end{itemize}
+
+\textbf{4. Disseminação e Resposta:}
+\begin{itemize}
+    \item Compartilhamento de relatórios e alertas com áreas técnicas e executivas.
+    \item Integração com SIEMs, EDRs e planos de resposta a incidentes.
+\end{itemize}
+
+\textbf{5. Melhoria Contínua:}
+\begin{itemize}
+    \item Reavaliação periódica das fontes e das capacidades de análise.
+    \item Indicadores de desempenho e lições aprendidas.
+\end{itemize}
+
+\section{Uma organização deseja alinhar seu programa de segurança da informação com seus objetivos de negócios. Quais são os passos necessários para garantir esse alinhamento e como ele pode impactar a tomada de decisões estratégicas?}
+
+O alinhamento entre segurança da informação e objetivos de negócio é uma exigência implícita da ISO/IEC 27001 e fortemente recomendado pelo COBIT e NIST Cybersecurity Framework. Os passos incluem:
+
+\textbf{1. Entendimento do negócio:}
+\begin{itemize}
+    \item Mapear processos críticos, requisitos legais e expectativas dos stakeholders.
+    \item Identificar os riscos que impactam diretamente os objetivos estratégicos.
+\end{itemize}
+
+\textbf{2. Governança e Integração:}
+\begin{itemize}
+    \item Incluir a segurança da informação no planejamento corporativo.
+    \item Estabelecer uma governança com envolvimento da alta direção.
+\end{itemize}
+
+\textbf{3. Métricas orientadas a valor:}
+\begin{itemize}
+    \item Definir KPIs, KRIs e KGIs que demonstrem a contribuição da segurança.
+    \item Priorizar projetos de segurança com base em ROI e risco residual.
+\end{itemize}
+
+\textbf{4. Comunicação estratégica:}
+\begin{itemize}
+    \item Traduzir riscos técnicos em impactos financeiros e reputacionais.
+    \item Demonstrar como a segurança possibilita inovação e continuidade.
+\end{itemize}
+
+\textbf{Impacto na tomada de decisão:}
+\begin{itemize}
+    \item Redução de riscos operacionais.
+    \item Aumento da resiliência e vantagem competitiva.
+    \item Apoio à transformação digital segura.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{iso27001}
+ABNT NBR ISO/IEC 27001:2022. \textit{Tecnologia da informação — Técnicas de segurança — Sistemas de gestão de segurança da informação — Requisitos}.
+
+\bibitem{iso27002}
+ABNT NBR ISO/IEC 27002:2022. \textit{Tecnologia da informação — Técnicas de segurança — Código de prática para controles de segurança da informação}.
+
+\bibitem{iso27005}
+ISO/IEC 27005:2022. \textit{Information technology — Security techniques — Information security risk management}.
+
+\bibitem{iso27035}
+ISO/IEC 27035-1:2016. \textit{Information technology — Security techniques — Information security incident management — Part 1: Principles of incident management}.
+
+\bibitem{iso27036}
+ISO/IEC 27036:2013. \textit{Information security for supplier relationships}.
+
+\bibitem{iso27010}
+ISO/IEC 27010:2015. \textit{Information security management for inter-sector and inter-organizational communications}.
+
+\bibitem{nist80061}
+NIST Special Publication 800-61 Revision 2. \textit{Computer Security Incident Handling Guide}. Gaithersburg: National Institute of Standards and Technology (NIST), 2012.
+
+\bibitem{nist80050}
+NIST Special Publication 800-50. \textit{Building an Information Technology Security Awareness and Training Program}. 2003.
+
+\bibitem{nist80030}
+NIST Special Publication 800-30 Revision 1. \textit{Guide for Conducting Risk Assessments}. 2012.
+
+\bibitem{nist800150}
+NIST Special Publication 800-150. \textit{Guide to Cyber Threat Information Sharing}. 2016.
+
+\bibitem{nist800161}
+NIST Special Publication 800-161 Revision 1. \textit{Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations}. 2022.
+
+\bibitem{nistframework}
+NIST Cybersecurity Framework 2.0. \textit{Framework for Improving Critical Infrastructure Cybersecurity}. 2024.
+
+\bibitem{lgpd}
+Lei Geral de Proteção de Dados Pessoais – LGPD (Lei nº 13.709/2018). \textit{Presidência da República Federativa do Brasil}.
+
+\bibitem{gdpr}
+General Data Protection Regulation – GDPR. \textit{Regulation (EU) 2016/679 of the European Parliament and of the Council}. 2016.
+
+\bibitem{mitreattack}
+MITRE ATT\&CK Framework. \textit{https://attack.mitre.org/}. Acesso em: 2025.
+
+\bibitem{cobit}
+ISACA. \textit{COBIT 2019 Framework: Governance and Management Objectives}. ISACA, 2019.
+
+\end{thebibliography}
+
+
+\end{document}

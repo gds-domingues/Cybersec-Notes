@@ -1,0 +1,119 @@
+TP2 — CASO DFIR-001
+Arquivo: formulario_evidencia.txt
+Fonte de artefatos: https://github.com/eribertomota/forensics-samples
+
+formulario_evidencia.txt
+
+1. Finalidade do formulário
+
+O formulário de evidência tem como finalidade registrar informações necessárias à identificação, preservação e rastreabilidade dos materiais coletados.
+
+O registro deve permitir identificar a origem da evidência, o responsável pela coleta, o momento da aquisição e os mecanismos utilizados para verificar sua integridade.
+
+A documentação deve acompanhar a evidência durante todo o ciclo da investigação.
+
+2. Campos obrigatórios
+
+O formulário contempla os seguintes campos:
+
+-   Número da evidência;
+
+-   Identificador do caso;
+
+-   Descrição;
+
+-   Origem;
+
+-   Nome do arquivo;
+
+-   Tamanho;
+
+-   Hash SHA-256;
+
+-   Responsável;
+
+-   Data e horário;
+
+-   Local de armazenamento;
+
+-   Procedimento de aquisição;
+
+-   Observações;
+
+-   Histórico de custódia.
+
+3. Formulário de evidência
+
+  Campo                    Registro
+  ------------------------ ------------------------------------
+  Caso                     DFIR-001
+  Número da evidência      EV-001
+  Descrição                Imagem de sistema de arquivos NTFS
+  Origem                   Repositório forensics-samples
+  Arquivo                  fs.ntfs
+  Formato                  Imagem de disco
+  Tamanho                  Valor obtido por stat
+  Hash SHA-256             Valor obtido por sha256sum
+  Responsável              Analista responsável pelo caso
+  Data e horário           Registro da aquisição
+  Local de armazenamento   Diretório de evidências do caso
+  Estado                   Preservada para análise
+
+  : Formulário de identificação de evidência
+
+4. Identificação das demais evidências
+
+A Tabela 2 apresenta a identificação das três imagens selecionadas.
+
+  ID       Arquivo   Descrição
+  -------- --------- --------------------------------------
+  EV-001   fs.ntfs   Imagem de sistema de arquivos NTFS.
+  EV-002   fs.vfat   Imagem de sistema de arquivos FAT32.
+  EV-003   fs.ext4   Imagem de sistema de arquivos ext4.
+
+  : Inventário das evidências do caso DFIR-001
+
+5. Registro da cadeia de custódia
+
+A cadeia de custódia deve documentar cada transferência, acesso ou intervenção realizada sobre a evidência.
+
+O registro deve conter:
+
+1.  Identificação da evidência.
+
+2.  Data e horário.
+
+3.  Responsável pela operação.
+
+4.  Finalidade do acesso.
+
+5.  Procedimento realizado.
+
+6.  Local de armazenamento.
+
+7.  Resultado da verificação de integridade.
+
+6. Histórico de movimentação
+
+  Evidência   Data/hora     Operação                        Responsável
+  ----------- ------------- ------------------------------- ----------------------
+  EV-001      A registrar   Aquisição da imagem NTFS.       Analista responsável
+  EV-001      A registrar   Verificação SHA-256.            Analista responsável
+  EV-001      A registrar   Criação de cópia de trabalho.   Analista responsável
+  EV-001      A registrar   Análise de metadados.           Analista responsável
+
+  : Modelo de histórico de custódia
+
+Os registros devem ser preenchidos com os dados correspondentes às operações realizadas.
+
+A documentação deve preservar a sequência cronológica das movimentações.
+
+7. Verificação de integridade
+
+A verificação de integridade pode ser realizada utilizando SHA-256.
+
+    sha256sum fs.ntfs
+
+O hash deve ser calculado no momento da obtenção da evidência e novamente após operações relevantes.
+
+A igualdade dos valores permite verificar a ausência de alterações detectáveis no conteúdo.
