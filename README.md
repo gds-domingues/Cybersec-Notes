@@ -45,7 +45,7 @@ No GitHub, cada link da tabela abre o mapa da área. Os números correspondem à
 | [90 · Manutenção](90%20-%20Manuten%C3%A7%C3%A3o/) | Reúne o [diretório de agentes](90%20-%20Manuten%C3%A7%C3%A3o/Diret%C3%B3rio%20de%20agentes.md), as convenções, os inventários e as revisões técnicas. |
 | [99 · Anexos](99%20-%20Anexos/) | Guarda documentos originais, imagens, PDFs e exportações usados como fontes das notas. |
 
-As pastas de disciplinas, [Projetos](Projetos/) e [Roadmaps](Roadmaps/) na raiz preservam os materiais da primeira versão do repositório.
+Os materiais da primeira versão do repositório estão nas áreas temáticas, em subpastas chamadas `Cybersec-Notes legado`. Os projetos e roadmaps antigos também estão organizados em `00 - Início e mapas`.
 
 ## Percursos de estudo
 
